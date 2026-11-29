@@ -38,6 +38,11 @@ tester.run("kk/route-seo-path", routeSeoPath, {
             code: `export default function NotFoundRoute() { return <Seo title="lost" /> }`,
         },
         {
+            name: "noindex search page carries no canonical path",
+            filename: "src/routes/search.tsx",
+            code: `export default function SearchRoute() { return <Seo title="Search" /> }`,
+        },
+        {
             name: "outside the routes tree",
             filename: "src/features/log/article.tsx",
             code: `export function LogArticle() { return null }`,

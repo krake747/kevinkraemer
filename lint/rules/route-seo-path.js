@@ -7,7 +7,7 @@ function inRoutes(filename) {
 function routePath(filename) {
     const relative = filename.slice(filename.lastIndexOf("src/routes/") + "src/routes/".length)
     const withoutExtension = relative.replace(/\.tsx$/, "")
-    if (withoutExtension === "[...404]") {
+    if (withoutExtension === "[...404]" || withoutExtension === "search") {
         return null
     }
     if (withoutExtension.includes("[") || withoutExtension.includes("]")) {

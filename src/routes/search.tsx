@@ -12,11 +12,7 @@ export default function SearchRoute() {
                 <TerminalCommandHeader command="grep -r" class="mb-4" />
                 <PageHeaderTitle>Search</PageHeaderTitle>
             </header>
-            <Seo
-                title="Search"
-                description="Search through all log entries and content on kevinkraemer.com"
-                path="/search"
-            />
+            <Seo title="Search" description="Search through all log entries and content on kevinkraemer.com" />
             <Meta name="robots" content="noindex, nofollow" />
             <SearchQuerySection />
             <SearchNoScript />
