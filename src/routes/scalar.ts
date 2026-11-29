@@ -1,3 +1,4 @@
+import { makeBreadcrumbListSchema, makePersonSchema, toJsonLd } from "@core/site/jsonld"
 import { html } from "@core/site/respond"
 import { buildTitle, seoDefaults } from "@core/site/seo"
 import { site } from "@core/site/site-meta"
@@ -37,6 +38,8 @@ function htmlDocument(): string {
         <meta name="twitter:creator" content="${site.twitter.handle}" />
         <meta name="twitter:image" content="${seoDefaults.image}" />
         <link rel="canonical" href="${canonical}" />
+        <script type="application/ld+json">${JSON.stringify(toJsonLd(makePersonSchema(canonical)))}</script>
+        <script type="application/ld+json">${JSON.stringify(toJsonLd(makeBreadcrumbListSchema([{ name: "Home", url: canonicalFor("/") }, { name: "API Reference" }])))}</script>
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" media="(prefers-color-scheme: light)" />
         <link rel="icon" type="image/svg+xml" href="/favicon-light.svg" media="(prefers-color-scheme: dark)" />
         <title>${pageTitle}</title>
