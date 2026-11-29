@@ -33,7 +33,7 @@ export function CommandEmpty(props: ComponentProps<typeof BaseCommandEmpty>) {
     const rest = omit(props, "class", "children")
 
     return (
-        <BaseCommandEmpty {...rest} class={cx("font-mono text-xs outline-none", props.class)}>
+        <BaseCommandEmpty {...rest} class={cx("font-mono text-xs", props.class)}>
             {props.children}
         </BaseCommandEmpty>
     )
@@ -45,10 +45,7 @@ export function CommandList(props: ComponentProps<typeof BaseCommandList>) {
     return (
         <BaseCommandList
             {...rest}
-            class={cx(
-                "kk-scrollbar max-h-100 overflow-y-auto overscroll-contain scroll-fade-y py-2 outline-none",
-                props.class,
-            )}
+            class={cx("kk-scrollbar max-h-100 overflow-y-auto overscroll-contain scroll-fade-y py-2", props.class)}
         >
             {props.children}
         </BaseCommandList>
