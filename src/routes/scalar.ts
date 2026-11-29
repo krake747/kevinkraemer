@@ -31,12 +31,14 @@ function htmlDocument(): string {
         <meta property="og:site_name" content="${site.name}" />
         <meta property="og:url" content="${canonical}" />
         <meta property="og:image" content="${seoDefaults.image}" />
+        <meta property="og:image:alt" content="${site.name} · ${description}" />
         <meta property="og:image:width" content="${site.imageDimensions.width}" />
         <meta property="og:image:height" content="${site.imageDimensions.height}" />
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content="${site.twitter.site}" />
         <meta name="twitter:creator" content="${site.twitter.handle}" />
         <meta name="twitter:image" content="${seoDefaults.image}" />
+        <meta name="twitter:image:alt" content="${site.name} · ${description}" />
         <link rel="canonical" href="${canonical}" />
         <script type="application/ld+json">${JSON.stringify(toJsonLd(makePersonSchema(canonical)))}</script>
         <script type="application/ld+json">${JSON.stringify(toJsonLd(makeBreadcrumbListSchema([{ name: "Home", url: canonicalFor("/") }, { name: "API Reference" }])))}</script>
