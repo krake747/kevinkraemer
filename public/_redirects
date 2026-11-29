@@ -9,5 +9,6 @@
 /logs.html /logs 301
 /search.html /search 301
 /ama.html /ama 301
+/scalar.html /scalar 301
 /logs/*.html /logs/:splat 301
 /projects/*.html /projects/:splat 301
