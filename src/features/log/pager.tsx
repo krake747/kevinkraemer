@@ -5,24 +5,30 @@ import { Show, type VoidProps } from "solid-js"
 
 export function LogPager(props: VoidProps<{ older?: LogEntry; newer?: LogEntry }>) {
     return (
-        <div class="mt-10 grid grid-cols-2 gap-6">
-            <Show when={props.older} fallback={<div />}>
+        <div class="mt-10 grid grid-cols-1 gap-6 sm:grid-cols-2">
+            <Show when={props.older}>
                 {(item) => (
-                    <a href={`/logs/${item().id}`} class="group hit-area-y-2 flex flex-col items-start gap-1">
+                    <a
+                        href={`/logs/${item().id}`}
+                        class="group hit-area-y-2 flex w-full min-w-0 flex-col items-start gap-1"
+                    >
                         <span class="inline-flex items-center gap-1 font-mono text-xs text-stone-600 dark:text-stone-400">
                             <ArrowLeftIcon class="size-3.5 shrink-0" /> Older
                         </span>
-                        <RegisterRowTitle>{item().title}</RegisterRowTitle>
+                        <RegisterRowTitle class="max-w-full whitespace-normal">{item().title}</RegisterRowTitle>
                     </a>
                 )}
             </Show>
-            <Show when={props.newer} fallback={<div />}>
+            <Show when={props.newer}>
                 {(item) => (
-                    <a href={`/logs/${item().id}`} class="group hit-area-y-2 flex flex-col items-end gap-1 text-right">
+                    <a
+                        href={`/logs/${item().id}`}
+                        class="group hit-area-y-2 flex w-full min-w-0 flex-col items-end gap-1 text-right sm:col-start-2"
+                    >
                         <span class="inline-flex items-center gap-1 font-mono text-xs text-stone-600 dark:text-stone-400">
                             Newer <ArrowRightIcon class="size-3.5 shrink-0" />
                         </span>
-                        <RegisterRowTitle>{item().title}</RegisterRowTitle>
+                        <RegisterRowTitle class="max-w-full whitespace-normal">{item().title}</RegisterRowTitle>
                     </a>
                 )}
             </Show>
