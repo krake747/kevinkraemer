@@ -2,13 +2,15 @@ import type { Ask } from "@core/ask/create-ask"
 import { askProblem, defectProblem, invalidSummarizeProblem, malformedBodyProblem } from "@core/ask/problem"
 import { apiVersion } from "@core/site/api-version"
 import { problemResponse } from "@core/site/problem"
+import { origin } from "@core/site/urls"
 import { Panic } from "better-result"
 
 const ASK_METHODS = ["GET", "POST", "OPTIONS"]
 const ALLOW_METHODS = ASK_METHODS.join(", ")
 
 const corsHeaders = {
-    "Access-Control-Allow-Origin": "*",
+    "Access-Control-Allow-Origin": origin,
+    Vary: "Origin",
     "API-Version": apiVersion,
     "Accept-Query": "application/json",
 }

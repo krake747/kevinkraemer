@@ -1,5 +1,6 @@
 import { apiVersion } from "@core/site/api-version"
 import { problemResponse } from "@core/site/problem"
+import { origin } from "@core/site/urls"
 import { createMcpHandler } from "@features/mcp/create-handler"
 
 const methods = ["POST", "OPTIONS"]
@@ -30,7 +31,8 @@ async function respond(event: { request: Request }): Promise<Response> {
 
     const response = await handle(request)
     const headers = new Headers(response.headers)
-    headers.set("Access-Control-Allow-Origin", "*")
+    headers.set("Access-Control-Allow-Origin", origin)
+    headers.set("Vary", "Origin")
     headers.set("API-Version", apiVersion)
 
     return new Response(response.body, { status: response.status, headers })
