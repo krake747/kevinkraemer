@@ -33,6 +33,15 @@ export function defectProblem(): Problem {
     }
 }
 
+export function timeoutProblem(): Problem {
+    return {
+        status: 504,
+        detail: "Answering timed out; retry once, then fall back to /llms.txt.",
+        code: "UPSTREAM_ERROR",
+        hint,
+    }
+}
+
 export function askProblem(error: AskError): Problem {
     return matchError<AskError, Problem>(error, {
         AskInvalidRequest: () => ({

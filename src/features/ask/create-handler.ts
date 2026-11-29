@@ -1,5 +1,11 @@
 import type { Ask } from "@core/ask/create-ask"
-import { askProblem, defectProblem, invalidSummarizeProblem, malformedBodyProblem } from "@core/ask/problem"
+import {
+    askProblem,
+    defectProblem,
+    invalidSummarizeProblem,
+    malformedBodyProblem,
+    timeoutProblem,
+} from "@core/ask/problem"
 import { apiVersion } from "@core/site/api-version"
 import { problemResponse } from "@core/site/problem"
 import { origin } from "@core/site/urls"
@@ -94,6 +100,22 @@ async function readInput(request: Request): Promise<RequestInput | { kind: "too-
     return request.method === "POST" ? readPostInput(request) : readGetInput(request)
 }
 
+function isTimeout(error: unknown): boolean {
+    return error instanceof Error && (error.name === "TimeoutError" || error.name === "AbortError")
+}
+
+function caughtToResponse(error: unknown): Response {
+    if (isTimeout(error)) {
+        return problemResponse(timeoutProblem(), corsHeaders)
+    }
+    if (Panic.is(error)) {
+        console.error("ask defect", error.cause)
+    } else {
+        console.error("ask defect", error)
+    }
+    return problemResponse(defectProblem(), corsHeaders)
+}
+
 export function createAskHandler(ask: Ask): (request: Request) => Promise<Response> {
     return async (request) => {
         if (request.method === "OPTIONS") {
@@ -131,18 +153,14 @@ export function createAskHandler(ask: Ask): (request: Request) => Promise<Respon
         }
 
         try {
-            const result = await ask(input.value, AbortSignal.timeout(25_000))
+            const result = await ask(input.value, AbortSignal.timeout(9_000))
 
             return result.match({
                 ok: (answer) => Response.json(answer, { headers: jsonHeaders }),
                 err: (error) => problemResponse(askProblem(error), corsHeaders),
             })
         } catch (error) {
-            if (!Panic.is(error)) {
-                throw error
-            }
-            console.error("ask defect", error.cause)
-            return problemResponse(defectProblem(), corsHeaders)
+            return caughtToResponse(error)
         }
     }
 }

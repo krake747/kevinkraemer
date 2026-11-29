@@ -9,6 +9,7 @@ const PROBLEM_TITLES = {
     500: "Internal Server Error",
     502: "Bad Gateway",
     503: "Service Unavailable",
+    504: "Gateway Timeout",
 } as const
 
 export type ProblemStatus = keyof typeof PROBLEM_TITLES
