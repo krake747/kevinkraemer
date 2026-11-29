@@ -15,7 +15,9 @@ export function LogPager(props: VoidProps<{ older?: LogEntry; newer?: LogEntry }
                         <span class="inline-flex items-center gap-1 font-mono text-xs text-stone-600 dark:text-stone-400">
                             <ArrowLeftIcon class="size-3.5 shrink-0" /> Older
                         </span>
-                        <RegisterRowTitle class="max-w-full whitespace-normal">{item().title}</RegisterRowTitle>
+                        <RegisterRowTitle class="max-w-full" title={item().title}>
+                            {item().title}
+                        </RegisterRowTitle>
                     </a>
                 )}
             </Show>
@@ -28,7 +30,9 @@ export function LogPager(props: VoidProps<{ older?: LogEntry; newer?: LogEntry }
                         <span class="inline-flex items-center gap-1 font-mono text-xs text-stone-600 dark:text-stone-400">
                             Newer <ArrowRightIcon class="size-3.5 shrink-0" />
                         </span>
-                        <RegisterRowTitle class="max-w-full whitespace-normal">{item().title}</RegisterRowTitle>
+                        <RegisterRowTitle class="max-w-full" title={item().title}>
+                            {item().title}
+                        </RegisterRowTitle>
                     </a>
                 )}
             </Show>
