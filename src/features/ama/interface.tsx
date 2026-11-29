@@ -247,15 +247,21 @@ export function AmaInterface() {
                                     <InputPrompt />
                                 </Input>
                                 <div class="flex items-center justify-end gap-1 sm:shrink-0">
-                                    <button
-                                        type="submit"
-                                        disabled={busy()}
-                                        class="hit-area-x-2 hit-area-y-3.5 shrink-0 font-mono text-xs text-emerald-800 transition-[color,background-color,border-color,scale] duration-150 ease-out-quart hover:text-emerald-700 active:scale-97 disabled:opacity-50 dark:text-emerald-400 dark:hover:text-emerald-300"
+                                    <Show
+                                        when={!busy()}
+                                        fallback={
+                                            <span class="hit-area-x-2 hit-area-y-3.5 shrink-0 font-mono text-xs text-stone-500 dark:text-stone-400">
+                                                asking...
+                                            </span>
+                                        }
                                     >
-                                        <Show when={busy()} fallback="ask">
-                                            asking...
-                                        </Show>
-                                    </button>
+                                        <button
+                                            type="submit"
+                                            class="hit-area-x-2 hit-area-y-3.5 shrink-0 font-mono text-xs text-emerald-800 transition-[color,background-color,border-color,scale] duration-150 ease-out-quart hover:text-emerald-700 active:scale-97 dark:text-emerald-400 dark:hover:text-emerald-300"
+                                        >
+                                            ask
+                                        </button>
+                                    </Show>
                                 </div>
                             </form>
                         </search>
