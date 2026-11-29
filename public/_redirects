@@ -1,0 +1,13 @@
+/about.html /about 301
+/cv.html /cv 301
+/uses.html /uses 301
+/contact.html /contact 301
+/privacy.html /privacy 301
+/developers.html /developers 301
+/credits.html /credits 301
+/projects.html /projects 301
+/logs.html /logs 301
+/search.html /search 301
+/ama.html /ama 301
+/logs/*.html /logs/:splat 301
+/projects/*.html /projects/:splat 301
