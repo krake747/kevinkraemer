@@ -57,6 +57,7 @@ export const NAV_ENTRIES: NavEntry[] = [
         active: "exact",
     },
     { label: "~/credits", href: "/credits", keywords: ["credits", "colophon", "stack", "built"], active: "exact" },
+    { label: "~/scalar", href: "/scalar", keywords: ["scalar", "api", "reference", "docs"], active: "exact" },
 ]
 
 export const TOP_NAV: NavEntry[] = NAV_ENTRIES.filter((entry) => entry.topNav)
