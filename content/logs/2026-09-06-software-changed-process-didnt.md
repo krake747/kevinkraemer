@@ -73,6 +73,7 @@ waits for a handoff.
 
 <!-- prettier-ignore -->
 :::graph-flow{title="CHAIN VS SLICE" flow="chain" compare="now"}
+HANDOFF CHAIN runs stakeholder to product manager to designer to developer, and each step waits for the last. SLICE MODEL has one owner pull input from specialists while agents build, so nothing waits for a handoff.
 :::
 
 Bugs and follow-up questions come back to the person who shipped the change. We still rely on
