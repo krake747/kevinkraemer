@@ -1,5 +1,6 @@
 import { filterLogEntries, findById, getAllTags, type LogEntry } from "@core/content/model"
 import { canonicalFor } from "@core/site/urls"
+import { compareDatesDesc } from "@core/time/date"
 import { toJsonSchema, type JsonSchema } from "@valibot/to-json-schema"
 import * as v from "valibot"
 
@@ -114,7 +115,9 @@ export function searchLogEntries(
     results: LogSearchResult[]
 } {
     const input = parseSearchInput(value)
-    const matches = filterLogEntries(entries, input.tags, input.query)
+    const matches = filterLogEntries(entries, input.tags, input.query).toSorted((a, b) =>
+        compareDatesDesc(a.date, b.date),
+    )
     return {
         total: matches.length,
         results: matches.slice(0, input.limit).map(toSearchResult),

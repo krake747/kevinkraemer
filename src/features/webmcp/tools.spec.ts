@@ -79,7 +79,7 @@ describe("search results", () => {
     it("matches any of the requested tags", () => {
         const { results } = searchLogEntries(entries, { tags: ["tools", "craft"] })
 
-        expect(results.map((result) => result.id)).toEqual(["process", "omarchy"])
+        expect(results.map((result) => result.id)).toEqual(["omarchy", "process"])
     })
 
     it("returns the total before the limit slices", () => {
