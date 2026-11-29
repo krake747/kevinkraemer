@@ -1,8 +1,9 @@
 # Security Policy
 
 This is a personal portfolio with no user accounts, no database, and no server-side secrets in the
-repo. The only request-time surface is the `/ask` and `/mcp` endpoints, whose keys live in Doppler
-and never in files.
+repo. Request-time surface is the `/ask` and `/mcp` endpoints (keys in Doppler, never in files),
+plus edge content negotiation for `Accept: text/markdown` and `application/json`, `.md` suffixes,
+`?mode=agent`, `/api/*`, `/v1/*`, and JSON file descriptors.
 
 ## Reporting a vulnerability
 
