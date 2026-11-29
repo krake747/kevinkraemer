@@ -40,6 +40,7 @@ function htmlDocument(): string {
         <meta name="twitter:image" content="${seoDefaults.image}" />
         <meta name="twitter:image:alt" content="${site.name} · ${description}" />
         <link rel="canonical" href="${canonical}" />
+        <link rel="alternate" type="application/rss+xml" title="${site.name} · Logs" href="${canonicalFor("/rss.xml")}" />
         <script type="application/ld+json">${JSON.stringify(toJsonLd(makePersonSchema(canonical)))}</script>
         <script type="application/ld+json">${JSON.stringify(toJsonLd(makeBreadcrumbListSchema([{ name: "Home", url: canonicalFor("/") }, { name: "API Reference" }])))}</script>
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" media="(prefers-color-scheme: light)" />
