@@ -58,21 +58,22 @@ with a sticky case-file rail: meta and section index on the side, prose in the m
   footer stays at the bottom: reading column `max-w-4xl` on the `article` itself.
 - One `TerminalCommandHeader` `cat {id}.md`, `PageHeaderTitle` at `text-2xl`, mono tagline, then the
   case file in a `RegisterWithRail` with `width="wide"` (an `18rem` rail): the main column holds the
-  sections, the sticky rail holds stacked label-above-value meta (stack as static neutral `Badge`s)
-  plus an on-this-page index. The tagline is not repeated as a What row. Below `lg` the rail hides
-  and the meta renders inline as the record-row `Stack` above the sections.
-- Then sections with a real mid-level heading step (`h2`, Geist `text-xl` semibold), not only 12px
-  mono `TerminalCommandHeader` or `SectionHeading`: problem and point of view; key decisions (each
-  title plus reason in a record `StackRow`); technical implementation (one prose paragraph per
-  entry); challenges and trade-offs (same record rows as decisions). Metadata rows stay the single
-  home for links: live site and repo are not repeated further down the page.
+  sections, the sticky rail holds `ProjectMetadata` (the record-row `Stack` with role, stack joined
+  by `·`, status and year, live site, repo) plus an on-this-page index. The tagline is not repeated
+  as a What row. Below `lg` the rail hides and the same `ProjectMetadata` renders inline above the
+  sections.
+- Then sections, each a `DocumentSection` opened by a `SectionHeading` (`h2`): problem and point of
+  view (a `DocumentSectionBody` paragraph); key decisions (each title plus reason in a record
+  `StackRow`); technical implementation (one prose paragraph per entry in a `DocumentSectionBody`);
+  challenges and trade-offs (same record rows as decisions). Metadata rows stay the single home for
+  links: live site and repo are not repeated further down the page.
 - A muted back link to `/projects`. Breadcrumbs for Home / Projects / name.
 
 ## Type & colour accents
 
 - Standard page `header` on the index. The index name uses `Anchor` `title` (mono `text-2xl`); the
-  case-page `h1` is Geist `text-2xl`; section `h2` is `text-xl`; decision titles are `h3` at body
-  size, semibold.
+  case-page `h1` is Geist `text-2xl`; section `h2` is `SectionHeading` (mono `text-xs` with the
+  emerald `#`); decision titles are `h3` at body size, semibold.
 - Body and notes: muted stone, `leading-[1.8]` in prose blocks, mono on metadata and captions. The
   index tagline is UI copy at `text-base leading-relaxed`, capped at the measure.
 - Emerald is the single signal: only the primary live-site link uses `Anchor` `channel`, and a name
@@ -90,8 +91,9 @@ name, status line, one Headline Figure in the identity rail, tagline on the meas
 Staggered `animate-rise` on the index header, `animate-fade-up` on the featured and compact
 sections. The featured status line's cursor block pulses (`animate-pulse`), and a featured row's
 name shifts on pointer hover (transform only). The case header rises on entry (`animate-rise`,
-transform-only, so the page's largest text paints on the first frame); the case body is static
-besides standard link hover. No scroll reveal. Collapse under `prefers-reduced-motion`.
+transform-only, so the page's largest text paints on the first frame); each case section arrives
+with `animate-fade-up` from `DocumentSection`, and is otherwise static besides standard link hover.
+No scroll reveal. Collapse under `prefers-reduced-motion`.
 
 ## Do / Don't
 
@@ -99,7 +101,7 @@ besides standard link hover. No scroll reveal. Collapse under `prefers-reduced-m
   sanctioned departure from the framed-panel rule in [tokens.md](./tokens.md).
 - Do keep the tagline in Geist on the measure; a mono one-liner is the old register and drops the
   page back into a filename listing.
-- Do keep a mid-level heading step on the case page, and a 70ch reading measure.
+- Do keep an `h2` `SectionHeading` per case section, and a 70ch reading measure.
 - Do keep Email-style restraint: one emerald action, the live site.
 - Do keep featured entries out of the compact list, and omit the compact section when nothing is
   left. Duplication reads as padding.
