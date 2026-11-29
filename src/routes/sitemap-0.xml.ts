@@ -4,9 +4,17 @@ import { xml } from "@core/site/respond"
 import { origin } from "@core/site/urls"
 
 const paths = sitemapPaths(siteContent)
+const lastmodByPath = new Map(siteContent.logs.map((entry) => [`/logs/${entry.id}`, entry.date.slice(0, 10)]))
 
 export function GET(): Response {
-    const urls = paths.map((path) => `<url><loc>${origin}${path}</loc></url>`).join("")
+    const urls = paths
+        .map((path) => {
+            const lastmod = lastmodByPath.get(path)
+            return lastmod === undefined
+                ? `<url><loc>${origin}${path}</loc></url>`
+                : `<url><loc>${origin}${path}</loc><lastmod>${lastmod}</lastmod></url>`
+        })
+        .join("")
     return xml(
         [
             '<?xml version="1.0" encoding="UTF-8"?>',
