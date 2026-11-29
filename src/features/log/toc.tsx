@@ -50,7 +50,7 @@ export function LogTocDisclosure(props: VoidProps<{ entries: LogTocEntry[] }>) {
 }
 
 function initialActive(hash: string, ids: string[]): string | undefined {
-    return hash.length > 0 ? hash : ids[0]
+    return hash.length > 0 && ids.includes(hash) ? hash : ids[0]
 }
 
 export function LogToc(props: VoidProps<{ entries: LogTocEntry[] }>) {
