@@ -19,22 +19,20 @@ export const route = defineFileRoute("/cv", { info: { sections: [...SECTION_LINK
 
 export default function CvRoute() {
     return (
-        <>
+        <PageColumn class="print:py-8">
             <Seo
                 title="CV"
                 description="Full-stack developer. Former financial risk analyst building modern web applications with React, TypeScript, Go, and cloud-native technologies."
                 path="/cv"
             />
-            <PageColumn class="print:py-8">
-                <div class="mx-auto flex max-w-4xl flex-col gap-10 kk-cascade">
-                    <CvHeader />
-                    <CvSummary />
-                    <CvExperience id="experience" />
-                    <CvSkills id="skills" />
-                    <CvProjects id="projects" />
-                    <CvEducation id="education" />
-                </div>
-            </PageColumn>
-        </>
+            <div class="mx-auto flex max-w-4xl flex-col gap-10 kk-cascade">
+                <CvHeader />
+                <CvSummary />
+                <CvExperience id="experience" />
+                <CvSkills id="skills" />
+                <CvProjects id="projects" />
+                <CvEducation id="education" />
+            </div>
+        </PageColumn>
     )
 }
