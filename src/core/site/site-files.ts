@@ -99,11 +99,11 @@ const discoveryLinks = [
 
 const contentSecurityPolicyDirectives = [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net",
+    "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net",
     "script-src-elem 'self' 'unsafe-inline' https://cdn.jsdelivr.net",
     "style-src 'self' 'unsafe-inline'",
     "img-src 'self' data:",
-    "font-src 'self' data:",
+    "font-src 'self' data: https://fonts.scalar.com",
     "connect-src 'self'",
     "media-src 'self'",
     "object-src 'none'",

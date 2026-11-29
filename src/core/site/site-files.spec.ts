@@ -42,6 +42,7 @@ describe("headers security and cache", () => {
         expect(output).toContain("  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload")
         expect(output).toContain("default-src 'self'")
         expect(output).toContain("frame-ancestors 'none'")
+        expect(output).toContain("'wasm-unsafe-eval'")
         expect(output).toContain("  Cross-Origin-Opener-Policy: same-origin")
         expect(output).toContain("  Cross-Origin-Resource-Policy: same-origin")
         expect(output).toContain("  Referrer-Policy: strict-origin-when-cross-origin")
