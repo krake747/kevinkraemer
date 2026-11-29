@@ -327,10 +327,12 @@
 }
 
 @layer utilities {
-    .disable-transitions .theme-toggle-icon {
-        transition-property: opacity, scale, rotate !important;
-        transition-timing-function: var(--ease-out-quart) !important;
-        transition-duration: 150ms !important;
+    @media (prefers-reduced-motion: no-preference) {
+        .disable-transitions .theme-toggle-icon {
+            transition-property: opacity, scale, rotate !important;
+            transition-timing-function: var(--ease-out-quart) !important;
+            transition-duration: 150ms !important;
+        }
     }
 }
 
