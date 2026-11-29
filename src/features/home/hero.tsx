@@ -1,7 +1,6 @@
 import { HomeHeroIndex } from "@features/home/hero-index"
 import { HomeHeroName } from "@features/home/hero-name"
 import { PageColumn } from "@pattern/page"
-import { SectionHeading } from "@pattern/section"
 import { TerminalCommandHeader } from "@pattern/terminal"
 
 export function HomeHero() {
@@ -22,7 +21,12 @@ export function HomeHero() {
                 </p>
             </div>
             <div class="mt-16">
-                <SectionHeading id="hero-about-heading">about.txt</SectionHeading>
+                <h2
+                    id="hero-about-heading"
+                    class="text-lg font-semibold tracking-tight text-stone-900 dark:text-stone-100"
+                >
+                    About
+                </h2>
                 <div class="mt-4">
                     <p class="max-w-prose text-base/[1.8] text-stone-600 md:text-lg dark:text-stone-400">
                         I got into code the lazy way: too many Excel assignments at university, so I taught myself{" "}
