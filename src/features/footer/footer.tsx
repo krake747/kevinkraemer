@@ -17,11 +17,21 @@ function moodForPathname(pathname: string, night: boolean): PixelMood {
     return night || isLogsPath(pathname) ? "sleepy" : (MOOD_BY_PATHNAME[pathname] ?? "idle")
 }
 
+function isNightNow(): boolean {
+    return new Date().getHours() < 6
+}
+
 export function Footer() {
     const location = useLocation()
     const [night, setNight] = createSignal(false)
     onSettled(() => {
-        setNight(new Date().getHours() < 6)
+        setNight(isNightNow())
+        const timer = setInterval(() => {
+            setNight(isNightNow())
+        }, 60_000)
+        return () => {
+            clearInterval(timer)
+        }
     })
     return (
         <footer
