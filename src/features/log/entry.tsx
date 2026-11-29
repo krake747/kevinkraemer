@@ -5,7 +5,7 @@ import type { LogDetail } from "@features/log/detail"
 import { LogPager } from "@features/log/pager"
 import { LogReadingProgress } from "@features/log/reading-progress"
 import { LogRelated } from "@features/log/related"
-import { LogSubscribe } from "@features/log/subscribe"
+import { LogSubscribeCopy } from "@features/log/subscribe"
 import { LogToc, LogTocDisclosure } from "@features/log/toc"
 import { PageHeaderTitle } from "@pattern/page"
 import { ReturnToRegister } from "@pattern/register"
@@ -71,7 +71,7 @@ export function LogEntry(props: VoidProps<{ detail: LogDetail }>) {
                     <LogPager older={props.detail.older} newer={props.detail.newer} />
                     <div class="mt-10 flex flex-wrap items-center justify-between gap-4">
                         <ReturnToRegister href="/logs">Back to all logs</ReturnToRegister>
-                        <LogSubscribe />
+                        <LogSubscribeCopy />
                     </div>
                 </div>
             </div>
