@@ -20,7 +20,7 @@ export function HomeHero() {
                     ex-risk analyst. The tools were more fun.
                 </p>
             </div>
-            <div class="mt-16">
+            <section aria-labelledby="hero-about-heading" class="mt-16">
                 <h2
                     id="hero-about-heading"
                     class="text-lg font-semibold tracking-tight text-stone-900 dark:text-stone-100"
@@ -38,7 +38,7 @@ export function HomeHero() {
                         but everybody feels.
                     </p>
                 </div>
-            </div>
+            </section>
             <HomeHeroIndex />
         </PageColumn>
     )
