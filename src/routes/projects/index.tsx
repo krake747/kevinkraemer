@@ -1,7 +1,8 @@
 import { siteContent } from "@core/content/site-content"
+import { canonicalFor } from "@core/site/urls"
 import { ProjectList } from "@features/project/list"
 import { DocumentPage, PageHeaderTitle } from "@pattern/page"
-import { Seo } from "@pattern/seo"
+import { BreadcrumbSchema, Seo } from "@pattern/seo"
 import { TerminalCommandHeader } from "@pattern/terminal"
 
 export default function ProjectsRoute() {
@@ -12,6 +13,7 @@ export default function ProjectsRoute() {
                 <PageHeaderTitle>Projects</PageHeaderTitle>
             </header>
             <Seo title="Projects" description="Case files for selected projects." path="/projects" />
+            <BreadcrumbSchema items={[{ name: "Home", url: canonicalFor("/") }, { name: "Projects" }]} />
             <ProjectList projects={siteContent.projects} />
         </DocumentPage>
     )
