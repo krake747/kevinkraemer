@@ -18,7 +18,19 @@ export function resetRateLimits(): void {
     hitsByIp.clear()
 }
 
+function pruneExpired(now: number): void {
+    if (hitsByIp.size <= 1000) {
+        return
+    }
+    for (const [ip, stamps] of hitsByIp) {
+        if (stamps.every((stamp) => stamp <= now - RATE_LIMIT_WINDOW_MS)) {
+            hitsByIp.delete(ip)
+        }
+    }
+}
+
 export function checkRateLimit(clientIp: string, now: number = Date.now()): RateLimitDecision {
+    pruneExpired(now)
     const timestamps = (hitsByIp.get(clientIp) ?? []).filter((timestamp) => timestamp > now - RATE_LIMIT_WINDOW_MS)
     const limited = timestamps.length >= RATE_LIMIT_MAX_REQUESTS
     if (!limited) {
