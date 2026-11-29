@@ -13,6 +13,7 @@ import { HomeContact } from "@features/home/contact"
 import { HomeHero } from "@features/home/hero"
 import { HomeLogs } from "@features/home/logs"
 import { LogSubscribe } from "@features/log/subscribe"
+import { PageColumn } from "@pattern/page"
 import { Seo } from "@pattern/seo"
 import { Script } from "@solidjs/meta"
 import { defineFileRoute } from "@solidjs/router/fs"
@@ -45,7 +46,7 @@ export default function HomeRoute() {
     ]
 
     return (
-        <div class="flex-1">
+        <PageColumn>
             <Seo
                 title="Full-stack developer"
                 description="Full-stack developer and former financial risk analyst based in Luxembourg. I automate the boring parts first, then sweat the details everyone feels but nobody can name."
@@ -60,6 +61,6 @@ export default function HomeRoute() {
                 <LogSubscribe />
             </HomeLogs>
             <HomeContact id="contact" />
-        </div>
+        </PageColumn>
     )
 }
