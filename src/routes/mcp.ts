@@ -32,7 +32,8 @@ async function respond(event: { request: Request }): Promise<Response> {
     const response = await handle(request)
     const headers = new Headers(response.headers)
     headers.set("Access-Control-Allow-Origin", origin)
-    headers.set("Vary", "Origin")
+    const vary = headers.get("Vary")
+    headers.set("Vary", vary === null || vary.length === 0 ? "Origin" : `${vary}, Origin`)
     headers.set("API-Version", apiVersion)
 
     return new Response(response.body, { status: response.status, headers })
