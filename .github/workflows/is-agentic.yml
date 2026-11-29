@@ -18,7 +18,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Audit agent readiness
-        run: npx -y is-agentic@1.0.1 kevinkraemer.com --json | tee is-agentic.json
+        run: npx -y is-agentic kevinkraemer.com --json | tee is-agentic.json
 
       - name: Upload report
         if: always()
