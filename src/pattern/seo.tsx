@@ -52,12 +52,14 @@ export function Seo(_props: VoidProps<SeoProps>) {
             <Meta property="og:type" content={props.type} />
             <Meta property="og:site_name" content={site.name} />
             <Meta property="og:image" content={seoDefaults.image} />
+            <Meta property="og:image:alt" content={`${site.name} · ${description()}`} />
             <Meta property="og:image:width" content={String(site.imageDimensions.width)} />
             <Meta property="og:image:height" content={String(site.imageDimensions.height)} />
             <Meta name="twitter:card" content="summary_large_image" />
             <Meta name="twitter:site" content={site.twitter.site} />
             <Meta name="twitter:creator" content={site.twitter.handle} />
             <Meta name="twitter:image" content={seoDefaults.image} />
+            <Meta name="twitter:image:alt" content={`${site.name} · ${description()}`} />
             <Show when={props.path}>
                 {(path) => (
                     <>
