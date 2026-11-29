@@ -35,6 +35,26 @@ describe("generated site files", () => {
     })
 })
 
+describe("headers security and cache", () => {
+    it("emits security headers on the /* block", () => {
+        const output = buildHeaders(endpoints, apiVersion)
+        expect(output).toContain("  X-Content-Type-Options: nosniff")
+        expect(output).toContain("  Strict-Transport-Security: max-age=63072000; includeSubDomains; preload")
+        expect(output).toContain("default-src 'self'")
+        expect(output).toContain("frame-ancestors 'none'")
+        expect(output).toContain("  Cross-Origin-Opener-Policy: same-origin")
+        expect(output).toContain("  Cross-Origin-Resource-Policy: same-origin")
+        expect(output).toContain("  Referrer-Policy: strict-origin-when-cross-origin")
+        expect(output).toContain("  Permissions-Policy: camera=(), microphone=(), geolocation=()")
+    })
+
+    it("emits cache control on robots and openapi blocks", () => {
+        const output = buildHeaders(endpoints, apiVersion)
+        expect(output).toContain(`/robots.txt\n  API-Version: ${apiVersion}\n  Cache-Control: public, max-age=86400`)
+        expect(output).toContain(`/openapi.json\n  API-Version: ${apiVersion}\n  Cache-Control: public, max-age=3600`)
+    })
+})
+
 describe("agent skills index", () => {
     it("digests the bytes it points at", async () => {
         const index = await buildSkillsIndex([
