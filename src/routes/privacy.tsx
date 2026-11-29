@@ -15,7 +15,7 @@ export default function PrivacyRoute() {
             </header>
             <Seo
                 title="Privacy"
-                description="How kevinkraemer.com handles data: a static site with no analytics, no tracking, and no cookies; the only stored state is your theme preference in browser localStorage."
+                description="How kevinkraemer.com handles data: static site, no analytics, no cookies. Only your theme choice is stored."
                 path="/privacy"
             />
             <PrivacyCollection />

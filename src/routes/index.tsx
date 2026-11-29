@@ -49,7 +49,7 @@ export default function HomeRoute() {
         <PageColumn>
             <Seo
                 title="Full-stack developer"
-                description="Full-stack developer and former financial risk analyst based in Luxembourg. I automate the boring parts first, then sweat the details everyone feels but nobody can name."
+                description="Full-stack developer and former risk analyst in Luxembourg. I automate the boring parts first, then sweat the details."
                 path="/"
             />
             <For each={homepageSchemas}>
