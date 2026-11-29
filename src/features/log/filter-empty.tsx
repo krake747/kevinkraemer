@@ -1,4 +1,5 @@
 import { useLogFilter } from "@features/log/filter-provider"
+import { EmptyRegister, EmptyRegisterAction, EmptyRegisterNote, EmptyRegisterTitle } from "@pattern/register"
 import { Button } from "@ui/button"
 import { Show, type VoidProps } from "solid-js"
 
@@ -14,15 +15,20 @@ export function LogFilterEmpty() {
 
 export function LogFilterEmptyView(props: VoidProps<{ dirty: boolean; onClear: () => void }>) {
     return (
-        <div aria-live="polite" class="flex animate-confirm-in flex-col items-center gap-3 py-20 text-center">
-            <p class="font-mono text-sm text-stone-600 dark:text-stone-300">
-                {props.dirty ? "No log entries match the selected filters." : "No log entries yet. Coming soon."}
-            </p>
-            <Show when={props.dirty}>
-                <Button intent="link" onClick={props.onClear}>
-                    clear filters
-                </Button>
+        <EmptyRegister announce="polite">
+            <EmptyRegisterTitle>
+                {props.dirty ? "No log entries match the selected filters." : "No log entries yet."}
+            </EmptyRegisterTitle>
+            <Show when={!props.dirty}>
+                <EmptyRegisterNote>Coming soon.</EmptyRegisterNote>
             </Show>
-        </div>
+            <Show when={props.dirty}>
+                <EmptyRegisterAction>
+                    <Button intent="link" onClick={props.onClear}>
+                        clear filters
+                    </Button>
+                </EmptyRegisterAction>
+            </Show>
+        </EmptyRegister>
     )
 }
