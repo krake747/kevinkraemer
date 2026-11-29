@@ -1,13 +1,19 @@
 import { SearchShortcuts } from "@features/search/shortcuts"
 import { StackRow } from "@pattern/stack"
+import type { ComponentProps } from "@solidjs/web"
 import { formatShortcut } from "@ui-sdk/core"
 import { cx } from "@ui/cva.config"
 import { InlineCode } from "@ui/inline-code"
 import { Kbd } from "@ui/kbd"
-import { createSignal, onSettled, type ParentProps } from "solid-js"
+import { createSignal, omit, onSettled } from "solid-js"
 
-function SearchIntroNote(props: ParentProps<{ class?: string }>) {
-    return <p class={cx("font-mono text-xs text-stone-600 dark:text-stone-400", props.class)}>{props.children}</p>
+function SearchIntroNote(props: ComponentProps<"p">) {
+    const rest = omit(props, "class", "children")
+    return (
+        <p {...rest} class={cx("font-mono text-xs text-stone-600 dark:text-stone-400", props.class)}>
+            {props.children}
+        </p>
+    )
 }
 
 export function SearchIntro() {
