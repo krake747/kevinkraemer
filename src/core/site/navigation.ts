@@ -90,6 +90,8 @@ export function getCurrentPageLabel(pathname: string): string {
 }
 
 export function isActiveFor(entry: NavEntry, pathname: string): boolean {
+    const clean = pathname.split(/[?#]/)[0]?.replace(/\/+$/, "") || "/"
+    const target = entry.href.replace(/\/+$/, "") || "/"
     switch (entry.active) {
         case "home":
         case "cv":
@@ -99,7 +101,7 @@ export function isActiveFor(entry: NavEntry, pathname: string): boolean {
         }
         case "exact":
         case undefined: {
-            return pathname === entry.href || pathname === entry.href.replace(/\/$/, "")
+            return clean === target
         }
         default: {
             const exhaustive: never = entry.active
