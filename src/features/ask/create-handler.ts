@@ -42,8 +42,27 @@ function parseBodyText(body: string): RequestInput {
     }
 }
 
-function readPostInput(request: Request): Promise<RequestInput> {
-    return request.text().then(parseBodyText)
+const MAX_BODY_BYTES = 16_384
+
+function bodyTooLargeProblem(): { status: 413; code: "INVALID_QUESTION"; detail: string; hint: string } {
+    return {
+        status: 413,
+        detail: "The request body is too large.",
+        code: "INVALID_QUESTION",
+        hint: 'Send a question up to 500 characters as ?question= or {"question"}.',
+    }
+}
+
+async function readPostInput(request: Request): Promise<RequestInput | { kind: "too-large" }> {
+    const length = Number(request.headers.get("content-length") ?? "0")
+    if (Number.isFinite(length) && length > MAX_BODY_BYTES) {
+        return { kind: "too-large" }
+    }
+    const body = await request.text()
+    if (body.length > MAX_BODY_BYTES) {
+        return { kind: "too-large" }
+    }
+    return parseBodyText(body)
 }
 
 function parseSummarizeToken(summarize: string | null): SummarizeToken {
@@ -71,7 +90,7 @@ function readGetInput(request: Request): RequestInput {
     }
 }
 
-async function readInput(request: Request): Promise<RequestInput> {
+async function readInput(request: Request): Promise<RequestInput | { kind: "too-large" }> {
     return request.method === "POST" ? readPostInput(request) : readGetInput(request)
 }
 
@@ -101,6 +120,9 @@ export function createAskHandler(ask: Ask): (request: Request) => Promise<Respon
         }
 
         const input = await readInput(request)
+        if (input.kind === "too-large") {
+            return problemResponse(bodyTooLargeProblem(), corsHeaders)
+        }
         if (input.kind === "malformed") {
             return problemResponse(malformedBodyProblem(), corsHeaders)
         }
