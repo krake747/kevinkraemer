@@ -2,9 +2,9 @@ import { readFileSync } from "node:fs"
 import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 
-export const retrievalAgents = ["ChatGPT-User", "ClaudeBot", "Claude-User", "PerplexityBot", "OAI-SearchBot"]
+const retrievalAgents = ["ChatGPT-User", "ClaudeBot", "Claude-User", "PerplexityBot", "OAI-SearchBot"]
 
-export function blockFor(robots, agent) {
+function blockFor(robots, agent) {
     const pattern = new RegExp(`User-agent: ${agent}\\n((?:.+\\n)+?)(?=\\nUser-agent:|\\n#|$)`, "m")
     return pattern.exec(robots)?.[1] ?? ""
 }

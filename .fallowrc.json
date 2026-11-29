@@ -5,10 +5,14 @@
         "netlify/edge-functions/markdown.ts",
         "src/app.tsx",
         "src/middleware.ts",
-        "src/document.tsx"
+        "src/document.tsx",
+        "scripts/*.{ts,mts,mjs}",
+        "scripts/checks/*.mjs",
+        "scripts/prose/cliche-lint.mjs",
+        "scripts/lighthouse/*.cjs"
     ],
     "supportEntry": [],
-    "ignorePatterns": [".agents/**", ".opencode/**", "scripts/**"],
+    "ignorePatterns": [".agents/**", ".opencode/**"],
     "ignoreUnresolvedImports": ["/pagefind/pagefind.js"],
     "ignoreBinaries": ["if", "then", "else", "fi"],
     "rules": {
@@ -25,7 +29,8 @@
     "health": {
         "maxCyclomatic": 20,
         "maxCognitive": 15,
-        "maxCrap": 30
+        "maxCrap": 30,
+        "ignore": ["scripts/**"]
     },
     "ignoreExports": [
         {
@@ -87,5 +92,5 @@
             }
         ]
     },
-    "ignoreDependencies": ["filesystem-routing", "github-slugger", "puppeteer-core", "satteri"]
+    "ignoreDependencies": ["filesystem-routing", "github-slugger", "puppeteer-core", "satteri", "yaml"]
 }
