@@ -28,7 +28,13 @@ const pagefindResultDataSchema = v.object({
 export type PagefindResultData = v.InferOutput<typeof pagefindResultDataSchema>
 
 export function stripHtml(html: string): string {
-    return html.replace(/<[^>]*>/g, "")
+    return html
+        .replace(/<[^>]*>/g, "")
+        .replace(/&amp;/g, "&")
+        .replace(/&quot;/g, '"')
+        .replace(/&#39;/g, "'")
+        .replace(/&lt;/g, "<")
+        .replace(/&gt;/g, ">")
 }
 
 function toPageHref(href: string): string {
