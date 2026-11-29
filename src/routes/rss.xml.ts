@@ -8,7 +8,7 @@ import { origin } from "@core/site/urls"
 function item(entry: (typeof siteContent.logs)[number]): string {
     const link = `${origin}/logs/${entry.id}`
     const categories = entry.tags.map((tag) => `<category>${escapeXml(tag)}</category>`).join("")
-    return `<item><title>${escapeXml(entry.title)}</title><link>${link}</link><guid isPermaLink="true">${link}</guid><description>${escapeXml(entry.description)}</description><pubDate>${new Date(entry.date).toUTCString()}</pubDate>${categories}<author>${escapeXml(site.name)}</author></item>`
+    return `<item><title>${escapeXml(entry.title)}</title><link>${link}</link><guid isPermaLink="true">${link}</guid><description>${escapeXml(entry.description)}</description><pubDate>${new Date(entry.date).toUTCString()}</pubDate>${categories}<author>${escapeXml(site.email)}</author></item>`
 }
 
 export function GET(): Response {
