@@ -3,9 +3,14 @@ import { test, expect, type Page } from "@playwright/test"
 import { prerenderedRoutes } from "./prerendered-routes"
 
 const OUTSIDE_CONTRACT = new Set(["/scalar", "/404"])
+const NO_CANONICAL = new Set(["/search"])
 
 function pageRoutes(): string[] {
     return prerenderedRoutes().filter((route) => !OUTSIDE_CONTRACT.has(route))
+}
+
+function canonicalRoutes(): string[] {
+    return pageRoutes().filter((route) => !NO_CANONICAL.has(route))
 }
 
 function logArticleRoutes(): string[] {
@@ -40,7 +45,7 @@ async function servedHtml(page: Page, route: string): Promise<string> {
 }
 
 test("every page emits each json-ld block once", async ({ page }) => {
-    for (const route of pageRoutes()) {
+    for (const route of canonicalRoutes()) {
         const blocks = jsonLdBlocks(await servedHtml(page, route))
         expect(blocks.length, `${route} has structured data`).toBeGreaterThan(0)
         expect(new Set(blocks).size, `${route} repeats a json-ld block`).toBe(blocks.length)
@@ -48,11 +53,21 @@ test("every page emits each json-ld block once", async ({ page }) => {
 })
 
 test("pathed pages carry one canonical, og:url, and person", async ({ page }) => {
-    for (const route of pageRoutes()) {
+    for (const route of canonicalRoutes()) {
         const html = await servedHtml(page, route)
         expect(occurrences(html, 'rel="canonical"'), `${route} canonical`).toBe(1)
         expect(occurrences(html, 'property="og:url"'), `${route} og:url`).toBe(1)
         expect(personBlockCount(html), `${route} person`).toBe(1)
+    }
+})
+
+test("noindex pages carry no canonical, og:url, or person", async ({ page }) => {
+    for (const route of NO_CANONICAL) {
+        const html = await servedHtml(page, route)
+        expect(html, `${route} opts out`).toContain("noindex")
+        expect(occurrences(html, 'rel="canonical"'), `${route} canonical`).toBe(0)
+        expect(occurrences(html, 'property="og:url"'), `${route} og:url`).toBe(0)
+        expect(personBlockCount(html), `${route} person`).toBe(0)
     }
 })
 

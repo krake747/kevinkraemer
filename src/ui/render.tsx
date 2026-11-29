@@ -1,5 +1,5 @@
 import type { ComponentProps, JSX } from "@solidjs/web"
-import { Show } from "solid-js"
+import { createMemo } from "solid-js"
 
 export type RenderProps = Pick<
     ComponentProps<"div">,
@@ -33,12 +33,13 @@ export function renderElement<P extends { class?: string; children?: JSX.Element
     render: () => ((props: P) => JSX.Element) | undefined
     props: () => P
 }): JSX.Element {
-    return (
-        <Show
-            when={options.render()}
-            fallback={options.defaultTag === "span" ? <span {...options.props()} /> : <div {...options.props()} />}
-        >
-            {(render) => render()(options.props())}
-        </Show>
-    )
+    const content = createMemo(() => {
+        const override = options.render()
+        const resolved = options.props()
+        if (override !== undefined) {
+            return override(resolved)
+        }
+        return options.defaultTag === "span" ? <span {...resolved} /> : <div {...resolved} />
+    })
+    return <>{content()}</>
 }

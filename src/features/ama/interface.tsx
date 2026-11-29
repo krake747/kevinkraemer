@@ -177,13 +177,17 @@ export function AmaInterface() {
     }
 
     createEffect(
-        () => initialQuestion(searchParams),
-        (current) => {
-            if (current === undefined || current === askedFromUrl()) {
+        () => ({
+            current: initialQuestion(searchParams),
+            asked: askedFromUrl(),
+            isBusy: busy(),
+        }),
+        ({ current, asked, isBusy }) => {
+            if (current === undefined || current === asked) {
                 return
             }
             setAskedFromUrl(current)
-            if (busy()) {
+            if (isBusy) {
                 return
             }
             setInput(current)

@@ -26,6 +26,7 @@ function FeaturedProject(props: VoidProps<{ project: Project }>) {
                     </span>
                     <p class="font-mono text-xs tracking-widest text-stone-600 uppercase tabular-nums dark:text-stone-400">
                         {projectStatusLine(props.project)}
+                        <span aria-hidden="true" class="ml-2 inline-block size-2 bg-emerald-500/70" />
                     </p>
                 </div>
                 <Show when={props.project.figure}>

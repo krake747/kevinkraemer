@@ -50,6 +50,8 @@ describe("the project list", () => {
     it("shows a cursor block after the featured status line", () => {
         const view = renderToContainer(() => <ProjectList projects={[fixture({ id: "alpha", featured: true })]} />)
         const featured = view.querySelector('[aria-label="Featured case files"]')
-        expect(featured?.querySelector('[aria-hidden="true"]')).not.toBeNull()
+        const cursor = featured?.querySelector('[aria-hidden="true"]')
+        expect(cursor).not.toBeNull()
+        expect(cursor?.className).not.toContain("animate-pulse")
     })
 })

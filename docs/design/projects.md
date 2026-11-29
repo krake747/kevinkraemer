@@ -39,8 +39,8 @@ with a sticky case-file rail: meta and section index on the side, prose in the m
   instead of the list.
 - Featured case files come first, in the established two-column rows: `li` with a single `border-t`
   in stone and no content inset, identity rail (`Anchor` `title` name, status line ending in a small
-  pulsing emerald cursor block, optional Headline Figure), and body (tagline, role sentence, stack
-  as static neutral `Badge`s in a wrapping row: same `flex flex-wrap gap-1.5` shape as log tags, but
+  static emerald cursor block, optional Headline Figure), and body (tagline, role sentence, stack as
+  static neutral `Badge`s in a wrapping row: same `flex flex-wrap gap-1.5` shape as log tags, but
   not links). The row is a `group`: hovering anywhere highlights the name and shifts it 2px right,
   gated behind `pointer-fine` so a touch tap on row whitespace leaves no stuck highlight. No wash,
   no frame, no `StackRow`, no `Stack` (deliberate exception to the framed-panel rule).
@@ -89,11 +89,11 @@ name, status line, one Headline Figure in the identity rail, tagline on the meas
 ## Motion
 
 Staggered `animate-rise` on the index header, `animate-fade-up` on the featured and compact
-sections. The featured status line's cursor block pulses (`animate-pulse`), and a featured row's
-name shifts on pointer hover (transform only). The case header rises on entry (`animate-rise`,
-transform-only, so the page's largest text paints on the first frame); each case section arrives
-with `animate-fade-up` from `DocumentSection`, and is otherwise static besides standard link hover.
-No scroll reveal. Collapse under `prefers-reduced-motion`.
+sections. The featured status line carries a static cursor block with no ambient animation, and a
+featured row's name shifts on pointer hover (transform only). The case header rises on entry
+(`animate-rise`, transform-only, so the page's largest text paints on the first frame); each case
+section arrives with `animate-fade-up` from `DocumentSection`, and is otherwise static besides
+standard link hover. No scroll reveal. Collapse under `prefers-reduced-motion`.
 
 ## Do / Don't
 
