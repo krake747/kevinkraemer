@@ -23,7 +23,7 @@ export function LogPager(props: VoidProps<{ older?: LogEntry; newer?: LogEntry }
                 {(item) => (
                     <a
                         href={`/logs/${item().id}`}
-                        class="group hit-area-y-2 flex w-full min-w-0 flex-col items-end gap-1 text-right sm:col-start-2"
+                        class="group hit-area-y-2 order-first flex w-full min-w-0 flex-col items-end gap-1 text-right sm:order-none sm:col-start-2"
                     >
                         <span class="inline-flex items-center gap-1 font-mono text-xs text-stone-600 dark:text-stone-400">
                             Newer <ArrowRightIcon class="size-3.5 shrink-0" />
