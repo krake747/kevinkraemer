@@ -34,7 +34,7 @@ export function LogTocDisclosure(props: VoidProps<{ entries: LogTocEntry[] }>) {
                                     <li>
                                         <a
                                             href={`#${item.id}`}
-                                            class="block py-2 font-mono text-xs text-stone-600 dark:text-stone-400"
+                                            class="hit-area-y-1 block py-2 font-mono text-xs text-stone-600 dark:text-stone-400"
                                         >
                                             {item.text}
                                         </a>
