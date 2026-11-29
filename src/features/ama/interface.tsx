@@ -50,6 +50,7 @@ export function AmaInterface() {
     const [entries, setEntries] = createSignal<AmaEntry[]>([])
     const [askedFromUrl, setAskedFromUrl] = createSignal<string | undefined>(undefined)
     const controllers = new Map<number, AbortController>()
+    let nextId = 1
     const busy = createMemo(() => entries().some((entry) => entry.status === "loading"))
     const prefersReducedMotion = createMediaQuery("(prefers-reduced-motion: reduce)")
     let inputElement!: HTMLInputElement
@@ -95,7 +96,8 @@ export function AmaInterface() {
     }
 
     function nextEntryId(): number {
-        return Math.max(0, ...entries().map((entry) => entry.id)) + 1
+        nextId += 1
+        return nextId - 1
     }
 
     async function submit(raw: string, scroll = true): Promise<void> {
