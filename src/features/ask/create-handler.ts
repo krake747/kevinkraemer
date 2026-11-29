@@ -65,7 +65,7 @@ async function readPostInput(request: Request): Promise<RequestInput | { kind: "
         return { kind: "too-large" }
     }
     const body = await request.text()
-    if (body.length > MAX_BODY_BYTES) {
+    if (new TextEncoder().encode(body).length > MAX_BODY_BYTES) {
         return { kind: "too-large" }
     }
     return parseBodyText(body)
