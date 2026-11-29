@@ -10,7 +10,7 @@ const contactCell = cva({
     variants: {
         primary: {
             true: "bg-stone-900 text-stone-50 hover:bg-stone-800 dark:bg-stone-800 dark:hover:bg-stone-700",
-            false: "hover:bg-emerald-500/8",
+            false: "hover:bg-emerald-500/3 dark:hover:bg-emerald-500/5",
         },
     },
     defaultVariants: {
@@ -118,11 +118,11 @@ export function ContactChannels() {
     return (
         <DocumentSection aria-labelledby="contact-channels-heading">
             <SectionHeading id="contact-channels-heading">channels</SectionHeading>
-            <ul class="grid border border-stone-300 md:grid-cols-3 dark:border-stone-700">
+            <ul class="grid border border-stone-200/80 md:grid-cols-3 dark:border-stone-700">
                 <For each={CHANNELS}>
                     {(channel) => {
                         return (
-                            <li class="border-t border-stone-300 first:border-t-0 md:border-t-0 md:border-l md:first:border-l-0 dark:border-stone-700">
+                            <li class="border-t border-stone-200/80 first:border-t-0 md:border-t-0 md:border-l md:first:border-l-0 dark:border-stone-700">
                                 <Anchor
                                     href={channel.href}
                                     target={CHANNEL_TARGETS[channel.kind]}
