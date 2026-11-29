@@ -2,6 +2,7 @@ import { problemResponse } from "../../../src/core/site/problem.ts"
 
 const RATE_LIMIT_WINDOW_MS = 60_000
 export const RATE_LIMIT_MAX_REQUESTS = 600
+const RATE_LIMIT_MAX_TRACKED_IPS = 10_000
 
 type RateLimitDecision = {
     limited: boolean
@@ -27,6 +28,12 @@ export function checkRateLimit(clientIp: string, now: number = Date.now()): Rate
         hitsByIp.delete(clientIp)
     } else {
         hitsByIp.set(clientIp, timestamps)
+        if (hitsByIp.size > RATE_LIMIT_MAX_TRACKED_IPS) {
+            const oldest = hitsByIp.keys().next()
+            if (!oldest.done) {
+                hitsByIp.delete(oldest.value)
+            }
+        }
     }
     const oldest = timestamps[0] ?? now
     const reset = Math.ceil((oldest + RATE_LIMIT_WINDOW_MS - now) / 1000)
