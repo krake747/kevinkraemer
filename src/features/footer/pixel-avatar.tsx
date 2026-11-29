@@ -40,12 +40,18 @@ const MOUTH_FLAT: readonly Tone[] = ["dark", "mid", "mid", "dark", "mid", "dark"
 const MOUTH_SHUT: readonly Tone[] = ["dark", "mid", "dark", "dark", "mid", "dark"]
 const MOUTH_OPEN: readonly Tone[] = ["dark", "mid", "mid", "off", "mid", "dark"]
 
+const SCAN_LEFT_ROWS: readonly [readonly Tone[], readonly Tone[]] = [
+    ["dark", "lid", "mid", "lid", "mid", "dark"],
+    ["dark", "mid", "dark", "mid", "mid", "dark"],
+]
+const SCAN_RIGHT_ROWS: readonly [readonly Tone[], readonly Tone[]] = [EYES_OPEN, MOUTH_FLAT]
+
 const FACES = {
     idle: [TOP, SECOND, EYES_OPEN, MOUTH_FLAT, BOTTOM],
     wink: [TOP, SECOND, EYES_WINK, MOUTH_FLAT, BOTTOM],
     sleepy: [TOP, SECOND, EYES_SHUT, MOUTH_SHUT, BOTTOM],
-    talk: [TOP, SECOND, EYES_OPEN, MOUTH_FLAT, BOTTOM],
-    scan: [TOP, SECOND, EYES_OPEN, MOUTH_FLAT, BOTTOM],
+    talk: [TOP, SECOND, EYES_OPEN, MOUTH_OPEN, BOTTOM],
+    scan: [TOP, SECOND, SCAN_LEFT_ROWS[0], SCAN_LEFT_ROWS[1], BOTTOM],
 } as const satisfies Record<PixelMood, Face>
 
 const TALKING_FACE: Face = [TOP, SECOND, EYES_OPEN, MOUTH_OPEN, BOTTOM]
@@ -54,12 +60,6 @@ function scanFace(glancing: boolean): Face {
     const [eyes, mouth] = scanRows(glancing)
     return [TOP, SECOND, eyes, mouth, BOTTOM]
 }
-
-const SCAN_LEFT_ROWS: readonly [readonly Tone[], readonly Tone[]] = [
-    ["dark", "lid", "mid", "lid", "mid", "dark"],
-    ["dark", "mid", "dark", "mid", "mid", "dark"],
-]
-const SCAN_RIGHT_ROWS: readonly [readonly Tone[], readonly Tone[]] = [EYES_OPEN, MOUTH_FLAT]
 
 function scanRows(left: boolean): readonly [readonly Tone[], readonly Tone[]] {
     return left ? SCAN_LEFT_ROWS : SCAN_RIGHT_ROWS
