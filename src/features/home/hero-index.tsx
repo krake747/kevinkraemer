@@ -17,7 +17,7 @@ export function HomeHeroIndex() {
                 <For each={HERO_INDEX}>
                     {(entry) => (
                         <div class="flex items-baseline gap-4">
-                            <RecordRowLabel class="w-20">{entry.label}</RecordRowLabel>
+                            <RecordRowLabel>{entry.label}</RecordRowLabel>
                             <dd>
                                 <Anchor href={entry.href} variant="channel" class="hit-area-y-2">
                                     {entry.display}
