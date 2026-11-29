@@ -66,6 +66,9 @@ export function wantsJSON(accept: string): boolean {
 }
 
 export function isMeteredPath(pathname: string, search: string, accept: string): boolean {
+    if (isBypassPath(pathname)) {
+        return true
+    }
     if (isAgentMode(pathname, search) || isApiPath(pathname) || isNegotiablePage(pathname)) {
         return true
     }

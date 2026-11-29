@@ -21,6 +21,10 @@ import {
 describe("metering", () => {
     it.each([
         ["/", "", "text/html", true],
+        ["/ask", "", "text/html", true],
+        ["/ask/", "", "text/html", true],
+        ["/mcp", "", "text/html", true],
+        ["/mcp/", "", "text/html", true],
         ["/logs/some-post", "", "text/html", true],
         ["/logs/some-post.md", "", "text/markdown", true],
         ["/api/anything", "", "text/html", true],
