@@ -68,6 +68,7 @@
         "@vitest/coverage-v8": "catalog:",
         "eslint-plugin-solid": "~0.20.1",
         "fallow": "^3.47.0",
+        "fast-check": "^4.11.0",
         "filesystem-routing": "^0.5.0",
         "github-slugger": "^2.0.0",
         "happy-dom": "^21.0.4",
