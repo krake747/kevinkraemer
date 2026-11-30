@@ -14,14 +14,14 @@ function headingId(id: string): string {
 }
 
 const SORTED_ABOUT = sortByOrder(siteContent.about)
-const ABOUT_BY_ID = new Map(SORTED_ABOUT.map((entry) => [entry.id, entry] as const))
+const ABOUT_BY_ID = new Map(SORTED_ABOUT.map((aboutEntry) => [aboutEntry.id, aboutEntry] as const))
 
 function byId(id: string): AboutEntry {
-    const found = ABOUT_BY_ID.get(id)
-    if (found === undefined) {
+    const foundEntry = ABOUT_BY_ID.get(id)
+    if (foundEntry === undefined) {
         throw new Error(`Missing about entry: ${id}`)
     }
-    return found
+    return foundEntry
 }
 
 const ABOUT_COLUMNS: Column[] = [
@@ -38,10 +38,12 @@ export function HomeAbout(props: VoidProps<{ id: string }>) {
                     {(column) => (
                         <div class={column.class}>
                             <For each={column.entries}>
-                                {(entry) => (
+                                {(aboutEntry) => (
                                     <div class="reveal-item">
-                                        <SectionHeading id={headingId(entry.id)}>{entry.title}</SectionHeading>
-                                        <DocumentSectionBody innerHTML={entry.html} />
+                                        <SectionHeading id={headingId(aboutEntry.id)}>
+                                            {aboutEntry.title}
+                                        </SectionHeading>
+                                        <DocumentSectionBody innerHTML={aboutEntry.html} />
                                     </div>
                                 )}
                             </For>

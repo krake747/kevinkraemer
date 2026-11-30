@@ -7,7 +7,9 @@ import { Stack, StackRow } from "@pattern/stack"
 import { Anchor } from "@ui/anchor"
 import { For } from "solid-js"
 
-const RESOURCE_ENTRIES = catalogEntries.filter((entry) => entry.type !== "text/html" && entry.path !== CV_PDF_PATH)
+const RESOURCE_ENTRIES = catalogEntries.filter(
+    (catalogEntry) => catalogEntry.type !== "text/html" && catalogEntry.path !== CV_PDF_PATH,
+)
 
 export function DevelopersResources() {
     return (
@@ -15,19 +17,19 @@ export function DevelopersResources() {
             <SectionHeading id="resources-heading">resources</SectionHeading>
             <Stack render={(renderProps) => <ul {...renderProps} />}>
                 <For each={RESOURCE_ENTRIES}>
-                    {(resource) => (
+                    {(catalogResource) => (
                         <StackRow render={(renderProps) => <li {...renderProps} />} class="grid gap-1.5">
-                            <Anchor href={resource.path} variant="channel" rel="external" class="hit-area-y-2">
-                                {resource.path}
+                            <Anchor href={catalogResource.path} variant="channel" rel="external" class="hit-area-y-2">
+                                {catalogResource.path}
                             </Anchor>
                             <DevelopersProse class="text-stone-600 dark:text-stone-400">
                                 <DevelopersLead class="text-stone-600 dark:text-stone-400">
-                                    {resource.type}
+                                    {catalogResource.type}
                                 </DevelopersLead>{" "}
                                 <span aria-hidden="true" class="mx-2 text-stone-400 dark:text-stone-400">
                                     /
                                 </span>{" "}
-                                {resource.description}
+                                {catalogResource.description}
                             </DevelopersProse>
                         </StackRow>
                     )}

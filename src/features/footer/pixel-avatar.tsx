@@ -114,7 +114,7 @@ function createGlance(active: () => boolean): Accessor<boolean> {
             const step = () => {
                 timer = setTimeout(
                     () => {
-                        setLeft((v) => !v)
+                        setLeft((wasLeft) => !wasLeft)
                         step()
                     },
                     GLANCE_MIN_DELAY + Math.random() * GLANCE_JITTER,

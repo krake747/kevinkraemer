@@ -5,7 +5,7 @@ import { Seo } from "@pattern/seo"
 import { TerminalCommandHeader } from "@pattern/terminal"
 import { For } from "solid-js"
 
-const sections = siteContent.credits.toSorted((a, b) => a.order - b.order)
+const sections = siteContent.credits.toSorted((sectionA, sectionB) => sectionA.order - sectionB.order)
 
 export default function CreditsRoute() {
     return (

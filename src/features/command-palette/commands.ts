@@ -20,13 +20,13 @@ export type CommandPaletteCommand =
     | (CommandPaletteCommandBase & { kind: "external"; href: string })
     | (CommandPaletteCommandBase & { kind: "action"; id: CommandPaletteActionId; flashLabel?: string })
 
-const PAGE_COMMANDS: CommandPaletteCommand[] = NAV_ENTRIES.map((entry) => {
+const PAGE_COMMANDS: CommandPaletteCommand[] = NAV_ENTRIES.map((navEntry) => {
     return {
         kind: "route",
         group: "pages",
-        label: entry.label,
-        href: entry.href,
-        keywords: entry.keywords,
+        label: navEntry.label,
+        href: navEntry.href,
+        keywords: navEntry.keywords,
         icon: null,
     }
 })

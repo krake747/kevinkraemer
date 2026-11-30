@@ -168,7 +168,7 @@ export function filterLogEntries<T extends FilterableLogEntry>(
 }
 
 export function sortByOrder<T extends { order: number }>(entries: readonly T[]): T[] {
-    return entries.toSorted((a, b) => a.order - b.order)
+    return entries.toSorted((entryA, entryB) => entryA.order - entryB.order)
 }
 
 export function projectStatusLine(project: Pick<Project, "category" | "status" | "year">): string {

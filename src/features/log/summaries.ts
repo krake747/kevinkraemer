@@ -6,12 +6,12 @@ export type LogSummary = Pick<LogEntry, "id" | "title" | "description" | "date" 
 }
 
 export function toLogSummaries(entries: readonly LogEntry[]): LogSummary[] {
-    return entries.map((entry) => ({
-        id: entry.id,
-        title: entry.title,
-        description: entry.description,
-        date: entry.date,
-        tags: [...entry.tags],
-        readTime: formatReadTime(entry.body),
+    return entries.map((logEntry) => ({
+        id: logEntry.id,
+        title: logEntry.title,
+        description: logEntry.description,
+        date: logEntry.date,
+        tags: [...logEntry.tags],
+        readTime: formatReadTime(logEntry.body),
     }))
 }

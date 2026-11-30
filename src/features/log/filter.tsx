@@ -22,10 +22,10 @@ function LogFilterList() {
             aria-label="Log entries"
             class="animate-fade-up"
         >
-            <For each={state.visibleEntries()} keyed={(entry) => entry.id}>
-                {(entry) => (
+            <For each={state.visibleEntries()} keyed={(logEntry) => logEntry.id}>
+                {(logEntry) => (
                     <div class="filter-enter">
-                        <LogEntryPanel entry={entry()} />
+                        <LogEntryPanel entry={logEntry()} />
                     </div>
                 )}
             </For>

@@ -15,8 +15,8 @@ function resourceBody(page: TapePrint): string {
     return `# ${page.title}\n\n${page.description}\n\n${page.content}\n\nCanonical: ${canonicalUrlFor(page.path)}\n`
 }
 
-export function listResources(prints: TapePrint[]): McpResource[] {
-    return prints.map((page) => ({
+export function listResources(tapePrints: TapePrint[]): McpResource[] {
+    return tapePrints.map((page) => ({
         name: page.path,
         uri: canonicalUrlFor(page.path),
         title: page.title,
@@ -25,8 +25,8 @@ export function listResources(prints: TapePrint[]): McpResource[] {
     }))
 }
 
-export function readResource(prints: TapePrint[], uri: string): McpResourceText | undefined {
-    const page = prints.find((candidate) => canonicalUrlFor(candidate.path) === uri)
+export function readResource(tapePrints: TapePrint[], uri: string): McpResourceText | undefined {
+    const page = tapePrints.find((print) => canonicalUrlFor(print.path) === uri)
     if (page === undefined) {
         return undefined
     }

@@ -31,7 +31,7 @@ export async function buildSkillsIndex(skills: SkillFile[]) {
 
     return {
         $schema: "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
-        skills: entries.toSorted((a, b) => skillNameCollator.compare(a.name, b.name)),
+        skills: entries.toSorted((skillA, skillB) => skillNameCollator.compare(skillA.name, skillB.name)),
     }
 }
 

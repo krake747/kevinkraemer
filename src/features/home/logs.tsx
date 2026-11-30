@@ -12,12 +12,12 @@ export function HomeLogs(props: ParentProps<{ entries: LogEntry[]; id: string }>
                 <TerminalCommandHeader id={`${props.id}-command`} command="tail -f ~/logs" class="reveal-item mb-8" />
                 <Stack class="reveal-item">
                     <For each={props.entries}>
-                        {(entry) => (
-                            <RegisterRow href={`/logs/${entry.id}`}>
-                                <RegisterRowTitle>{entry.title}</RegisterRowTitle>
-                                <RegisterRowDescription lines={1}>{entry.description}</RegisterRowDescription>
+                        {(logEntry) => (
+                            <RegisterRow href={`/logs/${logEntry.id}`}>
+                                <RegisterRowTitle>{logEntry.title}</RegisterRowTitle>
+                                <RegisterRowDescription lines={1}>{logEntry.description}</RegisterRowDescription>
                                 <RegisterRowMeta>
-                                    <span>{formatDateLong(entry.date)}</span>
+                                    <span>{formatDateLong(logEntry.date)}</span>
                                 </RegisterRowMeta>
                             </RegisterRow>
                         )}
