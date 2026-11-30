@@ -5,8 +5,8 @@ const fenceLine = /^[ \t]*(?:```|~~~)/
 const codeSpan = /(`+[^`]*`+)/
 const rootLink = /\]\((\/[^)\s]*)\)/g
 
-export function logEntryMarkdown(entry: LogEntry, base: string): string {
-    const origin = base.replace(/\/+$/, "")
+export function buildLogEntryMarkdown(entry: LogEntry, baseUrl: string): string {
+    const origin = baseUrl.replace(/\/+$/, "")
     const frontmatter = `---\ntitle: ${JSON.stringify(entry.title)}\ndescription: ${JSON.stringify(entry.description)}\ndate: ${entry.date.slice(0, 10)}\ntags: ${JSON.stringify(entry.tags)}\ncanonical: ${origin}/logs/${entry.id}\n---`
     return `${frontmatter}\n\n${absolutizeLinks(stripGraphDirectives(entry.body), origin)}\n`
 }
@@ -18,7 +18,7 @@ export function stripGraphDirectives(markdown: string): string {
         .trim()
 }
 
-type FenceState = { inFence: boolean; out: string[] }
+type FenceState = { inFence: boolean; lines: string[] }
 
 function absolutizeLine(line: string, origin: string): string {
     return line
@@ -30,21 +30,21 @@ function absolutizeLine(line: string, origin: string): string {
 function stepLine(origin: string): (state: FenceState, line: string) => FenceState {
     return (state, line) => {
         if (fenceLine.test(line)) {
-            return { inFence: !state.inFence, out: [...state.out, line] }
+            return { inFence: !state.inFence, lines: [...state.lines, line] }
         }
         if (state.inFence) {
-            return { inFence: state.inFence, out: [...state.out, line] }
+            return { inFence: state.inFence, lines: [...state.lines, line] }
         }
-        return { inFence: state.inFence, out: [...state.out, absolutizeLine(line, origin)] }
+        return { inFence: state.inFence, lines: [...state.lines, absolutizeLine(line, origin)] }
     }
 }
 
-export function absolutizeLinks(markdown: string, base: string): string {
-    const origin = base.replace(/\/+$/, "")
-    const { out } = markdown.split("\n").reduce<FenceState>(stepLine(origin), { inFence: false, out: [] })
-    return out.join("\n")
+export function absolutizeLinks(markdown: string, baseUrl: string): string {
+    const origin = baseUrl.replace(/\/+$/, "")
+    const { lines } = markdown.split("\n").reduce<FenceState>(stepLine(origin), { inFence: false, lines: [] })
+    return lines.join("\n")
 }
 
 function absolutizeSegment(segment: string, origin: string): string {
-    return segment.replace(rootLink, (_, target: string) => `](${origin}${target})`)
+    return segment.replace(rootLink, (_, relativePath: string) => `](${origin}${relativePath})`)
 }

@@ -12,16 +12,16 @@ export type McpAskToolResult = {
     isError?: boolean
 }
 
-function text(value: string): ToolText {
-    return { type: "text", text: value }
+function toolText(textContent: string): ToolText {
+    return { type: "text", text: textContent }
 }
 
 export function createMcpAskTool(ask: Ask) {
-    return async (args: AskRequestInput, signal: AbortSignal): Promise<McpAskToolResult> => {
-        const result = await ask(args, signal)
+    return async (askInput: AskRequestInput, abortSignal: AbortSignal): Promise<McpAskToolResult> => {
+        const result = await ask(askInput, abortSignal)
         return result.match({
-            ok: (answer) => ({ content: [text(JSON.stringify(answer))] }),
-            err: (error) => ({ content: [text(askProblem(error).detail)], isError: true }),
+            ok: (answer) => ({ content: [toolText(JSON.stringify(answer))] }),
+            err: (error) => ({ content: [toolText(askProblem(error).detail)], isError: true }),
         })
     }
 }

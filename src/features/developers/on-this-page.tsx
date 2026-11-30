@@ -16,11 +16,11 @@ export function DevelopersOnThisPage() {
         <StackRow render={(renderProps) => <nav {...renderProps} />} size="compact" aria-label="On this page">
             <ol class="flex flex-wrap gap-x-5 gap-y-2 font-mono text-xs">
                 <For each={ON_THIS_PAGE}>
-                    {(item, index) => (
+                    {(pageSection, index) => (
                         <li class="flex items-center gap-2">
                             <DevelopersNumeral index={index()} />{" "}
-                            <Anchor href={item.href} variant="channel" class="hit-area-y-2">
-                                {item.label}
+                            <Anchor href={pageSection.href} variant="channel" class="hit-area-y-2">
+                                {pageSection.label}
                             </Anchor>
                         </li>
                     )}

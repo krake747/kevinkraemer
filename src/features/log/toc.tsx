@@ -1,5 +1,5 @@
 import type { LogTocEntry } from "@core/content/model"
-import { initialActive } from "@core/content/toc"
+import { initialActiveHeadingId } from "@core/content/toc"
 import { DisclosureRow, DisclosureRowBody, DisclosureRowSummary } from "@pattern/disclosure-row"
 import { PanelLabel } from "@pattern/section"
 import { cva } from "@ui/cva.config"
@@ -31,13 +31,13 @@ export function LogTocDisclosure(props: VoidProps<{ entries: LogTocEntry[] }>) {
                     <nav aria-label="On this page">
                         <ul class="flex flex-col gap-1">
                             <For each={props.entries}>
-                                {(item) => (
+                                {(tocEntry) => (
                                     <li>
                                         <a
-                                            href={`#${item.id}`}
+                                            href={`#${tocEntry.id}`}
                                             class="hit-area-y-1 block py-2 font-mono text-xs text-stone-600 dark:text-stone-400"
                                         >
-                                            {item.text}
+                                            {tocEntry.text}
                                         </a>
                                     </li>
                                 )}
@@ -57,7 +57,7 @@ export function LogToc(props: VoidProps<{ entries: LogTocEntry[] }>) {
         const headings = [...document.querySelectorAll(".log-entry h2[id]")]
         if (headings.length > 0) {
             setActive(
-                initialActive(
+                initialActiveHeadingId(
                     window.location.hash.slice(1),
                     headings.flatMap((heading) => (heading instanceof HTMLElement ? [heading.id] : [])),
                 ),
@@ -92,14 +92,14 @@ export function LogToc(props: VoidProps<{ entries: LogTocEntry[] }>) {
                     <PanelLabel>On this page</PanelLabel>
                     <ul class="border-l border-stone-200 py-1 dark:border-stone-800">
                         <For each={props.entries}>
-                            {(item) => (
+                            {(tocEntry) => (
                                 <li>
                                     <a
-                                        href={`#${item.id}`}
-                                        aria-current={active() === item.id ? "true" : "false"}
-                                        class={tocLink({ state: active() === item.id ? "active" : "idle" })}
+                                        href={`#${tocEntry.id}`}
+                                        aria-current={active() === tocEntry.id ? "true" : "false"}
+                                        class={tocLink({ state: active() === tocEntry.id ? "active" : "idle" })}
                                     >
-                                        {item.text}
+                                        {tocEntry.text}
                                     </a>
                                 </li>
                             )}

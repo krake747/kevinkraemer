@@ -10,7 +10,7 @@ const feedUrl = `${origin}${RSS_PATH}`
 export function LogSubscribe() {
     const { copyLabel, copy } = createCopyFeedback()
 
-    const handleCopy = async () => {
+    const copyFeedUrlToClipboard = async () => {
         const outcome = await copy(feedUrl)
         if (outcome.kind === "failed") {
             window.prompt("Copy feed URL", feedUrl)
@@ -28,7 +28,7 @@ export function LogSubscribe() {
                 class="ml-1 min-w-16 text-center"
                 data-copy-rss={feedUrl}
                 aria-label="Copy RSS feed URL"
-                onClick={handleCopy}
+                onClick={copyFeedUrlToClipboard}
             >
                 <span data-copy-label>
                     <Show when={copyLabel() !== "copy"} fallback={copyLabel()}>

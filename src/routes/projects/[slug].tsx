@@ -12,20 +12,20 @@ import { Show } from "solid-js"
 export const route = defineFileRoute("/projects/:slug")
 
 export default function ProjectRoute(props: RouteProps<typeof route>) {
-    const project = () => findById(siteContent.projects, props.params.slug)
+    const maybeProject = () => findById(siteContent.projects, props.params.slug)
 
     return (
-        <Show when={project()} fallback={<ProjectNotFound />}>
-            {(entry) => (
+        <Show when={maybeProject()} fallback={<ProjectNotFound />}>
+            {(project) => (
                 <DetailPage
                     seo={{
-                        title: `${entry().name} · Projects`,
-                        description: entry().tagline,
-                        path: `/projects/${entry().id}`,
+                        title: `${project().name} · Projects`,
+                        description: project().tagline,
+                        path: `/projects/${project().id}`,
                     }}
                 >
-                    <BreadcrumbSchema items={sectionTrail("Projects", "/projects", entry().name)} />
-                    <ProjectEntry project={entry()} />
+                    <BreadcrumbSchema trail={sectionTrail("Projects", "/projects", project().name)} />
+                    <ProjectEntry project={project()} />
                 </DetailPage>
             )}
         </Show>

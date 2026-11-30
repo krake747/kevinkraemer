@@ -23,14 +23,14 @@ function CommandPaletteDialogBody(props: VoidProps<{ open: boolean; onOpenChange
     const isCoarsePointer = createMediaQuery("(pointer: coarse)")
     const preload = usePreloadRoute()
 
-    const preloadHighlighted = (value: string | null) => {
-        if (value === null) {
+    const preloadHighlighted = (rowId: string | null) => {
+        if (rowId === null) {
             return
         }
         const row = state
             .groups()
             .flatMap((group) => group.rows)
-            .find((candidate) => candidate.rowId === value)
+            .find((candidate) => candidate.rowId === rowId)
         if (row?.href !== undefined) {
             preload(row.href)
         }
@@ -68,8 +68,8 @@ function CommandPaletteDialogBody(props: VoidProps<{ open: boolean; onOpenChange
                     onValueChange={preloadHighlighted}
                     filter={false}
                     autoHighlight
-                    onAction={(value) => {
-                        actions.run(value)
+                    onAction={(rowId) => {
+                        actions.run(rowId)
                     }}
                 >
                     <div class="flex items-center gap-2 border-b border-stone-200 px-4 focus-within:border-emerald-600 dark:border-stone-800 dark:focus-within:border-emerald-400">

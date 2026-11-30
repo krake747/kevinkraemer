@@ -7,13 +7,12 @@ import {
     makeWebSiteSchema,
     toJsonLd,
 } from "@core/site/jsonld"
-import { canonicalFor } from "@core/site/urls"
+import { canonicalUrlFor } from "@core/site/urls"
 import { HomeAbout } from "@features/home/about"
 import { HomeContact } from "@features/home/contact"
 import { HomeHero } from "@features/home/hero"
 import { HomeLogs } from "@features/home/logs"
 import { LogSubscribe } from "@features/log/subscribe"
-import { PageColumn } from "@pattern/page"
 import { Seo } from "@pattern/seo"
 import { Script } from "@solidjs/meta"
 import { defineFileRoute } from "@solidjs/router/fs"
@@ -36,17 +35,17 @@ export default function HomeRoute() {
         makeWebSiteSchema(),
         makeHomepageOrganizationSchema(),
         makeHomepageBlogSchema(
-            recentLogs.map((entry) => ({
-                title: entry.title,
-                description: entry.description,
-                url: canonicalFor(`/logs/${entry.id}`),
-                datePublished: entry.date,
+            recentLogs.map((logEntry) => ({
+                title: logEntry.title,
+                description: logEntry.description,
+                url: canonicalUrlFor(`/logs/${logEntry.id}`),
+                datePublished: logEntry.date,
             })),
         ),
     ]
 
     return (
-        <PageColumn>
+        <div class="flex-1">
             <Seo
                 title="Full-stack developer"
                 description="Full-stack developer and former risk analyst in Luxembourg. I automate the boring parts first, then sweat the details."
@@ -61,6 +60,6 @@ export default function HomeRoute() {
                 <LogSubscribe />
             </HomeLogs>
             <HomeContact id="contact" />
-        </PageColumn>
+        </div>
     )
 }

@@ -23,13 +23,13 @@ type TerminalSectionProps = Omit<ComponentProps<"section">, "id"> & { id: string
 export function TerminalSection(props: TerminalSectionProps) {
     const commandId = (): string => `${props.id}-command`
     const rest = omit(props, "class", "children", "id")
-    const reveal = createScrollReveal()
+    const revealRef = createScrollReveal()
     return (
         <section
             {...rest}
             id={props.id}
             aria-labelledby={commandId()}
-            ref={reveal}
+            ref={revealRef}
             class={cx(
                 "reveal-section border-t border-stone-200 px-4 py-16 sm:px-6 sm:py-20 md:px-12 lg:px-24 dark:border-stone-800",
                 props.class,

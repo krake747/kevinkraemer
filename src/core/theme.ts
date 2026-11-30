@@ -2,10 +2,10 @@ import { createColorScheme, createLocalStorage } from "@ui-sdk/core"
 
 const THEME_KEY = "kk-color-scheme"
 
-export function applyWithoutTransitions(apply: () => void) {
+export function applyWithoutTransitions(updateTheme: () => void) {
     const root = document.documentElement
     root.classList.add("disable-transitions")
-    apply()
+    updateTheme()
     requestAnimationFrame(() => {
         requestAnimationFrame(() => {
             root.classList.remove("disable-transitions")

@@ -7,36 +7,36 @@ type UrlParams = Record<string, string | string[] | undefined>
 type ClearParams = Record<string, undefined>
 
 type UrlQueryOptions = {
-    param: string
-    wait: number
+    paramName: string
+    waitMs: number
 }
 
-function paramValue(value: string | string[] | undefined): string | undefined {
-    if (Array.isArray(value)) {
-        return value[0]
+function firstParamValue(rawValue: string | string[] | undefined): string | undefined {
+    if (Array.isArray(rawValue)) {
+        return rawValue[0]
     }
-    return value
+    return rawValue
 }
 
-export function createUrlQuery({ param, wait }: UrlQueryOptions) {
+export function createUrlQuery({ paramName, waitMs }: UrlQueryOptions) {
     const [searchParams, setSearchParams] = useSearchParams<UrlParams>()
     const [isHydrated, setHydrated] = createSignal(false)
     onSettled(() => {
         setHydrated(true)
     })
-    const committed = (): string | undefined => (isHydrated() ? paramValue(searchParams[param]) : undefined)
+    const committed = (): string | undefined => (isHydrated() ? firstParamValue(searchParams[paramName]) : undefined)
     const { input, update, reset } = createDebouncedInput({
-        commit: (value) => {
-            const next: UrlParams = { [param]: value.length > 0 ? value : undefined }
-            setSearchParams(next, { replace: true })
+        commitValue: (inputText) => {
+            const nextParams: UrlParams = { [paramName]: inputText.length > 0 ? inputText : undefined }
+            setSearchParams(nextParams, { replace: true })
         },
-        wait,
-        source: () => committed() ?? "",
+        waitMs,
+        sourceValue: () => committed() ?? "",
     })
-    const clear = (extra: ClearParams = {}) => {
+    const clear = (additionalParams: ClearParams = {}) => {
         reset()
-        const next: UrlParams = { [param]: undefined, ...extra }
-        setSearchParams(next, { replace: true })
+        const nextParams: UrlParams = { [paramName]: undefined, ...additionalParams }
+        setSearchParams(nextParams, { replace: true })
     }
     return { input, query: committed, update, clear }
 }

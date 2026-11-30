@@ -1,4 +1,4 @@
-import { ASK_QUESTION_MAX_LENGTH } from "@core/ask/request"
+import { ASK_QUESTION_MAX_CHARS } from "@core/ask/request"
 import { askSite, AmaError, type AmaFailure } from "@features/ama/client"
 import { AMA_QUESTIONS } from "@features/ama/questions"
 import { AmaTopics } from "@features/ama/topics"
@@ -13,7 +13,7 @@ import { Input, InputPrompt } from "@ui/input"
 import { Show, createEffect, createMemo, createSignal } from "solid-js"
 
 function canAsk(question: string, busy: boolean): boolean {
-    return !busy && question.length > 0 && question.length <= ASK_QUESTION_MAX_LENGTH
+    return !busy && question.length > 0 && question.length <= ASK_QUESTION_MAX_CHARS
 }
 
 function toFailure(error: unknown): AmaFailure {
@@ -37,11 +37,11 @@ function focusEntry(id: number): void {
 }
 
 function initialQuestion(params: { q?: string | string[] }): string | undefined {
-    const raw = Array.isArray(params.q) ? params.q[0] : params.q
-    if (raw === undefined || raw.trim().length === 0) {
+    const rawQuestion = Array.isArray(params.q) ? params.q[0] : params.q
+    if (rawQuestion === undefined || rawQuestion.trim().length === 0) {
         return undefined
     }
-    return raw
+    return rawQuestion
 }
 
 export function AmaInterface() {
@@ -51,7 +51,7 @@ export function AmaInterface() {
     const [askedFromUrl, setAskedFromUrl] = createSignal<string | undefined>(undefined)
     const controllers = new Map<number, AbortController>()
     let nextId = 1
-    const busy = createMemo(() => entries().some((entry) => entry.status === "loading"))
+    const busy = createMemo(() => entries().some((amaEntry) => amaEntry.status === "loading"))
     const prefersReducedMotion = createMediaQuery("(prefers-reduced-motion: reduce)")
     let inputElement!: HTMLInputElement
     function submitTopic(question: string): void {
@@ -114,7 +114,7 @@ export function AmaInterface() {
     }
 
     function askFromUrl(question: string): void {
-        if (question.length > ASK_QUESTION_MAX_LENGTH) {
+        if (question.length > ASK_QUESTION_MAX_CHARS) {
             const id = nextEntryId()
             setEntries((current) => [
                 ...current,
@@ -122,7 +122,7 @@ export function AmaInterface() {
                     id,
                     question,
                     status: "failed",
-                    detail: `That question runs past ${ASK_QUESTION_MAX_LENGTH} characters.`,
+                    detail: `That question runs past ${ASK_QUESTION_MAX_CHARS} characters.`,
                     hint: "Shorten it and ask again.",
                 },
             ])
@@ -135,14 +135,14 @@ export function AmaInterface() {
         if (busy()) {
             return
         }
-        const entry = entries().find((candidate) => candidate.id === id)
-        if (entry === undefined || entry.status === "loading") {
+        const amaEntry = entries().find((candidate) => candidate.id === id)
+        if (amaEntry === undefined || amaEntry.status === "loading") {
             return
         }
-        setEntries((current) => replaceEntry(current, { id, question: entry.question, status: "loading" }))
-        setAskedFromUrl(entry.question)
-        setSearchParams({ q: entry.question }, { replace: true })
-        void runAsk(id, entry.question, true)
+        setEntries((current) => replaceEntry(current, { id, question: amaEntry.question, status: "loading" }))
+        setAskedFromUrl(amaEntry.question)
+        setSearchParams({ q: amaEntry.question }, { replace: true })
+        void runAsk(id, amaEntry.question, true)
     }
 
     function dismiss(id: number): void {
@@ -248,7 +248,7 @@ export function AmaInterface() {
                                     spellcheck={false}
                                     required
                                     enterkeyhint="send"
-                                    maxlength={ASK_QUESTION_MAX_LENGTH}
+                                    maxlength={ASK_QUESTION_MAX_CHARS}
                                 >
                                     <InputPrompt />
                                 </Input>

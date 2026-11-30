@@ -12,11 +12,11 @@ import { For, type VoidProps } from "solid-js"
 
 const EXPERIENCE_ENTRIES = sortByOrder(siteContent.experience)
 
-function toPeriod(item: ExperienceEntry): EmploymentPeriod {
-    if (item.endDate === null) {
-        return { kind: "current", start: item.startDate }
+function toPeriod(experienceEntry: ExperienceEntry): EmploymentPeriod {
+    if (experienceEntry.endDate === null) {
+        return { kind: "current", start: experienceEntry.startDate }
     }
-    return { kind: "past", start: item.startDate, end: item.endDate }
+    return { kind: "past", start: experienceEntry.startDate, end: experienceEntry.endDate }
 }
 
 export function CvExperience(props: VoidProps<{ id: string }>) {
@@ -25,8 +25,8 @@ export function CvExperience(props: VoidProps<{ id: string }>) {
             <CvSectionHeading>Experience</CvSectionHeading>
             <Stack>
                 <For each={EXPERIENCE_ENTRIES}>
-                    {(item) => {
-                        const period = toPeriod(item)
+                    {(experienceEntry) => {
+                        const period = toPeriod(experienceEntry)
                         return (
                             <CvEntry period={period}>
                                 <StackRow
@@ -34,12 +34,12 @@ export function CvExperience(props: VoidProps<{ id: string }>) {
                                     class="break-inside-avoid"
                                 >
                                     <CvRowHeader>
-                                        <CvRowHeaderTitle>{item.company}</CvRowHeaderTitle>
-                                        <CvRowHeaderMeta>{item.location}</CvRowHeaderMeta>
+                                        <CvRowHeaderTitle>{experienceEntry.company}</CvRowHeaderTitle>
+                                        <CvRowHeaderMeta>{experienceEntry.location}</CvRowHeaderMeta>
                                     </CvRowHeader>
-                                    <CvRole>{item.role}</CvRole>
+                                    <CvRole>{experienceEntry.role}</CvRole>
                                     <CvDates period={period} />
-                                    <CvBullets items={item.responsibilities} />
+                                    <CvBullets bullets={experienceEntry.responsibilities} />
                                 </StackRow>
                             </CvEntry>
                         )

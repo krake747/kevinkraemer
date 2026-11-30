@@ -1,4 +1,4 @@
-import { formatWordCount, getReadTime, getWordCount } from "@core/time/read-time"
+import { formatWordCount, formatReadTime, getWordCount } from "@core/time/read-time"
 import { describe, it, expect } from "vite-plus/test"
 
 describe("word counts", () => {
@@ -39,7 +39,7 @@ describe("read time", () => {
         ["a ".repeat(201), "2 min read"],
         ["a ".repeat(400), "2 min read"],
         ["a ".repeat(401), "3 min read"],
-    ] as const)("getReadTime %j -> %s", (input, expected) => {
-        expect(getReadTime(input)).toBe(expected)
+    ] as const)("formatReadTime %j -> %s", (input, expected) => {
+        expect(formatReadTime(input)).toBe(expected)
     })
 })

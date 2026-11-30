@@ -20,13 +20,13 @@ export type CommandPaletteCommand =
     | (CommandPaletteCommandBase & { kind: "external"; href: string })
     | (CommandPaletteCommandBase & { kind: "action"; id: CommandPaletteActionId; flashLabel?: string })
 
-const PAGE_COMMANDS: CommandPaletteCommand[] = NAV_ENTRIES.map((entry) => {
+const PAGE_COMMANDS: CommandPaletteCommand[] = NAV_ENTRIES.map((navEntry) => {
     return {
         kind: "route",
         group: "pages",
-        label: entry.label,
-        href: entry.href,
-        keywords: entry.keywords,
+        label: navEntry.label,
+        href: navEntry.href,
+        keywords: navEntry.keywords,
         icon: null,
     }
 })
@@ -107,7 +107,7 @@ export function matchCommandPaletteCommands(query: string, commands: CommandPale
     }
     return commands
         .map((command) => ({ command, score: scoreCommand(command, trimmed) }))
-        .filter((entry) => entry.score !== null)
-        .toSorted((a, b) => (a.score ?? 1) - (b.score ?? 1))
-        .map((entry) => entry.command)
+        .filter((scored) => scored.score !== null)
+        .toSorted((scoreA, scoreB) => (scoreA.score ?? 1) - (scoreB.score ?? 1))
+        .map((scored) => scored.command)
 }

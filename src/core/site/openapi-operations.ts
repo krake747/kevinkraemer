@@ -34,15 +34,15 @@ type FileOperationInput = {
     jsonEnvelope?: boolean
 }
 
-export function negotiatedPageGet(input: PageOperationInput): { get: OperationObject } {
-    const jsonSchema: SchemaRefOrObject = input.agentMode
+export function negotiatedPageGet(pageInput: PageOperationInput): { get: OperationObject } {
+    const jsonSchema: SchemaRefOrObject = pageInput.agentMode
         ? {
               description:
                   "Selected by query string: the JSON page descriptor by default, or the AgentView inventory when ?mode=agent is present.",
               oneOf: [{ $ref: "#/components/schemas/PageDescriptor" }, { $ref: "#/components/schemas/AgentView" }],
           }
         : { $ref: "#/components/schemas/PageDescriptor" }
-    const modeParameter: ParameterObject[] = input.agentMode
+    const modeParameter: ParameterObject[] = pageInput.agentMode
         ? [
               {
                   name: "mode",
@@ -57,11 +57,11 @@ export function negotiatedPageGet(input: PageOperationInput): { get: OperationOb
         : []
     return {
         get: {
-            operationId: input.operationId,
-            summary: input.summary,
-            description: input.description,
-            tags: [input.tag],
-            parameters: [...(input.parameters ?? []), ...modeParameter, apiVersionParameterRef],
+            operationId: pageInput.operationId,
+            summary: pageInput.summary,
+            description: pageInput.description,
+            tags: [pageInput.tag],
+            parameters: [...(pageInput.parameters ?? []), ...modeParameter, apiVersionParameterRef],
             responses: {
                 "200": {
                     summary: "The page",
@@ -94,30 +94,30 @@ export function negotiatedPageGet(input: PageOperationInput): { get: OperationOb
     }
 }
 
-export function staticFileGet(input: FileOperationInput): { get: OperationObject } {
+export function staticFileGet(fileInput: FileOperationInput): { get: OperationObject } {
     const fileContent: Record<string, { schema: SchemaRefOrObject }> = {
-        [input.contentType]: {
+        [fileInput.contentType]: {
             schema: {
                 type: "string",
-                format: input.binary ? "binary" : undefined,
-                description: input.schemaDescription,
+                format: fileInput.binary ? "binary" : undefined,
+                description: fileInput.schemaDescription,
             },
         },
     }
-    if (input.jsonEnvelope === true) {
+    if (fileInput.jsonEnvelope === true) {
         fileContent["application/json"] = { schema: { $ref: "#/components/schemas/FileDescriptor" } }
     }
     return {
         get: {
-            operationId: input.operationId,
-            summary: input.summary,
-            description: input.description,
-            tags: [input.tag],
+            operationId: fileInput.operationId,
+            summary: fileInput.summary,
+            description: fileInput.description,
+            tags: [fileInput.tag],
             parameters: [apiVersionParameterRef],
             responses: {
                 "200": {
                     summary: "The file",
-                    description: `The file verbatim as ${input.contentType}${input.jsonEnvelope ? ", or as a typed JSON FileDescriptor envelope for Accept: application/json" : ""}.`,
+                    description: `The file verbatim as ${fileInput.contentType}${fileInput.jsonEnvelope ? ", or as a typed JSON FileDescriptor envelope for Accept: application/json" : ""}.`,
                     headers: { "API-Version": apiVersionHeader, ...deprecationHeaders },
                     content: fileContent,
                 },
@@ -128,11 +128,11 @@ export function staticFileGet(input: FileOperationInput): { get: OperationObject
     }
 }
 
-export function methodNotAllowedInline(allow: string): Record<string, ResponseObject> {
+export function methodNotAllowedInline(allowedMethods: string): Record<string, ResponseObject> {
     return {
         "405": {
             summary: "Method not allowed",
-            description: `Only ${allow} are accepted. The \`Allow\` header repeats them.`,
+            description: `Only ${allowedMethods} are accepted. The \`Allow\` header repeats them.`,
             headers: {
                 Allow: {
                     description: "Methods this resource accepts.",
@@ -168,35 +168,36 @@ type PostOperationInput = {
     extraResponses?: Record<string, ResponseObject | { $ref: string }>
 }
 
-export function postJsonOperation(input: PostOperationInput): OperationObject {
-    const notFound = input.notFoundDescription === undefined ? undefined : notFoundInline(input.notFoundDescription)
-    const extra = input.extraResponses
+export function postJsonOperation(postInput: PostOperationInput): OperationObject {
+    const notFoundResponses =
+        postInput.notFoundDescription === undefined ? undefined : notFoundInline(postInput.notFoundDescription)
+    const extraResponses = postInput.extraResponses
     return {
-        operationId: input.operationId,
-        summary: input.summary,
-        description: input.description,
+        operationId: postInput.operationId,
+        summary: postInput.summary,
+        description: postInput.description,
         tags: ["Agents"],
         parameters: [apiVersionParameterRef],
         requestBody: {
-            description: input.requestDescription,
+            description: postInput.requestDescription,
             required: true,
-            content: { "application/json": { schema: input.requestSchema } },
+            content: { "application/json": { schema: postInput.requestSchema } },
         },
         responses: {
             "200": {
                 summary: "The answer",
-                description: input.responseDescription,
+                description: postInput.responseDescription,
                 headers: { "API-Version": apiVersionHeader },
-                content: { "application/json": { schema: input.responseSchema } },
+                content: { "application/json": { schema: postInput.responseSchema } },
             },
             "400": {
                 summary: "Invalid request",
-                description: input.badRequestDescription,
+                description: postInput.badRequestDescription,
                 content: { ...problemContent("InvalidRequestProblem") },
             },
-            ...notFound,
+            ...notFoundResponses,
             ...rateLimitedInline(),
-            ...extra,
+            ...extraResponses,
         },
     }
 }

@@ -16,14 +16,14 @@ afterEach(() => {
     }
 })
 
-function renderAttached(code: () => JSX.Element) {
-    const view = renderToContainer(code)
+function renderAttached(renderView: () => JSX.Element) {
+    const view = renderToContainer(renderView)
     document.body.appendChild(view)
     attached.push(view)
     return view
 }
 
-function SearchFrame(props: { onAction?: (value: string) => void }) {
+function SearchFrame(props: { onAction?: (commandValue: string) => void }) {
     return (
         <Command onAction={props.onAction}>
             <CommandInput aria-label="Search actions" />
@@ -47,7 +47,7 @@ function search(view: HTMLElement, text: string) {
 
 function itemByText(view: HTMLElement, text: string) {
     return [...view.querySelectorAll('[data-slot="command-item"]')].find(
-        (item): item is HTMLElement => item instanceof HTMLElement && item.textContent === text,
+        (element): element is HTMLElement => element instanceof HTMLElement && element.textContent === text,
     )
 }
 
@@ -65,7 +65,7 @@ describe("the command frame", () => {
 
     it("runs the highlighted command on Enter", async () => {
         const ran: string[] = []
-        const view = renderAttached(() => <SearchFrame onAction={(value) => ran.push(value)} />)
+        const view = renderAttached(() => <SearchFrame onAction={(commandValue) => ran.push(commandValue)} />)
         await tick()
 
         const input = search(view, "bil")
@@ -90,7 +90,7 @@ describe("the command frame", () => {
 
     it("lets an agent find a command by name and run it", async () => {
         const ran: string[] = []
-        renderAttached(() => <SearchFrame onAction={(value) => ran.push(value)} />)
+        renderAttached(() => <SearchFrame onAction={(commandValue) => ran.push(commandValue)} />)
         await tick()
         const entry = agent
             .snapshot()

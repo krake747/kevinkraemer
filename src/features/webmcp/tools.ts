@@ -1,5 +1,5 @@
 import { filterLogEntries, findById, getAllTags, type LogEntry } from "@core/content/model"
-import { canonicalFor } from "@core/site/urls"
+import { canonicalUrlFor } from "@core/site/urls"
 import { compareDatesDesc } from "@core/time/date"
 import { toJsonSchema, type JsonSchema } from "@valibot/to-json-schema"
 import * as v from "valibot"
@@ -12,7 +12,7 @@ export type WebMcpTool = {
     description: string
     inputSchema: JsonSchema
     annotations?: { readOnlyHint?: boolean }
-    execute: (input: unknown) => Promise<unknown>
+    execute: (rawInput: unknown) => Promise<unknown>
 }
 
 export type LogSearchResult = Pick<LogEntry, "id" | "title" | "description" | "tags"> & {
@@ -54,7 +54,7 @@ const readLogInputSchema = v.object({
     id: v.optional(v.pipe(v.string(), v.description("The id of the entry, as returned by search_logs."))),
 })
 
-const logPathByPage = new Map([
+const pagePathByName = new Map([
     ["home", "/"],
     ["logs", "/logs"],
     ["log", "/logs"],
@@ -64,7 +64,7 @@ const logPathByPage = new Map([
     ["contact", "/contact"],
 ])
 
-const pageNames = [...logPathByPage.keys()]
+const pageNames = [...pagePathByName.keys()]
 
 const openPageInputSchema = v.object({
     page: v.pipe(v.picklist(pageNames), v.description("The page to open.")),
@@ -78,49 +78,49 @@ const searchInputJsonSchema = toJsonSchema(searchInputSchema)
 const readLogInputJsonSchema = toJsonSchema(readLogInputSchema)
 const openPageInputJsonSchema = toJsonSchema(openPageInputSchema)
 
-function textField(input: unknown, name: string): string | undefined {
-    const value = fieldOf(input)(name)
-    return typeof value === "string" ? value : undefined
+function textField(rawInput: unknown, fieldName: string): string | undefined {
+    const fieldValue = fieldOf(rawInput)(fieldName)
+    return typeof fieldValue === "string" ? fieldValue : undefined
 }
 
-function fieldOf(input: unknown): (name: string) => unknown {
-    return (name) => (hasField(input, name) ? input[name] : undefined)
+function fieldOf(rawInput: unknown): (fieldName: string) => unknown {
+    return (fieldName) => (hasField(rawInput, fieldName) ? rawInput[fieldName] : undefined)
 }
 
-function clampedLimit(value: unknown): unknown {
-    if (typeof value !== "number" || !Number.isFinite(value)) {
-        return value
+function clampedLimit(rawLimit: unknown): unknown {
+    if (typeof rawLimit !== "number" || !Number.isFinite(rawLimit)) {
+        return rawLimit
     }
-    return Math.min(Math.max(Math.trunc(value), 1), maxLimit)
+    return Math.min(Math.max(Math.trunc(rawLimit), 1), maxLimit)
 }
 
-export function parseSearchInput(value: unknown): LogSearchInput {
-    const field = fieldOf(value)
-    const candidate = isInput(value)
+export function parseSearchInput(rawInput: unknown): LogSearchInput {
+    const field = fieldOf(rawInput)
+    const candidate = isObject(rawInput)
         ? {
               query: field("query"),
               tags: field("tags"),
               limit: clampedLimit(field("limit")),
           }
-        : value
+        : rawInput
     const parsed = v.safeParse(v.optional(searchInputSchema, emptySearchInput), candidate)
     return parsed.success ? { ...parsed.output, query: parsed.output.query.trim() } : emptySearchInput
 }
 
 export function searchLogEntries(
     entries: readonly LogEntry[],
-    value: unknown,
+    rawInput: unknown,
 ): {
     total: number
     results: LogSearchResult[]
 } {
-    const input = parseSearchInput(value)
-    const matches = filterLogEntries(entries, input.tags, input.query).toSorted((a, b) =>
-        compareDatesDesc(a.date, b.date),
+    const searchInput = parseSearchInput(rawInput)
+    const matches = filterLogEntries(entries, searchInput.tags, searchInput.query).toSorted((entryA, entryB) =>
+        compareDatesDesc(entryA.date, entryB.date),
     )
     return {
         total: matches.length,
-        results: matches.slice(0, input.limit).map(toSearchResult),
+        results: matches.slice(0, searchInput.limit).map(toSearchResult),
     }
 }
 
@@ -128,8 +128,8 @@ export function logIdFromPath(pathname: string): string | undefined {
     return logPath.exec(pathname)?.[1]
 }
 
-function logEntryPath(value: unknown): string {
-    const id = textField(value, "id")
+function logEntryPath(rawInput: unknown): string {
+    const id = textField(rawInput, "id")
     if (id === undefined || !slugPattern.test(id)) {
         throw new Error('The "log" page needs the id of a log entry.')
     }
@@ -137,17 +137,17 @@ function logEntryPath(value: unknown): string {
 }
 
 function staticPagePath(page: string | undefined): string {
-    const path = page === undefined ? undefined : logPathByPage.get(page)
+    const path = page === undefined ? undefined : pagePathByName.get(page)
     if (path === undefined) {
         throw new Error(`The page must be one of ${pageNames.map((name) => `"${name}"`).join(", ")}.`)
     }
     return path
 }
 
-export function logPagePath(value: unknown): string {
-    const page = textField(value, "page")
+export function logPagePath(rawInput: unknown): string {
+    const page = textField(rawInput, "page")
     if (page === "log") {
-        return logEntryPath(value)
+        return logEntryPath(rawInput)
     }
     return staticPagePath(page)
 }
@@ -161,7 +161,7 @@ export function webMcpTools(entries: readonly LogEntry[], navigate: Navigate): W
                 "Search Kevin Kraemer's log entries about software architecture, type systems, finance, and developer tooling. Returns the newest matches with their canonical URL and a Markdown URL to read.",
             inputSchema: withTagEnum(searchInputJsonSchema, getAllTags(entries)),
             annotations: { readOnlyHint: true },
-            execute: async (input) => searchLogEntries(entries, input),
+            execute: async (rawInput) => searchLogEntries(entries, rawInput),
         },
         {
             name: "read_log",
@@ -170,7 +170,7 @@ export function webMcpTools(entries: readonly LogEntry[], navigate: Navigate): W
                 "Read a log entry as the authored Markdown, including YAML front matter. Omit the id to read the entry that is currently open.",
             inputSchema: readLogInputJsonSchema,
             annotations: { readOnlyHint: true },
-            execute: async (input) => readLogEntry(entries, input),
+            execute: async (rawInput) => readLogEntry(entries, rawInput),
         },
         {
             name: "open_page",
@@ -179,8 +179,8 @@ export function webMcpTools(entries: readonly LogEntry[], navigate: Navigate): W
                 "Open a page of the site in the browser: the home page, the log index, one log entry, the CV, about, projects, or contact.",
             inputSchema: openPageInputJsonSchema,
             annotations: { readOnlyHint: false },
-            execute: async (input) => {
-                const path = logPagePath(input)
+            execute: async (rawInput) => {
+                const path = logPagePath(rawInput)
                 await navigate(path)
                 return { path }
             },
@@ -201,21 +201,21 @@ function tagItemsSchema(schema: JsonSchema): { tag: JsonSchema; items: JsonSchem
 }
 
 function withTagEnum(schema: JsonSchema, tags: readonly string[]): JsonSchema {
-    const found = tagItemsSchema(schema)
-    if (found === undefined) {
+    const tagSchemas = tagItemsSchema(schema)
+    if (tagSchemas === undefined) {
         return schema
     }
     return {
         ...schema,
         properties: {
             ...schema.properties,
-            tags: { ...found.tag, items: { ...found.items, enum: [...tags] } },
+            tags: { ...tagSchemas.tag, items: { ...tagSchemas.items, enum: [...tags] } },
         },
     }
 }
 
-async function readLogEntry(entries: readonly LogEntry[], value: unknown) {
-    const parsed = v.safeParse(readLogInputSchema, value)
+async function readLogEntry(entries: readonly LogEntry[], rawInput: unknown) {
+    const parsed = v.safeParse(readLogInputSchema, rawInput)
     const requested = parsed.success ? parsed.output.id : undefined
     const id = requested ?? (typeof location === "undefined" ? undefined : logIdFromPath(location.pathname))
     if (id === undefined || !slugPattern.test(id)) {
@@ -233,30 +233,30 @@ async function readLogEntry(entries: readonly LogEntry[], value: unknown) {
     return {
         id: entry.id,
         title: entry.title,
-        url: canonicalFor(`/logs/${entry.id}`),
+        url: canonicalUrlFor(`/logs/${entry.id}`),
         markdownUrl,
         markdown: await response.text(),
     }
 }
 
-function toSearchResult(entry: LogEntry): LogSearchResult {
+function toSearchResult(logEntry: LogEntry): LogSearchResult {
     return {
-        id: entry.id,
-        title: entry.title,
-        description: entry.description,
-        date: entry.date.slice(0, 10),
-        tags: entry.tags,
-        url: canonicalFor(`/logs/${entry.id}`),
-        markdownUrl: `/logs/${entry.id}.md`,
+        id: logEntry.id,
+        title: logEntry.title,
+        description: logEntry.description,
+        date: logEntry.date.slice(0, 10),
+        tags: logEntry.tags,
+        url: canonicalUrlFor(`/logs/${logEntry.id}`),
+        markdownUrl: `/logs/${logEntry.id}.md`,
     }
 }
 
-function isInput(value: unknown): value is object {
-    return typeof value === "object" && value !== null
+function isObject(candidate: unknown): candidate is object {
+    return typeof candidate === "object" && candidate !== null
 }
 
 type FieldMap<K extends string> = { [P in K]: unknown }
 
-function hasField<K extends string>(input: unknown, name: K): input is FieldMap<K> {
-    return isInput(input) && name in input
+function hasField<K extends string>(candidate: unknown, fieldName: K): candidate is FieldMap<K> {
+    return isObject(candidate) && fieldName in candidate
 }

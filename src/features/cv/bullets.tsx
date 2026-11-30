@@ -12,16 +12,16 @@ const bulletMark = cva({
     },
 })
 
-export function CvBullets(props: VoidProps<{ items: string[]; tone?: VariantProps<typeof bulletMark>["tone"] }>) {
+export function CvBullets(props: VoidProps<{ bullets: string[]; tone?: VariantProps<typeof bulletMark>["tone"] }>) {
     const isCurrent = useCvEntryCurrent()
     const tone = createMemo(() => bulletMark({ tone: props.tone ?? (isCurrent() ? "active" : "muted") }))
     return (
         <ul class="mt-2 flex flex-col gap-1">
-            <For each={props.items}>
-                {(item) => (
+            <For each={props.bullets}>
+                {(bullet) => (
                     <li class="flex items-start gap-2 text-sm text-pretty">
                         <span class={tone()}>#</span>
-                        <span class="text-stone-600 dark:text-stone-400">{item}</span>
+                        <span class="text-stone-600 dark:text-stone-400">{bullet}</span>
                     </li>
                 )}
             </For>

@@ -14,14 +14,14 @@ type PathEntry = { path: string; method: string; operation: OperationObject }
 
 type PageEntry = { path: string; operation: OperationObject }
 
-function getMethods(item: (typeof openapiDocument.paths)[string]): ("get" | "post")[] {
-    return (["get", "post"] as const).filter((method) => item[method] !== undefined)
+function getMethods(pathItem: (typeof openapiDocument.paths)[string]): ("get" | "post")[] {
+    return (["get", "post"] as const).filter((method) => pathItem[method] !== undefined)
 }
 
 export function operations(): PathEntry[] {
-    return Object.entries(openapiDocument.paths).flatMap(([path, item]) =>
-        getMethods(item).flatMap((method) => {
-            const operation = item[method]
+    return Object.entries(openapiDocument.paths).flatMap(([path, pathItem]) =>
+        getMethods(pathItem).flatMap((method) => {
+            const operation = pathItem[method]
             return operation ? [{ path, method, operation }] : []
         }),
     )

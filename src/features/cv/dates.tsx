@@ -16,8 +16,8 @@ function endLabel(period: EmploymentPeriod): string {
     }
 }
 
-export function CvDates(_props: VoidProps<{ period: EmploymentPeriod; separator?: "-" | "to" }>) {
-    const props = merge({ separator: "-" } as const, _props)
+export function CvDates(cvDatesProps: VoidProps<{ period: EmploymentPeriod; separator?: "-" | "to" }>) {
+    const props = merge({ separator: "-" } as const, cvDatesProps)
     return (
         <div class="mb-3 font-mono text-xs text-stone-600 tabular-nums dark:text-stone-300">
             <span>{props.period.start}</span>

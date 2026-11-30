@@ -3,14 +3,14 @@ import { TAPE_VERSION, TapeFileSchema, type TapeFile } from "@core/ask/tape"
 import { Result } from "better-result"
 import * as v from "valibot"
 
-export const ASK_QUESTION_MIN_LENGTH = 1
-export const ASK_QUESTION_MAX_LENGTH = 500
+export const ASK_QUESTION_MIN_CHARS = 1
+export const ASK_QUESTION_MAX_CHARS = 500
 
 export const askRequestSchema = v.object({
     question: v.pipe(
         v.string(),
-        v.minLength(ASK_QUESTION_MIN_LENGTH),
-        v.maxLength(ASK_QUESTION_MAX_LENGTH),
+        v.minLength(ASK_QUESTION_MIN_CHARS),
+        v.maxLength(ASK_QUESTION_MAX_CHARS),
         v.regex(/\S/),
         v.description("Plain-language question about Kevin, answered only from published content."),
     ),
@@ -27,16 +27,16 @@ export type AskRequest = v.InferOutput<typeof askRequestSchema>
 
 export type AskRequestInput = v.InferInput<typeof askRequestSchema>
 
-export function parseAskRequest(value: unknown): Result<AskRequest, AskInvalidRequest> {
-    const parsed = v.safeParse(askRequestSchema, value)
+export function parseAskRequest(rawInput: unknown): Result<AskRequest, AskInvalidRequest> {
+    const parsed = v.safeParse(askRequestSchema, rawInput)
     if (!parsed.success) {
         return Result.err(new AskInvalidRequest({ message: "Invalid ask request", issues: parsed.issues }))
     }
     return Result.ok({ ...parsed.output, question: parsed.output.question.trim() })
 }
 
-export function parseTapeFile(value: unknown): Result<TapeFile, AskTapeBroken> {
-    const parsed = v.safeParse(TapeFileSchema, value)
+export function parseTapeFile(rawTapeFile: unknown): Result<TapeFile, AskTapeBroken> {
+    const parsed = v.safeParse(TapeFileSchema, rawTapeFile)
     if (!parsed.success) {
         return Result.err(new AskTapeBroken({ message: "Invalid tape file" }))
     }

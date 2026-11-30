@@ -1,7 +1,7 @@
 import { makeBlogSchema, makeBreadcrumbListSchema, makePersonSchema, toJsonLd } from "@core/site/jsonld"
-import { buildTitle, seoDefaults } from "@core/site/seo"
+import { buildFullTitle, seoDefaults } from "@core/site/seo"
 import { site } from "@core/site/site-meta"
-import { canonicalFor, origin } from "@core/site/urls"
+import { canonicalUrlFor, origin, type Breadcrumb } from "@core/site/urls"
 import { Head, Link, Meta, Script, Title } from "@solidjs/meta"
 import { For, Show, merge, type VoidProps } from "solid-js"
 
@@ -15,29 +15,27 @@ type SeoPage = SeoBase & {
     path?: string
 }
 
-type SeoArticle = SeoBase & {
+type SeoLogEntry = SeoBase & {
     type: "article"
     path: string
     publishedTime: string
     tags: string[]
 }
 
-type SeoProps = SeoPage | SeoArticle
-
-type Crumb = { name: string; url: string } | { name: string }
+type SeoProps = SeoPage | SeoLogEntry
 
 export const themeColorLight = "#fafaf9"
 export const themeColorDark = "#0c0a09"
 
-export function BreadcrumbSchema(props: VoidProps<{ items: Crumb[] }>) {
-    return <Script type="application/ld+json">{JSON.stringify(toJsonLd(makeBreadcrumbListSchema(props.items)))}</Script>
+export function BreadcrumbSchema(props: VoidProps<{ trail: Breadcrumb[] }>) {
+    return <Script type="application/ld+json">{JSON.stringify(toJsonLd(makeBreadcrumbListSchema(props.trail)))}</Script>
 }
 
-export function Seo(_props: VoidProps<SeoProps>) {
-    const props = merge({ type: "website" } as const, _props)
-    const fullTitle = () => buildTitle(props.title)
+export function Seo(seoProps: VoidProps<SeoProps>) {
+    const props = merge({ type: "website" } as const, seoProps)
+    const fullTitle = () => buildFullTitle(props.title)
     const description = () => props.description
-    const article = (): Extract<SeoProps, { type: "article" }> | undefined =>
+    const maybeLogEntry = (): Extract<SeoProps, { type: "article" }> | undefined =>
         props.type === "article" ? props : undefined
 
     return (
@@ -63,24 +61,24 @@ export function Seo(_props: VoidProps<SeoProps>) {
             <Show when={props.path}>
                 {(path) => (
                     <>
-                        <Link rel="canonical" href={canonicalFor(path())} />
-                        <Meta property="og:url" content={canonicalFor(path())} />
+                        <Link rel="canonical" href={canonicalUrlFor(path())} />
+                        <Meta property="og:url" content={canonicalUrlFor(path())} />
                         <Script type="application/ld+json">
-                            {JSON.stringify(toJsonLd(makePersonSchema(canonicalFor(path()))))}
+                            {JSON.stringify(toJsonLd(makePersonSchema(canonicalUrlFor(path()))))}
                         </Script>
                     </>
                 )}
             </Show>
-            <Show when={article()}>
-                {(post) => (
+            <Show when={maybeLogEntry()}>
+                {(logEntry) => (
                     <>
-                        <Link rel="alternate" type="text/markdown" href={canonicalFor(`${post().path}.md`)} />
-                        <Meta property="article:published_time" content={post().publishedTime} />
+                        <Link rel="alternate" type="text/markdown" href={canonicalUrlFor(`${logEntry().path}.md`)} />
+                        <Meta property="article:published_time" content={logEntry().publishedTime} />
                         <Meta property="article:author" content={seoDefaults.author} />
                         <Meta property="article:section" content="Technology" />
-                        <For each={post().tags}>{(tag) => <Meta property="article:tag" content={tag} />}</For>
+                        <For each={logEntry().tags}>{(tag) => <Meta property="article:tag" content={tag} />}</For>
                         <Meta data-pagefind-filter="type:article" />
-                        <For each={post().tags}>{(tag) => <Meta data-pagefind-filter={`tag:${tag}`} />}</For>
+                        <For each={logEntry().tags}>{(tag) => <Meta data-pagefind-filter={`tag:${tag}`} />}</For>
                         <Script type="application/ld+json">
                             {JSON.stringify(
                                 toJsonLd(
@@ -88,10 +86,10 @@ export function Seo(_props: VoidProps<SeoProps>) {
                                         headline: fullTitle(),
                                         description: description(),
                                         image: seoDefaults.image,
-                                        pageUrl: canonicalFor(post().path),
-                                        published: post().publishedTime,
+                                        pageUrl: canonicalUrlFor(logEntry().path),
+                                        published: logEntry().publishedTime,
                                         author: seoDefaults.author,
-                                        tags: post().tags,
+                                        tags: logEntry().tags,
                                     }),
                                 ),
                             )}

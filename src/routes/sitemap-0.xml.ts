@@ -1,10 +1,10 @@
 import { siteContent } from "@core/content/site-content"
 import { sitemapPaths } from "@core/site/prerender-paths"
-import { xml } from "@core/site/respond"
+import { xmlResponse } from "@core/site/respond"
 import { origin } from "@core/site/urls"
 
 const paths = sitemapPaths(siteContent)
-const lastmodByPath = new Map(siteContent.logs.map((entry) => [`/logs/${entry.id}`, entry.date.slice(0, 10)]))
+const lastmodByPath = new Map(siteContent.logs.map((logEntry) => [`/logs/${logEntry.id}`, logEntry.date.slice(0, 10)]))
 
 export function GET(): Response {
     const urls = paths
@@ -15,7 +15,7 @@ export function GET(): Response {
                 : `<url><loc>${origin}${path}</loc><lastmod>${lastmod}</lastmod></url>`
         })
         .join("")
-    return xml(
+    return xmlResponse(
         [
             '<?xml version="1.0" encoding="UTF-8"?>',
             '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:news="http://www.google.com/schemas/sitemap-news/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1" xmlns:video="http://www.google.com/schemas/sitemap-video/1.1">',

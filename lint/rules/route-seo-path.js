@@ -5,8 +5,8 @@ function inRoutes(filename) {
 }
 
 function routePath(filename) {
-    const relative = filename.slice(filename.lastIndexOf("src/routes/") + "src/routes/".length)
-    const withoutExtension = relative.replace(/\.tsx$/, "")
+    const relativePath = filename.slice(filename.lastIndexOf("src/routes/") + "src/routes/".length)
+    const withoutExtension = relativePath.replace(/\.tsx$/, "")
     if (withoutExtension === "[...404]" || withoutExtension === "search") {
         return null
     }
@@ -76,7 +76,7 @@ export const routeSeoPath = defineRule({
         if (expected === null) {
             return {}
         }
-        const found = []
+        const foundPaths = []
         const witnesses = []
         return {
             JSXElement(node) {
@@ -85,12 +85,12 @@ export const routeSeoPath = defineRule({
                     if (name === "Seo") {
                         const direct = literalPath(attribute)
                         if (direct !== undefined) {
-                            found.push(direct)
+                            foundPaths.push(direct)
                         }
                     }
                     const carried = seoObjectPath(attribute)
                     if (carried !== undefined) {
-                        found.push(carried)
+                        foundPaths.push(carried)
                     }
                 }
             },
@@ -104,14 +104,14 @@ export const routeSeoPath = defineRule({
                 }
             },
             "Program:exit"(program) {
-                if (found.length === 0) {
+                if (foundPaths.length === 0) {
                     context.report({ node: program, messageId: "seoPath" })
                     return
                 }
                 if (expected === "dynamic") {
                     return
                 }
-                for (const actual of found) {
+                for (const actual of foundPaths) {
                     if (actual !== expected) {
                         context.report({
                             node: program,

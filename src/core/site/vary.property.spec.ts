@@ -1,4 +1,4 @@
-import { mergeVary } from "@core/site/vary"
+import { addOriginToVary } from "@core/site/vary"
 import * as fc from "fast-check"
 import { describe, expect, it } from "vite-plus/test"
 
@@ -9,7 +9,7 @@ describe("vary merging", () => {
         fc.assert(
             fc.property(fc.array(token, { maxLength: 5 }), (tokens) => {
                 const existing = [...tokens, "Origin", "origin", "ORIGIN"].join(", ")
-                const merged = mergeVary(existing)
+                const merged = addOriginToVary(existing)
                 expect(merged.split(",").filter((part) => part.trim().toLowerCase() === "origin")).toHaveLength(1)
                 expect(merged).toContain("Origin")
             }),
@@ -21,8 +21,8 @@ describe("vary merging", () => {
         fc.assert(
             fc.property(fc.array(token, { maxLength: 5 }), (tokens) => {
                 const existing = tokens.join(", ")
-                const once = mergeVary(existing)
-                expect(mergeVary(once)).toBe(once)
+                const once = addOriginToVary(existing)
+                expect(addOriginToVary(once)).toBe(once)
                 for (const part of tokens.map((entry) => entry.toLowerCase())) {
                     expect(once.toLowerCase()).toContain(part)
                 }

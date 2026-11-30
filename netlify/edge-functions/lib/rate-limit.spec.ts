@@ -34,7 +34,7 @@ describe("the rate limiter", () => {
         const blocked = checkRateLimit("10.0.0.2", RATE_LIMIT_MAX_REQUESTS)
         expect(blocked.limited).toBe(true)
         expect(blocked.remaining).toBe(0)
-        expect(blocked.retryAfter).toBeGreaterThan(0)
+        expect(blocked.retryAfterSec).toBeGreaterThan(0)
 
         const recovered = checkRateLimit("10.0.0.2", 61_000 + RATE_LIMIT_MAX_REQUESTS)
         expect(recovered.limited).toBe(false)

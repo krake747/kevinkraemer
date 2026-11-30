@@ -12,8 +12,8 @@ const AskKeysSchema = v.object({
     OPENAI_API_KEY: v.pipe(v.string(), v.minLength(1), v.description("OpenAI key for answer synthesis")),
 })
 
-export function getAskKeys(env: unknown): Result<AskKeys, AskKeysMissing> {
-    const parsed = v.safeParse(AskKeysSchema, env)
+export function getAskKeys(environment: unknown): Result<AskKeys, AskKeysMissing> {
+    const parsed = v.safeParse(AskKeysSchema, environment)
     if (!parsed.success) {
         return Result.err(new AskKeysMissing({ message: "TYPESAFE_API_KEY or OPENAI_API_KEY is not set" }))
     }

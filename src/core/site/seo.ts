@@ -5,6 +5,6 @@ export const seoDefaults = {
     author: site.name,
 }
 
-export function buildTitle(title: string) {
-    return title.includes(site.name) ? title : `${title} · ${site.name}`
+export function buildFullTitle(pageTitle: string) {
+    return pageTitle.includes(site.name) ? pageTitle : `${pageTitle} · ${site.name}`
 }

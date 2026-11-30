@@ -1,13 +1,13 @@
 import { apiVersion } from "@core/site/api-version"
 import { problemResponse } from "@core/site/problem"
 import { origin } from "@core/site/urls"
-import { mergeVary } from "@core/site/vary"
+import { addOriginToVary } from "@core/site/vary"
 import { createMcpHandler } from "@features/mcp/create-handler"
 
 const methods = ["POST", "OPTIONS"]
 const ALLOW_METHODS = methods.join(", ")
 
-const handle = createMcpHandler({
+const mcpHandler = createMcpHandler({
     TYPESAFE_API_KEY: process.env.TYPESAFE_API_KEY,
     OPENAI_API_KEY: process.env.OPENAI_API_KEY,
 })
@@ -30,10 +30,10 @@ async function respond(event: { request: Request }): Promise<Response> {
         return methodNotAllowed()
     }
 
-    const response = await handle(request)
+    const response = await mcpHandler(request)
     const headers = new Headers(response.headers)
     headers.set("Access-Control-Allow-Origin", origin)
-    headers.set("Vary", mergeVary(headers.get("Vary")))
+    headers.set("Vary", addOriginToVary(headers.get("Vary")))
     headers.set("API-Version", apiVersion)
 
     return new Response(response.body, { status: response.status, headers })

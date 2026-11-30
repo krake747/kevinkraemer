@@ -24,7 +24,7 @@ Flags:
   --help           this
 
 Patterns (${patterns.length}):
-  ${patterns.map((p) => p.id).join(", ")}
+  ${patterns.map((pattern) => pattern.id).join(", ")}
 
 Examples:
   pnpm check:prose
@@ -39,107 +39,109 @@ function parseArgs(argv) {
     const enables = new Set()
     let json = false
     for (let i = 2; i < argv.length; i++) {
-        const a = argv[i]
-        if (a === FLAG_HELP || a === "-h") {
+        const arg = argv[i]
+        if (arg === FLAG_HELP || arg === "-h") {
             help()
             process.exit(0)
-        } else if (a === FLAG_JSON) {
+        } else if (arg === FLAG_JSON) {
             json = true
-        } else if (a === FLAG_DISABLE) {
-            const id = argv[++i]
-            if (!id) {
+        } else if (arg === FLAG_DISABLE) {
+            const patternId = argv[++i]
+            if (!patternId) {
                 console.error("missing id after --disable")
                 process.exit(2)
             }
-            disables.add(id)
-        } else if (a === FLAG_ENABLE) {
-            const id = argv[++i]
-            if (!id) {
+            disables.add(patternId)
+        } else if (arg === FLAG_ENABLE) {
+            const patternId = argv[++i]
+            if (!patternId) {
                 console.error("missing id after --enable")
                 process.exit(2)
             }
-            enables.add(id)
-        } else if (a.startsWith("-")) {
-            console.error(`unknown flag ${a}`)
+            enables.add(patternId)
+        } else if (arg.startsWith("-")) {
+            console.error(`unknown flag ${arg}`)
             process.exit(2)
         } else {
-            files.push(a)
+            files.push(arg)
         }
     }
     return { files, disables, enables, json }
 }
 
-function expandGlobs(patterns_) {
-    const out = []
-    for (const pat of patterns_) {
+function expandGlobs(globPatterns) {
+    const matchedFiles = []
+    for (const pattern of globPatterns) {
         try {
             // @ts-ignore - globSync may not exist on older Node but we check
             if (typeof globSync === "function") {
                 // eslint-disable-next-line no-undef
-                const hits = globSync(pat)
+                const hits = globSync(pattern)
                 if (hits.length) {
-                    out.push(...hits)
+                    matchedFiles.push(...hits)
                     continue
                 }
             }
         } catch {}
 
         try {
-            const st = statSync(pat)
-            if (st.isFile()) out.push(pat)
-            else if (st.isDirectory()) out.push(pat)
+            const st = statSync(pattern)
+            if (st.isFile()) matchedFiles.push(pattern)
+            else if (st.isDirectory()) matchedFiles.push(pattern)
         } catch {
-            if (pat.includes("**")) {
-                walk("content/logs", out)
+            if (pattern.includes("**")) {
+                walk("content/logs", matchedFiles)
             } else {
-                out.push(pat)
+                matchedFiles.push(pattern)
             }
         }
     }
-    return out
+    return matchedFiles
 }
 
-function walk(dir, out) {
+function walk(directory, outputFiles) {
     let entries
     try {
-        entries = readdirSync(dir, { withFileTypes: true })
+        entries = readdirSync(directory, { withFileTypes: true })
     } catch {
         return
     }
-    for (const e of entries) {
-        const p = `${dir}/${e.name}`
-        if (e.isDirectory()) walk(p, out)
-        else if (e.isFile() && p.endsWith(".md")) out.push(p)
+    for (const entry of entries) {
+        const childPath = `${directory}/${entry.name}`
+        if (entry.isDirectory()) walk(childPath, outputFiles)
+        else if (entry.isFile() && childPath.endsWith(".md")) outputFiles.push(childPath)
     }
 }
 
 function snippet(text, start, end) {
-    const s = text.slice(start, end).replace(/\s+/g, " ").trim()
-    return s.length > 120 ? s.slice(0, 117) + "…" : s
+    const excerpt = text.slice(start, end).replace(/\s+/g, " ").trim()
+    return excerpt.length > 120 ? excerpt.slice(0, 117) + "…" : excerpt
 }
 
 function main() {
     const { files, disables, enables, json } = parseArgs(process.argv)
     const inputFiles = files.length ? expandGlobs(files) : expandGlobs([DEFAULT_GLOB])
 
-    const uniq = [...new Set(inputFiles)].sort((a, b) => a.localeCompare(b))
+    const uniq = [...new Set(inputFiles)].sort((fileA, fileB) => fileA.localeCompare(fileB))
 
-    let enabled = new Set(patterns.map((p) => p.id))
+    let enabled = new Set(patterns.map((pattern) => pattern.id))
     if (enables.size) {
-        enabled = new Set([...enables].filter((id) => patterns.some((p) => p.id === id)))
-        for (const id of enables) {
-            if (!patterns.some((p) => p.id === id)) {
-                console.error(`unknown pattern id: ${id}`)
+        enabled = new Set([...enables].filter((patternId) => patterns.some((pattern) => pattern.id === patternId)))
+        for (const patternId of enables) {
+            if (!patterns.some((pattern) => pattern.id === patternId)) {
+                console.error(`unknown pattern id: ${patternId}`)
                 process.exit(2)
             }
         }
     }
-    for (const id of disables) {
-        if (!patterns.some((p) => p.id === id)) {
-            console.error(`unknown pattern id: ${id} (available: ${patterns.map((p) => p.id).join(", ")})`)
+    for (const patternId of disables) {
+        if (!patterns.some((pattern) => pattern.id === patternId)) {
+            console.error(
+                `unknown pattern id: ${patternId} (available: ${patterns.map((pattern) => pattern.id).join(", ")})`,
+            )
             process.exit(2)
         }
-        enabled.delete(id)
+        enabled.delete(patternId)
     }
 
     if (!uniq.length) {
@@ -154,8 +156,8 @@ function main() {
         let raw
         try {
             raw = readFileSync(file, "utf8")
-        } catch (e) {
-            console.error(`skip ${file}: ${e.message}`)
+        } catch (error) {
+            console.error(`skip ${file}: ${error.message}`)
             continue
         }
         let text = raw
@@ -165,46 +167,47 @@ function main() {
             if (end !== -1) text = text.slice(end + 4)
         }
 
-        text = text.replace(/```[\s\S]*?```/g, (m) => " ".repeat(m.length))
-        text = text.replace(/~~~[\s\S]*?~~~/g, (m) => " ".repeat(m.length))
+        text = text.replace(/```[\s\S]*?```/g, (match) => " ".repeat(match.length))
+        text = text.replace(/~~~[\s\S]*?~~~/g, (match) => " ".repeat(match.length))
 
-        text = text.replace(/`[^`]*`/g, (m) => " ".repeat(m.length))
+        text = text.replace(/`[^`]*`/g, (match) => " ".repeat(match.length))
 
-        text = text.replace(/<!--[\s\S]*?-->/g, (m) => " ".repeat(m.length))
+        text = text.replace(/<!--[\s\S]*?-->/g, (match) => " ".repeat(match.length))
 
         text = text.replace(/!?\[([^\]]*)\]\([^)]*\)/g, "$1")
         const { matches } = collectMatches(text, enabled)
         totalMatches += matches.length
-        const byId = new Map()
-        for (const m of matches) byId.set(m.patternId, (byId.get(m.patternId) || 0) + 1)
+        const countsByPatternId = new Map()
+        for (const match of matches)
+            countsByPatternId.set(match.patternId, (countsByPatternId.get(match.patternId) || 0) + 1)
 
         results.push({
             file,
-            matches: matches.map((m) => {
-                const pat = patterns.find((p) => p.id === m.patternId)
+            matches: matches.map((match) => {
+                const pattern = patterns.find((pattern) => pattern.id === match.patternId)
                 return {
-                    patternId: m.patternId,
-                    name: pat.name,
-                    start: m.start,
-                    end: m.end,
-                    snippet: snippet(text, m.start, m.end),
-                    badge: m.badge ?? null,
-                    badgeTitle: m.badgeTitle ?? null,
+                    patternId: match.patternId,
+                    name: pattern.name,
+                    start: match.start,
+                    end: match.end,
+                    snippet: snippet(text, match.start, match.end),
+                    badge: match.badge ?? null,
+                    badgeTitle: match.badgeTitle ?? null,
                 }
             }),
-            counts: Object.fromEntries(byId),
+            counts: Object.fromEntries(countsByPatternId),
         })
     }
 
     if (json) {
         console.log(JSON.stringify({ files: results, totalMatches, enabled: [...enabled] }, null, 2))
     } else {
-        for (const r of results) {
-            if (!r.matches.length) continue
-            console.log(`\n${r.file} — ${r.matches.length} match${r.matches.length === 1 ? "" : "es"}`)
-            for (const m of r.matches) {
-                const badge = m.badge ? ` [${m.badge}${m.badgeTitle ? ` ${m.badgeTitle}` : ""}]` : ""
-                console.log(`  • ${m.patternId} — “${m.snippet}” — ${m.name}${badge}`)
+        for (const result of results) {
+            if (!result.matches.length) continue
+            console.log(`\n${result.file} — ${result.matches.length} match${result.matches.length === 1 ? "" : "es"}`)
+            for (const match of result.matches) {
+                const badge = match.badge ? ` [${match.badge}${match.badgeTitle ? ` ${match.badgeTitle}` : ""}]` : ""
+                console.log(`  • ${match.patternId} — “${match.snippet}” — ${match.name}${badge}`)
             }
         }
         if (totalMatches === 0) {

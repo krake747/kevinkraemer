@@ -1,4 +1,4 @@
-import { MAX_BODY_BYTES, bodyExceedsCap } from "@core/ask/body"
+import { MAX_BODY_BYTES, bodyExceedsByteLimit } from "@core/ask/body"
 import type { Ask } from "@core/ask/create-ask"
 import {
     askProblem,
@@ -32,19 +32,19 @@ const FALSE_TOKENS = new Set(["false", "0"])
 const TRUE_TOKENS = new Set(["true", "1"])
 
 type RequestInput =
-    | { kind: "parsed"; value: unknown }
+    | { kind: "parsed"; body: unknown }
     | { kind: "malformed" }
     | { kind: "invalid-summarize"; raw: string }
 
-type SummarizeToken = { kind: "value"; value: boolean } | { kind: "invalid"; raw: string }
+type SummarizeToken = { kind: "value"; enabled: boolean } | { kind: "invalid"; raw: string }
 
 function parseBodyText(body: string): RequestInput {
     if (body.length === 0) {
-        return { kind: "parsed", value: null }
+        return { kind: "parsed", body: null }
     }
     try {
         const parsed: unknown = JSON.parse(body)
-        return { kind: "parsed", value: parsed }
+        return { kind: "parsed", body: parsed }
     } catch {
         return { kind: "malformed" }
     }
@@ -56,38 +56,38 @@ async function readPostInput(request: Request): Promise<RequestInput | { kind: "
         return { kind: "too-large" }
     }
     const body = await request.text()
-    if (bodyExceedsCap(body)) {
+    if (bodyExceedsByteLimit(body)) {
         return { kind: "too-large" }
     }
     return parseBodyText(body)
 }
 
-function parseSummarizeToken(summarize: string | null): SummarizeToken {
-    if (summarize === null || TRUE_TOKENS.has(summarize)) {
-        return { kind: "value", value: true }
+function parseSummarizeToken(rawSummarize: string | null): SummarizeToken {
+    if (rawSummarize === null || TRUE_TOKENS.has(rawSummarize)) {
+        return { kind: "value", enabled: true }
     }
-    if (FALSE_TOKENS.has(summarize)) {
-        return { kind: "value", value: false }
+    if (FALSE_TOKENS.has(rawSummarize)) {
+        return { kind: "value", enabled: false }
     }
-    return { kind: "invalid", raw: summarize }
+    return { kind: "invalid", raw: rawSummarize }
 }
 
 function readGetInput(request: Request): RequestInput {
     const params = new URL(request.url).searchParams
-    const token = parseSummarizeToken(params.get("summarize"))
-    if (token.kind === "invalid") {
-        return { kind: "invalid-summarize", raw: token.raw }
+    const summarizeToken = parseSummarizeToken(params.get("summarize"))
+    if (summarizeToken.kind === "invalid") {
+        return { kind: "invalid-summarize", raw: summarizeToken.raw }
     }
     return {
         kind: "parsed",
-        value: {
+        body: {
             question: params.get("question") ?? undefined,
-            summarize: token.value,
+            summarize: summarizeToken.enabled,
         },
     }
 }
 
-async function readInput(request: Request): Promise<RequestInput | { kind: "too-large" }> {
+async function readRequestInput(request: Request): Promise<RequestInput | { kind: "too-large" }> {
     return request.method === "POST" ? readPostInput(request) : readGetInput(request)
 }
 
@@ -132,19 +132,19 @@ export function createAskHandler(ask: Ask): (request: Request) => Promise<Respon
             )
         }
 
-        const input = await readInput(request)
-        if (input.kind === "too-large") {
+        const requestInput = await readRequestInput(request)
+        if (requestInput.kind === "too-large") {
             return problemResponse(bodyTooLargeProblem(), corsHeaders)
         }
-        if (input.kind === "malformed") {
+        if (requestInput.kind === "malformed") {
             return problemResponse(malformedBodyProblem(), corsHeaders)
         }
-        if (input.kind === "invalid-summarize") {
-            return problemResponse(invalidSummarizeProblem(input.raw), corsHeaders)
+        if (requestInput.kind === "invalid-summarize") {
+            return problemResponse(invalidSummarizeProblem(requestInput.raw), corsHeaders)
         }
 
         try {
-            const result = await ask(input.value, AbortSignal.timeout(9_000))
+            const result = await ask(requestInput.body, AbortSignal.timeout(9_000))
 
             return result.match({
                 ok: (answer) => Response.json(answer, { headers: jsonHeaders }),

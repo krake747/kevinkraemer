@@ -10,8 +10,8 @@ afterEach(() => {
     }
 })
 
-export function renderToContainer(code: () => JSX.Element): HTMLElement {
+export function renderToContainer(renderView: () => JSX.Element): HTMLElement {
     const container = document.createElement("div")
-    disposers.push(render(code, container))
+    disposers.push(render(renderView, container))
     return container
 }

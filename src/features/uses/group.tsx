@@ -4,24 +4,26 @@ import { Stack, StackRow } from "@pattern/stack"
 import { Anchor } from "@ui/anchor"
 import { For, Match, Show, Switch, type VoidProps } from "solid-js"
 
-function UsesToolName(props: VoidProps<{ item: UsesItem; variant: "channel" | "muted" }>) {
-    const text = () => (props.item.kind === "text" ? props.item : undefined)
-    const link = () => (props.item.kind === "link" ? props.item : undefined)
+function UsesToolName(props: VoidProps<{ usesItem: UsesItem; variant: "channel" | "muted" }>) {
+    const text = () => (props.usesItem.kind === "text" ? props.usesItem : undefined)
+    const link = () => (props.usesItem.kind === "link" ? props.usesItem : undefined)
     return (
         <Switch>
             <Match when={text()}>
-                {(item) => <span class="font-mono text-sm text-stone-900 dark:text-stone-100">{item().name}</span>}
+                {(usesItem) => (
+                    <span class="font-mono text-sm text-stone-900 dark:text-stone-100">{usesItem().name}</span>
+                )}
             </Match>
             <Match when={link()}>
-                {(item) => (
+                {(usesItem) => (
                     <Anchor
-                        href={item().href}
+                        href={usesItem().href}
                         variant={props.variant}
                         target={{ kind: "external" }}
-                        aria-label={item().ariaLabel}
+                        aria-label={usesItem().ariaLabel}
                         class="hit-area-y-2"
                     >
-                        {item().name}
+                        {usesItem().name}
                     </Anchor>
                 )}
             </Match>
@@ -29,7 +31,7 @@ function UsesToolName(props: VoidProps<{ item: UsesItem; variant: "channel" | "m
     )
 }
 
-function UsesRow(props: VoidProps<{ item: UsesItem }>) {
+function UsesRow(props: VoidProps<{ usesItem: UsesItem }>) {
     return (
         <StackRow
             render={(renderProps) => <li {...renderProps} />}
@@ -37,30 +39,32 @@ function UsesRow(props: VoidProps<{ item: UsesItem }>) {
             class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-4"
         >
             <span class="sm:w-56 sm:shrink-0">
-                <UsesToolName item={props.item} variant="muted" />
+                <UsesToolName usesItem={props.usesItem} variant="muted" />
             </span>
-            <span class="min-w-0 text-sm/relaxed text-stone-600 sm:flex-1 dark:text-stone-400">{props.item.note}</span>
+            <span class="min-w-0 text-sm/relaxed text-stone-600 sm:flex-1 dark:text-stone-400">
+                {props.usesItem.note}
+            </span>
         </StackRow>
     )
 }
 
-function UsesRows(props: VoidProps<{ items: UsesItem[] }>) {
+function UsesRows(props: VoidProps<{ usesItems: UsesItem[] }>) {
     return (
         <Stack render={(renderProps) => <ul {...renderProps} />}>
-            <For each={props.items}>{(item) => <UsesRow item={item} />}</For>
+            <For each={props.usesItems}>{(usesItem) => <UsesRow usesItem={usesItem} />}</For>
         </Stack>
     )
 }
 
-function UsesDailyPanel(props: VoidProps<{ items: UsesItem[] }>) {
+function UsesDailyPanel(props: VoidProps<{ usesItems: UsesItem[] }>) {
     return (
         <StackRow size="relaxed">
             <ul class="m-0 grid list-none gap-6 p-0 sm:grid-cols-3">
-                <For each={props.items}>
-                    {(item) => (
+                <For each={props.usesItems}>
+                    {(usesItem) => (
                         <li class="flex flex-col gap-1">
-                            <UsesToolName item={item} variant="channel" />
-                            <span class="text-sm/relaxed text-stone-600 dark:text-stone-400">{item.note}</span>
+                            <UsesToolName usesItem={usesItem} variant="channel" />
+                            <span class="text-sm/relaxed text-stone-600 dark:text-stone-400">{usesItem.note}</span>
                         </li>
                     )}
                 </For>
@@ -69,16 +73,16 @@ function UsesDailyPanel(props: VoidProps<{ items: UsesItem[] }>) {
     )
 }
 
-function UsesHardware(props: VoidProps<{ items: UsesItem[] }>) {
+function UsesHardware(props: VoidProps<{ usesItems: UsesItem[] }>) {
     return (
         <StackRow size="relaxed">
             <dl class="m-0 grid gap-x-8 gap-y-5 sm:grid-cols-2">
-                <For each={props.items}>
-                    {(item) => (
+                <For each={props.usesItems}>
+                    {(usesItem) => (
                         <div class="flex flex-col gap-1">
-                            <dt class="font-mono text-sm text-stone-900 dark:text-stone-100">{item.name}</dt>
+                            <dt class="font-mono text-sm text-stone-900 dark:text-stone-100">{usesItem.name}</dt>
                             <dd class="m-0 font-mono text-xs/relaxed text-stone-600 dark:text-stone-400">
-                                {item.note}
+                                {usesItem.note}
                             </dd>
                         </div>
                     )}
@@ -88,17 +92,17 @@ function UsesHardware(props: VoidProps<{ items: UsesItem[] }>) {
     )
 }
 
-function UsesPlain(props: VoidProps<{ items: UsesItem[] }>) {
+function UsesPlain(props: VoidProps<{ usesItems: UsesItem[] }>) {
     return (
         <dl class="m-0 grid gap-x-8 gap-y-4 sm:grid-cols-2">
-            <For each={props.items}>
-                {(item) => (
+            <For each={props.usesItems}>
+                {(usesItem) => (
                     <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:gap-4">
                         <dt class="sm:w-32 sm:shrink-0">
-                            <UsesToolName item={item} variant="muted" />
+                            <UsesToolName usesItem={usesItem} variant="muted" />
                         </dt>
                         <dd class="m-0 min-w-0 text-sm/relaxed text-stone-600 sm:flex-1 dark:text-stone-400">
-                            {item.note}
+                            {usesItem.note}
                         </dd>
                     </div>
                 )}
@@ -120,16 +124,16 @@ export function UsesGroup(props: VoidProps<{ group: UsesGroupData }>) {
             </Show>
             <Switch>
                 <Match when={layout() === "daily"}>
-                    <UsesDailyPanel items={props.group.items} />
+                    <UsesDailyPanel usesItems={props.group.items} />
                 </Match>
                 <Match when={layout() === "hardware"}>
-                    <UsesHardware items={props.group.items} />
+                    <UsesHardware usesItems={props.group.items} />
                 </Match>
                 <Match when={layout() === "plain"}>
-                    <UsesPlain items={props.group.items} />
+                    <UsesPlain usesItems={props.group.items} />
                 </Match>
                 <Match when={layout() === "rows"}>
-                    <UsesRows items={props.group.items} />
+                    <UsesRows usesItems={props.group.items} />
                 </Match>
             </Switch>
         </div>

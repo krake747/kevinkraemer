@@ -31,7 +31,7 @@ export type CommandPaletteGroup = {
     rows: CommandPaletteRow[]
 }
 
-type CommandPaletteDeps = {
+type CommandPaletteDependencies = {
     close: () => void
     navigate: (href: string) => void
     openExternal: (href: string) => void
@@ -47,20 +47,20 @@ function commandRowId(command: CommandPaletteCommand): string {
     return command.kind === "action" ? `cmd-action-${command.id}` : `cmd-${command.kind}-${command.href}`
 }
 
-function executeRowAction(action: CommandPaletteRowAction, deps: CommandPaletteDeps): void {
+function executeRowAction(action: CommandPaletteRowAction, paletteDeps: CommandPaletteDependencies): void {
     switch (action.kind) {
         case "navigate": {
-            deps.close()
-            deps.navigate(action.href)
+            paletteDeps.close()
+            paletteDeps.navigate(action.href)
             return
         }
         case "external": {
-            deps.close()
-            deps.openExternal(action.href)
+            paletteDeps.close()
+            paletteDeps.openExternal(action.href)
             return
         }
         case "runAction": {
-            deps.runAction(action.id)
+            paletteDeps.runAction(action.id)
             return
         }
         default: {
@@ -95,7 +95,7 @@ function rowFlash(command: CommandPaletteCommand): CommandPaletteRowFlash {
     return { kind: "none" }
 }
 
-function commandRow(command: CommandPaletteCommand, deps: CommandPaletteDeps): CommandPaletteRow {
+function commandRow(command: CommandPaletteCommand, paletteDeps: CommandPaletteDependencies): CommandPaletteRow {
     const action = rowAction(command)
     return {
         rowId: commandRowId(command),
@@ -103,11 +103,11 @@ function commandRow(command: CommandPaletteCommand, deps: CommandPaletteDeps): C
         icon: command.icon,
         flash: rowFlash(command),
         href: action.kind === "navigate" ? action.href : undefined,
-        run: () => executeRowAction(action, deps),
+        run: () => executeRowAction(action, paletteDeps),
     }
 }
 
-function hitRow(hit: SearchHit, deps: CommandPaletteDeps): CommandPaletteRow {
+function hitRow(hit: SearchHit, paletteDeps: CommandPaletteDependencies): CommandPaletteRow {
     const action: CommandPaletteRowAction = { kind: "navigate", href: hit.href }
     return {
         rowId: `hit-${hit.href}`,
@@ -115,7 +115,7 @@ function hitRow(hit: SearchHit, deps: CommandPaletteDeps): CommandPaletteRow {
         icon: null,
         flash: { kind: "none" },
         href: action.href,
-        run: () => executeRowAction(action, deps),
+        run: () => executeRowAction(action, paletteDeps),
     }
 }
 
@@ -123,37 +123,37 @@ function hasRows(group: CommandPaletteGroup): boolean {
     return group.rows.length > 0
 }
 
-function toCommandRow(deps: CommandPaletteDeps): (command: CommandPaletteCommand) => CommandPaletteRow {
-    return (command) => commandRow(command, deps)
+function toCommandRow(paletteDeps: CommandPaletteDependencies): (command: CommandPaletteCommand) => CommandPaletteRow {
+    return (command) => commandRow(command, paletteDeps)
 }
 
-function toHitRow(deps: CommandPaletteDeps): (hit: SearchHit) => CommandPaletteRow {
-    return (hit) => hitRow(hit, deps)
+function toHitRow(paletteDeps: CommandPaletteDependencies): (hit: SearchHit) => CommandPaletteRow {
+    return (hit) => hitRow(hit, paletteDeps)
 }
 
 function toCommandGroup(
     commands: CommandPaletteCommand[],
-    deps: CommandPaletteDeps,
+    paletteDeps: CommandPaletteDependencies,
 ): (label: readonly ["pages" | "actions", string]) => CommandPaletteGroup {
     return ([key, label]) => ({
         key,
         label,
-        rows: commands.filter((command) => command.group === key).map(toCommandRow(deps)),
+        rows: commands.filter((command) => command.group === key).map(toCommandRow(paletteDeps)),
     })
 }
 
 export function buildCommandPaletteGroups(
     commands: CommandPaletteCommand[],
     hits: SearchHit[],
-    deps: CommandPaletteDeps,
+    paletteDeps: CommandPaletteDependencies,
 ): CommandPaletteGroup[] {
     return [
-        ...GROUP_LABELS.map(toCommandGroup(commands, deps)),
-        { key: "hits", label: "$ grep -r", rows: hits.map(toHitRow(deps)) },
+        ...GROUP_LABELS.map(toCommandGroup(commands, paletteDeps)),
+        { key: "hits", label: "$ grep -r", rows: hits.map(toHitRow(paletteDeps)) },
     ].filter(hasRows)
 }
 
-export function createCommandPalette(deps: CommandPaletteDeps) {
+export function createCommandPalette(paletteDeps: CommandPaletteDependencies) {
     const commands = getCommandPaletteCommands()
     const [query, setQuery] = createSignal("")
     const {
@@ -161,13 +161,13 @@ export function createCommandPalette(deps: CommandPaletteDeps) {
         update,
         reset: resetInput,
     } = createDebouncedInput({
-        commit: (value) => setQuery(value),
-        wait: PAGEFIND_DEBOUNCE_MS,
-        source: () => "",
+        commitValue: (inputText) => setQuery(inputText),
+        waitMs: PAGEFIND_DEBOUNCE_MS,
+        sourceValue: () => "",
     })
     const { hits, isLoading } = createPagefindSearch(query)
     const groups = createMemo(() =>
-        buildCommandPaletteGroups(matchCommandPaletteCommands(input(), commands), hits(), deps),
+        buildCommandPaletteGroups(matchCommandPaletteCommands(input(), commands), hits(), paletteDeps),
     )
     const rows = createMemo(() => groups().flatMap((group) => group.rows))
     const run = (rowId: string) => {

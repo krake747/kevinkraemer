@@ -40,7 +40,7 @@ export function AmaTranscript(
         onDismiss: (id: number) => void
     }>,
 ) {
-    const busy = (): boolean => props.entries.some((entry) => entry.status === "loading")
+    const busy = (): boolean => props.entries.some((amaEntry) => amaEntry.status === "loading")
     return (
         <div class="flex flex-col gap-2">
             <Show
@@ -55,21 +55,21 @@ export function AmaTranscript(
                 }
             >
                 <For each={props.entries}>
-                    {(entry) => (
-                        <StackRow size="default" data-ama-entry={entry.id} tabindex={-1}>
+                    {(amaEntry) => (
+                        <StackRow size="default" data-ama-entry={amaEntry.id} tabindex={-1}>
                             <div class="flex items-start justify-between gap-4">
                                 <p class="min-w-0 flex-1 font-mono text-sm wrap-break-word text-stone-900 dark:text-stone-100">
                                     <span aria-hidden="true" class="text-emerald-700 dark:text-emerald-400">
                                         {"$ "}
                                     </span>
-                                    {entry.question}
+                                    {amaEntry.question}
                                 </p>
-                                <div class={cx("shrink-0", entry.status === "loading" && "invisible")}>
+                                <div class={cx("shrink-0", amaEntry.status === "loading" && "invisible")}>
                                     <Button
                                         intent="muted"
                                         aria-label="Dismiss answer"
                                         onClick={() => {
-                                            props.onDismiss(entry.id)
+                                            props.onDismiss(amaEntry.id)
                                         }}
                                     >
                                         <XIcon class="size-4" />
@@ -77,12 +77,12 @@ export function AmaTranscript(
                                 </div>
                             </div>
                             <Switch>
-                                <Match when={entry.status === "loading"}>
+                                <Match when={amaEntry.status === "loading"}>
                                     <output class="mt-3 block font-mono text-xs text-stone-600 dark:text-stone-400">
                                         Reading published pages...
                                     </output>
                                 </Match>
-                                <Match when={entry.status === "ready" ? entry : undefined}>
+                                <Match when={amaEntry.status === "ready" ? amaEntry : undefined}>
                                     {(ready) => (
                                         <>
                                             <Show when={ready().answer.summary}>
@@ -108,7 +108,7 @@ export function AmaTranscript(
                                         </>
                                     )}
                                 </Match>
-                                <Match when={entry.status === "failed" ? entry : undefined}>
+                                <Match when={amaEntry.status === "failed" ? amaEntry : undefined}>
                                     {(failed) => (
                                         <>
                                             <p class="mt-3 font-mono text-sm text-stone-700 dark:text-stone-300">
@@ -125,19 +125,19 @@ export function AmaTranscript(
                                     )}
                                 </Match>
                             </Switch>
-                            <Show when={entry.status !== "loading"}>
+                            <Show when={amaEntry.status !== "loading"}>
                                 <div class="mt-4 flex items-center justify-end gap-4">
                                     <Show when={!busy()}>
                                         <Button
                                             intent="muted"
                                             onClick={() => {
-                                                props.onRetry(entry.id)
+                                                props.onRetry(amaEntry.id)
                                             }}
                                         >
                                             retry
                                         </Button>
                                     </Show>
-                                    <Show when={entry.status === "ready" ? entry : undefined}>
+                                    <Show when={amaEntry.status === "ready" ? amaEntry : undefined}>
                                         {(ready) => <AmaCopyButton answer={ready().answer} />}
                                     </Show>
                                 </div>

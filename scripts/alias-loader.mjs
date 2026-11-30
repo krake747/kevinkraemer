@@ -5,19 +5,19 @@ import { fileURLToPath, pathToFileURL } from "node:url"
 
 const root = fileURLToPath(new URL("../", import.meta.url))
 
-function stripGlob(value) {
-    return value.endsWith("*") ? value.slice(0, -1) : value
+function stripGlob(pattern) {
+    return pattern.endsWith("*") ? pattern.slice(0, -1) : pattern
 }
 
 const tsconfig = JSON.parse(readFileSync(join(root, "tsconfig.json"), "utf8"))
 
 const aliases = Object.entries(tsconfig.compilerOptions.paths)
     .map(([key, targets]) => {
-        const first = targets[0]
-        if (first === undefined) {
+        const firstTarget = targets[0]
+        if (firstTarget === undefined) {
             throw new Error(`tsconfig paths entry ${key} has no targets`)
         }
-        return [stripGlob(key), stripGlob(first)]
+        return [stripGlob(key), stripGlob(firstTarget)]
     })
     .toSorted(([a], [b]) => {
         return b.length - a.length
@@ -33,7 +33,7 @@ function isFile(path) {
     }
 }
 
-function probe(base) {
+function resolveFile(base) {
     if (isFile(base)) {
         return base
     }
@@ -58,17 +58,17 @@ registerHooks({
             if (!specifier.startsWith(prefix)) {
                 continue
             }
-            const rest = specifier.slice(prefix.length)
-            const file = probe(resolve(root, target, rest))
-            if (file) {
-                return { url: pathToFileURL(file).href, shortCircuit: true }
+            const subpath = specifier.slice(prefix.length)
+            const resolvedFile = resolveFile(resolve(root, target, subpath))
+            if (resolvedFile) {
+                return { url: pathToFileURL(resolvedFile).href, shortCircuit: true }
             }
         }
         if ((specifier.startsWith("./") || specifier.startsWith("../")) && context.parentURL?.startsWith("file:")) {
             const base = resolve(fileURLToPath(context.parentURL).replace(/\/[^/]*$/, ""), specifier)
-            const file = probe(base)
-            if (file) {
-                return { url: pathToFileURL(file).href, shortCircuit: true }
+            const resolvedFile = resolveFile(base)
+            if (resolvedFile) {
+                return { url: pathToFileURL(resolvedFile).href, shortCircuit: true }
             }
         }
         return nextResolve(specifier, context)

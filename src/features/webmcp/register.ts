@@ -6,12 +6,12 @@ type ModelContext = {
 }
 
 export function registerWebMcpTools(entries: readonly LogEntry[], navigate: Navigate, signal: AbortSignal): void {
-    const context = browserModelContext()
-    if (context === undefined) {
+    const modelContext = browserModelContext()
+    if (modelContext === undefined) {
         return
     }
     for (const tool of webMcpTools(entries, navigate)) {
-        void Promise.resolve(context.registerTool(tool, { signal })).catch((error: unknown) => {
+        void Promise.resolve(modelContext.registerTool(tool, { signal })).catch((error: unknown) => {
             console.error(`Failed to register the WebMCP tool "${tool.name}".`, error)
         })
     }
@@ -21,18 +21,18 @@ function browserModelContext(): ModelContext | undefined {
     return scopeModelContext(document) ?? scopeModelContext(navigator)
 }
 
-function scopeModelContext(scope: object): ModelContext | undefined {
-    if (!("modelContext" in scope)) {
+function scopeModelContext(hostObject: object): ModelContext | undefined {
+    if (!("modelContext" in hostObject)) {
         return undefined
     }
-    return isModelContext(scope.modelContext) ? scope.modelContext : undefined
+    return isModelContext(hostObject.modelContext) ? hostObject.modelContext : undefined
 }
 
-function isModelContext(value: unknown): value is ModelContext {
+function isModelContext(candidate: unknown): candidate is ModelContext {
     return (
-        typeof value === "object" &&
-        value !== null &&
-        "registerTool" in value &&
-        typeof value.registerTool === "function"
+        typeof candidate === "object" &&
+        candidate !== null &&
+        "registerTool" in candidate &&
+        typeof candidate.registerTool === "function"
     )
 }

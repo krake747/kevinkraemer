@@ -7,7 +7,7 @@ import { CvSectionHeading } from "@features/cv/section-heading"
 import { Stack, StackRow } from "@pattern/stack"
 import { For, Show, type VoidProps } from "solid-js"
 
-type Education = {
+type EducationEntry = {
     institution: string
     degree: string
     startDate: string
@@ -16,7 +16,7 @@ type Education = {
     details?: string[]
 }
 
-const EDUCATION_ENTRIES: Education[] = [
+const EDUCATION_ENTRIES: EducationEntry[] = [
     {
         institution: "University of Innsbruck",
         degree: "Master of Science in Banking & Finance",
@@ -52,21 +52,25 @@ export function CvEducation(props: VoidProps<{ id: string }>) {
             <CvSectionHeading>Education</CvSectionHeading>
             <Stack>
                 <For each={EDUCATION_ENTRIES}>
-                    {(item) => (
+                    {(educationEntry) => (
                         <StackRow render={(renderProps) => <article {...renderProps} />} class="break-inside-avoid">
                             <CvRowHeader>
-                                <CvRowHeaderTitle>{item.institution}</CvRowHeaderTitle>
-                                <CvRowHeaderMeta>{item.location}</CvRowHeaderMeta>
+                                <CvRowHeaderTitle>{educationEntry.institution}</CvRowHeaderTitle>
+                                <CvRowHeaderMeta>{educationEntry.location}</CvRowHeaderMeta>
                             </CvRowHeader>
-                            <CvRole>{item.degree}</CvRole>
+                            <CvRole>{educationEntry.degree}</CvRole>
                             <CvDates
-                                period={{ kind: "past", start: item.startDate, end: item.endDate }}
+                                period={{ kind: "past", start: educationEntry.startDate, end: educationEntry.endDate }}
                                 separator="to"
                             />
                             <Show
-                                when={item.details !== undefined && item.details.length > 0 ? item.details : undefined}
+                                when={
+                                    educationEntry.details !== undefined && educationEntry.details.length > 0
+                                        ? educationEntry.details
+                                        : undefined
+                                }
                             >
-                                {(details) => <CvBullets items={details()} />}
+                                {(details) => <CvBullets bullets={details()} />}
                             </Show>
                         </StackRow>
                     )}

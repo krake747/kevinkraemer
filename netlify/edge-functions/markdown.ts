@@ -45,8 +45,8 @@ function clientIp(request: Request, context: EdgeContext): string | null {
 
 function withHeaders(response: Response, headers: Record<string, string>): Response {
     const merged = new Headers(response.headers)
-    for (const [name, value] of Object.entries(headers)) {
-        merged.set(name, value)
+    for (const [headerName, headerValue] of Object.entries(headers)) {
+        merged.set(headerName, headerValue)
     }
     return new Response(response.body, {
         status: response.status,
@@ -67,7 +67,7 @@ export default async (request: Request, context: EdgeContext): Promise<Response>
     const decision = ip === null ? null : checkRateLimit(ip)
     if (decision?.limited) {
         return withVary(
-            withHeaders(rateLimitedResponse(decision.retryAfter), rateLimitHeaders(decision)),
+            withHeaders(rateLimitedResponse(decision.retryAfterSec), rateLimitHeaders(decision)),
             "Accept",
             "Accept-Encoding",
         )
@@ -250,14 +250,14 @@ async function readAuthoredMarkdown(url: URL): Promise<string | null> {
 }
 
 function markdownResponse(markdown: string): Response {
-    const tokens = markdown.split(/\s+/).length
+    const tokenCount = markdown.split(/\s+/).length
     return new Response(markdown, {
         status: 200,
         headers: {
             "Content-Type": "text/markdown; charset=utf-8",
             Vary: "Accept, Accept-Encoding",
             "API-Version": apiVersion,
-            "x-markdown-tokens": String(tokens),
+            "x-markdown-tokens": String(tokenCount),
         },
     })
 }

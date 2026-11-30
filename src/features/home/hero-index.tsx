@@ -15,12 +15,12 @@ export function HomeHeroIndex() {
             <SectionHeading id="hero-index-heading">index.html</SectionHeading>
             <dl class="flex flex-col gap-3 font-mono text-sm">
                 <For each={HERO_INDEX}>
-                    {(entry) => (
+                    {(heroLink) => (
                         <div class="flex items-baseline gap-4">
-                            <RecordRowLabel>{entry.label}</RecordRowLabel>
+                            <RecordRowLabel>{heroLink.label}</RecordRowLabel>
                             <dd>
-                                <Anchor href={entry.href} variant="channel" class="hit-area-y-2">
-                                    {entry.display}
+                                <Anchor href={heroLink.href} variant="channel" class="hit-area-y-2">
+                                    {heroLink.display}
                                 </Anchor>
                             </dd>
                         </div>

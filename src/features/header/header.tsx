@@ -35,11 +35,11 @@ export function Header() {
                 <div class="relative hidden flex-1 items-center justify-center border-r border-stone-200 px-2 sm:px-4 md:flex dark:border-stone-800">
                     <nav class="flex items-center gap-4">
                         <For each={TOP_NAV}>
-                            {(item) => {
-                                const active = () => isActiveFor(item, location.pathname)
+                            {(navEntry) => {
+                                const active = () => isActiveFor(navEntry, location.pathname)
                                 return (
                                     <a
-                                        href={item.href}
+                                        href={navEntry.href}
                                         aria-current={active() ? "page" : undefined}
                                         class={cx(
                                             "hit-area-x-1 hit-area-y-3",
@@ -47,7 +47,7 @@ export function Header() {
                                             active() && "text-emerald-800 dark:text-emerald-400",
                                         )}
                                     >
-                                        {item.label}
+                                        {navEntry.label}
                                     </a>
                                 )
                             }}

@@ -12,8 +12,8 @@ import { namedFlows, type FlowName } from "../src/core/content/graphs.ts"
 import type { GraphFlowSpec, LogTocEntry, Project, UsesItem, UsesSection } from "../src/core/content/model.ts"
 import { prerenderPaths } from "../src/core/site/prerender-paths.ts"
 
-const CONTENT = fileURLToPath(new URL("../content", import.meta.url))
-const OUT = fileURLToPath(new URL("../src/generated/content.ts", import.meta.url))
+const CONTENT_DIR = fileURLToPath(new URL("../content", import.meta.url))
+const GENERATED_CONTENT_PATH = fileURLToPath(new URL("../src/generated/content.ts", import.meta.url))
 
 import {
     AboutSchema,
@@ -24,46 +24,46 @@ import {
     UsesSchema,
 } from "../src/core/content/content-intake.ts"
 
-function isFlowName(value: string): value is FlowName {
-    return Object.hasOwn(namedFlows, value)
+function isFlowName(candidate: string): candidate is FlowName {
+    return Object.hasOwn(namedFlows, candidate)
 }
 
-function parseFlow(value: string, file: string): FlowName {
-    if (isFlowName(value)) {
-        return value
+function parseFlow(flowName: string, fileName: string): FlowName {
+    if (isFlowName(flowName)) {
+        return flowName
     }
-    throw new Error(`${file}: unknown graph flow "${value}"`)
+    throw new Error(`${fileName}: unknown graph flow "${flowName}"`)
 }
 
-function parseFrontmatter(raw: string, file: string): unknown {
-    const parsed = parseYaml(raw)
+function parseFrontmatter(frontmatterText: string, fileName: string): unknown {
+    const parsed = parseYaml(frontmatterText)
     if (typeof parsed !== "object" || parsed === null) {
-        throw new Error(`${file}: frontmatter is not a mapping`)
+        throw new Error(`${fileName}: frontmatter is not a mapping`)
     }
     return parsed
 }
 
-function validate<T>(schema: v.GenericSchema<unknown, T>, value: unknown, file: string): T {
-    const result = v.safeParse(schema, value)
+function validate<T>(schema: v.GenericSchema<unknown, T>, candidate: unknown, fileName: string): T {
+    const result = v.safeParse(schema, candidate)
     if (!result.success) {
-        throw new Error(`${file}: ${v.summarize(result.issues)}`)
+        throw new Error(`${fileName}: ${v.summarize(result.issues)}`)
     }
     return result.output
 }
 
 function readFiles(dir: string, extension: string): Promise<string[]> {
-    return readdir(join(CONTENT, dir)).then((files) => files.filter((file) => file.endsWith(extension)))
+    return readdir(join(CONTENT_DIR, dir)).then((files) => files.filter((file) => file.endsWith(extension)))
 }
 
 function renderMarkdown(
-    source: string,
-    file: string,
+    markdown: string,
+    fileName: string,
 ): { html: string; graphs: GraphFlowSpec[]; toc: LogTocEntry[]; frontmatter: string } {
     const graphs: GraphFlowSpec[] = []
     const toc: LogTocEntry[] = []
     const slugger = new GithubSlugger()
 
-    const result = markdownToHtml(source, {
+    const markdownResult = markdownToHtml(markdown, {
         features: { gfm: true, directive: true, math: true, headingAttributes: true, smartPunctuation: true },
         mdastPlugins: [
             defineMdastPlugin({
@@ -74,19 +74,19 @@ function renderMarkdown(
                     }
                     const attributes = node.attributes ?? {}
                     const title = attributes.title ?? "CHAIN"
-                    const flow = parseFlow(attributes.flow ?? "chain", file)
-                    const compare = attributes.compare ?? undefined
-                    const third = attributes.third ?? undefined
+                    const flow = parseFlow(attributes.flow ?? "chain", fileName)
+                    const compareFlowName = attributes.compare ?? undefined
+                    const thirdFlowName = attributes.third ?? undefined
                     const index = graphs.length
-                    if (compare === undefined) {
+                    if (compareFlowName === undefined) {
                         graphs.push({ kind: "single", title, flow })
                     } else {
                         graphs.push({
                             kind: "compare",
                             title,
                             flow,
-                            compare: parseFlow(compare, file),
-                            ...(third === undefined ? {} : { third: parseFlow(third, file) }),
+                            compare: parseFlow(compareFlowName, fileName),
+                            ...(thirdFlowName === undefined ? {} : { third: parseFlow(thirdFlowName, fileName) }),
                         })
                     }
                     ctx.replaceNode(node, { type: "html", value: `<div data-graph-slot="${index}"></div>` })
@@ -114,50 +114,50 @@ function renderMarkdown(
         ],
     })
 
-    const frontmatter = result.frontmatter
+    const frontmatter = markdownResult.frontmatter
     if (frontmatter === null) {
         throw new Error("markdown document has no frontmatter")
     }
-    return { html: result.html, graphs, toc, frontmatter: frontmatter.value }
+    return { html: markdownResult.html, graphs, toc, frontmatter: frontmatter.value }
 }
 
-function extractBody(source: string, file: string): string {
-    const match = /^---\r?\n[\s\S]*?\r?\n---\r?\n?/.exec(source)
+function extractBody(markdown: string, fileName: string): string {
+    const match = /^---\r?\n[\s\S]*?\r?\n---\r?\n?/.exec(markdown)
     if (match === null) {
-        throw new Error(`${file}: missing frontmatter delimiters`)
+        throw new Error(`${fileName}: missing frontmatter delimiters`)
     }
-    return source.slice(match[0].length).trim()
+    return markdown.slice(match[0].length).trim()
 }
 
 async function loadMarkdown<T extends object>(dir: string, schema: v.GenericSchema<unknown, T>) {
     const files = await readFiles(dir, ".md")
-    const entries = []
+    const loadedEntries = []
 
-    for (const file of files.toSorted()) {
-        const source = await readFile(join(CONTENT, dir, file), "utf8")
-        const rendered = renderMarkdown(source, file)
-        const data = validate(schema, parseFrontmatter(rendered.frontmatter, file), file)
-        entries.push({
-            id: file.replace(/^\d{4}-\d{2}-\d{2}-/, "").replace(/\.md$/, ""),
-            body: extractBody(source, file),
+    for (const fileName of files.toSorted()) {
+        const markdown = await readFile(join(CONTENT_DIR, dir, fileName), "utf8")
+        const rendered = renderMarkdown(markdown, fileName)
+        const frontmatter = validate(schema, parseFrontmatter(rendered.frontmatter, fileName), fileName)
+        loadedEntries.push({
+            id: fileName.replace(/^\d{4}-\d{2}-\d{2}-/, "").replace(/\.md$/, ""),
+            body: extractBody(markdown, fileName),
             html: rendered.html,
             graphs: rendered.graphs,
             toc: rendered.toc,
-            data,
+            frontmatter,
         })
     }
 
-    return entries
+    return loadedEntries
 }
 
 async function loadLogs() {
     const entries = await loadMarkdown("logs", LogEntrySchema)
-    return entries.map(({ id, body, html, graphs, toc, data }) => ({
+    return entries.map(({ id, body, html, graphs, toc, frontmatter }) => ({
         id,
-        title: data.title,
-        description: data.description,
-        date: new Date(data.date).toISOString(),
-        tags: data.tags,
+        title: frontmatter.title,
+        description: frontmatter.description,
+        date: new Date(frontmatter.date).toISOString(),
+        tags: frontmatter.tags,
         body,
         html,
         graphs,
@@ -167,10 +167,10 @@ async function loadLogs() {
 
 async function loadAbout() {
     const entries = await loadMarkdown("about", AboutSchema)
-    return entries.map(({ id, html, graphs, data }) => ({
+    return entries.map(({ id, html, graphs, frontmatter }) => ({
         id,
-        title: data.title,
-        order: data.order,
+        title: frontmatter.title,
+        order: frontmatter.order,
         html,
         graphs,
     }))
@@ -178,22 +178,22 @@ async function loadAbout() {
 
 async function loadJson<T>(dir: string, schema: v.GenericSchema<unknown, T>) {
     const files = await readFiles(dir, ".json")
-    const entries = []
+    const loadedEntries = []
 
-    for (const file of files) {
-        const source = await readFile(join(CONTENT, dir, file), "utf8")
-        const data = validate(schema, JSON.parse(source), file)
-        entries.push({ id: file.replace(/\.json$/, ""), ...data })
+    for (const fileName of files) {
+        const jsonText = await readFile(join(CONTENT_DIR, dir, fileName), "utf8")
+        const validated = validate(schema, JSON.parse(jsonText), fileName)
+        loadedEntries.push({ id: fileName.replace(/\.json$/, ""), ...validated })
     }
 
-    return entries
+    return loadedEntries
 }
 
 async function loadProjects() {
     const entries = await loadMarkdown("projects", ProjectSchema)
-    return entries.map(({ id, html, graphs, data }) => ({
+    return entries.map(({ id, html, graphs, frontmatter }) => ({
         id,
-        ...data,
+        ...frontmatter,
         html,
         graphs,
     }))
@@ -201,20 +201,20 @@ async function loadProjects() {
 
 type UsesFile = v.InferOutput<typeof UsesSchema>
 
-function toUsesItem(item: UsesFile["groups"][number]["items"][number]): UsesItem {
-    if (item.href === undefined) {
-        return { kind: "text", name: item.name, note: item.note }
+function toUsesItem(rawItem: UsesFile["groups"][number]["items"][number]): UsesItem {
+    if (rawItem.href === undefined) {
+        return { kind: "text", name: rawItem.name, note: rawItem.note }
     }
-    if (item.ariaLabel === undefined) {
-        return { kind: "link", name: item.name, href: item.href, note: item.note }
+    if (rawItem.ariaLabel === undefined) {
+        return { kind: "link", name: rawItem.name, href: rawItem.href, note: rawItem.note }
     }
-    return { kind: "link", name: item.name, href: item.href, note: item.note, ariaLabel: item.ariaLabel }
+    return { kind: "link", name: rawItem.name, href: rawItem.href, note: rawItem.note, ariaLabel: rawItem.ariaLabel }
 }
 
-function toUsesSection(section: UsesFile & { id: string }): UsesSection & { id: string } {
+function toUsesSection(rawSection: UsesFile & { id: string }): UsesSection & { id: string } {
     return {
-        ...section,
-        groups: section.groups.map((group) => ({ ...group, items: group.items.map(toUsesItem) })),
+        ...rawSection,
+        groups: rawSection.groups.map((group) => ({ ...group, items: group.items.map(toUsesItem) })),
     }
 }
 
@@ -284,7 +284,7 @@ const content = {
 
 await mkdir(fileURLToPath(new URL("../src/generated/", import.meta.url)), { recursive: true })
 await writeFile(
-    OUT,
+    GENERATED_CONTENT_PATH,
     `import type { ContentBundle } from "@core/content/model"\n\nexport const content = ${JSON.stringify(content, null, 4)} satisfies ContentBundle\n`,
 )
 console.log(

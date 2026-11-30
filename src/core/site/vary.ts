@@ -1,6 +1,6 @@
-export function mergeVary(existing: string | null): string {
+export function addOriginToVary(existingVary: string | null): string {
     const seen = new Set(
-        (existing ?? "")
+        (existingVary ?? "")
             .split(",")
             .map((part) => part.trim().toLowerCase())
             .filter((part) => part.length > 0),

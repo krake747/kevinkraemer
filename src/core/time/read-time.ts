@@ -19,7 +19,7 @@ export function formatWordCount(body: string): string {
     return formatCount(getWordCount(body))
 }
 
-export function getReadTime(body: string): string {
+export function formatReadTime(body: string): string {
     const words = getWordCount(body)
     const minutes = Math.ceil(words / READ_WORDS_PER_MINUTE)
     return `${minutes} min read`

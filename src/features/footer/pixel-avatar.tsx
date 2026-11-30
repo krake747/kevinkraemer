@@ -114,7 +114,7 @@ function createGlance(active: () => boolean): Accessor<boolean> {
             const step = () => {
                 timer = setTimeout(
                     () => {
-                        setLeft((v) => !v)
+                        setLeft((wasLeft) => !wasLeft)
                         step()
                     },
                     GLANCE_MIN_DELAY + Math.random() * GLANCE_JITTER,
@@ -184,8 +184,8 @@ function TalkHi() {
     )
 }
 
-export function FooterPixelAvatar(_props: VoidProps<ComponentProps<"div"> & { mood?: PixelMood }>) {
-    const props = merge({ mood: "idle" } as const, _props)
+export function FooterPixelAvatar(footerPixelAvatarProps: VoidProps<ComponentProps<"div"> & { mood?: PixelMood }>) {
+    const props = merge({ mood: "idle" } as const, footerPixelAvatarProps)
     const mood = () => props.mood
     const prefersReducedMotion = createMediaQuery("(prefers-reduced-motion: reduce)")
     const blinking = createBlink(() => {

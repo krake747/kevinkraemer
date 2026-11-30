@@ -12,13 +12,13 @@ type CopyFeedback = {
     copy: (text: string) => Promise<CopyOutcome>
 }
 
-const LABEL = {
+const COPY_LABEL_BY_STATUS = {
     idle: "copy",
     copied: "copied",
     failed: "failed",
 } satisfies Record<CopyStatus, string>
 
-const ANNOUNCEMENT = {
+const COPY_ANNOUNCEMENT_BY_OUTCOME = {
     copied: "Copied",
     failed: "Copy failed",
 } satisfies Record<CopyOutcome["kind"], string>
@@ -30,30 +30,30 @@ export function createCopyFeedback(): CopyFeedback {
 
     onCleanup(() => clearTimeout(resetTimer))
 
-    const copyLabel = () => LABEL[status()]
+    const copyLabel = () => COPY_LABEL_BY_STATUS[status()]
 
-    const isCurrent = (id: number): boolean => {
-        return id === latestRequestId
+    const isLatestRequest = (requestId: number): boolean => {
+        return requestId === latestRequestId
     }
 
-    const settleCopy = (id: number, outcome: CopyOutcome): CopyOutcome => {
-        if (!isCurrent(id)) {
+    const resolveCopyRequest = (requestId: number, outcome: CopyOutcome): CopyOutcome => {
+        if (!isLatestRequest(requestId)) {
             return outcome
         }
         setStatus(outcome.kind)
-        announce(ANNOUNCEMENT[outcome.kind])
+        announce(COPY_ANNOUNCEMENT_BY_OUTCOME[outcome.kind])
         clearTimeout(resetTimer)
         resetTimer = setTimeout(() => setStatus("idle"), CONFIRM_RESET_MS)
         return outcome
     }
 
-    const copy = (text: string): Promise<CopyOutcome> => {
-        const id = ++latestRequestId
+    const copy = (textToCopy: string): Promise<CopyOutcome> => {
+        const requestId = ++latestRequestId
         return Promise.resolve()
-            .then(() => navigator.clipboard.writeText(text))
+            .then(() => navigator.clipboard.writeText(textToCopy))
             .then(
-                () => settleCopy(id, { kind: "copied" }),
-                () => settleCopy(id, { kind: "failed" }),
+                () => resolveCopyRequest(requestId, { kind: "copied" }),
+                () => resolveCopyRequest(requestId, { kind: "failed" }),
             )
     }
 

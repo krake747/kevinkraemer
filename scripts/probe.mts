@@ -9,13 +9,13 @@ type Probe = {
     url: string
     viewport: Viewport
     selectors: string[]
-    scroll?: number
+    scrollYPx?: number
     hover?: string
     focus?: string
     click?: string
-    shot?: string
-    clip?: Clip
-    wait: number
+    screenshotPath?: string
+    clipRegion?: Clip
+    waitMs: number
 }
 
 type Measurement = {
@@ -33,7 +33,7 @@ function fail(message: string): never {
     process.exit(1)
 }
 
-function flag(args: readonly string[], name: string): string | undefined {
+function readFlag(args: readonly string[], name: string): string | undefined {
     const prefix = `--${name}=`
     for (const arg of args) {
         if (arg.startsWith(prefix)) {
@@ -44,35 +44,35 @@ function flag(args: readonly string[], name: string): string | undefined {
 }
 
 function numberFlag(args: readonly string[], name: string): number | undefined {
-    const value = flag(args, name)
-    if (value === undefined) {
+    const flagValue = readFlag(args, name)
+    if (flagValue === undefined) {
         return undefined
     }
-    const parsed = Number(value)
+    const parsed = Number(flagValue)
     if (!Number.isFinite(parsed)) {
-        return fail(`--${name} expects a number, got "${value}"`)
+        return fail(`--${name} expects a number, got "${flagValue}"`)
     }
     return parsed
 }
 
 function viewportFlag(args: readonly string[]): Viewport {
-    const value = flag(args, "viewport")
-    if (value === undefined) {
+    const flagValue = readFlag(args, "viewport")
+    if (flagValue === undefined) {
         return fail("--viewport=<width>x<height> is required")
     }
-    const [width, height] = value.split("x").map(Number)
+    const [width, height] = flagValue.split("x").map(Number)
     if (width === undefined || height === undefined || !Number.isFinite(width) || !Number.isFinite(height)) {
-        return fail(`--viewport expects <width>x<height>, got "${value}"`)
+        return fail(`--viewport expects <width>x<height>, got "${flagValue}"`)
     }
     return { width, height }
 }
 
 function clipFlag(args: readonly string[]): Clip | undefined {
-    const value = flag(args, "clip")
-    if (value === undefined) {
+    const flagValue = readFlag(args, "clip")
+    if (flagValue === undefined) {
         return undefined
     }
-    const parts = value.split(",").map(Number)
+    const parts = flagValue.split(",").map(Number)
     const [x, y, width, height] = parts
     if (
         parts.length !== 4 ||
@@ -82,12 +82,12 @@ function clipFlag(args: readonly string[]): Clip | undefined {
         height === undefined ||
         parts.some((part) => !Number.isFinite(part))
     ) {
-        return fail(`--clip expects <x>,<y>,<width>,<height>, got "${value}"`)
+        return fail(`--clip expects <x>,<y>,<width>,<height>, got "${flagValue}"`)
     }
     return { x, y, width, height }
 }
 
-function parse(args: readonly string[]): Probe {
+function parseProbeArgs(args: readonly string[]): Probe {
     const positionals = args.filter((arg) => !arg.startsWith("--"))
     const [url, ...selectors] = positionals
     if (url === undefined) {
@@ -96,22 +96,22 @@ function parse(args: readonly string[]): Probe {
     if (selectors.length === 0) {
         return fail("probe needs at least one selector")
     }
-    const shot = flag(args, "shot")
-    const clip = clipFlag(args)
-    if (clip !== undefined && shot === undefined) {
+    const screenshotPath = readFlag(args, "shot")
+    const clipRegion = clipFlag(args)
+    if (clipRegion !== undefined && screenshotPath === undefined) {
         return fail("--clip needs --shot")
     }
     return {
         url,
         viewport: viewportFlag(args),
         selectors,
-        scroll: numberFlag(args, "scroll"),
-        hover: flag(args, "hover"),
-        focus: flag(args, "focus"),
-        click: flag(args, "click"),
-        shot,
-        clip,
-        wait: numberFlag(args, "wait") ?? 0,
+        scrollYPx: numberFlag(args, "scroll"),
+        hover: readFlag(args, "hover"),
+        focus: readFlag(args, "focus"),
+        click: readFlag(args, "click"),
+        screenshotPath,
+        clipRegion,
+        waitMs: numberFlag(args, "wait") ?? 0,
     }
 }
 
@@ -123,13 +123,13 @@ async function waitForHydration(page: Page): Promise<void> {
     }
 }
 
-function format(selector: string, index: number, row: Measurement): string {
-    const { top, height, bottom, position, display, transform, fontSize } = row
+function formatMeasurement(selector: string, index: number, measurement: Measurement): string {
+    const { top, height, bottom, position, display, transform, fontSize } = measurement
     return `${selector}[${index}] top=${top} height=${height} bottom=${bottom} position=${position} display=${display} transform=${transform} font-size=${fontSize}`
 }
 
-const options = parse(process.argv.slice(2))
-const { url, viewport, selectors, scroll, hover, focus, click, shot, clip, wait } = options
+const options = parseProbeArgs(process.argv.slice(2))
+const { url, viewport, selectors, scrollYPx, hover, focus, click, screenshotPath, clipRegion, waitMs } = options
 const browser = await chromium.launch()
 let failed = false
 
@@ -138,8 +138,8 @@ try {
     await page.goto(url, { waitUntil: "load" })
     await waitForHydration(page)
 
-    if (scroll !== undefined) {
-        await page.evaluate((y) => window.scrollTo(0, y), scroll)
+    if (scrollYPx !== undefined) {
+        await page.evaluate((y) => window.scrollTo(0, y), scrollYPx)
     }
     if (hover !== undefined) {
         await page.locator(hover).first().hover()
@@ -152,17 +152,19 @@ try {
         await page.waitForLoadState("load")
         await waitForHydration(page)
     }
-    if (wait > 0) {
-        await page.waitForTimeout(wait)
+    if (waitMs > 0) {
+        await page.waitForTimeout(waitMs)
     }
-    if (shot !== undefined) {
-        await page.screenshot(clip === undefined ? { path: shot } : { path: shot, clip })
-        console.log(`shot ${shot}`)
+    if (screenshotPath !== undefined) {
+        await page.screenshot(
+            clipRegion === undefined ? { path: screenshotPath } : { path: screenshotPath, clip: clipRegion },
+        )
+        console.log(`shot ${screenshotPath}`)
     }
 
     console.log(`probe ${url} viewport ${viewport.width}x${viewport.height}`)
     for (const selector of selectors) {
-        const rows = await page.locator(selector).evaluateAll((elements) =>
+        const measurements = await page.locator(selector).evaluateAll((elements) =>
             elements.map((element) => {
                 const rect = element.getBoundingClientRect()
                 const style = getComputedStyle(element)
@@ -177,13 +179,13 @@ try {
                 }
             }),
         )
-        if (rows.length === 0) {
+        if (measurements.length === 0) {
             console.error(`${selector}: no match`)
             failed = true
             continue
         }
-        for (const [index, row] of rows.entries()) {
-            console.log(format(selector, index, row))
+        for (const [index, measurement] of measurements.entries()) {
+            console.log(formatMeasurement(selector, index, measurement))
         }
     }
 } finally {

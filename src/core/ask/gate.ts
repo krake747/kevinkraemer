@@ -26,24 +26,24 @@ type GateState = {
     pages: GatePage[]
 }
 
-const MAX_GATE_CONTENT = 6000
+const MAX_GATE_CONTENT_CHARS = 6000
 
-export function buildGateState(question: string, pages: TapePrint[]): GateState {
+export function buildGateState(question: string, tapePrints: TapePrint[]): GateState {
     return {
         passer_by_question: question,
-        pages: pages.map((page) => {
+        pages: tapePrints.map((page) => {
             return {
                 url: page.path,
                 title: page.title,
                 description: page.description,
-                content: page.content.slice(0, MAX_GATE_CONTENT),
+                content: page.content.slice(0, MAX_GATE_CONTENT_CHARS),
             }
         }),
     }
 }
 
-function relevance(answers: AskAnswers, name: string, pagePath: string): Result<number, AskMalformedResponse> {
-    const parsed = v.safeParse(NoulAnswerSchema, answers[name])
+function relevance(answers: AskAnswers, answerName: string, pagePath: string): Result<number, AskMalformedResponse> {
+    const parsed = v.safeParse(NoulAnswerSchema, answers[answerName])
     if (!parsed.success) {
         return Result.err(new AskMalformedResponse({ message: "Missing relevance answer", page: pagePath }))
     }
@@ -52,19 +52,22 @@ function relevance(answers: AskAnswers, name: string, pagePath: string): Result<
 
 const ResponseSchema = v.object({ answers: AnswersSchema })
 
-export function parseJudgment(response: unknown, pages: TapePrint[]): Result<AskPageJudgment, AskMalformedResponse> {
+export function parseJudgment(
+    response: unknown,
+    tapePrints: TapePrint[],
+): Result<AskPageJudgment, AskMalformedResponse> {
     return Result.gen(function* () {
-        const shaped = v.safeParse(ResponseSchema, response)
-        if (!shaped.success) {
+        const parsedResponse = v.safeParse(ResponseSchema, response)
+        if (!parsedResponse.success) {
             return Result.err(new AskMalformedResponse({ message: "Missing ask answers", page: "" }))
         }
-        const answerable = v.safeParse(NoulAnswerSchema, shaped.output.answers[answerabilityKey])
+        const answerable = v.safeParse(NoulAnswerSchema, parsedResponse.output.answers[answerabilityKey])
         if (!answerable.success) {
             return Result.err(new AskMalformedResponse({ message: "Missing answerability answer", page: "" }))
         }
         const pageRelevance = yield* Result.all(
-            pages.map((page, index) =>
-                relevance(shaped.output.answers, `${pagePrefix}${index}`, page.path).map((probability) => ({
+            tapePrints.map((page, index) =>
+                relevance(parsedResponse.output.answers, `${pagePrefix}${index}`, page.path).map((probability) => ({
                     page,
                     probability,
                 })),
@@ -74,12 +77,12 @@ export function parseJudgment(response: unknown, pages: TapePrint[]): Result<Ask
     })
 }
 
-export const judgeWith =
+export const createJudge =
     (apiKey: string) =>
     (
         question: string,
-        pages: TapePrint[],
-        signal: AbortSignal,
+        tapePrints: TapePrint[],
+        abortSignal: AbortSignal,
     ): Promise<Result<AskPageJudgment, AskUpstream | AskMalformedResponse>> =>
         Result.gen(async function* () {
             const client = new TypeSafeClient({ apiKey })
@@ -89,7 +92,7 @@ export const judgeWith =
                         try: () => {
                             return client.systemOne(
                                 {
-                                    state: buildGateState(question, pages),
+                                    state: buildGateState(question, tapePrints),
                                     questions: {
                                         [answerabilityKey]: noul(
                                             "Can the passer-by's question be answered from the supplied site content?",
@@ -99,7 +102,7 @@ export const judgeWith =
                                             },
                                         ),
                                         ...Object.fromEntries(
-                                            pages.map((page, index) => [
+                                            tapePrints.map((page, index) => [
                                                 `${pagePrefix}${index}`,
                                                 noul(
                                                     {
@@ -116,17 +119,17 @@ export const judgeWith =
                                         ),
                                     },
                                 },
-                                { signal },
+                                { signal: abortSignal },
                             )
                         },
                         catch: (cause) => new AskUpstream({ message: "Decision gate failed", cause }),
                     },
                     {
-                        signal,
+                        signal: abortSignal,
                         retry: ASK_UPSTREAM_RETRY,
                     },
                 ),
             )
-            const judgment = yield* parseJudgment(response, pages)
+            const judgment = yield* parseJudgment(response, tapePrints)
             return Result.ok(judgment)
         })

@@ -17,7 +17,7 @@ export function createLogFilter(entries: () => LogEntry[]) {
     onSettled(() => {
         setReady(true)
     })
-    const query = createUrlQuery({ param: "q", wait: 0 })
+    const query = createUrlQuery({ paramName: "q", waitMs: 0 })
 
     const selectedTags = createMemo<string[]>(() => {
         const tag = searchParams.tag
@@ -29,8 +29,10 @@ export function createLogFilter(entries: () => LogEntry[]) {
 
     const toggleTag = (tag: string) => {
         const current = selectedTags()
-        const next = current.includes(tag) ? current.filter((item) => item !== tag) : [...current, tag]
-        setSearchParams({ tag: next.length > 0 ? next : undefined }, { replace: true })
+        const nextTags = current.includes(tag)
+            ? current.filter((selectedTag) => selectedTag !== tag)
+            : [...current, tag]
+        setSearchParams({ tag: nextTags.length > 0 ? nextTags : undefined }, { replace: true })
     }
 
     const clear = () => {

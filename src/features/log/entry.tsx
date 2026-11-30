@@ -1,5 +1,5 @@
 import { formatDateLong } from "@core/time/date"
-import { formatWordCount, getReadTime } from "@core/time/read-time"
+import { formatWordCount, formatReadTime } from "@core/time/read-time"
 import { LogBody } from "@features/log/body"
 import type { LogDetail } from "@features/log/detail"
 import { LogPager } from "@features/log/pager"
@@ -14,34 +14,34 @@ import { ClockIcon, FileTextIcon } from "@ui/icon"
 import { For, Show, type VoidProps } from "solid-js"
 
 export function LogEntry(props: VoidProps<{ detail: LogDetail }>) {
-    const entry = () => props.detail.entry
+    const logEntry = () => props.detail.logEntry
 
     return (
         <>
             <LogReadingProgress />
             <div class="lg:grid lg:grid-cols-[200px_minmax(0,1fr)] lg:gap-10">
-                <LogToc entries={entry().toc} />
+                <LogToc entries={logEntry().toc} />
                 <div class="mx-auto w-full max-w-prose lg:mx-0">
                     <header class="mb-10">
-                        <TerminalCommandHeader command={`cat ${entry().id}.md`} class="mb-4" />
-                        <PageHeaderTitle>{entry().title}</PageHeaderTitle>
+                        <TerminalCommandHeader command={`cat ${logEntry().id}.md`} class="mb-4" />
+                        <PageHeaderTitle>{logEntry().title}</PageHeaderTitle>
                         <div class="mt-4">
                             <div class="flex flex-wrap items-center gap-x-4 gap-y-2 font-mono text-xs text-stone-600 tabular-nums dark:text-stone-400">
                                 <span class="flex items-center gap-1.5">
                                     <FileTextIcon class="size-3.5 shrink-0" />
-                                    {formatDateLong(entry().date)}
+                                    {formatDateLong(logEntry().date)}
                                 </span>{" "}
                                 <span class="flex items-center gap-1.5">
                                     <ClockIcon class="size-3.5 shrink-0" />
-                                    {getReadTime(entry().body)}
+                                    {formatReadTime(logEntry().body)}
                                 </span>{" "}
                                 <span class="text-stone-600 dark:text-stone-400">
-                                    {formatWordCount(entry().body)} words
+                                    {formatWordCount(logEntry().body)} words
                                 </span>
                             </div>
-                            <Show when={entry().tags.length > 0}>
+                            <Show when={logEntry().tags.length > 0}>
                                 <div class="mt-3 flex flex-wrap gap-1.5">
-                                    <For each={entry().tags}>
+                                    <For each={logEntry().tags}>
                                         {(tag) => (
                                             <>
                                                 <Badge
@@ -64,8 +64,8 @@ export function LogEntry(props: VoidProps<{ detail: LogDetail }>) {
                             </Show>
                         </div>
                     </header>
-                    <LogTocDisclosure entries={entry().toc} />
-                    <LogBody html={entry().html} graphs={entry().graphs} class="log-entry" />
+                    <LogTocDisclosure entries={logEntry().toc} />
+                    <LogBody html={logEntry().html} graphs={logEntry().graphs} class="log-entry" />
                     <LogRelated entries={props.detail.related} />
                     <LogPager older={props.detail.older} newer={props.detail.newer} />
                     <ReturnToRegister href="/logs" class="mt-10">

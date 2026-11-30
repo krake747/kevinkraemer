@@ -1,9 +1,9 @@
-import type { AskDeps } from "@core/ask/ask"
+import type { AskDependencies } from "@core/ask/ask"
 import { createAsk } from "@core/ask/create-ask"
 import { AskTapeBroken, AskUpstream } from "@core/ask/errors"
 import type { AskKeys } from "@core/ask/keys"
 import { TAPE_VERSION, type TapeFile, type TapePrint } from "@core/ask/tape"
-import { tapeResult } from "@core/ask/tape-data"
+import { tapeFileResult } from "@core/ask/tape-data"
 import { createAskHandler } from "@features/ask/create-handler"
 import { Result } from "better-result"
 import * as v from "valibot"
@@ -14,17 +14,17 @@ const askResponseSchema = v.object({
     summary: v.optional(v.string()),
 })
 
-function readAskResponse(value: unknown) {
-    return v.parse(askResponseSchema, value)
+function readAskResponse(body: unknown) {
+    return v.parse(askResponseSchema, body)
 }
 
 const keys = { TYPESAFE_API_KEY: "typesafe", OPENAI_API_KEY: "openai" }
 
-const prints = tapeResult.unwrapOr({ version: TAPE_VERSION, sourceHash: "missing", prints: [] }).prints
+const tapePrints = tapeFileResult.unwrapOr({ version: TAPE_VERSION, sourceHash: "missing", prints: [] }).prints
 
-function page(path: string): TapePrint {
-    const match = prints.find((candidate) => {
-        return candidate.path === path
+function findPrint(path: string): TapePrint {
+    const match = tapePrints.find((print) => {
+        return print.path === path
     })
     if (match === undefined) {
         throw new Error(`the generated tape has no ${path} page`)
@@ -32,23 +32,23 @@ function page(path: string): TapePrint {
     return match
 }
 
-function get(question?: string, summarize?: string): Request {
+function getAskRequest(question?: string, summarizeToken?: string): Request {
     const params = new URLSearchParams()
     if (question !== undefined) {
         params.set("question", question)
     }
-    if (summarize !== undefined) {
-        params.set("summarize", summarize)
+    if (summarizeToken !== undefined) {
+        params.set("summarize", summarizeToken)
     }
     const query = params.toString()
     return new Request(`https://www.kevinkraemer.com/ask${query === "" ? "" : `?${query}`}`)
 }
 
-function post(value: unknown): Request {
-    return new Request("https://www.kevinkraemer.com/ask", { method: "POST", body: JSON.stringify(value) })
+function postAskRequest(body: unknown): Request {
+    return new Request("https://www.kevinkraemer.com/ask", { method: "POST", body: JSON.stringify(body) })
 }
 
-function codeOf(response: Response): Promise<unknown> {
+function errorCodeOf(response: Response): Promise<unknown> {
     return response.json().then((body: { code?: unknown }) => {
         return body.code
     })
@@ -66,32 +66,32 @@ const failingDeps = () => {
 }
 
 type HandlerOptions = {
-    deps?: (keys: AskKeys) => AskDeps
-    env?: unknown
+    dependencies?: (keys: AskKeys) => AskDependencies
+    environment?: unknown
     tape?: Result<TapeFile, AskTapeBroken>
 }
 
 function makeHandler(options: HandlerOptions = {}) {
     return createAskHandler(
         createAsk({
-            tape: options.tape ?? Result.ok({ version: TAPE_VERSION, sourceHash: "spec", prints }),
-            env: options.env ?? keys,
-            makeDeps: options.deps ?? failingDeps,
+            tape: options.tape ?? Result.ok({ version: TAPE_VERSION, sourceHash: "spec", prints: tapePrints }),
+            environment: options.environment ?? keys,
+            makeDependencies: options.dependencies ?? failingDeps,
         }),
     )
 }
 
 describe("ask handler", () => {
     it("400s when the question is missing", async () => {
-        const response = await makeHandler()(get())
+        const response = await makeHandler()(getAskRequest())
         expect(response.status).toBe(400)
-        expect(await codeOf(response)).toBe("INVALID_QUESTION")
+        expect(await errorCodeOf(response)).toBe("INVALID_QUESTION")
     })
 
     it("400s when the question is blank or too long", async () => {
         const handler = makeHandler()
-        expect((await handler(get("   "))).status).toBe(400)
-        expect((await handler(get("x".repeat(501)))).status).toBe(400)
+        expect((await handler(getAskRequest("   "))).status).toBe(400)
+        expect((await handler(getAskRequest("x".repeat(501)))).status).toBe(400)
     })
 
     it("400s when the body is not JSON, naming the cause", async () => {
@@ -105,7 +105,7 @@ describe("ask handler", () => {
     })
 
     it("400s when summarize is not a boolean token, naming summarize", async () => {
-        const response = await makeHandler()(get("experience?", "bogus"))
+        const response = await makeHandler()(getAskRequest("experience?", "bogus"))
         expect(response.status).toBe(400)
         const body: { code?: unknown; detail?: unknown } = await response.json()
         expect(body.code).toBe("INVALID_QUESTION")
@@ -114,7 +114,7 @@ describe("ask handler", () => {
 
     it("accepts a POST JSON body", async () => {
         const handler = makeHandler({
-            deps: () => {
+            dependencies: () => {
                 return {
                     judge: async () => {
                         return Result.ok({ answerability: 0.95, pageRelevance: [] })
@@ -125,19 +125,19 @@ describe("ask handler", () => {
                 }
             },
         })
-        const response = await handler(post({ question: "anything?", summarize: false }))
+        const response = await handler(postAskRequest({ question: "anything?", summarize: false }))
         expect(response.status).toBe(404)
-        expect(await codeOf(response)).toBe("NOT_FOUND")
+        expect(await errorCodeOf(response)).toBe("NOT_FOUND")
     })
 
     it("200s sources-only when summarize is false", async () => {
         const handler = makeHandler({
-            deps: () => {
+            dependencies: () => {
                 return {
                     judge: async () => {
                         return Result.ok({
                             answerability: 0.4,
-                            pageRelevance: [{ page: page("/cv"), probability: 0.95 }],
+                            pageRelevance: [{ page: findPrint("/cv"), probability: 0.95 }],
                         })
                     },
                     answer: async () => {
@@ -148,21 +148,21 @@ describe("ask handler", () => {
                 }
             },
         })
-        const response = await handler(get("experience?", "false"))
+        const response = await handler(getAskRequest("experience?", "false"))
         expect(response.status).toBe(200)
-        const payload = readAskResponse(await response.json())
-        expect(payload.sources.map((source) => source.path)).toContain("/cv")
-        expect(payload.summary).toBeUndefined()
+        const askResponse = readAskResponse(await response.json())
+        expect(askResponse.sources.map((source) => source.path)).toContain("/cv")
+        expect(askResponse.summary).toBeUndefined()
     })
 
     it("200s with a written answer when summarize is on", async () => {
         const handler = makeHandler({
-            deps: () => {
+            dependencies: () => {
                 return {
                     judge: async () => {
                         return Result.ok({
                             answerability: 0.95,
-                            pageRelevance: [{ page: page("/cv"), probability: 0.95 }],
+                            pageRelevance: [{ page: findPrint("/cv"), probability: 0.95 }],
                         })
                     },
                     answer: async () => {
@@ -171,28 +171,28 @@ describe("ask handler", () => {
                 }
             },
         })
-        const response = await handler(get("What did Kevin build?"))
+        const response = await handler(getAskRequest("What did Kevin build?"))
         expect(response.status).toBe(200)
         expect(readAskResponse(await response.json()).summary).toBe("Kevin built a risk engine.")
     })
 
     it("503s when keys are not configured", async () => {
-        const response = await makeHandler({ env: {} })(get("experience?"))
+        const response = await makeHandler({ environment: {} })(getAskRequest("experience?"))
         expect(response.status).toBe(503)
-        expect(await codeOf(response)).toBe("ASK_UNAVAILABLE")
+        expect(await errorCodeOf(response)).toBe("ASK_UNAVAILABLE")
     })
 
     it("503s when the tape fails to load", async () => {
         const response = await makeHandler({ tape: Result.err(new AskTapeBroken({ message: "bad tape" })) })(
-            get("experience?"),
+            getAskRequest("experience?"),
         )
         expect(response.status).toBe(503)
-        expect(await codeOf(response)).toBe("ASK_UNAVAILABLE")
+        expect(await errorCodeOf(response)).toBe("ASK_UNAVAILABLE")
     })
 
     it("502s on upstream failure", async () => {
         const handler = makeHandler({
-            deps: () => {
+            dependencies: () => {
                 return {
                     judge: async () => {
                         return Result.err(
@@ -205,16 +205,16 @@ describe("ask handler", () => {
                 }
             },
         })
-        const response = await handler(get("experience?"))
+        const response = await handler(getAskRequest("experience?"))
         expect(response.status).toBe(502)
-        expect(await codeOf(response)).toBe("UPSTREAM_ERROR")
+        expect(await errorCodeOf(response)).toBe("UPSTREAM_ERROR")
     })
 
     it("500s when a defect escapes the pipeline", async () => {
         const logged = vi.spyOn(console, "error").mockImplementation(() => {})
         try {
             const handler = makeHandler({
-                deps: () => {
+                dependencies: () => {
                     return {
                         judge: async () => {
                             throw new Error("gate exploded")
@@ -225,9 +225,9 @@ describe("ask handler", () => {
                     }
                 },
             })
-            const response = await handler(get("experience?"))
+            const response = await handler(getAskRequest("experience?"))
             expect(response.status).toBe(500)
-            expect(await codeOf(response)).toBe("INTERNAL_ERROR")
+            expect(await errorCodeOf(response)).toBe("INTERNAL_ERROR")
             expect(logged).toHaveBeenCalledWith("ask defect", expect.any(Error))
         } finally {
             logged.mockRestore()
@@ -251,11 +251,11 @@ describe("ask method handling", () => {
         )
         expect(response.status).toBe(405)
         expect(response.headers.get("allow")).toBe("GET, POST, OPTIONS")
-        expect(await codeOf(response)).toBe("METHOD_NOT_ALLOWED")
+        expect(await errorCodeOf(response)).toBe("METHOD_NOT_ALLOWED")
     })
 
     it("advertises the query formats it accepts", async () => {
-        const response = await makeHandler()(get("anything?", "false"))
+        const response = await makeHandler()(getAskRequest("anything?", "false"))
         expect(response.headers.get("accept-query")).toBe("application/json")
     })
 })

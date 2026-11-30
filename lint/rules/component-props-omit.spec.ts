@@ -30,7 +30,7 @@ tester.run("kk/component-props-omit", componentPropsOmit, {
         {
             name: "single host with merged defaults omits from the merged object",
             filename: "src/ui/decor-mark.tsx",
-            code: `import type { ComponentProps } from "@solidjs/web"\nimport { merge, omit } from "solid-js"\nexport function DecorMark(_props: ComponentProps<"svg"> & { arm?: "full" }) {\nconst props = merge({ arm: "full" } as const, _props)\nconst rest = omit(props, "arm", "class", "children")\nreturn <svg {...rest} />\n}`,
+            code: `import type { ComponentProps } from "@solidjs/web"\nimport { merge, omit } from "solid-js"\nexport function DecorMark(decorMarkProps: ComponentProps<"svg"> & { arm?: "full" }) {\nconst props = merge({ arm: "full" } as const, decorMarkProps)\nconst rest = omit(props, "arm", "class", "children")\nreturn <svg {...rest} />\n}`,
         },
         {
             name: "host delegating spread to renderElement",
@@ -48,7 +48,7 @@ tester.run("kk/component-props-omit", componentPropsOmit, {
         {
             name: "single host with merged defaults but no omit",
             filename: "src/ui/decor-mark.tsx",
-            code: `import type { ComponentProps } from "@solidjs/web"\nimport { merge } from "solid-js"\nexport function DecorMark(_props: ComponentProps<"svg"> & { arm?: "full" }) {\nconst props = merge({ arm: "full" } as const, _props)\nreturn <svg class="mark" />\n}`,
+            code: `import type { ComponentProps } from "@solidjs/web"\nimport { merge } from "solid-js"\nexport function DecorMark(decorMarkProps: ComponentProps<"svg"> & { arm?: "full" }) {\nconst props = merge({ arm: "full" } as const, decorMarkProps)\nreturn <svg class="mark" />\n}`,
             errors: [{ messageId: "missingOmit" }],
         },
         {

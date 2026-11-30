@@ -34,8 +34,8 @@ function isUtilityToken(token) {
     return false
 }
 
-function looksLikeTailwind(value) {
-    const tokens = value.split(/\s+/).filter((token) => token.length > 0)
+function looksLikeTailwind(classString) {
+    const tokens = classString.split(/\s+/).filter((token) => token.length > 0)
     return tokens.filter((token) => isUtilityToken(token)).length >= 2
 }
 
@@ -60,7 +60,7 @@ export const noClassStringConst = defineRule({
         },
     },
     create(context) {
-        function check(declaration) {
+        function checkDeclaration(declaration) {
             if (declaration.type !== "VariableDeclaration" || declaration.kind !== "const") {
                 return
             }
@@ -68,8 +68,8 @@ export const noClassStringConst = defineRule({
                 if (declarator.id.type !== "Identifier" || declarator.init === null) {
                     continue
                 }
-                const value = staticText(declarator.init)
-                if (value !== null && looksLikeTailwind(value)) {
+                const classString = staticText(declarator.init)
+                if (classString !== null && looksLikeTailwind(classString)) {
                     context.report({ node: declarator.init, messageId: "classConst" })
                 }
             }
@@ -78,9 +78,9 @@ export const noClassStringConst = defineRule({
             Program(program) {
                 for (const statement of program.body) {
                     if (statement.type === "ExportNamedDeclaration" && statement.declaration !== null) {
-                        check(statement.declaration)
+                        checkDeclaration(statement.declaration)
                     } else {
-                        check(statement)
+                        checkDeclaration(statement)
                     }
                 }
             },

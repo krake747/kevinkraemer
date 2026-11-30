@@ -8,17 +8,17 @@ function createUtcDateFormatter(month: "long" | "short"): (date: string | Date) 
     return (date) => format.format(new Date(date))
 }
 
-const formatLong = createUtcDateFormatter("long")
-const formatShort = createUtcDateFormatter("short")
+const formatLongDate = createUtcDateFormatter("long")
+const formatShortDate = createUtcDateFormatter("short")
 
 export function formatDateLong(date: string | Date): string {
-    return formatLong(date)
+    return formatLongDate(date)
 }
 
 export function formatDateShort(date: string | Date): string {
-    return formatShort(date)
+    return formatShortDate(date)
 }
 
-export function compareDatesDesc(a: string | Date, b: string | Date): number {
-    return new Date(b).valueOf() - new Date(a).valueOf()
+export function compareDatesDesc(dateA: string | Date, dateB: string | Date): number {
+    return new Date(dateB).valueOf() - new Date(dateA).valueOf()
 }

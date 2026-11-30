@@ -6,68 +6,68 @@ function makeChainFinder(head, headTest, itemLabel) {
     const item = head + CHAIN_BODY
     const chain = new RegExp(String.raw`\b${item}(?:${CHAIN_SEP}${item})+`, "gi")
     return function (text) {
-        const found = []
-        for (const m of text.matchAll(chain)) {
-            let end = m.index + m[0].length
-            while (end > m.index && /\s/.test(text[end - 1])) end -= 1
-            const count = m[0].split(CHAIN_SPLIT).filter((p) => headTest.test(p.trim())).length
-            found.push({
-                start: m.index,
+        const matches = []
+        for (const match of text.matchAll(chain)) {
+            let end = match.index + match[0].length
+            while (end > match.index && /\s/.test(text[end - 1])) end -= 1
+            const count = match[0].split(CHAIN_SPLIT).filter((part) => headTest.test(part.trim())).length
+            matches.push({
+                start: match.index,
                 end,
                 count,
                 badge: String(count),
                 badgeTitle: count + " " + itemLabel + (count === 1 ? "" : "s"),
             })
         }
-        return found
+        return matches
     }
 }
 
-function makeRegexFinder(re) {
+function makeRegexFinder(regex) {
     return function (text) {
-        const found = []
-        for (const m of text.matchAll(re)) {
-            found.push({ start: m.index, end: m.index + m[0].length })
+        const matches = []
+        for (const match of text.matchAll(regex)) {
+            matches.push({ start: match.index, end: match.index + match[0].length })
         }
-        return found
+        return matches
     }
 }
 
 function makeEchoFinder({ minGram = 3, minRun = 2 } = {}) {
     const SENT = /[^.!?\n]+[.!?]?/g
-    const grams = (s, n) => {
-        const w = s.toLowerCase().match(/[a-z0-9'’-]+/g) || []
-        const out = new Set()
-        for (let i = 0; i + n <= w.length; i++) out.add(w.slice(i, i + n).join(" "))
-        return out
+    const grams = (sentence, size) => {
+        const words = sentence.toLowerCase().match(/[a-z0-9'’-]+/g) || []
+        const ngrams = new Set()
+        for (let i = 0; i + size <= words.length; i++) ngrams.add(words.slice(i, i + size).join(" "))
+        return ngrams
     }
     return function (text) {
-        const sents = []
-        for (const m of text.matchAll(SENT)) {
-            if ((m[0].match(/\S+/g) || []).length >= 4) {
-                sents.push({ start: m.index, end: m.index + m[0].length, text: m[0] })
+        const sentences = []
+        for (const match of text.matchAll(SENT)) {
+            if ((match[0].match(/\S+/g) || []).length >= 4) {
+                sentences.push({ start: match.index, end: match.index + match[0].length, text: match[0] })
             }
         }
-        const found = []
+        const matches = []
         let i = 0
-        while (i < sents.length) {
+        while (i < sentences.length) {
             let j = i
             let shared = null
-            while (j + 1 < sents.length) {
-                if (sents[j + 1].start - sents[j].end > 3) break
-                const a = grams(sents[j].text, minGram)
-                const b = grams(sents[j + 1].text, minGram)
-                const common = [...a].filter((g) => b.has(g))
+            while (j + 1 < sentences.length) {
+                if (sentences[j + 1].start - sentences[j].end > 3) break
+                const currentGrams = grams(sentences[j].text, minGram)
+                const nextGrams = grams(sentences[j + 1].text, minGram)
+                const common = [...currentGrams].filter((gram) => nextGrams.has(gram))
                 if (!common.length) break
-                shared = common.sort((x, y) => y.length - x.length)[0]
+                shared = common.sort((gramA, gramB) => gramB.length - gramA.length)[0]
                 j += 1
             }
             const run = j - i + 1
             if (run >= minRun && shared) {
-                let end = sents[j].end
-                while (end > sents[i].start && /\s/.test(text[end - 1])) end -= 1
-                found.push({
-                    start: sents[i].start,
+                let end = sentences[j].end
+                while (end > sentences[i].start && /\s/.test(text[end - 1])) end -= 1
+                matches.push({
+                    start: sentences[i].start,
                     end,
                     count: run,
                     badge: String(run),
@@ -78,28 +78,28 @@ function makeEchoFinder({ minGram = 3, minRun = 2 } = {}) {
                 i += 1
             }
         }
-        return found
+        return matches
     }
 }
 
 function makeQuestionChainFinder({ minRun = 2 } = {}) {
     const chain = /[^.!?\n]+\?(?:\s+[^.!?\n]+\?)+/g
     return function (text) {
-        const found = []
-        for (const m of text.matchAll(chain)) {
-            const count = (m[0].match(/\?/g) || []).length
+        const matches = []
+        for (const match of text.matchAll(chain)) {
+            const count = (match[0].match(/\?/g) || []).length
             if (count < minRun) continue
-            let start = m.index
-            while (start < m.index + m[0].length && /\s/.test(text[start])) start += 1
-            found.push({
+            let start = match.index
+            while (start < match.index + match[0].length && /\s/.test(text[start])) start += 1
+            matches.push({
                 start,
-                end: m.index + m[0].length,
+                end: match.index + match[0].length,
                 count,
                 badge: String(count),
                 badgeTitle: count + " questions in a row",
             })
         }
-        return found
+        return matches
     }
 }
 
@@ -108,68 +108,72 @@ const ANAPHORA_SKIP =
 function makeAnaphoraFinder({ minRun = 3 } = {}) {
     const SENT = /[^.!?\n]+[.!?]/g
     return function (text) {
-        const sents = []
-        for (const m of text.matchAll(SENT)) {
-            const w = m[0].match(/[A-Za-z'’-]+/)
-            if (w) {
-                sents.push({
-                    start: m.index + m[0].indexOf(w[0]),
-                    end: m.index + m[0].length,
-                    head: w[0].toLowerCase(),
+        const sentences = []
+        for (const match of text.matchAll(SENT)) {
+            const word = match[0].match(/[A-Za-z'’-]+/)
+            if (word) {
+                sentences.push({
+                    start: match.index + match[0].indexOf(word[0]),
+                    end: match.index + match[0].length,
+                    head: word[0].toLowerCase(),
                 })
             }
         }
-        const found = []
+        const matches = []
         let i = 0
-        while (i < sents.length) {
+        while (i < sentences.length) {
             let j = i
-            while (j + 1 < sents.length && sents[j + 1].head === sents[i].head && sents[j + 1].start - sents[j].end < 4)
+            while (
+                j + 1 < sentences.length &&
+                sentences[j + 1].head === sentences[i].head &&
+                sentences[j + 1].start - sentences[j].end < 4
+            )
                 j += 1
             const run = j - i + 1
-            if (run >= minRun && !ANAPHORA_SKIP.test(sents[i].head)) {
-                found.push({
-                    start: sents[i].start,
-                    end: sents[j].end,
+            if (run >= minRun && !ANAPHORA_SKIP.test(sentences[i].head)) {
+                matches.push({
+                    start: sentences[i].start,
+                    end: sentences[j].end,
                     count: run,
                     badge: String(run),
-                    badgeTitle: run + " sentences opening “" + sents[i].head + "”",
+                    badgeTitle: run + " sentences opening “" + sentences[i].head + "”",
                 })
                 i = j + 1
             } else i += 1
         }
-        return found
+        return matches
     }
 }
 
 function makeIOpenerFinder({ minRun = 3 } = {}) {
     const SENT = /[^.!?\n]+[.!?]/g
     return function (text) {
-        const sents = []
-        for (const m of text.matchAll(SENT)) {
-            const w = m[0].match(/[A-Za-z'’-]+/)
-            if (w) {
-                sents.push({
-                    start: m.index + m[0].indexOf(w[0]),
-                    end: m.index + m[0].length,
-                    head: w[0].toLowerCase(),
+        const sentences = []
+        for (const match of text.matchAll(SENT)) {
+            const word = match[0].match(/[A-Za-z'’-]+/)
+            if (word) {
+                sentences.push({
+                    start: match.index + match[0].indexOf(word[0]),
+                    end: match.index + match[0].length,
+                    head: word[0].toLowerCase(),
                 })
             }
         }
-        const found = []
+        const matches = []
         let i = 0
-        while (i < sents.length) {
+        while (i < sentences.length) {
             let j = i
-            while (j + 1 < sents.length && sents[j + 1].head === "i" && sents[i].head === "i") {
-                if (sents[j + 1].start - sents[j].end >= 4) {
+            while (j + 1 < sentences.length && sentences[j + 1].head === "i" && sentences[i].head === "i") {
+                if (sentences[j + 1].start - sentences[j].end >= 4) {
                     break
                 }
                 j += 1
             }
             const run = j - i + 1
-            if (run >= minRun && sents[i].head === "i") {
-                found.push({
-                    start: sents[i].start,
-                    end: sents[j].end,
+            if (run >= minRun && sentences[i].head === "i") {
+                matches.push({
+                    start: sentences[i].start,
+                    end: sentences[j].end,
                     count: run,
                     badge: String(run),
                     badgeTitle: run + " sentences opening “I”",
@@ -179,7 +183,7 @@ function makeIOpenerFinder({ minRun = 3 } = {}) {
                 i += 1
             }
         }
-        return found
+        return matches
     }
 }
 
@@ -528,22 +532,22 @@ const patterns = [
 function collectMatches(text, enabled) {
     const perPattern = {}
     const raw = []
-    for (const p of patterns) {
-        perPattern[p.id] = 0
-        if (!enabled.has(p.id)) continue
-        for (const m of p.find(text)) {
-            m.patternId = p.id
-            raw.push(m)
+    for (const pattern of patterns) {
+        perPattern[pattern.id] = 0
+        if (!enabled.has(pattern.id)) continue
+        for (const match of pattern.find(text)) {
+            match.patternId = pattern.id
+            raw.push(match)
         }
     }
-    raw.sort((a, b) => a.start - b.start || b.end - a.end)
+    raw.sort((matchA, matchB) => matchA.start - matchB.start || matchB.end - matchA.end)
     const matches = []
-    for (const m of raw) {
+    for (const match of raw) {
         const last = matches[matches.length - 1]
-        if (last && m.start < last.end) continue
-        m.id = matches.length
-        matches.push(m)
-        perPattern[m.patternId] += 1
+        if (last && match.start < last.end) continue
+        match.id = matches.length
+        matches.push(match)
+        perPattern[match.patternId] += 1
     }
     return { matches, perPattern }
 }

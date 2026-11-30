@@ -1,12 +1,16 @@
 import { debounce } from "@solid-primitives/scheduled"
 import { createSignal } from "solid-js"
 
-export function createDebouncedInput(options: { commit: (value: string) => void; wait: number; source: () => string }) {
-    const [input, setInput] = createSignal(() => options.source())
-    const commitDebounced = debounce((value: string) => options.commit(value.trim()), options.wait)
-    const update = (next: string) => {
-        setInput(next)
-        commitDebounced(next)
+export function createDebouncedInput(options: {
+    commitValue: (inputText: string) => void
+    waitMs: number
+    sourceValue: () => string
+}) {
+    const [input, setInput] = createSignal(() => options.sourceValue())
+    const commitDebounced = debounce((inputText: string) => options.commitValue(inputText.trim()), options.waitMs)
+    const update = (nextValue: string) => {
+        setInput(nextValue)
+        commitDebounced(nextValue)
     }
     const reset = () => {
         commitDebounced.clear()

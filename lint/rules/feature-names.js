@@ -47,9 +47,9 @@ function typeName(declaration) {
 
 function declaredNames(declaration) {
     const names = variableNames(declaration)
-    const single = functionName(declaration) ?? typeName(declaration)
-    if (single !== null) {
-        names.push(single)
+    const singleName = functionName(declaration) ?? typeName(declaration)
+    if (singleName !== null) {
+        names.push(singleName)
     }
     return names
 }
@@ -95,11 +95,11 @@ function checkFolder(context, program, folder, part, stem) {
     }
 }
 
-function checkFactory(context, program, factory, spec, feature, part, exported) {
+function checkFactory(context, program, isFactory, isSpec, feature, part, exportedNames) {
     const built = `create${feature}${pascal(part)}`
     const named = `create${feature}`
     const accepted = feature.endsWith(pascal(part)) ? [built, named] : [built]
-    if (factory && !spec && !accepted.some((name) => exported.has(name))) {
+    if (isFactory && !isSpec && !accepted.some((name) => exportedNames.has(name))) {
         context.report({ node: program, messageId: "factoryExport", data: { name: built } })
     }
 }
@@ -135,18 +135,18 @@ export const featureNames = defineRule({
             return {}
         }
         const { folder, file } = parts
-        const spec = file.includes(".spec.")
+        const isSpec = file.includes(".spec.")
         const stem = fileStem(file)
         const feature = pascal(folder)
-        const factory = stem.startsWith("create-")
-        const part = factory ? stem.slice("create-".length) : stem
+        const isFactory = stem.startsWith("create-")
+        const part = isFactory ? stem.slice("create-".length) : stem
         const expected = stem === folder ? feature : `${feature}${pascal(part)}`
-        const exported = new Set()
+        const exportedNames = new Set()
         const components = []
         return {
             ExportNamedDeclaration(node) {
                 for (const name of declaredNames(node.declaration)) {
-                    exported.add(name)
+                    exportedNames.add(name)
                 }
                 const component = declaredComponent(node.declaration)
                 if (component !== null) {
@@ -154,14 +154,14 @@ export const featureNames = defineRule({
                 }
                 for (const specifier of node.specifiers) {
                     if (specifier.type === "ExportSpecifier" && specifier.exported.type === "Identifier") {
-                        exported.add(specifier.exported.name)
+                        exportedNames.add(specifier.exported.name)
                     }
                 }
             },
             "Program:exit"(program) {
                 checkKebab(context, program, stem)
                 checkFolder(context, program, folder, part, stem)
-                checkFactory(context, program, factory, spec, feature, part, exported)
+                checkFactory(context, program, isFactory, isSpec, feature, part, exportedNames)
                 checkComponents(context, expected, components)
             },
         }
