@@ -77,8 +77,8 @@ type LabelKind = keyof typeof ACTIVE_LABEL_FALLBACK
 
 const LABEL_KINDS = ["home", "cv"] as const satisfies readonly LabelKind[]
 
-function labelFor(kind: LabelKind): string {
-    return NAV_ENTRIES.find((entry) => entry.active === kind)?.label ?? ACTIVE_LABEL_FALLBACK[kind]
+function labelFor(labelKind: LabelKind): string {
+    return NAV_ENTRIES.find((entry) => entry.active === labelKind)?.label ?? ACTIVE_LABEL_FALLBACK[labelKind]
 }
 
 export function getCurrentPageLabel(pathname: string): string {
@@ -90,7 +90,7 @@ export function getCurrentPageLabel(pathname: string): string {
 }
 
 export function isActiveFor(entry: NavEntry, pathname: string): boolean {
-    const clean = pathname.split(/[?#]/)[0]?.replace(/\/+$/, "") || "/"
+    const normalizedPathname = pathname.split(/[?#]/)[0]?.replace(/\/+$/, "") || "/"
     const target = entry.href.replace(/\/+$/, "") || "/"
     switch (entry.active) {
         case "home":
@@ -101,7 +101,7 @@ export function isActiveFor(entry: NavEntry, pathname: string): boolean {
         }
         case "exact":
         case undefined: {
-            return clean === target
+            return normalizedPathname === target
         }
         default: {
             const exhaustive: never = entry.active

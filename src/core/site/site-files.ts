@@ -11,7 +11,7 @@ export type SkillFile = {
 
 const skillNamePattern = /^(?!.*--)[a-z0-9][a-z0-9-]{0,63}$/
 const skillFrontmatter = /^---\r?\n([\s\S]*?)\r?\n---/
-const skillOrder = new Intl.Collator("en")
+const skillNameCollator = new Intl.Collator("en")
 const textEncoder = new TextEncoder()
 const SKILL_DESCRIPTION_MAX_LENGTH = 1024
 
@@ -24,22 +24,22 @@ export async function buildSkillsIndex(skills: SkillFile[]) {
                 type: "skill-md" as const,
                 description: attributes.description,
                 url: `/.well-known/agent-skills/${name}/SKILL.md`,
-                digest: `sha256:${await digest(markdown)}`,
+                digest: `sha256:${await sha256HexDigest(markdown)}`,
             }
         }),
     )
 
     return {
         $schema: "https://schemas.agentskills.io/discovery/0.2.0/schema.json",
-        skills: entries.toSorted((a, b) => skillOrder.compare(a.name, b.name)),
+        skills: entries.toSorted((a, b) => skillNameCollator.compare(a.name, b.name)),
     }
 }
 
 function skillAttributes(name: string, markdown: string): { name: string; description: string } {
     const attributes = skillFrontmatterAttributes(name, markdown)
     return {
-        name: skillNameEntry({ directory: name, value: attributes.name }),
-        description: skillDescriptionEntry({ name, value: attributes.description }),
+        name: skillNameEntry({ directory: name, rawValue: attributes.name }),
+        description: skillDescriptionEntry({ name, rawValue: attributes.description }),
     }
 }
 
@@ -63,27 +63,29 @@ function skillFrontmatterAttributes(name: string, markdown: string): SkillFrontm
     return parsed.output
 }
 
-function skillNameEntry(input: { directory: string; value: unknown }): string {
-    if (!v.is(SkillNameSchema, input.value)) {
-        throw new Error(`Skill ${input.directory} needs a lowercase, hyphenated name`)
+function skillNameEntry(candidate: { directory: string; rawValue: unknown }): string {
+    if (!v.is(SkillNameSchema, candidate.rawValue)) {
+        throw new Error(`Skill ${candidate.directory} needs a lowercase, hyphenated name`)
     }
-    if (input.value !== input.directory) {
-        throw new Error(`Skill ${input.directory} needs a name that matches its directory`)
+    if (candidate.rawValue !== candidate.directory) {
+        throw new Error(`Skill ${candidate.directory} needs a name that matches its directory`)
     }
-    return input.value
+    return candidate.rawValue
 }
 
-function skillDescriptionEntry(input: { name: string; value: unknown }): string {
-    if (!v.is(SkillDescriptionSchema, input.value)) {
-        if (typeof input.value !== "string" || input.value.trim().length === 0) {
-            throw new Error(`Skill ${input.name} needs a description`)
+function skillDescriptionEntry(candidate: { name: string; rawValue: unknown }): string {
+    if (!v.is(SkillDescriptionSchema, candidate.rawValue)) {
+        if (typeof candidate.rawValue !== "string" || candidate.rawValue.trim().length === 0) {
+            throw new Error(`Skill ${candidate.name} needs a description`)
         }
-        throw new Error(`Skill ${input.name} needs a description of at most ${SKILL_DESCRIPTION_MAX_LENGTH} characters`)
+        throw new Error(
+            `Skill ${candidate.name} needs a description of at most ${SKILL_DESCRIPTION_MAX_LENGTH} characters`,
+        )
     }
-    return input.value
+    return candidate.rawValue
 }
 
-async function digest(markdown: string): Promise<string> {
+async function sha256HexDigest(markdown: string): Promise<string> {
     const bytes = textEncoder.encode(markdown)
     const hash = await crypto.subtle.digest("SHA-256", bytes)
     return [...new Uint8Array(hash)].map((byte) => byte.toString(16).padStart(2, "0")).join("")
@@ -149,22 +151,22 @@ export function buildHeaders(endpoints: Endpoint[], apiVersion: string): string 
     const globalHeaders = [
         "/*",
         ...discoveryLinks.map((link) => `  Link: ${link}`),
-        ...securityHeaders.map(([name, value]) => `  ${name}: ${value}`),
+        ...securityHeaders.map(([headerName, headerValue]) => `  ${headerName}: ${headerValue}`),
     ].join("\n")
     const cacheHeaders = cacheBlocks.map(([path, cacheControl]) => `${path}\n  Cache-Control: ${cacheControl}`)
     return [globalHeaders, ...headerBlocks, ...cacheHeaders].join("\n\n")
 }
 
-export function buildLinkset(entries: CatalogEntry[], origin: string) {
+export function buildLinkset(catalogEntries: CatalogEntry[], origin: string) {
     return {
         linkset: [
             {
                 anchor: `${origin}/`,
-                item: entries.map((entry) => ({
-                    href: `${origin}${entry.path}`,
-                    rel: entry.rel,
-                    type: entry.type,
-                    title: entry.title,
+                item: catalogEntries.map((catalogEntry) => ({
+                    href: `${origin}${catalogEntry.path}`,
+                    rel: catalogEntry.rel,
+                    type: catalogEntry.type,
+                    title: catalogEntry.title,
                 })),
             },
         ],

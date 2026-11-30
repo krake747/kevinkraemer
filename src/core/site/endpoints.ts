@@ -17,14 +17,14 @@ import {
 import type { PathItemObject } from "@core/site/openapi-types"
 import { CV_PDF_PATH } from "@core/site/urls"
 
-type CatalogFacts = {
+type CatalogMetadata = {
     type: string
     rel: string
     title: string
     description: string
 }
 
-type HeaderFacts = {
+type HeaderConfig = {
     contentType?: string
     cacheControl?: string
 }
@@ -32,8 +32,8 @@ type HeaderFacts = {
 export type Endpoint = {
     path: string
     operation: PathItemObject
-    catalog?: CatalogFacts
-    headers?: HeaderFacts
+    catalog?: CatalogMetadata
+    headers?: HeaderConfig
 }
 
 export const endpoints: Endpoint[] = [
