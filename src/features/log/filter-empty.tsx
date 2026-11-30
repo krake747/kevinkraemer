@@ -17,7 +17,9 @@ export function LogFilterEmptyView(props: VoidProps<{ dirty: boolean; onClear: (
     return (
         <EmptyRegister announce="polite">
             <EmptyRegisterTitle>
-                {props.dirty ? "No log entries match the selected filters." : "No log entries yet."}
+                <Show when={props.dirty} fallback="No log entries yet.">
+                    No log entries match the selected filters.
+                </Show>
             </EmptyRegisterTitle>
             <Show when={!props.dirty}>
                 <EmptyRegisterNote>Coming soon.</EmptyRegisterNote>

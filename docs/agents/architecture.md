@@ -43,7 +43,8 @@ and a page whose Seo path drifts from its filename ships the wrong canonical. So
 in `src/routes`: a page (`.tsx`) default-exports a `*Route` component and declares Seo with the
 file's path, inline (`<Seo path>`) or through a shell (`DetailPage seo`); an endpoint (`.ts`)
 exports method handlers and no page shell, with document endpoints also listed in the prerender
-artifact list. `[...404].tsx` and `scalar.ts` sit outside the convention.
+artifact list. `[...404].tsx` and `scalar.ts` sit outside the convention. `search.tsx` declares Seo
+without a path: a `noindex` page ships no canonical.
 
 ## One entry pair: `src/app.tsx` and `src/document.tsx`
 

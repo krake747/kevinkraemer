@@ -1,6 +1,7 @@
 import type { Ask } from "@core/ask/create-ask"
 import {
     askProblem,
+    bodyTooLargeProblem,
     defectProblem,
     invalidSummarizeProblem,
     malformedBodyProblem,
@@ -49,15 +50,6 @@ function parseBodyText(body: string): RequestInput {
 }
 
 const MAX_BODY_BYTES = 16_384
-
-function bodyTooLargeProblem(): { status: 413; code: "INVALID_QUESTION"; detail: string; hint: string } {
-    return {
-        status: 413,
-        detail: "The request body is too large.",
-        code: "INVALID_QUESTION",
-        hint: 'Send a question up to 500 characters as ?question= or {"question"}.',
-    }
-}
 
 async function readPostInput(request: Request): Promise<RequestInput | { kind: "too-large" }> {
     const length = Number(request.headers.get("content-length") ?? "0")
