@@ -10,14 +10,14 @@ const publicUrl = new URL("../public/", import.meta.url)
 const skillsUrl = new URL(".well-known/agent-skills/", publicUrl)
 
 async function readSkills(): Promise<SkillFile[]> {
-    const entries = await readdir(skillsUrl, { withFileTypes: true })
+    const dirents = await readdir(skillsUrl, { withFileTypes: true })
     return Promise.all(
-        entries
-            .filter((entry) => entry.isDirectory())
-            .map(async (entry) => {
+        dirents
+            .filter((dirent) => dirent.isDirectory())
+            .map(async (dirent) => {
                 return {
-                    name: entry.name,
-                    markdown: await readFile(new URL(`${entry.name}/SKILL.md`, skillsUrl), "utf8"),
+                    name: dirent.name,
+                    markdown: await readFile(new URL(`${dirent.name}/SKILL.md`, skillsUrl), "utf8"),
                 }
             }),
     )

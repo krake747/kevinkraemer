@@ -17,38 +17,38 @@ const files = Object.entries(summary)
     .filter(([file]) => file !== "total")
     .map(([file, metrics]) => ({ file: relative(process.cwd(), file), metrics }))
     .sort((a, b) => a.metrics.lines.pct - b.metrics.lines.pct)
-const rows = files.slice(0, LOWEST_LIMIT)
+const lowestCoveredFiles = files.slice(0, LOWEST_LIMIT)
 
-function percent(value) {
-    return `${value.toFixed(2)}%`
+function percent(pct) {
+    return `${pct.toFixed(2)}%`
 }
 
-function label(metric) {
+function labelMetric(metric) {
     return metric[0].toUpperCase() + metric.slice(1)
 }
 
-const table = [
-    `| Scope | ${METRICS.map(label).join(" | ")} |`,
+const coverageTable = [
+    `| Scope | ${METRICS.map(labelMetric).join(" | ")} |`,
     `| --- | ${METRICS.map(() => "---:").join(" | ")} |`,
     `| All | ${METRICS.map((metric) => percent(summary.total[metric].pct)).join(" | ")} |`,
-    ...rows.map(
+    ...lowestCoveredFiles.map(
         ({ file, metrics }) => `| \`${file}\` | ${METRICS.map((metric) => percent(metrics[metric].pct)).join(" | ")} |`,
     ),
 ]
 
-const markdown = [
+const coverageMarkdown = [
     "## Coverage",
     "",
-    table.join("\n"),
+    coverageTable.join("\n"),
     "",
-    `Showing the ${rows.length} lowest-covered files of ${files.length}.`,
+    `Showing the ${lowestCoveredFiles.length} lowest-covered files of ${files.length}.`,
     "",
 ].join("\n")
 
-const target = process.env.GITHUB_STEP_SUMMARY
+const summaryTarget = process.env.GITHUB_STEP_SUMMARY
 
-if (target) {
-    appendFileSync(target, markdown)
+if (summaryTarget) {
+    appendFileSync(summaryTarget, coverageMarkdown)
 } else {
-    process.stdout.write(markdown)
+    process.stdout.write(coverageMarkdown)
 }

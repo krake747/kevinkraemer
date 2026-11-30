@@ -29,45 +29,45 @@ function walkFiles(target: string): string[] {
     if (stat.isFile()) {
         return [target]
     }
-    const found: string[] = []
-    for (const entry of readdirSync(absolute, { withFileTypes: true })) {
-        const child = join(target, entry.name)
-        if (entry.isDirectory()) {
-            found.push(...walkFiles(child))
-        } else if (entry.isFile()) {
-            found.push(child)
+    const collectedFiles: string[] = []
+    for (const dirent of readdirSync(absolute, { withFileTypes: true })) {
+        const child = join(target, dirent.name)
+        if (dirent.isDirectory()) {
+            collectedFiles.push(...walkFiles(child))
+        } else if (dirent.isFile()) {
+            collectedFiles.push(child)
         }
     }
-    return found
+    return collectedFiles
 }
 
 function sourceHash(): string {
-    const files = sourceRoots.flatMap((source) => walkFiles(source))
+    const files = sourceRoots.flatMap((sourceRoot) => walkFiles(sourceRoot))
     files.sort()
     const hash = createHash("sha256")
-    for (const file of files) {
-        hash.update(file)
-        hash.update(readFileSync(join(root, file)))
+    for (const filePath of files) {
+        hash.update(filePath)
+        hash.update(readFileSync(join(root, filePath)))
     }
     return hash.digest("hex")
 }
 
-function readMarkdownBody(file: string): string {
-    const raw = readFileSync(join(root, file), "utf8")
-    return raw.replace(/^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/, "").trim()
+function readMarkdownBody(filePath: string): string {
+    const fileText = readFileSync(join(root, filePath), "utf8")
+    return fileText.replace(/^---\r?\n[\s\S]*?\r?\n---(?:\r?\n|$)/, "").trim()
 }
 
-function joinMarkdown(files: string[]): string {
-    return files
-        .map((file) => {
-            const slug = file.split("/").at(-1)?.replace(/\.md$/, "") ?? file
-            return `# ${slug}\n\n${readMarkdownBody(file)}`
+function joinMarkdown(markdownFiles: string[]): string {
+    return markdownFiles
+        .map((filePath) => {
+            const slug = filePath.split("/").at(-1)?.replace(/\.md$/, "") ?? filePath
+            return `# ${slug}\n\n${readMarkdownBody(filePath)}`
         })
         .join("\n\n---\n\n")
 }
 
-function joinData(files: string[]): string {
-    return files.map((file) => readFileSync(join(root, file), "utf8").trim()).join("\n\n")
+function joinData(dataFiles: string[]): string {
+    return dataFiles.map((filePath) => readFileSync(join(root, filePath), "utf8").trim()).join("\n\n")
 }
 
 const staticContent: Record<string, string> = {
@@ -83,11 +83,11 @@ search with Pagefind, hosted on Netlify with /ask and /mcp as functions. Ask tri
 with OpenAI from published pages, storing nothing.`,
 }
 
-function contentFor(path: string): string {
+function loadContentForPath(path: string): string {
     if (path === "/logs") {
         return joinMarkdown(
             walkFiles("content/logs")
-                .filter((file) => file.endsWith(".md"))
+                .filter((filePath) => filePath.endsWith(".md"))
                 .toSorted()
                 .toReversed(),
         )
@@ -100,31 +100,31 @@ function contentFor(path: string): string {
     if (path === "/cv") {
         return joinData(
             walkFiles("content/experience")
-                .filter((file) => file.endsWith(".json"))
+                .filter((filePath) => filePath.endsWith(".json"))
                 .toSorted(),
         )
     }
-    const staticHit = staticContent[path]
-    if (staticHit !== undefined) {
-        return staticHit
+    const staticPageContent = staticContent[path]
+    if (staticPageContent !== undefined) {
+        return staticPageContent
     }
     if (path === "/uses") {
         return joinData(
             walkFiles("content/uses")
-                .filter((file) => file.endsWith(".json"))
+                .filter((filePath) => filePath.endsWith(".json"))
                 .toSorted(),
         )
     }
     return ""
 }
 
-const prints: TapePrint[] = [
-    ...buildTape(contentFor)(catalogEntries),
-    ...siteContent.logs.map((entry) => ({
-        path: `/logs/${entry.id}`,
-        title: entry.title,
-        description: entry.description,
-        content: entry.body === "" ? entry.description : entry.body,
+const tapePrints: TapePrint[] = [
+    ...buildTape(loadContentForPath)(catalogEntries),
+    ...siteContent.logs.map((logEntry) => ({
+        path: `/logs/${logEntry.id}`,
+        title: logEntry.title,
+        description: logEntry.description,
+        content: logEntry.body === "" ? logEntry.description : logEntry.body,
     })),
 ]
 
@@ -132,9 +132,9 @@ await mkdir(fileURLToPath(new URL("../src/generated/", import.meta.url)), { recu
 await writeFile(
     outputPath,
     `import type { TapeFile } from "@core/ask/tape"\n\nexport const tape = ${JSON.stringify(
-        { version: TAPE_VERSION, sourceHash: sourceHash(), prints },
+        { version: TAPE_VERSION, sourceHash: sourceHash(), prints: tapePrints },
         null,
         4,
     )} satisfies TapeFile\n`,
 )
-console.log(`tape: ${prints.length} prints`)
+console.log(`tape: ${tapePrints.length} prints`)
