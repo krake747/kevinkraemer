@@ -60,6 +60,9 @@ caller composes as a child. _Avoid_: ProseShell, shell, template
 **DetailPage**: An entry page: `PageColumn` plus `Seo`. The route passes breadcrumbs through
 `sectionTrail`. _Avoid_: DetailShell, shell, template
 
+**Breadcrumb**: One labeled link in the trail from the homepage to the current entry. `sectionTrail`
+builds the trail; the trail renders as JSON-LD. _Avoid_: crumb
+
 **TerminalSection**: A command-opened section: full-width rule, reveal, exactly one
 `TerminalCommandHeader`, which also names it. Joins the terminal stem. _Avoid_: SectionShell, shell,
 block, landing section
@@ -79,3 +82,12 @@ child, not a slot. _Avoid_: page hero, title block
 **DocumentSection**: A labelled section: the caller composes `SectionHeading` and the body as
 children of `DocumentSection`. Change `DocumentSectionBody`'s element with `render` (`div` by
 default, or a `p` for a single paragraph). _Avoid_: section wrapper, content block
+
+## External names
+
+Words owned by a protocol, framework, or the platform keep their spelling even when they collide
+with a term above: the MCP `server-card`, OpenGraph `article` and `twitter:card`, HTTP `POST` and
+the OpenAPI `post` operation, schema.org `BlogPosting` and `item`, the Pagefind
+`data-pagefind-filter` facet, and platform options such as the `Allow` header or the `signal` handed
+to `registerTool`. Code that touches them keeps precise locals (`logEntry`, `trail`, `tapePrints`)
+so the external word never leaks into a name.
