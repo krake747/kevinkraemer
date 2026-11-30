@@ -168,7 +168,7 @@ export default defineConfig({
                 },
             },
         ],
-        ignorePatterns: ["dist", "scripts/**", "!scripts/**/*.spec.ts"],
+        ignorePatterns: ["dist", "scripts/**", "!scripts/**/*.spec.ts", ".agents/**"],
         jsPlugins: [
             {
                 name: "kk",
