@@ -45,7 +45,7 @@ export default function HomeRoute() {
     ]
 
     return (
-        <>
+        <div class="flex-1">
             <Seo
                 title="Full-stack developer"
                 description="Full-stack developer and former risk analyst in Luxembourg. I automate the boring parts first, then sweat the details."
@@ -60,6 +60,6 @@ export default function HomeRoute() {
                 <LogSubscribe />
             </HomeLogs>
             <HomeContact id="contact" />
-        </>
+        </div>
     )
 }
