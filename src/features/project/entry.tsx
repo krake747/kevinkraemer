@@ -7,14 +7,16 @@ import { DocumentSection, DocumentSectionBody, SectionHeading } from "@pattern/s
 import { Stack, StackRow } from "@pattern/stack"
 import { For, Show, type VoidProps } from "solid-js"
 
-function ProjectDecisionList(props: VoidProps<{ items: ProjectDecision[] }>) {
+function ProjectDecisionList(props: VoidProps<{ decisions: ProjectDecision[] }>) {
     return (
         <Stack>
-            <For each={props.items}>
-                {(item) => (
+            <For each={props.decisions}>
+                {(decision) => (
                     <StackRow>
-                        <h3 class="font-semibold tracking-tight text-stone-900 dark:text-stone-100">{item.title}</h3>
-                        <p class="mt-2 font-mono text-sm/[1.8] text-stone-600 dark:text-stone-400">{item.reason}</p>
+                        <h3 class="font-semibold tracking-tight text-stone-900 dark:text-stone-100">
+                            {decision.title}
+                        </h3>
+                        <p class="mt-2 font-mono text-sm/[1.8] text-stone-600 dark:text-stone-400">{decision.reason}</p>
                     </StackRow>
                 )}
             </For>
@@ -40,7 +42,7 @@ export function ProjectEntry(props: VoidProps<{ project: Project }>) {
                     <Show when={props.project.decisions.length > 0}>
                         <DocumentSection aria-labelledby="decisions-heading" class="mb-12">
                             <SectionHeading id="decisions-heading">Key decisions</SectionHeading>
-                            <ProjectDecisionList items={props.project.decisions} />
+                            <ProjectDecisionList decisions={props.project.decisions} />
                         </DocumentSection>
                     </Show>
                     <Show when={props.project.implementation}>
@@ -56,7 +58,7 @@ export function ProjectEntry(props: VoidProps<{ project: Project }>) {
                     <Show when={props.project.tradeoffs.length > 0}>
                         <DocumentSection aria-labelledby="tradeoffs-heading" class="mb-12">
                             <SectionHeading id="tradeoffs-heading">Challenges and trade-offs</SectionHeading>
-                            <ProjectDecisionList items={props.project.tradeoffs} />
+                            <ProjectDecisionList decisions={props.project.tradeoffs} />
                         </DocumentSection>
                     </Show>
                 </RegisterWithRailMain>

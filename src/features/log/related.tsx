@@ -12,11 +12,11 @@ export function LogRelated(props: VoidProps<{ entries: LogEntry[] }>) {
                 <SectionHeading id="log-related-heading">related</SectionHeading>
                 <Stack>
                     <For each={props.entries}>
-                        {(item) => (
-                            <RegisterRow href={`/logs/${item.id}`}>
-                                <RegisterRowTitle>{item.title}</RegisterRowTitle>
+                        {(logEntry) => (
+                            <RegisterRow href={`/logs/${logEntry.id}`}>
+                                <RegisterRowTitle>{logEntry.title}</RegisterRowTitle>
                                 <RegisterRowMeta>
-                                    <span>{formatDateShort(item.date)}</span>
+                                    <span>{formatDateShort(logEntry.date)}</span>
                                 </RegisterRowMeta>
                             </RegisterRow>
                         )}

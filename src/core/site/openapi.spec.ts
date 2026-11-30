@@ -324,8 +324,8 @@ describe("openapi document", () => {
             ["/ask", "GET, POST, OPTIONS"],
             ["/mcp", "POST, OPTIONS"],
         ] as const) {
-            const item = openapiDocument.paths[path]
-            for (const operation of [item?.get, item?.post]) {
+            const pathItem = openapiDocument.paths[path]
+            for (const operation of [pathItem?.get, pathItem?.post]) {
                 if (operation === undefined) {
                     continue
                 }

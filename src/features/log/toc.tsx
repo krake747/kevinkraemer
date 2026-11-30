@@ -31,13 +31,13 @@ export function LogTocDisclosure(props: VoidProps<{ entries: LogTocEntry[] }>) {
                     <nav aria-label="On this page">
                         <ul class="flex flex-col gap-1">
                             <For each={props.entries}>
-                                {(item) => (
+                                {(tocEntry) => (
                                     <li>
                                         <a
-                                            href={`#${item.id}`}
+                                            href={`#${tocEntry.id}`}
                                             class="hit-area-y-1 block py-2 font-mono text-xs text-stone-600 dark:text-stone-400"
                                         >
-                                            {item.text}
+                                            {tocEntry.text}
                                         </a>
                                     </li>
                                 )}
