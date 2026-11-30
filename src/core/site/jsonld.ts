@@ -166,11 +166,11 @@ export function makeBreadcrumbListSchema(trail: Breadcrumb[]): JsonLd {
     return {
         context: "https://schema.org",
         kind: "BreadcrumbList",
-        itemListElement: trail.map((crumb, index) => ({
+        itemListElement: trail.map((breadcrumb, index) => ({
             kind: "ListItem",
             position: index + 1,
-            name: crumb.name,
-            ...(crumb.url !== undefined ? { item: crumb.url } : {}),
+            name: breadcrumb.name,
+            ...(breadcrumb.url !== undefined ? { item: breadcrumb.url } : {}),
         })),
     }
 }
