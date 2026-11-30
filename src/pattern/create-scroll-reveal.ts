@@ -3,12 +3,12 @@ import { createMediaQuery } from "@solid-primitives/media"
 
 export function createScrollReveal() {
     const prefersReducedMotion = createMediaQuery("(prefers-reduced-motion: reduce)")
-    const revealItems = (section: Element, stagger: boolean) => {
-        section.querySelectorAll(".reveal-item").forEach((item, index) => {
-            if (stagger && !prefersReducedMotion() && item instanceof HTMLElement) {
-                item.style.animationDelay = `${Math.min(index, 3) * 40}ms`
+    const revealItems = (sectionElement: Element, shouldStagger: boolean) => {
+        sectionElement.querySelectorAll(".reveal-item").forEach((revealItem, itemIndex) => {
+            if (shouldStagger && !prefersReducedMotion() && revealItem instanceof HTMLElement) {
+                revealItem.style.animationDelay = `${Math.min(itemIndex, 3) * 40}ms`
             }
-            item.classList.add("is-visible")
+            revealItem.classList.add("is-visible")
         })
     }
     const { add, remove } = makeIntersectionObserver(
@@ -23,11 +23,11 @@ export function createScrollReveal() {
         },
         { threshold: 0.1 },
     )
-    return (el: Element) => {
-        if (el.getBoundingClientRect().bottom < 0) {
-            revealItems(el, false)
+    return (element: Element) => {
+        if (element.getBoundingClientRect().bottom < 0) {
+            revealItems(element, false)
             return
         }
-        add(el)
+        add(element)
     }
 }

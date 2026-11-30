@@ -46,14 +46,14 @@ export function Anchor(
 ) {
     const target = (): AnchorTarget => props.target ?? { kind: "internal" }
     const rel = (): string | undefined => (typeof props.rel === "string" ? props.rel : undefined)
-    const attrs = (): { target?: "_blank"; rel?: string } => targetAttrs(target(), rel())
+    const targetAttributes = (): { target?: "_blank"; rel?: string } => targetAttrs(target(), rel())
     const rest = omit(props, "variant", "class", "children", "target", "rel")
 
     return (
         <a
             {...rest}
-            target={attrs().target}
-            rel={attrs().rel}
+            target={targetAttributes().target}
+            rel={targetAttributes().rel}
             class={cx(anchor({ variant: props.variant, class: props.class }))}
         >
             {props.children}

@@ -4,8 +4,12 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test"
 
 const WAIT = 300
 
-const mount = (commit = vi.fn<(value: string) => void>(), source: () => string = () => "") =>
-    createRoot((dispose) => ({ ...createDebouncedInput({ commit, wait: WAIT, source }), commit, dispose }))
+const mount = (commit = vi.fn<(inputText: string) => void>(), source: () => string = () => "") =>
+    createRoot((dispose) => ({
+        ...createDebouncedInput({ commitValue: commit, waitMs: WAIT, sourceValue: source }),
+        commit,
+        dispose,
+    }))
 
 beforeEach(() => {
     vi.useFakeTimers({ toFake: ["setTimeout", "clearTimeout"] })
@@ -60,8 +64,13 @@ describe("debounced input", () => {
     it("follows the source after the first read and keeps a local edit until then", () => {
         const session = createRoot((dispose) => {
             const [source, setSource] = createSignal("")
-            const commit = vi.fn<(value: string) => void>()
-            return { ...createDebouncedInput({ commit, wait: WAIT, source }), setSource, commit, dispose }
+            const commit = vi.fn<(inputText: string) => void>()
+            return {
+                ...createDebouncedInput({ commitValue: commit, waitMs: WAIT, sourceValue: source }),
+                setSource,
+                commit,
+                dispose,
+            }
         })
         expect(session.input()).toBe("")
         session.setSource("solid")

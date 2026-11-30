@@ -6,15 +6,15 @@ import { Show, createSignal, omit, onSettled } from "solid-js"
 export function CodeBlock(props: ComponentProps<"pre">) {
     const rest = omit(props, "class", "children")
     const { copyLabel, copy } = createCopyFeedback()
-    const [supported, setSupported] = createSignal(true)
+    const [isCopySupported, setIsCopySupported] = createSignal(true)
     onSettled(() => {
-        setSupported(navigator.clipboard !== undefined && "writeText" in navigator.clipboard)
+        setIsCopySupported(navigator.clipboard !== undefined && "writeText" in navigator.clipboard)
     })
-    let code!: HTMLElement
+    let codeElement!: HTMLElement
 
-    const handleCopy = () => {
-        const text = code.textContent ?? ""
-        void copy(text)
+    const copyCodeToClipboard = () => {
+        const textToCopy = codeElement.textContent ?? ""
+        void copy(textToCopy)
     }
 
     return (
@@ -26,13 +26,13 @@ export function CodeBlock(props: ComponentProps<"pre">) {
                 props.class,
             )}
         >
-            <Show when={supported()}>
+            <Show when={isCopySupported()}>
                 <button
                     type="button"
                     data-copy-code
                     aria-label="Copy code snippet"
                     class="absolute top-2 right-2 min-w-16 border border-stone-700 bg-stone-800 px-2 py-1 text-center font-mono text-xs text-stone-300 transition-[opacity,scale] duration-150 ease-out-quart after:absolute after:-inset-3 after:content-[''] active:scale-97 hover:pointer-fine:text-emerald-300"
-                    onClick={handleCopy}
+                    onClick={copyCodeToClipboard}
                 >
                     <span data-copy-label>
                         <Show when={copyLabel() !== "copy"} fallback={copyLabel()}>
@@ -41,7 +41,7 @@ export function CodeBlock(props: ComponentProps<"pre">) {
                     </span>
                 </button>
             </Show>
-            <code ref={code} class="block pr-20 font-mono text-sm break-all whitespace-pre-wrap text-stone-200">
+            <code ref={codeElement} class="block pr-20 font-mono text-sm break-all whitespace-pre-wrap text-stone-200">
                 {props.children}
             </code>
         </pre>

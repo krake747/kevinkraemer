@@ -24,22 +24,22 @@ export type RenderProps = Pick<
     [key: `data-${string}`]: string | number | boolean | undefined
 }
 
-export type WithRender<P = RenderProps> = {
-    render?: (props: P) => JSX.Element
+export type WithRender<Props = RenderProps> = {
+    render?: (props: Props) => JSX.Element
 }
 
-export function renderElement<P extends { class?: string; children?: JSX.Element }>(options: {
+export function renderElement<Props extends { class?: string; children?: JSX.Element }>(options: {
     defaultTag: "div" | "span"
-    render: () => ((props: P) => JSX.Element) | undefined
-    props: () => P
+    render: () => ((props: Props) => JSX.Element) | undefined
+    props: () => Props
 }): JSX.Element {
     const content = createMemo(() => {
-        const override = options.render()
-        const resolved = options.props()
-        if (override !== undefined) {
-            return override(resolved)
+        const renderOverride = options.render()
+        const resolvedProps = options.props()
+        if (renderOverride !== undefined) {
+            return renderOverride(resolvedProps)
         }
-        return options.defaultTag === "span" ? <span {...resolved} /> : <div {...resolved} />
+        return options.defaultTag === "span" ? <span {...resolvedProps} /> : <div {...resolvedProps} />
     })
     return <>{content()}</>
 }

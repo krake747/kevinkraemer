@@ -31,8 +31,8 @@ export function BreadcrumbSchema(props: VoidProps<{ trail: Breadcrumb[] }>) {
     return <Script type="application/ld+json">{JSON.stringify(toJsonLd(makeBreadcrumbListSchema(props.trail)))}</Script>
 }
 
-export function Seo(_props: VoidProps<SeoProps>) {
-    const props = merge({ type: "website" } as const, _props)
+export function Seo(seoProps: VoidProps<SeoProps>) {
+    const props = merge({ type: "website" } as const, seoProps)
     const fullTitle = () => buildFullTitle(props.title)
     const description = () => props.description
     const logEntry = (): Extract<SeoProps, { type: "article" }> | undefined =>

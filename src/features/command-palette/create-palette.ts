@@ -161,9 +161,9 @@ export function createCommandPalette(deps: CommandPaletteDeps) {
         update,
         reset: resetInput,
     } = createDebouncedInput({
-        commit: (value) => setQuery(value),
-        wait: PAGEFIND_DEBOUNCE_MS,
-        source: () => "",
+        commitValue: (inputText) => setQuery(inputText),
+        waitMs: PAGEFIND_DEBOUNCE_MS,
+        sourceValue: () => "",
     })
     const { hits, isLoading } = createPagefindSearch(query)
     const groups = createMemo(() =>
