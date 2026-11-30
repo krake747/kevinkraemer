@@ -150,9 +150,9 @@ describe("ask handler", () => {
         })
         const response = await handler(getAskRequest("experience?", "false"))
         expect(response.status).toBe(200)
-        const payload = readAskResponse(await response.json())
-        expect(payload.sources.map((source) => source.path)).toContain("/cv")
-        expect(payload.summary).toBeUndefined()
+        const askResponse = readAskResponse(await response.json())
+        expect(askResponse.sources.map((source) => source.path)).toContain("/cv")
+        expect(askResponse.summary).toBeUndefined()
     })
 
     it("200s with a written answer when summarize is on", async () => {

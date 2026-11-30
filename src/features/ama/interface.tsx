@@ -37,11 +37,11 @@ function focusEntry(id: number): void {
 }
 
 function initialQuestion(params: { q?: string | string[] }): string | undefined {
-    const raw = Array.isArray(params.q) ? params.q[0] : params.q
-    if (raw === undefined || raw.trim().length === 0) {
+    const rawQuestion = Array.isArray(params.q) ? params.q[0] : params.q
+    if (rawQuestion === undefined || rawQuestion.trim().length === 0) {
         return undefined
     }
-    return raw
+    return rawQuestion
 }
 
 export function AmaInterface() {
