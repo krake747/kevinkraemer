@@ -13,7 +13,7 @@ export default function ProjectsRoute() {
                 <PageHeaderTitle>Projects</PageHeaderTitle>
             </header>
             <Seo title="Projects" description="Case files for selected projects." path="/projects" />
-            <BreadcrumbSchema items={[{ name: "Home", url: canonicalFor("/") }, { name: "Projects" }]} />
+            <BreadcrumbSchema trail={[{ name: "Home", url: canonicalFor("/") }, { name: "Projects" }]} />
             <ProjectList projects={siteContent.projects} />
         </DocumentPage>
     )

@@ -11,7 +11,7 @@ export default function LogsRoute() {
     return (
         <PageColumn>
             <Seo title="Logs" description={site.feed.description} path="/logs" />
-            <BreadcrumbSchema items={[{ name: "Home", url: canonicalFor("/") }, { name: "Logs" }]} />
+            <BreadcrumbSchema trail={[{ name: "Home", url: canonicalFor("/") }, { name: "Logs" }]} />
             <LogHeader />
             <LogFilter entries={siteContent.logs} />
             <LogNoScript entries={siteContent.logs} />

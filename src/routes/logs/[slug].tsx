@@ -31,7 +31,7 @@ export default function LogRoute(props: RouteProps<typeof route>) {
                             tags: entry().tags,
                         }}
                     >
-                        <BreadcrumbSchema items={sectionTrail("Logs", "/logs", entry().title)} />
+                        <BreadcrumbSchema trail={sectionTrail("Logs", "/logs", entry().title)} />
                         <LogEntry detail={found()} />
                     </DetailPage>
                 )

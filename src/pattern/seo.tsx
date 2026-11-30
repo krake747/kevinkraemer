@@ -1,7 +1,7 @@
 import { makeBlogSchema, makeBreadcrumbListSchema, makePersonSchema, toJsonLd } from "@core/site/jsonld"
 import { buildTitle, seoDefaults } from "@core/site/seo"
 import { site } from "@core/site/site-meta"
-import { canonicalFor, origin } from "@core/site/urls"
+import { canonicalFor, origin, type Crumb } from "@core/site/urls"
 import { Head, Link, Meta, Script, Title } from "@solidjs/meta"
 import { For, Show, merge, type VoidProps } from "solid-js"
 
@@ -15,29 +15,27 @@ type SeoPage = SeoBase & {
     path?: string
 }
 
-type SeoArticle = SeoBase & {
+type SeoLogEntry = SeoBase & {
     type: "article"
     path: string
     publishedTime: string
     tags: string[]
 }
 
-type SeoProps = SeoPage | SeoArticle
-
-type Crumb = { name: string; url: string } | { name: string }
+type SeoProps = SeoPage | SeoLogEntry
 
 export const themeColorLight = "#fafaf9"
 export const themeColorDark = "#0c0a09"
 
-export function BreadcrumbSchema(props: VoidProps<{ items: Crumb[] }>) {
-    return <Script type="application/ld+json">{JSON.stringify(toJsonLd(makeBreadcrumbListSchema(props.items)))}</Script>
+export function BreadcrumbSchema(props: VoidProps<{ trail: Crumb[] }>) {
+    return <Script type="application/ld+json">{JSON.stringify(toJsonLd(makeBreadcrumbListSchema(props.trail)))}</Script>
 }
 
 export function Seo(_props: VoidProps<SeoProps>) {
     const props = merge({ type: "website" } as const, _props)
     const fullTitle = () => buildTitle(props.title)
     const description = () => props.description
-    const article = (): Extract<SeoProps, { type: "article" }> | undefined =>
+    const logEntry = (): Extract<SeoProps, { type: "article" }> | undefined =>
         props.type === "article" ? props : undefined
 
     return (
@@ -71,16 +69,16 @@ export function Seo(_props: VoidProps<SeoProps>) {
                     </>
                 )}
             </Show>
-            <Show when={article()}>
-                {(post) => (
+            <Show when={logEntry()}>
+                {(entry) => (
                     <>
-                        <Link rel="alternate" type="text/markdown" href={canonicalFor(`${post().path}.md`)} />
-                        <Meta property="article:published_time" content={post().publishedTime} />
+                        <Link rel="alternate" type="text/markdown" href={canonicalFor(`${entry().path}.md`)} />
+                        <Meta property="article:published_time" content={entry().publishedTime} />
                         <Meta property="article:author" content={seoDefaults.author} />
                         <Meta property="article:section" content="Technology" />
-                        <For each={post().tags}>{(tag) => <Meta property="article:tag" content={tag} />}</For>
+                        <For each={entry().tags}>{(tag) => <Meta property="article:tag" content={tag} />}</For>
                         <Meta data-pagefind-filter="type:article" />
-                        <For each={post().tags}>{(tag) => <Meta data-pagefind-filter={`tag:${tag}`} />}</For>
+                        <For each={entry().tags}>{(tag) => <Meta data-pagefind-filter={`tag:${tag}`} />}</For>
                         <Script type="application/ld+json">
                             {JSON.stringify(
                                 toJsonLd(
@@ -88,10 +86,10 @@ export function Seo(_props: VoidProps<SeoProps>) {
                                         headline: fullTitle(),
                                         description: description(),
                                         image: seoDefaults.image,
-                                        pageUrl: canonicalFor(post().path),
-                                        published: post().publishedTime,
+                                        pageUrl: canonicalFor(entry().path),
+                                        published: entry().publishedTime,
                                         author: seoDefaults.author,
-                                        tags: post().tags,
+                                        tags: entry().tags,
                                     }),
                                 ),
                             )}

@@ -24,7 +24,7 @@ export default function ProjectRoute(props: RouteProps<typeof route>) {
                         path: `/projects/${entry().id}`,
                     }}
                 >
-                    <BreadcrumbSchema items={sectionTrail("Projects", "/projects", entry().name)} />
+                    <BreadcrumbSchema trail={sectionTrail("Projects", "/projects", entry().name)} />
                     <ProjectEntry project={entry()} />
                 </DetailPage>
             )}
