@@ -31,31 +31,31 @@ async function loadPagefind(): Promise<PagefindModule | null> {
     const moduleUrl = "/pagefind/pagefind.js"
     try {
         const loaded: unknown = await import(/* @vite-ignore */ moduleUrl)
-        const parsed = v.safeParse(PagefindModuleSchema, loaded)
-        if (!parsed.success) {
+        const moduleValidation = v.safeParse(PagefindModuleSchema, loaded)
+        if (!moduleValidation.success) {
             return null
         }
-        pagefindCache.current = { status: "ready", module: parsed.output }
-        return parsed.output
+        pagefindCache.current = { status: "ready", module: moduleValidation.output }
+        return moduleValidation.output
     } catch {
         return null
     }
 }
 
-async function searchPagefind(query: string, limit = 5): Promise<SearchOutcome> {
+async function searchPagefind(query: string, maxResults = 5): Promise<SearchOutcome> {
     const pagefind = await loadPagefind()
     if (pagefind === null) {
         return { kind: "failure", failure: "unavailable" }
     }
 
     const response = await pagefind.search(query)
-    const raw = await Promise.all(response.results.slice(0, limit).map((result) => result.data()))
-    return toSearchOutcome(raw, response.results.length)
+    const rawResults = await Promise.all(response.results.slice(0, maxResults).map((result) => result.data()))
+    return toSearchOutcome(rawResults, response.results.length)
 }
 
-export function createPagefindSearch(query: Accessor<string>, limit?: number) {
+export function createPagefindSearch(query: Accessor<string>, maxResults?: number) {
     const outcome = createMemo<SearchOutcome>(() =>
-        query().length < MIN_QUERY_LENGTH ? { kind: "idle" } : searchPagefind(query(), limit),
+        query().length < MIN_QUERY_LENGTH ? { kind: "idle" } : searchPagefind(query(), maxResults),
     )
 
     const hits = createMemo<SearchHit[]>(() => {

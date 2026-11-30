@@ -1,4 +1,4 @@
-import { initialActive } from "@core/content/toc"
+import { initialActiveHeadingId } from "@core/content/toc"
 import * as fc from "fast-check"
 import { describe, expect, it } from "vite-plus/test"
 
@@ -12,8 +12,8 @@ describe("table of contents selection", () => {
                 fc.pre(unique.length > 0)
                 const first = unique[0] ?? ""
                 const known = unique[pick % unique.length] ?? first
-                expect(initialActive(known, unique)).toBe(known)
-                expect(initialActive("", unique)).toBe(first)
+                expect(initialActiveHeadingId(known, unique)).toBe(known)
+                expect(initialActiveHeadingId("", unique)).toBe(first)
             }),
             { seed: 675, numRuns: 200 },
         )
@@ -24,7 +24,7 @@ describe("table of contents selection", () => {
             fc.property(fc.array(slug, { minLength: 1, maxLength: 8 }), fc.string({ minLength: 1 }), (ids, hash) => {
                 fc.pre(!ids.includes(hash))
                 const unique = [...new Set(ids)]
-                expect(initialActive(hash, unique)).toBe(unique[0])
+                expect(initialActiveHeadingId(hash, unique)).toBe(unique[0])
             }),
             { seed: 676, numRuns: 200 },
         )

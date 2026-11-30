@@ -1,4 +1,4 @@
-import { absolutizeLinks, logEntryMarkdown, stripGraphDirectives } from "@core/content/markdown-document"
+import { absolutizeLinks, buildLogEntryMarkdown, stripGraphDirectives } from "@core/content/markdown-document"
 import type { LogEntry } from "@core/content/model"
 import { describe, expect, it } from "vite-plus/test"
 
@@ -16,7 +16,7 @@ const entry: LogEntry = {
 
 describe("log entry markdown", () => {
     it("opens with front matter an agent can parse without the page", () => {
-        const markdown = logEntryMarkdown(entry, "https://www.kevinkraemer.com")
+        const markdown = buildLogEntryMarkdown(entry, "https://www.kevinkraemer.com")
         const [delimiter, ...lines] = markdown.split("\n")
 
         expect(delimiter).toBe("---")
@@ -28,13 +28,13 @@ describe("log entry markdown", () => {
     })
 
     it("keeps the authored body verbatim after the front matter", () => {
-        const markdown = logEntryMarkdown(entry, "https://www.kevinkraemer.com")
+        const markdown = buildLogEntryMarkdown(entry, "https://www.kevinkraemer.com")
 
         expect(markdown.endsWith("First paragraph.\n\nSecond paragraph.\n")).toBe(true)
     })
 
     it("normalizes a base with a trailing slash", () => {
-        const markdown = logEntryMarkdown(entry, "https://www.kevinkraemer.com/")
+        const markdown = buildLogEntryMarkdown(entry, "https://www.kevinkraemer.com/")
 
         expect(markdown).toContain("canonical: https://www.kevinkraemer.com/logs/something-visible")
     })

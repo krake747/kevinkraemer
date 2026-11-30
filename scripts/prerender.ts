@@ -3,7 +3,7 @@ import { dirname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 
 import { handleRequest } from "../dist/server/server.js"
-import { logEntryMarkdown } from "../src/core/content/markdown-document.ts"
+import { buildLogEntryMarkdown } from "../src/core/content/markdown-document.ts"
 import { prerenderPaths } from "../src/core/site/prerender-paths.ts"
 import { content } from "../src/generated/content.ts"
 
@@ -56,7 +56,7 @@ for (const entry of content.logs) {
     const file = `logs/${entry.id}.md`
     const target = join(OUT, file)
     await mkdir(dirname(target), { recursive: true })
-    await writeFile(target, logEntryMarkdown(entry, ORIGIN))
+    await writeFile(target, buildLogEntryMarkdown(entry, ORIGIN))
     console.log(`prerender markdown -> ${file}`)
 }
 

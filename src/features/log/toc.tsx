@@ -1,5 +1,5 @@
 import type { LogTocEntry } from "@core/content/model"
-import { initialActive } from "@core/content/toc"
+import { initialActiveHeadingId } from "@core/content/toc"
 import { DisclosureRow, DisclosureRowBody, DisclosureRowSummary } from "@pattern/disclosure-row"
 import { PanelLabel } from "@pattern/section"
 import { cva } from "@ui/cva.config"
@@ -57,7 +57,7 @@ export function LogToc(props: VoidProps<{ entries: LogTocEntry[] }>) {
         const headings = [...document.querySelectorAll(".log-entry h2[id]")]
         if (headings.length > 0) {
             setActive(
-                initialActive(
+                initialActiveHeadingId(
                     window.location.hash.slice(1),
                     headings.flatMap((heading) => (heading instanceof HTMLElement ? [heading.id] : [])),
                 ),

@@ -51,26 +51,26 @@ function toPageHref(href: string): string {
     return trimmed
 }
 
-export function toSearchHit(data: PagefindResultData): SearchHit {
+export function toSearchHit(result: PagefindResultData): SearchHit {
     return {
-        title: data.meta?.title ?? data.url,
-        excerpt: stripHtml(data.excerpt),
-        href: toPageHref(data.url),
+        title: result.meta?.title ?? result.url,
+        excerpt: stripHtml(result.excerpt),
+        href: toPageHref(result.url),
     }
 }
 
-function searchHits(hits: NonEmpty<SearchHit>, total: number): SearchOutcome {
-    return { kind: "hits", hits, total }
+function searchHits(hits: NonEmpty<SearchHit>, totalHits: number): SearchOutcome {
+    return { kind: "hits", hits, total: totalHits }
 }
 
-export function toSearchOutcome(raw: unknown, total: number): SearchOutcome {
-    const entries = v.safeParse(v.array(pagefindResultDataSchema), raw)
-    if (!entries.success) {
+export function toSearchOutcome(rawResults: unknown, totalHits: number): SearchOutcome {
+    const parsedResults = v.safeParse(v.array(pagefindResultDataSchema), rawResults)
+    if (!parsedResults.success) {
         return { kind: "failure", failure: "unavailable" }
     }
-    const hits = entries.output.map(toSearchHit)
+    const hits = parsedResults.output.map(toSearchHit)
     if (!isNonEmpty(hits)) {
         return { kind: "empty" }
     }
-    return searchHits(hits, total)
+    return searchHits(hits, totalHits)
 }
