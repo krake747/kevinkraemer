@@ -17,8 +17,8 @@ Cloudflare Bots, not in this repo.
 Each page gets a unique title and description from one source of truth; see
 `docs/adr/0007-seo-feeds.md`. Head, OpenGraph, Twitter card, and JSON-LD render from
 `src/pattern/seo.tsx` with Person and BlogPosting schemas. `sitemap-0.xml.ts` emits one `loc` per
-page, `sitemap-index.xml.ts` points at it; `noindex` routes such as `/search` are excluded. No
-`lastmod`, `changefreq`, or `priority` today.
+page, `sitemap-index.xml.ts` points at it; `noindex` routes such as `/search` are excluded. Log
+entry URLs carry a `lastmod` from the entry date; no `changefreq` or `priority` today.
 
 ## AI retrieval files
 
