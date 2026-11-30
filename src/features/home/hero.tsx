@@ -4,7 +4,7 @@ import { TerminalCommandHeader } from "@pattern/terminal"
 
 export function HomeHero() {
     return (
-        <div class="hero-intro">
+        <div class="hero-intro px-4 pt-page-top sm:px-6 md:px-12 lg:px-24">
             <div class="mb-12 animate-fade-up [animation-delay:0ms]">
                 <TerminalCommandHeader command="whoami" />
             </div>

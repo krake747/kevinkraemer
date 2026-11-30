@@ -77,10 +77,11 @@ rows, or the ruled entries of `/projects`.
 The fixed header's height is `--header-h`. `scroll-margin-top` and the sticky rails derive from it;
 never hard-code a second clearance number.
 
-Landing sections use the full `max-w-6xl` column (`TerminalSection`), because the log rows need the
-width. Every `PageColumn` route nests `max-w-4xl` inside it, so prose pages start 128px further in.
-That difference is the layout, not drift: do not "fix" it by widening a prose page or narrowing the
-landing rows.
+Landing sections are full-bleed (`TerminalSection` carries its own page padding), because the
+section rule spans the viewport edge to edge. Section content stays in `max-w-6xl` (the log rows
+need the width), while the hero above it is uncapped. Every `PageColumn` route nests `max-w-4xl`
+inside it, so prose pages start 128px further in. That difference is the layout, not drift: do not
+"fix" it by widening a prose page or narrowing the landing rows.
 
 ## Prose block anatomy
 
