@@ -51,32 +51,32 @@ type EncodedProblemInput = {
     code: ProblemCode
     description: string
     hint: string
-    slug: string
+    problemSlug: string
 }
 
-function encodedProblem(input: EncodedProblemInput): SchemaRefOrObject {
+function encodedProblem(problemInput: EncodedProblemInput): SchemaRefOrObject {
     return {
         type: "object",
-        description: input.description,
+        description: problemInput.description,
         properties: {
             type: {
                 type: "string",
                 format: "uri",
-                description: `Problem type URI for ${input.slug}.`,
+                description: `Problem type URI for ${problemInput.problemSlug}.`,
             },
             title: {
                 type: "string",
-                enum: [input.title],
-                description: `Always "${input.title}".`,
+                enum: [problemInput.title],
+                description: `Always "${problemInput.title}".`,
             },
             status: {
                 type: "integer",
-                description: `Always ${input.status}.`,
+                description: `Always ${problemInput.status}.`,
             },
             code: {
                 type: "string",
-                enum: [input.code],
-                description: `Always ${input.code}.`,
+                enum: [problemInput.code],
+                description: `Always ${problemInput.code}.`,
             },
             detail: {
                 type: "string",
@@ -84,7 +84,7 @@ function encodedProblem(input: EncodedProblemInput): SchemaRefOrObject {
             },
             hint: {
                 type: "string",
-                description: input.hint,
+                description: problemInput.hint,
             },
         },
         required: ["type", "title", "status", "code", "detail", "hint"],
@@ -96,7 +96,7 @@ export const notFoundProblemSchema = encodedProblem({
     status: 404,
     title: "Not Found",
     code: "NOT_FOUND",
-    slug: "an unknown path",
+    problemSlug: "an unknown path",
     description: "No resource exists at this path. Same shape as Problem, with status and code pinned.",
     hint: "Discovery drive: read /llms.txt or /sitemap-index.xml for valid paths.",
 })
@@ -105,7 +105,7 @@ export const rateLimitedProblemSchema = encodedProblem({
     status: 429,
     title: "Too Many Requests",
     code: "RATE_LIMITED",
-    slug: "rate limiting",
+    problemSlug: "rate limiting",
     description: "The rate limit for one address was exceeded.",
     hint: "Wait for the Retry-After header, then retry.",
 })
@@ -114,7 +114,7 @@ export const upstreamProblemSchema = encodedProblem({
     status: 502,
     title: "Bad Gateway",
     code: "UPSTREAM_ERROR",
-    slug: "representation negotiation",
+    problemSlug: "representation negotiation",
     description: "The origin failed while negotiating this representation.",
     hint: "Retry once; if it persists, read /llms.txt or /openapi.json directly.",
 })
@@ -123,7 +123,7 @@ export const unavailableProblemSchema = encodedProblem({
     status: 503,
     title: "Service Unavailable",
     code: "ASK_UNAVAILABLE",
-    slug: "ask configuration",
+    problemSlug: "ask configuration",
     description: "The ask endpoint is not configured on this deploy.",
     hint: "Use the retrieval endpoints; /llms-full.txt needs no configuration.",
 })
@@ -132,7 +132,7 @@ export const methodNotAllowedProblemSchema = encodedProblem({
     status: 405,
     title: "Method Not Allowed",
     code: "METHOD_NOT_ALLOWED",
-    slug: "an unsupported method",
+    problemSlug: "an unsupported method",
     description: "The request used a method this resource does not implement.",
     hint: "Read the Allow header and retry with one of the listed methods.",
 })
@@ -141,7 +141,7 @@ export const invalidRequestProblemSchema = encodedProblem({
     status: 400,
     title: "Bad Request",
     code: "INVALID_QUESTION",
-    slug: "request validation",
+    problemSlug: "request validation",
     description: `The question failed validation: missing, blank, or over ${ASK_QUESTION_MAX_LENGTH} characters.`,
     hint: `Send a question up to ${ASK_QUESTION_MAX_LENGTH} characters, as ?question= or {"question"}.`,
 })
