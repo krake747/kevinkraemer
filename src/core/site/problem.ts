@@ -1,6 +1,6 @@
 import { apiVersion } from "./api-version.ts"
 
-const PROBLEM_TITLES = {
+export const PROBLEM_TITLES = {
     400: "Bad Request",
     404: "Not Found",
     405: "Method Not Allowed",
