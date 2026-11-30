@@ -39,8 +39,10 @@ Use `vp` for built-ins, `vpr` for repo scripts, `vpx` for one-off tools. The ful
 - `vp fmt` / `vp fmt --check`: format code, or check the format
 - `vp lint --deny-warnings`: check code; the rules are in the `vite.config.ts` lint block
 - `vpr lint:ts`: check types
-- `vp test run --config vitest.config.ts`: run unit and browser tests; the test tiers are in
-  [`docs/agents/testing.md`](docs/agents/testing.md)
+- `vp test run --config vitest.config.ts`: run unit and browser tests; `vpr test:unit` runs the node
+  project only for a faster loop; the test tiers are in +- `vpr test:unit`: run the node unit
+  project for a fast loop; `vp test run --config vitest.config.ts` adds the browser project; the
+  test tiers are in [`docs/agents/testing.md`](docs/agents/testing.md)
 - `vpx playwright test`: run e2e tests on the production build (one-time
   `vpx playwright install --with-deps chromium`)
 

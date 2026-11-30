@@ -27,6 +27,7 @@
         "test": "vp test run",
         "test:e2e": "playwright test",
         "test:vitest": "vp test run --config vitest.config.ts",
+        "test:unit": "vp test run --config vitest.config.ts --project unit",
         "test:coverage": "vp test run --coverage --config vitest.config.ts",
         "verify": "pnpm fmt:ci && pnpm lint && pnpm lint:ts && pnpm check:docs && pnpm exec fallow audit --quiet && pnpm test:vitest"
     },
