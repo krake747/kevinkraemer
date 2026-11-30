@@ -1,5 +1,6 @@
 import * as v from "valibot"
 
+import { decodeHtmlEntities } from "../../../src/core/search/pagefind.ts"
 import { apiVersion } from "../../../src/core/site/api-version.ts"
 import type {
     AgentView,
@@ -12,21 +13,8 @@ const TITLE_PATTERN = /<title[^>]*>([\s\S]*?)<\/title>/i
 const META_TAG_PATTERN = /<meta\s[^>]*>/gi
 const ATTRIBUTE_PATTERN = /(\w+)\s*=\s*("([^"]*)"|'([^']*)')/g
 
-const ENTITIES: Record<string, string> = {
-    "&amp;": "&",
-    "&lt;": "<",
-    "&gt;": ">",
-    "&quot;": '"',
-    "&#39;": "'",
-    "&#x27;": "'",
-}
-
 function normalizeWhitespace(rawText: string): string {
-    let unescaped = rawText
-    for (const [entity, replacement] of Object.entries(ENTITIES)) {
-        unescaped = unescaped.split(entity).join(replacement)
-    }
-    return unescaped.replace(/\s+/g, " ").trim()
+    return decodeHtmlEntities(rawText).replace(/\s+/g, " ").trim()
 }
 
 function parseAttributes(tag: string): Record<string, string> {

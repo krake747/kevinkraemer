@@ -1,4 +1,4 @@
-import { stripHtml, toSearchHit, toSearchOutcome } from "@core/search/pagefind"
+import { decodeHtmlEntities, stripHtml, toSearchHit, toSearchOutcome } from "@core/search/pagefind"
 import { describe, expect, it } from "vite-plus/test"
 
 describe("excerpt stripping", () => {
@@ -11,6 +11,15 @@ describe("excerpt stripping", () => {
         ["<a href='/x'>link</a> and text", "link and text"],
     ] as const)("strips %s → %s", (input, expected) => {
         expect(stripHtml(input)).toBe(expected)
+    })
+
+    it.each([
+        ["&lt;tag&gt;", "<tag>"],
+        ["&#65;", "A"],
+        ["&#x27;", "'"],
+        ["&amp;lt;", "&lt;"],
+    ] as const)("decodes %s → %s", (input, expected) => {
+        expect(decodeHtmlEntities(input)).toBe(expected)
     })
 })
 
