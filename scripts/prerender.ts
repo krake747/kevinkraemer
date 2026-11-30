@@ -37,16 +37,16 @@ async function inlineStyles(html: string): Promise<string> {
 
 const paths = prerenderPaths(content)
 
-async function prerender(path: string, file: string, expectedStatus: number): Promise<void> {
+async function prerender(path: string, outputFile: string, expectedStatus: number): Promise<void> {
     const response = await handleRequest(new Request(new URL(path, ORIGIN)))
     if (response.status !== expectedStatus) {
         const body = await response.text()
         throw new Error(`prerender ${path}: expected ${expectedStatus}, got ${response.status} (${body.slice(0, 200)})`)
     }
-    const target = join(CLIENT_DIR, file)
-    await mkdir(dirname(target), { recursive: true })
-    await writeFile(target, await inlineStyles(await response.text()))
-    console.log(`prerender ${path} -> ${file}`)
+    const outputPath = join(CLIENT_DIR, outputFile)
+    await mkdir(dirname(outputPath), { recursive: true })
+    await writeFile(outputPath, await inlineStyles(await response.text()))
+    console.log(`prerender ${path} -> ${outputFile}`)
 }
 
 for (const path of paths) {
@@ -56,11 +56,11 @@ for (const path of paths) {
 await prerender("/404", "404.html", 404)
 
 for (const logEntry of content.logs) {
-    const file = `logs/${logEntry.id}.md`
-    const target = join(CLIENT_DIR, file)
-    await mkdir(dirname(target), { recursive: true })
-    await writeFile(target, buildLogEntryMarkdown(logEntry, ORIGIN))
-    console.log(`prerender markdown -> ${file}`)
+    const outputFile = `logs/${logEntry.id}.md`
+    const outputPath = join(CLIENT_DIR, outputFile)
+    await mkdir(dirname(outputPath), { recursive: true })
+    await writeFile(outputPath, buildLogEntryMarkdown(logEntry, ORIGIN))
+    console.log(`prerender markdown -> ${outputFile}`)
 }
 
 const artifacts = [
@@ -71,6 +71,6 @@ const artifacts = [
     ["/sitemap-0.xml", "sitemap-0.xml"],
 ] as const
 
-for (const [path, file] of artifacts) {
-    await prerender(path, file, 200)
+for (const [path, outputFile] of artifacts) {
+    await prerender(path, outputFile, 200)
 }

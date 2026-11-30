@@ -44,13 +44,13 @@ function checkProjectPaths(file, text) {
 
 function checkRelativeLinks(file, text) {
     for (const match of text.matchAll(LINK_PATTERN)) {
-        const target = match[1]
-        if (/^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(target)) {
+        const linkTarget = match[1]
+        if (/^(?:[a-z][a-z0-9+.-]*:|\/|#)/i.test(linkTarget)) {
             continue
         }
-        const path = target.split(/[?#]/)[0]
+        const path = linkTarget.split(/[?#]/)[0]
         if (path === "" || !existsSync(resolve(root, dirname(file), path))) {
-            failures.push(`broken link: ${target} (in ${file})`)
+            failures.push(`broken link: ${linkTarget} (in ${file})`)
         }
     }
 }

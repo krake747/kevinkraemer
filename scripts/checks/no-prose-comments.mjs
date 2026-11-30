@@ -20,12 +20,12 @@ const ALLOW_TOKENS = [
     "See ADR-",
 ]
 
-function tracked() {
-    const out = execSync("git ls-files '*.css'", { cwd: root, encoding: "utf8" }).trim()
-    if (out === "") {
+function trackedCssFiles() {
+    const listedFiles = execSync("git ls-files '*.css'", { cwd: root, encoding: "utf8" }).trim()
+    if (listedFiles === "") {
         return []
     }
-    return out
+    return listedFiles
         .split("\n")
         .filter(Boolean)
         .filter((file) => !file.startsWith("scripts/"))
@@ -46,7 +46,7 @@ function isCommentStart(trimmed) {
 
 const failures = []
 
-for (const file of tracked()) {
+for (const file of trackedCssFiles()) {
     let text
     try {
         text = readFileSync(join(root, file), "utf8")
