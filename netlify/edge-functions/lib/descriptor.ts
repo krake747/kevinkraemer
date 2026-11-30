@@ -1,6 +1,6 @@
 import * as v from "valibot"
 
-import { decodeHtmlEntities } from "../../../src/core/search/pagefind.ts"
+import { decodeHtmlEntities } from "../../../src/core/search/entities.ts"
 import { apiVersion } from "../../../src/core/site/api-version.ts"
 import type {
     AgentView,
@@ -8,6 +8,7 @@ import type {
     FileDescriptor,
     PageDescriptor,
 } from "../../../src/core/site/descriptors.ts"
+import { originFor } from "../../../src/core/site/origin.ts"
 
 const TITLE_PATTERN = /<title[^>]*>([\s\S]*?)<\/title>/i
 const META_TAG_PATTERN = /<meta\s[^>]*>/gi
@@ -91,6 +92,7 @@ const OpenapiLikeSchema = v.object({
 type OpenapiLike = v.InferOutput<typeof OpenapiLikeSchema>
 
 export function buildAgentView(origin: string, doc: unknown): AgentView {
+    const base = originFor(origin)
     const result = v.safeParse(OpenapiLikeSchema, doc ?? {})
     const parsed: OpenapiLike = result.success ? result.output : {}
     const paths = parsed.paths ?? {}
@@ -98,14 +100,14 @@ export function buildAgentView(origin: string, doc: unknown): AgentView {
         const operation = pathItem.get ?? pathItem.post ?? pathItem.query
         return {
             path,
-            url: `${origin}${path}`,
+            url: `${base}${path}`,
             operationId: operation?.operationId ?? "",
             summary: operation?.summary ?? "",
             description: operation?.description ?? "",
         }
     })
     return {
-        site: `${origin}/`,
+        site: `${base}/`,
         title: parsed.info?.title ?? "kevinkraemer.com retrieval API",
         description: parsed.info?.description ?? "",
         apiVersion,
@@ -139,8 +141,8 @@ export function buildAgentView(origin: string, doc: unknown): AgentView {
             },
         ],
         endpoints,
-        specification: `${origin}/openapi.json`,
-        documentation: parsed.externalDocs?.url ?? `${origin}/developers`,
+        specification: `${base}/openapi.json`,
+        documentation: parsed.externalDocs?.url ?? `${base}/developers`,
     }
 }
 

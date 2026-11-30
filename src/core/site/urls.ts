@@ -1,6 +1,7 @@
+import { originFor } from "@core/site/origin"
 import { site } from "@core/site/site-meta"
 
-export const origin = site.url.replace(/\/$/, "")
+export const origin = originFor(site.url)
 
 export const CV_PDF_PATH = "/20260503_kevinkraemer_cv.pdf"
 
