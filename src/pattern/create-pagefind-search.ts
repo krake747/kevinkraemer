@@ -17,7 +17,7 @@ type PagefindModule = {
 }
 
 const PagefindModuleSchema = v.object({
-    search: v.custom<PagefindModule["search"]>((value) => typeof value === "function"),
+    search: v.custom<PagefindModule["search"]>((candidate) => typeof candidate === "function"),
 })
 
 type PagefindCache = { status: "cold" } | { status: "ready"; module: PagefindModule }

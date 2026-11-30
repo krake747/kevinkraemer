@@ -42,8 +42,8 @@ describe("the render helper", () => {
                 props: () => ({ class: "listed", "aria-label": "Entries" }),
             }),
         )
-        const list = view.querySelector("ul.listed")
-        expect(list?.getAttribute("aria-label")).toBe("Entries")
+        const listed = view.querySelector("ul.listed")
+        expect(listed?.getAttribute("aria-label")).toBe("Entries")
     })
 
     it("forwards extra host props to the render override", () => {
@@ -54,8 +54,8 @@ describe("the render helper", () => {
                 props: () => ({ class: "listed", "data-index": "3", title: "Rows" }),
             }),
         )
-        const list = view.querySelector("ul.listed")
-        expect(list?.getAttribute("data-index")).toBe("3")
-        expect(list?.getAttribute("title")).toBe("Rows")
+        const listed = view.querySelector("ul.listed")
+        expect(listed?.getAttribute("data-index")).toBe("3")
+        expect(listed?.getAttribute("title")).toBe("Rows")
     })
 })

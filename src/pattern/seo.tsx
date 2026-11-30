@@ -35,7 +35,7 @@ export function Seo(seoProps: VoidProps<SeoProps>) {
     const props = merge({ type: "website" } as const, seoProps)
     const fullTitle = () => buildFullTitle(props.title)
     const description = () => props.description
-    const logEntry = (): Extract<SeoProps, { type: "article" }> | undefined =>
+    const maybeLogEntry = (): Extract<SeoProps, { type: "article" }> | undefined =>
         props.type === "article" ? props : undefined
 
     return (
@@ -69,16 +69,16 @@ export function Seo(seoProps: VoidProps<SeoProps>) {
                     </>
                 )}
             </Show>
-            <Show when={logEntry()}>
-                {(entry) => (
+            <Show when={maybeLogEntry()}>
+                {(logEntry) => (
                     <>
-                        <Link rel="alternate" type="text/markdown" href={canonicalUrlFor(`${entry().path}.md`)} />
-                        <Meta property="article:published_time" content={entry().publishedTime} />
+                        <Link rel="alternate" type="text/markdown" href={canonicalUrlFor(`${logEntry().path}.md`)} />
+                        <Meta property="article:published_time" content={logEntry().publishedTime} />
                         <Meta property="article:author" content={seoDefaults.author} />
                         <Meta property="article:section" content="Technology" />
-                        <For each={entry().tags}>{(tag) => <Meta property="article:tag" content={tag} />}</For>
+                        <For each={logEntry().tags}>{(tag) => <Meta property="article:tag" content={tag} />}</For>
                         <Meta data-pagefind-filter="type:article" />
-                        <For each={entry().tags}>{(tag) => <Meta data-pagefind-filter={`tag:${tag}`} />}</For>
+                        <For each={logEntry().tags}>{(tag) => <Meta data-pagefind-filter={`tag:${tag}`} />}</For>
                         <Script type="application/ld+json">
                             {JSON.stringify(
                                 toJsonLd(
@@ -86,10 +86,10 @@ export function Seo(seoProps: VoidProps<SeoProps>) {
                                         headline: fullTitle(),
                                         description: description(),
                                         image: seoDefaults.image,
-                                        pageUrl: canonicalUrlFor(entry().path),
-                                        published: entry().publishedTime,
+                                        pageUrl: canonicalUrlFor(logEntry().path),
+                                        published: logEntry().publishedTime,
                                         author: seoDefaults.author,
-                                        tags: entry().tags,
+                                        tags: logEntry().tags,
                                     }),
                                 ),
                             )}
