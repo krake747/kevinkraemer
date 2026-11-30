@@ -5,8 +5,8 @@ import { isUnderSrc, templateText } from "./shared.js"
 const HEX = /#(?:[0-9a-fA-F]{8}|[0-9a-fA-F]{6}|[0-9a-fA-F]{4}|[0-9a-fA-F]{3})\b/
 const FUNC = /(?:rgb|rgba|hsl|hsla|oklch)\s*\(/i
 
-function hasRawColor(value) {
-    return HEX.test(value) || FUNC.test(value)
+function hasRawColor(candidate) {
+    return HEX.test(candidate) || FUNC.test(candidate)
 }
 
 export const noRawColor = defineRule({

@@ -35,12 +35,12 @@ function foldText(source, callee, options, classArg) {
     const inner = source.getText(options).slice(1, -1)
     const content = inner.replace(/\s+$/, "")
     const gap = inner.slice(content.length)
-    const head = source.getText(callee)
-    const tail = source.getText(classArg)
+    const calleeText = source.getText(callee)
+    const classArgText = source.getText(classArg)
     if (content.length === 0) {
-        return `cx(${head}({class: ${tail}}))`
+        return `cx(${calleeText}({class: ${classArgText}}))`
     }
-    return `cx(${head}({${content}, class: ${tail}${gap}}))`
+    return `cx(${calleeText}({${content}, class: ${classArgText}${gap}}))`
 }
 
 export const cvaClassProp = defineRule({
@@ -57,11 +57,11 @@ export const cvaClassProp = defineRule({
     create(context) {
         return {
             CallExpression(node) {
-                const args = cxCallArguments(node)
-                if (args === null) {
+                const callArguments = cxCallArguments(node)
+                if (callArguments === null) {
                     return
                 }
-                const [variantCall, classArg] = args
+                const [variantCall, classArg] = callArguments
                 if (!isPropsClass(classArg)) {
                     return
                 }

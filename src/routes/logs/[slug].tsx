@@ -19,19 +19,19 @@ export default function LogRoute(props: RouteProps<typeof route>) {
     return (
         <Show when={detail()} fallback={<LogNotFound />}>
             {(found) => {
-                const entry = () => found().entry
+                const logEntry = () => found().logEntry
                 return (
                     <DetailPage
                         seo={{
-                            title: `${entry().title} · Logs`,
-                            description: entry().description,
-                            path: `/logs/${entry().id}`,
+                            title: `${logEntry().title} · Logs`,
+                            description: logEntry().description,
+                            path: `/logs/${logEntry().id}`,
                             type: "article",
-                            publishedTime: entry().date,
-                            tags: entry().tags,
+                            publishedTime: logEntry().date,
+                            tags: logEntry().tags,
                         }}
                     >
-                        <BreadcrumbSchema trail={sectionTrail("Logs", "/logs", entry().title)} />
+                        <BreadcrumbSchema trail={sectionTrail("Logs", "/logs", logEntry().title)} />
                         <LogEntry detail={found()} />
                     </DetailPage>
                 )

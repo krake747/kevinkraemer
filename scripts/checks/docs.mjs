@@ -12,11 +12,11 @@ const LINK_PATTERN = /\]\(([^)\s]+)\)/g
 
 const failures = []
 
-function tracked(pattern) {
+function trackedFiles(pattern) {
     return execSync(`git ls-files '${pattern}'`, { cwd: root, encoding: "utf8" }).trim().split("\n").filter(Boolean)
 }
 
-function blob(file) {
+export function readFileText(file) {
     return readFileSync(join(root, file), "utf8")
 }
 
@@ -27,7 +27,7 @@ function blankFences(text) {
 }
 
 function markdownFiles() {
-    return tracked("*.md").filter((file) => !IGNORED_PREFIXES.some((prefix) => file.startsWith(prefix)))
+    return trackedFiles("*.md").filter((file) => !IGNORED_PREFIXES.some((prefix) => file.startsWith(prefix)))
 }
 
 function checkProjectPaths(file, text) {
@@ -56,8 +56,8 @@ function checkRelativeLinks(file, text) {
 }
 
 function checkCommands() {
-    const scripts = new Set(Object.keys(JSON.parse(blob("package.json")).scripts))
-    for (const line of blob("CONTRIBUTING.md").split("\n")) {
+    const scripts = new Set(Object.keys(JSON.parse(readFileText("package.json")).scripts))
+    for (const line of readFileText("CONTRIBUTING.md").split("\n")) {
         if (!line.startsWith("|")) {
             continue
         }
@@ -73,7 +73,7 @@ function checkAdrShape(file, text) {
     if (!/^docs\/adr\/[0-9]/.test(file)) {
         return
     }
-    const lines = blob(file).split("\n").length
+    const lines = readFileText(file).split("\n").length
     if (lines > 40) {
         failures.push(`adr over 40 lines: ${lines} (in ${file})`)
     }
@@ -117,7 +117,7 @@ const invokedDirectly = process.argv[1] !== undefined && fileURLToPath(import.me
 
 if (invokedDirectly) {
     for (const file of markdownFiles()) {
-        const raw = blob(file)
+        const raw = readFileText(file)
         const text = blankFences(raw)
         checkProjectPaths(file, text)
         checkRelativeLinks(file, text)

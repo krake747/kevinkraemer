@@ -11,8 +11,8 @@ const blockedFetch: typeof fetch = async () => new Response(null, { status: 403 
 
 describe("agent reachability check", () => {
     it("allows every retrieval agent in the shipped robots.txt", () => {
-        for (const row of checkRobots(robots)) {
-            expect(row.allowed).toBe(true)
+        for (const result of checkRobots(robots)) {
+            expect(result.allowed).toBe(true)
         }
     })
 

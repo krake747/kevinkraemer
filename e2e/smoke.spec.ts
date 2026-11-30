@@ -128,7 +128,7 @@ test("api-catalog is valid RFC 9264 linkset", async ({ page }) => {
     const body = await res.json()
     const links = body.linkset?.[0]?.item ?? []
     expect(links.length).toBeGreaterThan(0)
-    const hrefs = links.map((l: { href: string }) => l.href)
+    const hrefs = links.map((link: { href: string }) => link.href)
     expect(hrefs).toEqual(expect.arrayContaining([expect.stringContaining("/openapi.json")]))
 })
 
@@ -147,8 +147,8 @@ test("ARD manifest and MCP server card are served as declared", async ({ page })
     })
     expect(card.status()).toBe(200)
     expect(card.headers()["content-type"]).toContain("application/mcp-server-card+json")
-    const document = await card.json()
-    expect(document.remotes?.[0]?.url).toBe("https://www.kevinkraemer.com/mcp")
+    const serverCard = await card.json()
+    expect(serverCard.remotes?.[0]?.url).toBe("https://www.kevinkraemer.com/mcp")
 
     const negotiated = await page.request.get("/mcp/server-card", { headers: { Accept: "text/markdown" } })
     expect(negotiated.headers()["content-type"]).toContain("application/mcp-server-card+json")

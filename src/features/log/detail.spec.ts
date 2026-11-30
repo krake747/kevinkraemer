@@ -11,7 +11,7 @@ const entries = [
 
 describe("a log entry page", () => {
     it("surfaces the entry the slug names", () => {
-        expect(resolveLogDetail(entries, "middle")?.entry.id).toBe("middle")
+        expect(resolveLogDetail(entries, "middle")?.logEntry.id).toBe("middle")
     })
 
     it("puts the next-older entry behind and the next-newer ahead", () => {
@@ -27,7 +27,7 @@ describe("a log entry page", () => {
 
     it("lists related entries by shared tag, newest first, capped at three", () => {
         const detail = resolveLogDetail(entries, "middle")
-        expect(detail?.related.map((entry) => entry.id)).toEqual(["newest", "oldest"])
+        expect(detail?.related.map((logEntry) => logEntry.id)).toEqual(["newest", "oldest"])
     })
 
     it("resolves nothing for a missing or absent slug", () => {

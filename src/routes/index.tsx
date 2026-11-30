@@ -36,11 +36,11 @@ export default function HomeRoute() {
         makeWebSiteSchema(),
         makeHomepageOrganizationSchema(),
         makeHomepageBlogSchema(
-            recentLogs.map((entry) => ({
-                title: entry.title,
-                description: entry.description,
-                url: canonicalUrlFor(`/logs/${entry.id}`),
-                datePublished: entry.date,
+            recentLogs.map((logEntry) => ({
+                title: logEntry.title,
+                description: logEntry.description,
+                url: canonicalUrlFor(`/logs/${logEntry.id}`),
+                datePublished: logEntry.date,
             })),
         ),
     ]

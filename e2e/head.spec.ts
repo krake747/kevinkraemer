@@ -13,7 +13,7 @@ function canonicalRoutes(): string[] {
     return pageRoutes().filter((route) => !NO_CANONICAL.has(route))
 }
 
-function logArticleRoutes(): string[] {
+function logEntryRoutes(): string[] {
     return pageRoutes().filter((route) => /^\/logs\/.+/.test(route))
 }
 
@@ -71,10 +71,10 @@ test("noindex pages carry no canonical, og:url, or person", async ({ page }) => 
     }
 })
 
-test("log articles carry article metadata", async ({ page }) => {
-    const articles = logArticleRoutes()
-    expect(articles.length).toBeGreaterThan(0)
-    for (const route of articles) {
+test("log entries carry article metadata", async ({ page }) => {
+    const logEntries = logEntryRoutes()
+    expect(logEntries.length).toBeGreaterThan(0)
+    for (const route of logEntries) {
         const html = await servedHtml(page, route)
         expect(occurrences(html, 'property="article:published_time"'), `${route} published_time`).toBe(1)
         expect(occurrences(html, 'type="text/markdown"'), `${route} markdown alternate`).toBe(1)
@@ -83,9 +83,9 @@ test("log articles carry article metadata", async ({ page }) => {
     }
 })
 
-test("non-article pages carry no article metadata", async ({ page }) => {
-    const articles = new Set(logArticleRoutes())
-    for (const route of pageRoutes().filter((candidate) => !articles.has(candidate))) {
+test("non-entry pages carry no article metadata", async ({ page }) => {
+    const logEntries = new Set(logEntryRoutes())
+    for (const route of pageRoutes().filter((candidate) => !logEntries.has(candidate))) {
         const html = await servedHtml(page, route)
         expect(html, `${route} leaks article metadata`).not.toContain('property="article:published_time"')
     }

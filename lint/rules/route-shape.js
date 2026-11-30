@@ -21,7 +21,7 @@ export const routeShape = defineRule({
         if (!inRoutes(context.filename) || context.filename.includes(".spec.")) {
             return {}
         }
-        const page = context.filename.endsWith(".tsx")
+        const isPage = context.filename.endsWith(".tsx")
         let hasRouteExport = false
         let hasMethodExport = false
         const noteMethod = (name) => {
@@ -47,10 +47,10 @@ export const routeShape = defineRule({
                 }
             },
             "Program:exit"(program) {
-                if (page && !hasRouteExport) {
+                if (isPage && !hasRouteExport) {
                     context.report({ node: program, messageId: "pageExport" })
                 }
-                if (!page && !hasMethodExport) {
+                if (!isPage && !hasMethodExport) {
                     context.report({ node: program, messageId: "endpointExport" })
                 }
             },

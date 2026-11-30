@@ -21,9 +21,9 @@ const vocabulary = new Set([
         ...tokens(`${print.title} ${print.description}`),
         ...print.path.toLowerCase().split(/[^a-z0-9]+/),
     ]),
-    ...siteContent.logs.flatMap((entry) => [
-        ...tokens(`${entry.title} ${entry.description}`),
-        ...entry.id.split(/[^a-z0-9]+/),
+    ...siteContent.logs.flatMap((logEntry) => [
+        ...tokens(`${logEntry.title} ${logEntry.description}`),
+        ...logEntry.id.split(/[^a-z0-9]+/),
     ]),
 ])
 

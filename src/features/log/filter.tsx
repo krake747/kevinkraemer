@@ -25,7 +25,7 @@ function LogFilterList() {
             <For each={state.visibleEntries()} keyed={(logEntry) => logEntry.id}>
                 {(logEntry) => (
                     <div class="filter-enter">
-                        <LogEntryPanel entry={logEntry()} />
+                        <LogEntryPanel logEntry={logEntry()} />
                     </div>
                 )}
             </For>

@@ -51,7 +51,7 @@ export function AmaInterface() {
     const [askedFromUrl, setAskedFromUrl] = createSignal<string | undefined>(undefined)
     const controllers = new Map<number, AbortController>()
     let nextId = 1
-    const busy = createMemo(() => entries().some((entry) => entry.status === "loading"))
+    const busy = createMemo(() => entries().some((amaEntry) => amaEntry.status === "loading"))
     const prefersReducedMotion = createMediaQuery("(prefers-reduced-motion: reduce)")
     let inputElement!: HTMLInputElement
     function submitTopic(question: string): void {
@@ -135,14 +135,14 @@ export function AmaInterface() {
         if (busy()) {
             return
         }
-        const entry = entries().find((candidate) => candidate.id === id)
-        if (entry === undefined || entry.status === "loading") {
+        const amaEntry = entries().find((candidate) => candidate.id === id)
+        if (amaEntry === undefined || amaEntry.status === "loading") {
             return
         }
-        setEntries((current) => replaceEntry(current, { id, question: entry.question, status: "loading" }))
-        setAskedFromUrl(entry.question)
-        setSearchParams({ q: entry.question }, { replace: true })
-        void runAsk(id, entry.question, true)
+        setEntries((current) => replaceEntry(current, { id, question: amaEntry.question, status: "loading" }))
+        setAskedFromUrl(amaEntry.question)
+        setSearchParams({ q: amaEntry.question }, { replace: true })
+        void runAsk(id, amaEntry.question, true)
     }
 
     function dismiss(id: number): void {

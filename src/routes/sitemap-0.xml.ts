@@ -4,7 +4,7 @@ import { xmlResponse } from "@core/site/respond"
 import { origin } from "@core/site/urls"
 
 const paths = sitemapPaths(siteContent)
-const lastmodByPath = new Map(siteContent.logs.map((entry) => [`/logs/${entry.id}`, entry.date.slice(0, 10)]))
+const lastmodByPath = new Map(siteContent.logs.map((logEntry) => [`/logs/${logEntry.id}`, logEntry.date.slice(0, 10)]))
 
 export function GET(): Response {
     const urls = paths

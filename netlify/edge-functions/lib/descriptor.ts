@@ -21,8 +21,8 @@ const ENTITIES: Record<string, string> = {
     "&#x27;": "'",
 }
 
-function normalizeWhitespace(value: string): string {
-    let unescaped = value
+function normalizeWhitespace(rawText: string): string {
+    let unescaped = rawText
     for (const [entity, replacement] of Object.entries(ENTITIES)) {
         unescaped = unescaped.split(entity).join(replacement)
     }
@@ -106,8 +106,8 @@ export function buildAgentView(origin: string, doc: unknown): AgentView {
     const result = v.safeParse(OpenapiLikeSchema, doc ?? {})
     const parsed: OpenapiLike = result.success ? result.output : {}
     const paths = parsed.paths ?? {}
-    const endpoints: AgentViewEndpoint[] = Object.entries(paths).map(([path, item]) => {
-        const operation = item.get ?? item.post ?? item.query
+    const endpoints: AgentViewEndpoint[] = Object.entries(paths).map(([path, pathItem]) => {
+        const operation = pathItem.get ?? pathItem.post ?? pathItem.query
         return {
             path,
             url: `${origin}${path}`,

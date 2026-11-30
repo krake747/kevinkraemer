@@ -14,12 +14,12 @@ function formatPageEntry(page: CatalogPage): string {
     return `- [${page.title}](${origin}${page.path}): ${page.description}`
 }
 
-function formatLogEntry(entry: LogEntry): string[] {
-    const lines = [`## ${entry.title}`, "", `Date: ${entry.date}`, `URL: ${origin}/logs/${entry.id}`]
-    if (entry.tags.length > 0) {
-        lines.push(`Tags: ${entry.tags.join(", ")}`)
+function formatLogEntry(logEntry: LogEntry): string[] {
+    const lines = [`## ${logEntry.title}`, "", `Date: ${logEntry.date}`, `URL: ${origin}/logs/${logEntry.id}`]
+    if (logEntry.tags.length > 0) {
+        lines.push(`Tags: ${logEntry.tags.join(", ")}`)
     }
-    lines.push("", entry.description, "---", "", entry.body, "---", "")
+    lines.push("", logEntry.description, "---", "", logEntry.body, "---", "")
     return lines
 }
 
@@ -94,7 +94,7 @@ function formatProjectEntry(project: Project): string[] {
 }
 
 export function GET(): Response {
-    const pages = catalogEntries.filter((entry) => entry.type === "text/html")
+    const catalogPages = catalogEntries.filter((catalogEntry) => catalogEntry.type === "text/html")
 
     return textResponse(
         [
@@ -108,7 +108,7 @@ export function GET(): Response {
             "",
             "## Pages",
             "",
-            ...pages.map(formatPageEntry),
+            ...catalogPages.map(formatPageEntry),
             "",
             "---",
             "",

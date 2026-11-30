@@ -15,12 +15,12 @@ function isTextSize(token) {
     return /^text-(xs|sm|base|lg|xl|\d+xl)$/.test(base(token))
 }
 
-function tokensOf(value) {
-    return value.split(/\s+/).filter((token) => token.length > 0)
+function tokensOf(classString) {
+    return classString.split(/\s+/).filter((token) => token.length > 0)
 }
 
-function withoutLeading(value) {
-    return tokensOf(value)
+function withoutLeading(classString) {
+    return tokensOf(classString)
         .filter((token) => !isLeading(token))
         .join(" ")
 }
@@ -40,8 +40,8 @@ export const noSeparateLeading = defineRule({
         if (!isUnderSrc(context.filename)) {
             return {}
         }
-        function check(node, value) {
-            const tokens = tokensOf(value)
+        function checkClassString(node, classString) {
+            const tokens = tokensOf(classString)
             if (!tokens.some(isLeading)) {
                 return
             }
@@ -49,14 +49,14 @@ export const noSeparateLeading = defineRule({
                 context.report({ node, messageId: "separateLeading" })
                 return
             }
-            const fixed = withoutLeading(value)
-            const raw = context.sourceCode.getText(node)
-            const quote = raw[0] ?? '"'
+            const fixedClasses = withoutLeading(classString)
+            const sourceText = context.sourceCode.getText(node)
+            const quote = sourceText[0] ?? '"'
             context.report({
                 node,
                 messageId: "separateLeading",
                 fix(fixer) {
-                    return fixer.replaceText(node, `${quote}${fixed}${quote}`)
+                    return fixer.replaceText(node, `${quote}${fixedClasses}${quote}`)
                 },
             })
         }
@@ -65,7 +65,7 @@ export const noSeparateLeading = defineRule({
                 if (typeof node.value !== "string") {
                     return
                 }
-                check(node, node.value)
+                checkClassString(node, node.value)
             },
             TemplateLiteral(node) {
                 const text = templateText(node)
@@ -75,7 +75,7 @@ export const noSeparateLeading = defineRule({
                     }
                     return
                 }
-                check(node, text)
+                checkClassString(node, text)
             },
         }
     },

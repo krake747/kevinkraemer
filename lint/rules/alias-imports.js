@@ -12,8 +12,8 @@ function isRelative(specifier) {
 }
 
 function extension(specifier) {
-    const clean = specifier.split("?")[0].split("#")[0]
-    const base = clean.slice(clean.lastIndexOf("/") + 1)
+    const bareSpecifier = specifier.split("?")[0].split("#")[0]
+    const base = bareSpecifier.slice(bareSpecifier.lastIndexOf("/") + 1)
     const dot = base.lastIndexOf(".")
     if (dot === -1) {
         return ""
@@ -22,11 +22,11 @@ function extension(specifier) {
 }
 
 function isCodeSpecifier(specifier) {
-    const ext = extension(specifier)
-    if (ext === "") {
+    const fileExtension = extension(specifier)
+    if (fileExtension === "") {
         return true
     }
-    return CODE_EXTENSIONS.has(ext)
+    return CODE_EXTENSIONS.has(fileExtension)
 }
 
 function isAllowlisted(filename) {
@@ -50,7 +50,7 @@ export const aliasImports = defineRule({
         if (isAllowlisted(context.filename)) {
             return {}
         }
-        function check(node) {
+        function checkImport(node) {
             const specifier = node.source?.value
             if (typeof specifier !== "string") {
                 return
@@ -64,11 +64,11 @@ export const aliasImports = defineRule({
             context.report({ node, messageId: "relativeImport", data: { specifier } })
         }
         return {
-            ImportDeclaration: check,
-            ExportAllDeclaration: check,
+            ImportDeclaration: checkImport,
+            ExportAllDeclaration: checkImport,
             ExportNamedDeclaration(node) {
                 if (node.source !== null) {
-                    check(node)
+                    checkImport(node)
                 }
             },
         }
