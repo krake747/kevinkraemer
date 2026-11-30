@@ -1,5 +1,5 @@
 import { filterLogEntries, findById, getAllTags, type LogEntry } from "@core/content/model"
-import { canonicalFor } from "@core/site/urls"
+import { canonicalUrlFor } from "@core/site/urls"
 import { compareDatesDesc } from "@core/time/date"
 import { toJsonSchema, type JsonSchema } from "@valibot/to-json-schema"
 import * as v from "valibot"
@@ -233,7 +233,7 @@ async function readLogEntry(entries: readonly LogEntry[], value: unknown) {
     return {
         id: entry.id,
         title: entry.title,
-        url: canonicalFor(`/logs/${entry.id}`),
+        url: canonicalUrlFor(`/logs/${entry.id}`),
         markdownUrl,
         markdown: await response.text(),
     }
@@ -246,7 +246,7 @@ function toSearchResult(entry: LogEntry): LogSearchResult {
         description: entry.description,
         date: entry.date.slice(0, 10),
         tags: entry.tags,
-        url: canonicalFor(`/logs/${entry.id}`),
+        url: canonicalUrlFor(`/logs/${entry.id}`),
         markdownUrl: `/logs/${entry.id}.md`,
     }
 }

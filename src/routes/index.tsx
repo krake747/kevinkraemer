@@ -7,7 +7,7 @@ import {
     makeWebSiteSchema,
     toJsonLd,
 } from "@core/site/jsonld"
-import { canonicalFor } from "@core/site/urls"
+import { canonicalUrlFor } from "@core/site/urls"
 import { HomeAbout } from "@features/home/about"
 import { HomeContact } from "@features/home/contact"
 import { HomeHero } from "@features/home/hero"
@@ -39,7 +39,7 @@ export default function HomeRoute() {
             recentLogs.map((entry) => ({
                 title: entry.title,
                 description: entry.description,
-                url: canonicalFor(`/logs/${entry.id}`),
+                url: canonicalUrlFor(`/logs/${entry.id}`),
                 datePublished: entry.date,
             })),
         ),

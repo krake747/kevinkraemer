@@ -2,7 +2,7 @@ import { readFileSync } from "node:fs"
 import { resolve } from "node:path"
 
 import { apiVersion } from "@core/site/api-version"
-import { canonicalFor } from "@core/site/urls"
+import { canonicalUrlFor } from "@core/site/urls"
 import { SUPPORTED_PROTOCOL_VERSIONS } from "@modelcontextprotocol/server"
 import * as v from "valibot"
 import { describe, expect, it } from "vite-plus/test"
@@ -41,12 +41,12 @@ describe("MCP server card", () => {
     it("points at the streamable-HTTP endpoint with the protocol versions the server negotiates", () => {
         const [remote] = readCard().remotes
         expect(remote?.type).toBe("streamable-http")
-        expect(remote?.url).toBe(canonicalFor("/mcp"))
+        expect(remote?.url).toBe(canonicalUrlFor("/mcp"))
         expect(remote?.supportedProtocolVersions).toEqual([...SUPPORTED_PROTOCOL_VERSIONS])
     })
 
     it("addresses the site it serves", () => {
-        expect(readCard().websiteUrl).toBe(canonicalFor("/"))
+        expect(readCard().websiteUrl).toBe(canonicalUrlFor("/"))
     })
 
     it("matches the ARD entry that points at it", () => {
@@ -54,7 +54,7 @@ describe("MCP server card", () => {
             v.object({ entries: v.array(v.object({ url: v.string(), description: v.string(), version: v.string() })) }),
             JSON.parse(readFileSync("public/.well-known/ard.json", "utf8")),
         )
-        const entry = manifest.entries.find((candidate) => candidate.url === canonicalFor("/mcp/server-card"))
+        const entry = manifest.entries.find((candidate) => candidate.url === canonicalUrlFor("/mcp/server-card"))
         expect(entry?.description).toBe(readCard().description)
         expect(entry?.version).toBe(readCard().version)
     })

@@ -2,7 +2,7 @@ import { makeBreadcrumbListSchema, makePersonSchema, toJsonLd } from "@core/site
 import { html } from "@core/site/respond"
 import { buildTitle, seoDefaults } from "@core/site/seo"
 import { site } from "@core/site/site-meta"
-import { canonicalFor } from "@core/site/urls"
+import { canonicalUrlFor } from "@core/site/urls"
 import { colorScheme } from "@core/theme"
 import { themeColorDark, themeColorLight } from "@pattern/seo"
 import { preferencesScript } from "@ui-sdk/core"
@@ -10,7 +10,7 @@ import { preferencesScript } from "@ui-sdk/core"
 const pageTitle = buildTitle("API Reference")
 const description =
     "Interactive reference for the kevinkraemer.com retrieval API: content negotiation, agent endpoints, the ask API, and the MCP server."
-const canonical = canonicalFor("/scalar")
+const canonical = canonicalUrlFor("/scalar")
 
 const themeScript = preferencesScript([colorScheme])
 
@@ -40,9 +40,9 @@ function htmlDocument(): string {
         <meta name="twitter:image" content="${seoDefaults.image}" />
         <meta name="twitter:image:alt" content="${site.name} · ${description}" />
         <link rel="canonical" href="${canonical}" />
-        <link rel="alternate" type="application/rss+xml" title="${site.name} · Logs" href="${canonicalFor("/rss.xml")}" />
+        <link rel="alternate" type="application/rss+xml" title="${site.name} · Logs" href="${canonicalUrlFor("/rss.xml")}" />
         <script type="application/ld+json">${JSON.stringify(toJsonLd(makePersonSchema(canonical)))}</script>
-        <script type="application/ld+json">${JSON.stringify(toJsonLd(makeBreadcrumbListSchema([{ name: "Home", url: canonicalFor("/") }, { name: "API Reference" }])))}</script>
+        <script type="application/ld+json">${JSON.stringify(toJsonLd(makeBreadcrumbListSchema([{ name: "Home", url: canonicalUrlFor("/") }, { name: "API Reference" }])))}</script>
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" media="(prefers-color-scheme: light)" />
         <link rel="icon" type="image/svg+xml" href="/favicon-light.svg" media="(prefers-color-scheme: dark)" />
         <title>${pageTitle}</title>

@@ -1,7 +1,7 @@
 import { makeBlogSchema, makeBreadcrumbListSchema, makePersonSchema, toJsonLd } from "@core/site/jsonld"
 import { buildTitle, seoDefaults } from "@core/site/seo"
 import { site } from "@core/site/site-meta"
-import { canonicalFor, origin, type Breadcrumb } from "@core/site/urls"
+import { canonicalUrlFor, origin, type Breadcrumb } from "@core/site/urls"
 import { Head, Link, Meta, Script, Title } from "@solidjs/meta"
 import { For, Show, merge, type VoidProps } from "solid-js"
 
@@ -61,10 +61,10 @@ export function Seo(_props: VoidProps<SeoProps>) {
             <Show when={props.path}>
                 {(path) => (
                     <>
-                        <Link rel="canonical" href={canonicalFor(path())} />
-                        <Meta property="og:url" content={canonicalFor(path())} />
+                        <Link rel="canonical" href={canonicalUrlFor(path())} />
+                        <Meta property="og:url" content={canonicalUrlFor(path())} />
                         <Script type="application/ld+json">
-                            {JSON.stringify(toJsonLd(makePersonSchema(canonicalFor(path()))))}
+                            {JSON.stringify(toJsonLd(makePersonSchema(canonicalUrlFor(path()))))}
                         </Script>
                     </>
                 )}
@@ -72,7 +72,7 @@ export function Seo(_props: VoidProps<SeoProps>) {
             <Show when={logEntry()}>
                 {(entry) => (
                     <>
-                        <Link rel="alternate" type="text/markdown" href={canonicalFor(`${entry().path}.md`)} />
+                        <Link rel="alternate" type="text/markdown" href={canonicalUrlFor(`${entry().path}.md`)} />
                         <Meta property="article:published_time" content={entry().publishedTime} />
                         <Meta property="article:author" content={seoDefaults.author} />
                         <Meta property="article:section" content="Technology" />
@@ -86,7 +86,7 @@ export function Seo(_props: VoidProps<SeoProps>) {
                                         headline: fullTitle(),
                                         description: description(),
                                         image: seoDefaults.image,
-                                        pageUrl: canonicalFor(entry().path),
+                                        pageUrl: canonicalUrlFor(entry().path),
                                         published: entry().publishedTime,
                                         author: seoDefaults.author,
                                         tags: entry().tags,
