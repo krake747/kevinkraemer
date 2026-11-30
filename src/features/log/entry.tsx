@@ -1,5 +1,5 @@
 import { formatDateLong } from "@core/time/date"
-import { formatWordCount, getReadTime } from "@core/time/read-time"
+import { formatWordCount, formatReadTime } from "@core/time/read-time"
 import { LogBody } from "@features/log/body"
 import type { LogDetail } from "@features/log/detail"
 import { LogPager } from "@features/log/pager"
@@ -33,7 +33,7 @@ export function LogEntry(props: VoidProps<{ detail: LogDetail }>) {
                                 </span>{" "}
                                 <span class="flex items-center gap-1.5">
                                     <ClockIcon class="size-3.5 shrink-0" />
-                                    {getReadTime(entry().body)}
+                                    {formatReadTime(entry().body)}
                                 </span>{" "}
                                 <span class="text-stone-600 dark:text-stone-400">
                                     {formatWordCount(entry().body)} words

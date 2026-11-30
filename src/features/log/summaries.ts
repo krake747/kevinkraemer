@@ -1,5 +1,5 @@
 import type { LogEntry } from "@core/content/model"
-import { getReadTime } from "@core/time/read-time"
+import { formatReadTime } from "@core/time/read-time"
 
 export type LogSummary = Pick<LogEntry, "id" | "title" | "description" | "date" | "tags"> & {
     readTime: string
@@ -12,6 +12,6 @@ export function toLogSummaries(entries: readonly LogEntry[]): LogSummary[] {
         description: entry.description,
         date: entry.date,
         tags: [...entry.tags],
-        readTime: getReadTime(entry.body),
+        readTime: formatReadTime(entry.body),
     }))
 }

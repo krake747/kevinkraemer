@@ -8,10 +8,10 @@ describe("non-empty lists", () => {
     })
 
     it("maps to a non-empty list", () => {
-        expect(mapToNonEmpty(["a", "b"], (entry) => entry.toUpperCase(), "entries")).toEqual(["A", "B"])
+        expect(mapToNonEmpty(["a", "b"], (letter) => letter.toUpperCase(), "entries")).toEqual(["A", "B"])
     })
 
     it("throws loudly when nothing remains", () => {
-        expect(() => mapToNonEmpty([], (entry) => entry, "entries")).toThrow("entries is empty")
+        expect(() => mapToNonEmpty([], (letter) => letter, "entries")).toThrow("entries is empty")
     })
 })

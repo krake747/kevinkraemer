@@ -116,16 +116,16 @@ export function findById<T extends { id: string }>(items: readonly T[], id: stri
     return id === undefined ? undefined : items.find((item) => item.id === id)
 }
 
-function compareByDateDesc(a: { date: string }, b: { date: string }): number {
-    return compareDatesDesc(a.date, b.date)
+function compareByDateDesc(dateA: { date: string }, dateB: { date: string }): number {
+    return compareDatesDesc(dateA.date, dateB.date)
 }
 
 export function sortByDateDesc<T extends { date: string }>(items: readonly T[]): T[] {
     return items.toSorted(compareByDateDesc)
 }
 
-export function getRecentLogEntries(entries: readonly LogEntry[], limit: number): LogEntry[] {
-    return sortByDateDesc(entries).slice(0, limit)
+export function getRecentLogEntries(entries: readonly LogEntry[], maxEntries: number): LogEntry[] {
+    return sortByDateDesc(entries).slice(0, maxEntries)
 }
 
 export function getAllTags(entries: readonly LogEntry[]): string[] {
@@ -136,12 +136,12 @@ export function getRelatedLogEntries(
     entries: readonly LogEntry[],
     currentId: string,
     tags: string[],
-    limit: number,
+    maxEntries: number,
 ): LogEntry[] {
     return entries
         .filter((entry) => entry.id !== currentId && entry.tags.some((tag) => tags.includes(tag)))
         .toSorted(compareByDateDesc)
-        .slice(0, limit)
+        .slice(0, maxEntries)
 }
 
 type FilterableLogEntry = Pick<LogEntry, "tags" | "title" | "description">
@@ -161,9 +161,9 @@ function matchesQuery(entry: FilterableLogEntry, normalizedQuery: string): boole
 export function filterLogEntries<T extends FilterableLogEntry>(
     entries: readonly T[],
     selectedTags: string[],
-    query: string,
+    rawQuery: string,
 ): T[] {
-    const normalizedQuery = query.trim().toLowerCase()
+    const normalizedQuery = rawQuery.trim().toLowerCase()
     return entries.filter((entry) => matchesTags(entry, selectedTags) && matchesQuery(entry, normalizedQuery))
 }
 
