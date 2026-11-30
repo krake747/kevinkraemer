@@ -1,5 +1,5 @@
 import { makeBlogSchema, makeBreadcrumbListSchema, makePersonSchema, toJsonLd } from "@core/site/jsonld"
-import { buildTitle, seoDefaults } from "@core/site/seo"
+import { buildFullTitle, seoDefaults } from "@core/site/seo"
 import { site } from "@core/site/site-meta"
 import { canonicalUrlFor, origin, type Breadcrumb } from "@core/site/urls"
 import { Head, Link, Meta, Script, Title } from "@solidjs/meta"
@@ -33,7 +33,7 @@ export function BreadcrumbSchema(props: VoidProps<{ trail: Breadcrumb[] }>) {
 
 export function Seo(_props: VoidProps<SeoProps>) {
     const props = merge({ type: "website" } as const, _props)
-    const fullTitle = () => buildTitle(props.title)
+    const fullTitle = () => buildFullTitle(props.title)
     const description = () => props.description
     const logEntry = (): Extract<SeoProps, { type: "article" }> | undefined =>
         props.type === "article" ? props : undefined

@@ -2,7 +2,7 @@ import { sortByDateDesc, sortByOrder } from "@core/content/model"
 import type { LogEntry, Project } from "@core/content/model"
 import { siteContent } from "@core/content/site-content"
 import { catalogEntries } from "@core/site/catalog"
-import { text } from "@core/site/respond"
+import { textResponse } from "@core/site/respond"
 import { origin } from "@core/site/urls"
 
 type CatalogPage = (typeof catalogEntries)[number]
@@ -96,7 +96,7 @@ function formatProjectEntry(project: Project): string[] {
 export function GET(): Response {
     const pages = catalogEntries.filter((entry) => entry.type === "text/html")
 
-    return text(
+    return textResponse(
         [
             "# Kevin Kraemer - Full Content Archive",
             "",

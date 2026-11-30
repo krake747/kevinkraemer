@@ -1,30 +1,30 @@
-export const escapeXml = (value: string): string =>
-    value
+export const escapeXml = (rawText: string): string =>
+    rawText
         .replaceAll("&", "&amp;")
         .replaceAll("<", "&lt;")
         .replaceAll(">", "&gt;")
         .replaceAll('"', "&quot;")
         .replaceAll("'", "&apos;")
 
-export function xml(body: string): Response {
+export function xmlResponse(body: string): Response {
     return new Response(body, {
         headers: { "Content-Type": "application/xml" },
     })
 }
 
-export function json(body: string): Response {
+export function jsonResponse(body: string): Response {
     return new Response(body, {
         headers: { "Content-Type": "application/json; charset=utf-8" },
     })
 }
 
-export function text(body: string): Response {
+export function textResponse(body: string): Response {
     return new Response(body, {
         headers: { "Content-Type": "text/plain; charset=utf-8" },
     })
 }
 
-export function html(body: string): Response {
+export function htmlResponse(body: string): Response {
     return new Response(body, {
         headers: { "Content-Type": "text/html; charset=utf-8" },
     })

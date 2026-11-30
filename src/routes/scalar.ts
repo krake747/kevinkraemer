@@ -1,13 +1,13 @@
 import { makeBreadcrumbListSchema, makePersonSchema, toJsonLd } from "@core/site/jsonld"
-import { html } from "@core/site/respond"
-import { buildTitle, seoDefaults } from "@core/site/seo"
+import { htmlResponse } from "@core/site/respond"
+import { buildFullTitle, seoDefaults } from "@core/site/seo"
 import { site } from "@core/site/site-meta"
 import { canonicalUrlFor } from "@core/site/urls"
 import { colorScheme } from "@core/theme"
 import { themeColorDark, themeColorLight } from "@pattern/seo"
 import { preferencesScript } from "@ui-sdk/core"
 
-const pageTitle = buildTitle("API Reference")
+const pageTitle = buildFullTitle("API Reference")
 const description =
     "Interactive reference for the kevinkraemer.com retrieval API: content negotiation, agent endpoints, the ask API, and the MCP server."
 const canonical = canonicalUrlFor("/scalar")
@@ -92,5 +92,5 @@ function htmlDocument(): string {
 }
 
 export function GET(): Response {
-    return html(htmlDocument())
+    return htmlResponse(htmlDocument())
 }
