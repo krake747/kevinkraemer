@@ -3,11 +3,11 @@ import { join } from "node:path"
 
 export function prerenderedRoutes(directory = "dist/client", prefix = ""): string[] {
     const routes: string[] = []
-    for (const entry of readdirSync(directory, { withFileTypes: true })) {
-        if (entry.isDirectory()) {
-            routes.push(...prerenderedRoutes(join(directory, entry.name), `${prefix}/${entry.name}`))
-        } else if (entry.name.endsWith(".html")) {
-            const name = entry.name.slice(0, -".html".length)
+    for (const dirent of readdirSync(directory, { withFileTypes: true })) {
+        if (dirent.isDirectory()) {
+            routes.push(...prerenderedRoutes(join(directory, dirent.name), `${prefix}/${dirent.name}`))
+        } else if (dirent.name.endsWith(".html")) {
+            const name = dirent.name.slice(0, -".html".length)
             routes.push(name === "index" ? prefix || "/" : `${prefix}/${name}`)
         }
     }
