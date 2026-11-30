@@ -1,4 +1,5 @@
 import type { LogEntry } from "@core/content/model"
+import { toDateOnly } from "@core/time/date"
 
 const graphBlock = /^:::graph-flow(?:\{[^}]*\})?[ \t]*\r?\n[\s\S]*?^:::[ \t]*$/gm
 const fenceLine = /^[ \t]*(?:```|~~~)/
@@ -7,7 +8,7 @@ const rootLink = /\]\((\/[^)\s]*)\)/g
 
 export function buildLogEntryMarkdown(entry: LogEntry, baseUrl: string): string {
     const origin = baseUrl.replace(/\/+$/, "")
-    const frontmatter = `---\ntitle: ${JSON.stringify(entry.title)}\ndescription: ${JSON.stringify(entry.description)}\ndate: ${entry.date.slice(0, 10)}\ntags: ${JSON.stringify(entry.tags)}\ncanonical: ${origin}/logs/${entry.id}\n---`
+    const frontmatter = `---\ntitle: ${JSON.stringify(entry.title)}\ndescription: ${JSON.stringify(entry.description)}\ndate: ${toDateOnly(entry.date)}\ntags: ${JSON.stringify(entry.tags)}\ncanonical: ${origin}/logs/${entry.id}\n---`
     return `${frontmatter}\n\n${absolutizeLinks(stripGraphDirectives(entry.body), origin)}\n`
 }
 

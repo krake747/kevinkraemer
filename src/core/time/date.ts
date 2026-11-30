@@ -22,3 +22,7 @@ export function formatDateShort(date: string | Date): string {
 export function compareDatesDesc(dateA: string | Date, dateB: string | Date): number {
     return new Date(dateB).valueOf() - new Date(dateA).valueOf()
 }
+
+export function toDateOnly(date: string): string {
+    return date.slice(0, 10)
+}
