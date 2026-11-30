@@ -1,9 +1,9 @@
-import type { AskDeps } from "@core/ask/ask"
+import type { AskDependencies } from "@core/ask/ask"
 import { createAsk } from "@core/ask/create-ask"
 import { AskTapeBroken, AskUpstream } from "@core/ask/errors"
 import type { AskKeys } from "@core/ask/keys"
 import { TAPE_VERSION, type TapeFile, type TapePrint } from "@core/ask/tape"
-import { tapeResult } from "@core/ask/tape-data"
+import { tapeFileResult } from "@core/ask/tape-data"
 import { createAskHandler } from "@features/ask/create-handler"
 import { Result } from "better-result"
 import * as v from "valibot"
@@ -20,7 +20,7 @@ function readAskResponse(body: unknown) {
 
 const keys = { TYPESAFE_API_KEY: "typesafe", OPENAI_API_KEY: "openai" }
 
-const tapePrints = tapeResult.unwrapOr({ version: TAPE_VERSION, sourceHash: "missing", prints: [] }).prints
+const tapePrints = tapeFileResult.unwrapOr({ version: TAPE_VERSION, sourceHash: "missing", prints: [] }).prints
 
 function findPrint(path: string): TapePrint {
     const match = tapePrints.find((print) => {
@@ -32,13 +32,13 @@ function findPrint(path: string): TapePrint {
     return match
 }
 
-function getAskRequest(question?: string, summarize?: string): Request {
+function getAskRequest(question?: string, summarizeToken?: string): Request {
     const params = new URLSearchParams()
     if (question !== undefined) {
         params.set("question", question)
     }
-    if (summarize !== undefined) {
-        params.set("summarize", summarize)
+    if (summarizeToken !== undefined) {
+        params.set("summarize", summarizeToken)
     }
     const query = params.toString()
     return new Request(`https://www.kevinkraemer.com/ask${query === "" ? "" : `?${query}`}`)
@@ -66,8 +66,8 @@ const failingDeps = () => {
 }
 
 type HandlerOptions = {
-    deps?: (keys: AskKeys) => AskDeps
-    env?: unknown
+    dependencies?: (keys: AskKeys) => AskDependencies
+    environment?: unknown
     tape?: Result<TapeFile, AskTapeBroken>
 }
 
@@ -75,8 +75,8 @@ function makeHandler(options: HandlerOptions = {}) {
     return createAskHandler(
         createAsk({
             tape: options.tape ?? Result.ok({ version: TAPE_VERSION, sourceHash: "spec", prints: tapePrints }),
-            env: options.env ?? keys,
-            makeDeps: options.deps ?? failingDeps,
+            environment: options.environment ?? keys,
+            makeDependencies: options.dependencies ?? failingDeps,
         }),
     )
 }
@@ -114,7 +114,7 @@ describe("ask handler", () => {
 
     it("accepts a POST JSON body", async () => {
         const handler = makeHandler({
-            deps: () => {
+            dependencies: () => {
                 return {
                     judge: async () => {
                         return Result.ok({ answerability: 0.95, pageRelevance: [] })
@@ -132,7 +132,7 @@ describe("ask handler", () => {
 
     it("200s sources-only when summarize is false", async () => {
         const handler = makeHandler({
-            deps: () => {
+            dependencies: () => {
                 return {
                     judge: async () => {
                         return Result.ok({
@@ -157,7 +157,7 @@ describe("ask handler", () => {
 
     it("200s with a written answer when summarize is on", async () => {
         const handler = makeHandler({
-            deps: () => {
+            dependencies: () => {
                 return {
                     judge: async () => {
                         return Result.ok({
@@ -177,7 +177,7 @@ describe("ask handler", () => {
     })
 
     it("503s when keys are not configured", async () => {
-        const response = await makeHandler({ env: {} })(getAskRequest("experience?"))
+        const response = await makeHandler({ environment: {} })(getAskRequest("experience?"))
         expect(response.status).toBe(503)
         expect(await errorCodeOf(response)).toBe("ASK_UNAVAILABLE")
     })
@@ -192,7 +192,7 @@ describe("ask handler", () => {
 
     it("502s on upstream failure", async () => {
         const handler = makeHandler({
-            deps: () => {
+            dependencies: () => {
                 return {
                     judge: async () => {
                         return Result.err(
@@ -214,7 +214,7 @@ describe("ask handler", () => {
         const logged = vi.spyOn(console, "error").mockImplementation(() => {})
         try {
             const handler = makeHandler({
-                deps: () => {
+                dependencies: () => {
                     return {
                         judge: async () => {
                             throw new Error("gate exploded")

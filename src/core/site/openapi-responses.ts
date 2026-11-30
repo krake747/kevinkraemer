@@ -1,4 +1,4 @@
-import { ASK_QUESTION_MAX_LENGTH } from "@core/ask/request"
+import { ASK_QUESTION_MAX_CHARS } from "@core/ask/request"
 import { apiVersion } from "@core/site/api-version"
 import type {
     HeaderParameterObject,
@@ -142,8 +142,8 @@ export const invalidRequestProblemSchema = encodedProblem({
     title: "Bad Request",
     code: "INVALID_QUESTION",
     problemSlug: "request validation",
-    description: `The question failed validation: missing, blank, or over ${ASK_QUESTION_MAX_LENGTH} characters.`,
-    hint: `Send a question up to ${ASK_QUESTION_MAX_LENGTH} characters, as ?question= or {"question"}.`,
+    description: `The question failed validation: missing, blank, or over ${ASK_QUESTION_MAX_CHARS} characters.`,
+    hint: `Send a question up to ${ASK_QUESTION_MAX_CHARS} characters, as ?question= or {"question"}.`,
 })
 
 export function problemContent(schemaName: string) {

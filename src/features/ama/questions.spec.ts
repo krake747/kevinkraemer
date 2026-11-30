@@ -1,4 +1,4 @@
-import { ASK_QUESTION_MAX_LENGTH } from "@core/ask/request"
+import { ASK_QUESTION_MAX_CHARS } from "@core/ask/request"
 import { buildTape } from "@core/ask/tape"
 import { siteContent } from "@core/content/site-content"
 import { catalogEntries } from "@core/site/catalog"
@@ -33,7 +33,7 @@ describe("the suggested questions", () => {
         for (const question of AMA_QUESTIONS) {
             expect(question.trim()).toBe(question)
             expect(question).toMatch(/\S/)
-            expect(question.length).toBeLessThanOrEqual(ASK_QUESTION_MAX_LENGTH)
+            expect(question.length).toBeLessThanOrEqual(ASK_QUESTION_MAX_CHARS)
         }
     })
 

@@ -1,7 +1,7 @@
 export const MAX_BODY_BYTES = 16_384
 
-const encoder = new TextEncoder()
+const utf8Encoder = new TextEncoder()
 
-export function bodyExceedsCap(body: string): boolean {
-    return encoder.encode(body).length > MAX_BODY_BYTES
+export function bodyExceedsByteLimit(body: string): boolean {
+    return utf8Encoder.encode(body).length > MAX_BODY_BYTES
 }

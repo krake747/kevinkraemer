@@ -1,4 +1,4 @@
-import { ASK_QUESTION_MAX_LENGTH } from "@core/ask/request"
+import { ASK_QUESTION_MAX_CHARS } from "@core/ask/request"
 import { askSite, AmaError, type AmaFailure } from "@features/ama/client"
 import { AMA_QUESTIONS } from "@features/ama/questions"
 import { AmaTopics } from "@features/ama/topics"
@@ -13,7 +13,7 @@ import { Input, InputPrompt } from "@ui/input"
 import { Show, createEffect, createMemo, createSignal } from "solid-js"
 
 function canAsk(question: string, busy: boolean): boolean {
-    return !busy && question.length > 0 && question.length <= ASK_QUESTION_MAX_LENGTH
+    return !busy && question.length > 0 && question.length <= ASK_QUESTION_MAX_CHARS
 }
 
 function toFailure(error: unknown): AmaFailure {
@@ -114,7 +114,7 @@ export function AmaInterface() {
     }
 
     function askFromUrl(question: string): void {
-        if (question.length > ASK_QUESTION_MAX_LENGTH) {
+        if (question.length > ASK_QUESTION_MAX_CHARS) {
             const id = nextEntryId()
             setEntries((current) => [
                 ...current,
@@ -122,7 +122,7 @@ export function AmaInterface() {
                     id,
                     question,
                     status: "failed",
-                    detail: `That question runs past ${ASK_QUESTION_MAX_LENGTH} characters.`,
+                    detail: `That question runs past ${ASK_QUESTION_MAX_CHARS} characters.`,
                     hint: "Shorten it and ask again.",
                 },
             ])
@@ -248,7 +248,7 @@ export function AmaInterface() {
                                     spellcheck={false}
                                     required
                                     enterkeyhint="send"
-                                    maxlength={ASK_QUESTION_MAX_LENGTH}
+                                    maxlength={ASK_QUESTION_MAX_CHARS}
                                 >
                                     <InputPrompt />
                                 </Input>

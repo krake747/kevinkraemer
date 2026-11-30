@@ -1,4 +1,4 @@
-import { ASK_QUESTION_MAX_LENGTH, ASK_QUESTION_MIN_LENGTH } from "@core/ask/request"
+import { ASK_QUESTION_MAX_CHARS, ASK_QUESTION_MIN_CHARS } from "@core/ask/request"
 import {
     methodNotAllowedInline,
     negotiatedPageGet,
@@ -494,11 +494,11 @@ export const endpoints: Endpoint[] = [
                         name: "question",
                         in: "query",
                         required: true,
-                        description: `Plain-language question, up to ${ASK_QUESTION_MAX_LENGTH} characters.`,
+                        description: `Plain-language question, up to ${ASK_QUESTION_MAX_CHARS} characters.`,
                         schema: {
                             type: "string",
-                            minLength: ASK_QUESTION_MIN_LENGTH,
-                            maxLength: ASK_QUESTION_MAX_LENGTH,
+                            minLength: ASK_QUESTION_MIN_CHARS,
+                            maxLength: ASK_QUESTION_MAX_CHARS,
                         },
                         example: "What did Kevin build at Dennemeyer?",
                     },
@@ -523,7 +523,7 @@ export const endpoints: Endpoint[] = [
                     },
                     "400": {
                         summary: "Invalid question",
-                        description: `The question failed validation (missing, blank, or over ${ASK_QUESTION_MAX_LENGTH} characters); JSON variant carries code INVALID_QUESTION.`,
+                        description: `The question failed validation (missing, blank, or over ${ASK_QUESTION_MAX_CHARS} characters); JSON variant carries code INVALID_QUESTION.`,
                         content: { ...problemContent("UpstreamProblem") },
                     },
                     ...notFoundInline(

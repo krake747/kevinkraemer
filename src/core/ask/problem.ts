@@ -1,5 +1,5 @@
 import type { AskError } from "@core/ask/errors"
-import { ASK_QUESTION_MAX_LENGTH } from "@core/ask/request"
+import { ASK_QUESTION_MAX_CHARS } from "@core/ask/request"
 import type { Problem } from "@core/site/problem"
 import { matchError } from "better-result"
 
@@ -24,10 +24,10 @@ export function bodyTooLargeProblem(): Problem {
     }
 }
 
-export function invalidSummarizeProblem(raw: string): Problem {
+export function invalidSummarizeProblem(rawSummarizeValue: string): Problem {
     return {
         status: 400,
-        detail: `Summarize takes "true", "false", "1", or "0", not ${JSON.stringify(raw)}.`,
+        detail: `Summarize takes "true", "false", "1", or "0", not ${JSON.stringify(rawSummarizeValue)}.`,
         code: "INVALID_QUESTION",
         hint,
     }
@@ -51,11 +51,11 @@ export function timeoutProblem(): Problem {
     }
 }
 
-export function askProblem(error: AskError): Problem {
-    return matchError<AskError, Problem>(error, {
+export function askProblem(askError: AskError): Problem {
+    return matchError<AskError, Problem>(askError, {
         AskInvalidRequest: () => ({
             status: 400,
-            detail: `Provide a question up to ${ASK_QUESTION_MAX_LENGTH} characters as ?question= or {"question"}.`,
+            detail: `Provide a question up to ${ASK_QUESTION_MAX_CHARS} characters as ?question= or {"question"}.`,
             code: "INVALID_QUESTION",
             hint,
         }),

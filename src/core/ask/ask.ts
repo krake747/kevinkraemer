@@ -33,38 +33,42 @@ const isRelevant = ({ probability }: AskPageJudgment["pageRelevance"][number]): 
 }
 
 const byScoreDesc = (
-    a: AskPageJudgment["pageRelevance"][number],
-    b: AskPageJudgment["pageRelevance"][number],
+    candidateA: AskPageJudgment["pageRelevance"][number],
+    candidateB: AskPageJudgment["pageRelevance"][number],
 ): number => {
-    return b.probability - a.probability
+    return candidateB.probability - candidateA.probability
 }
 
 const selectPage = ({ page }: AskPageJudgment["pageRelevance"][number]): TapePrint => page
 
 export function rankSources(
     judgment: AskPageJudgment,
-    summarize: boolean,
+    shouldSummarize: boolean,
     excludedPaths: string[] = askSourceExclusions,
 ): RankedSelection {
     const ranked = judgment.pageRelevance.filter(notExcluded(excludedPaths)).filter(isRelevant).toSorted(byScoreDesc)
     const sources = ranked.map(selectPage)
-    if (!isNonEmpty(sources) || (summarize && judgment.answerability <= answerabilityFloor)) {
+    if (!isNonEmpty(sources) || (shouldSummarize && judgment.answerability <= answerabilityFloor)) {
         return { kind: "unsupported" }
     }
     return { kind: "supported", sources }
 }
 
-export type AskDeps = {
+export type AskDependencies = {
     judge: (
         question: string,
-        pages: TapePrint[],
-        signal: AbortSignal,
+        tapePrints: TapePrint[],
+        abortSignal: AbortSignal,
     ) => Promise<Result<AskPageJudgment, AskUpstream | AskMalformedResponse>>
-    answer: (question: string, sources: TapePrint[], signal: AbortSignal) => Promise<Result<string, AskUpstream>>
+    answer: (
+        question: string,
+        tapePrints: TapePrint[],
+        abortSignal: AbortSignal,
+    ) => Promise<Result<string, AskUpstream>>
 }
 
-function selectSources(judgment: AskPageJudgment, summarize: boolean): Result<TapePrint[], AskUnsupported> {
-    const selection = rankSources(judgment, summarize)
+function selectSources(judgment: AskPageJudgment, shouldSummarize: boolean): Result<TapePrint[], AskUnsupported> {
+    const selection = rankSources(judgment, shouldSummarize)
     if (selection.kind === "unsupported") {
         return Result.err(new AskUnsupported({ message: "Nothing published here answers that" }))
     }
@@ -72,19 +76,19 @@ function selectSources(judgment: AskPageJudgment, summarize: boolean): Result<Ta
 }
 
 export const runAsk =
-    (deps: AskDeps) =>
+    (dependencies: AskDependencies) =>
     (
         question: string,
-        summarize: boolean,
-        pages: TapePrint[],
-        signal: AbortSignal,
+        shouldSummarize: boolean,
+        tapePrints: TapePrint[],
+        abortSignal: AbortSignal,
     ): Promise<Result<AskAnswer, AskError>> =>
         Result.gen(async function* () {
-            const judgment = yield* Result.await(deps.judge(question, pages, signal))
-            const sources = yield* selectSources(judgment, summarize)
-            if (!summarize) {
+            const judgment = yield* Result.await(dependencies.judge(question, tapePrints, abortSignal))
+            const sources = yield* selectSources(judgment, shouldSummarize)
+            if (!shouldSummarize) {
                 return Result.ok({ sources })
             }
-            const summary = yield* Result.await(deps.answer(question, sources, signal))
+            const summary = yield* Result.await(dependencies.answer(question, sources, abortSignal))
             return Result.ok({ sources, summary })
         })

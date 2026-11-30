@@ -16,7 +16,7 @@ const page: TapePrint = {
 const keys = { TYPESAFE_API_KEY: "typesafe", OPENAI_API_KEY: "openai" }
 
 type ToolOptions = {
-    env?: unknown
+    environment?: unknown
     answerability?: number
     probability?: number | null
     answerFails?: boolean
@@ -28,8 +28,8 @@ function makeTool(options: ToolOptions = {}) {
     const tool = createMcpAskTool(
         createAsk({
             tape: options.tape ?? Result.ok({ version: TAPE_VERSION, sourceHash: "test", prints: [page] }),
-            env: options.env ?? keys,
-            makeDeps: () => {
+            environment: options.environment ?? keys,
+            makeDependencies: () => {
                 return {
                     judge: () => {
                         const judgment: AskPageJudgment = {
@@ -77,7 +77,7 @@ describe("the ask tool", () => {
     })
 
     it("reports a deploy without ask keys", async () => {
-        const { tool } = makeTool({ env: {} })
+        const { tool } = makeTool({ environment: {} })
         const result = await tool({ question: "Anything" }, AbortSignal.timeout(1000))
         expect(result.isError).toBe(true)
         expect(result.content[0]?.text).toMatch(/not configured/)

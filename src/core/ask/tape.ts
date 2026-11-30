@@ -20,10 +20,12 @@ export type TapePrint = v.InferOutput<typeof TapePrintSchema>
 
 export type TapeFile = v.InferOutput<typeof TapeFileSchema>
 
-export function buildTape(contentFor: (path: string) => string): (entries: CatalogEntry[]) => TapePrint[] {
-    return (entries) => {
-        return entries.map(({ path, title, description }) => {
-            const content = contentFor(path)
+export function buildTape(
+    loadContentForPath: (path: string) => string,
+): (catalogEntries: CatalogEntry[]) => TapePrint[] {
+    return (catalogEntries) => {
+        return catalogEntries.map(({ path, title, description }) => {
+            const content = loadContentForPath(path)
             return { path, title, description, content: content === "" ? description : content }
         })
     }
