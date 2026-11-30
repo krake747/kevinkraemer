@@ -107,7 +107,7 @@ export function matchCommandPaletteCommands(query: string, commands: CommandPale
     }
     return commands
         .map((command) => ({ command, score: scoreCommand(command, trimmed) }))
-        .filter((entry) => entry.score !== null)
-        .toSorted((a, b) => (a.score ?? 1) - (b.score ?? 1))
-        .map((entry) => entry.command)
+        .filter((scored) => scored.score !== null)
+        .toSorted((scoreA, scoreB) => (scoreA.score ?? 1) - (scoreB.score ?? 1))
+        .map((scored) => scored.command)
 }

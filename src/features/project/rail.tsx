@@ -22,10 +22,10 @@ export function ProjectRail(props: VoidProps<{ project: Project }>) {
                 <PanelLabel class="border-b border-stone-200 pb-2 dark:border-stone-800">on this page</PanelLabel>
                 <ol class="mt-2 flex flex-col gap-2 font-mono text-sm">
                     <For each={RAIL_TOC}>
-                        {(item) => (
+                        {(railLink) => (
                             <li>
-                                <Anchor href={item.href} variant="subtle" class="text-sm">
-                                    {item.label}
+                                <Anchor href={railLink.href} variant="subtle" class="text-sm">
+                                    {railLink.label}
                                 </Anchor>
                             </li>
                         )}

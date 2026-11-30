@@ -92,14 +92,14 @@ export function LogToc(props: VoidProps<{ entries: LogTocEntry[] }>) {
                     <PanelLabel>On this page</PanelLabel>
                     <ul class="border-l border-stone-200 py-1 dark:border-stone-800">
                         <For each={props.entries}>
-                            {(item) => (
+                            {(tocEntry) => (
                                 <li>
                                     <a
-                                        href={`#${item.id}`}
-                                        aria-current={active() === item.id ? "true" : "false"}
-                                        class={tocLink({ state: active() === item.id ? "active" : "idle" })}
+                                        href={`#${tocEntry.id}`}
+                                        aria-current={active() === tocEntry.id ? "true" : "false"}
+                                        class={tocLink({ state: active() === tocEntry.id ? "active" : "idle" })}
                                     >
-                                        {item.text}
+                                        {tocEntry.text}
                                     </a>
                                 </li>
                             )}

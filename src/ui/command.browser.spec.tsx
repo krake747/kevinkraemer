@@ -16,8 +16,8 @@ afterEach(() => {
     }
 })
 
-function renderAttached(code: () => JSX.Element) {
-    const view = renderToContainer(code)
+function renderAttached(renderView: () => JSX.Element) {
+    const view = renderToContainer(renderView)
     document.body.appendChild(view)
     attached.push(view)
     return view

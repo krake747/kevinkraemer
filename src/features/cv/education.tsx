@@ -66,7 +66,7 @@ export function CvEducation(props: VoidProps<{ id: string }>) {
                             <Show
                                 when={item.details !== undefined && item.details.length > 0 ? item.details : undefined}
                             >
-                                {(details) => <CvBullets items={details()} />}
+                                {(details) => <CvBullets bullets={details()} />}
                             </Show>
                         </StackRow>
                     )}

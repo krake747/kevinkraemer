@@ -14,7 +14,7 @@ type CommandPaletteValue = {
         flashedAction: Accessor<CommandPaletteActionId | null>
     }
     actions: {
-        update: (value: string) => void
+        update: (query: string) => void
         run: (rowId: string) => void
         reset: () => void
     }
@@ -48,12 +48,12 @@ export function CommandPaletteProvider(props: ParentProps<{ close: () => void }>
             }),
     })
 
-    const value: CommandPaletteValue = {
+    const paletteValue: CommandPaletteValue = {
         state: { input: palette.input, groups: palette.groups, isLoading: palette.isLoading, flashedAction },
         actions: { update: palette.update, run: palette.run, reset: palette.reset },
     }
 
-    return <CommandPaletteContext value={value}>{props.children}</CommandPaletteContext>
+    return <CommandPaletteContext value={paletteValue}>{props.children}</CommandPaletteContext>
 }
 
 export function useCommandPalette() {
