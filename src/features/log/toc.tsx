@@ -1,4 +1,5 @@
 import type { LogTocEntry } from "@core/content/model"
+import { initialActive } from "@core/content/toc"
 import { DisclosureRow, DisclosureRowBody, DisclosureRowSummary } from "@pattern/disclosure-row"
 import { PanelLabel } from "@pattern/section"
 import { cva } from "@ui/cva.config"
@@ -47,10 +48,6 @@ export function LogTocDisclosure(props: VoidProps<{ entries: LogTocEntry[] }>) {
             </DisclosureRow>
         </Show>
     )
-}
-
-function initialActive(hash: string, ids: string[]): string | undefined {
-    return hash.length > 0 && ids.includes(hash) ? hash : ids[0]
 }
 
 export function LogToc(props: VoidProps<{ entries: LogTocEntry[] }>) {
