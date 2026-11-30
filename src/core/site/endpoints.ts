@@ -26,6 +26,7 @@ type CatalogFacts = {
 
 type HeaderFacts = {
     contentType?: string
+    cacheControl?: string
 }
 
 export type Endpoint = {
@@ -120,7 +121,7 @@ export const endpoints: Endpoint[] = [
             title: "OpenAPI specification of this site's retrieval API",
             description: "OpenAPI specification describing this site's retrieval API",
         },
-        headers: {},
+        headers: { cacheControl: "public, max-age=3600" },
         operation: staticFileGet({
             operationId: "getOpenapiDocument",
             summary: "This OpenAPI document",
@@ -139,7 +140,7 @@ export const endpoints: Endpoint[] = [
             title: "llms.txt site index written for agents",
             description: "Site index written for agents, including when-to-use guidance",
         },
-        headers: {},
+        headers: { cacheControl: "public, max-age=3600" },
         operation: staticFileGet({
             operationId: "getLlmsTxt",
             summary: "Agent-oriented site index",
@@ -159,7 +160,7 @@ export const endpoints: Endpoint[] = [
             title: "Full content archive: every log entry in one file",
             description: "Every log entry in one plain-text file for AI retrieval",
         },
-        headers: {},
+        headers: { cacheControl: "public, max-age=3600" },
         operation: staticFileGet({
             operationId: "getFullContentArchive",
             summary: "Full content archive",
@@ -179,7 +180,7 @@ export const endpoints: Endpoint[] = [
             title: "Logs section guide for agents",
             description: "Section guide for log entries: index, retrieval, and citations",
         },
-        headers: {},
+        headers: { cacheControl: "public, max-age=3600" },
         operation: staticFileGet({
             operationId: "getLogsSectionGuide",
             summary: "Logs section guide",
@@ -199,7 +200,7 @@ export const endpoints: Endpoint[] = [
             title: "Logs RSS feed",
             description: "RSS feed of log entries",
         },
-        headers: {},
+        headers: { cacheControl: "public, max-age=3600" },
         operation: staticFileGet({
             operationId: "getLogsRssFeed",
             summary: "RSS feed of log entries",
@@ -218,7 +219,7 @@ export const endpoints: Endpoint[] = [
             title: "Sitemap of all indexed pages",
             description: "Sitemap of all indexed pages",
         },
-        headers: {},
+        headers: { cacheControl: "public, max-age=3600" },
         operation: staticFileGet({
             operationId: "getSitemapIndex",
             summary: "Sitemap index",
@@ -238,7 +239,7 @@ export const endpoints: Endpoint[] = [
             title: "Crawler permissions and sitemap pointer",
             description: "Crawler permissions and sitemap pointer",
         },
-        headers: {},
+        headers: { cacheControl: "public, max-age=86400" },
         operation: staticFileGet({
             operationId: "getRobotsTxt",
             summary: "Crawler permissions",

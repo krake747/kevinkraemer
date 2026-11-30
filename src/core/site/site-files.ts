@@ -1,5 +1,6 @@
 import type { CatalogEntry } from "@core/site/catalog"
 import type { Endpoint } from "@core/site/endpoints"
+import { CV_PDF_PATH } from "@core/site/urls"
 import * as v from "valibot"
 import { parse as parseYaml } from "yaml"
 
@@ -96,16 +97,47 @@ const discoveryLinks = [
     '</sitemap-index.xml>; rel="sitemap"',
 ]
 
+const contentSecurityPolicyDirectives = [
+    "default-src 'self'",
+    "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://cdn.jsdelivr.net",
+    "script-src-elem 'self' 'unsafe-inline' https://cdn.jsdelivr.net",
+    "style-src 'self' 'unsafe-inline'",
+    "img-src 'self' data:",
+    "font-src 'self' data: https://fonts.scalar.com",
+    "connect-src 'self'",
+    "media-src 'self'",
+    "object-src 'none'",
+    "base-uri 'self'",
+    "form-action 'self'",
+    "frame-ancestors 'none'",
+]
+
+const securityHeaders = [
+    ["X-Content-Type-Options", "nosniff"],
+    ["Referrer-Policy", "strict-origin-when-cross-origin"],
+    ["Permissions-Policy", "camera=(), microphone=(), geolocation=()"],
+    ["Strict-Transport-Security", "max-age=63072000; includeSubDomains; preload"],
+    ["Content-Security-Policy", contentSecurityPolicyDirectives.join("; ")],
+    ["Cross-Origin-Opener-Policy", "same-origin"],
+    ["Cross-Origin-Resource-Policy", "same-origin"],
+] as const
+
 function headerBlock(endpoint: Endpoint, apiVersion: string): string {
     const lines = [endpoint.path]
     if (endpoint.headers?.contentType !== undefined) {
         lines.push(`  Content-Type: ${endpoint.headers.contentType}`)
     }
     lines.push(`  API-Version: ${apiVersion}`)
+    if (endpoint.headers?.cacheControl !== undefined) {
+        lines.push(`  Cache-Control: ${endpoint.headers.cacheControl}`)
+    }
     return lines.join("\n")
 }
 
 const cacheBlocks = [
+    ["/social-preview.png", "public, max-age=86400"],
+    [CV_PDF_PATH, "public, max-age=86400"],
+    ["/.well-known/*", "public, max-age=86400"],
     ["/fonts/*", "public, max-age=31536000, immutable"],
     ["/assets/*", "public, max-age=31536000, immutable"],
 ] as const
@@ -114,7 +146,11 @@ export function buildHeaders(endpoints: Endpoint[], apiVersion: string): string 
     const headerBlocks = endpoints
         .filter((endpoint) => endpoint.headers !== undefined)
         .map((endpoint) => headerBlock(endpoint, apiVersion))
-    const globalHeaders = ["/*", ...discoveryLinks.map((link) => `  Link: ${link}`)].join("\n")
+    const globalHeaders = [
+        "/*",
+        ...discoveryLinks.map((link) => `  Link: ${link}`),
+        ...securityHeaders.map(([name, value]) => `  ${name}: ${value}`),
+    ].join("\n")
     const cacheHeaders = cacheBlocks.map(([path, cacheControl]) => `${path}\n  Cache-Control: ${cacheControl}`)
     return [globalHeaders, ...headerBlocks, ...cacheHeaders].join("\n\n")
 }
