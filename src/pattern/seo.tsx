@@ -1,7 +1,7 @@
 import { makeBlogSchema, makeBreadcrumbListSchema, makePersonSchema, toJsonLd } from "@core/site/jsonld"
 import { buildTitle, seoDefaults } from "@core/site/seo"
 import { site } from "@core/site/site-meta"
-import { canonicalFor, origin, type Crumb } from "@core/site/urls"
+import { canonicalFor, origin, type Breadcrumb } from "@core/site/urls"
 import { Head, Link, Meta, Script, Title } from "@solidjs/meta"
 import { For, Show, merge, type VoidProps } from "solid-js"
 
@@ -27,7 +27,7 @@ type SeoProps = SeoPage | SeoLogEntry
 export const themeColorLight = "#fafaf9"
 export const themeColorDark = "#0c0a09"
 
-export function BreadcrumbSchema(props: VoidProps<{ trail: Crumb[] }>) {
+export function BreadcrumbSchema(props: VoidProps<{ trail: Breadcrumb[] }>) {
     return <Script type="application/ld+json">{JSON.stringify(toJsonLd(makeBreadcrumbListSchema(props.trail)))}</Script>
 }
 

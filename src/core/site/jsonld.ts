@@ -1,5 +1,5 @@
 import { site } from "@core/site/site-meta"
-import type { Crumb } from "@core/site/urls"
+import type { Breadcrumb } from "@core/site/urls"
 import { origin } from "@core/site/urls"
 
 const PERSON_BIO = "Full-stack developer and former financial risk analyst based in Luxembourg"
@@ -162,7 +162,7 @@ export function makeBlogSchema(input: {
     }
 }
 
-export function makeBreadcrumbListSchema(trail: Crumb[]): JsonLd {
+export function makeBreadcrumbListSchema(trail: Breadcrumb[]): JsonLd {
     return {
         context: "https://schema.org",
         kind: "BreadcrumbList",
@@ -181,19 +181,19 @@ function mapJsonLdKey(key: string): string {
     return JSONLD_KEY_MAP[key] ?? key
 }
 
-function toJsonLdObject(value: { [key: string]: JsonLd }): JsonLd {
+function toJsonLdObject(node: { [key: string]: JsonLd }): JsonLd {
     return Object.fromEntries(
-        Object.entries(value).map(([key, fieldValue]) => [mapJsonLdKey(key), toJsonLd(fieldValue)]),
+        Object.entries(node).map(([key, fieldValue]) => [mapJsonLdKey(key), toJsonLd(fieldValue)]),
     )
 }
 
-function isJsonLdObject(value: JsonLd): value is { [key: string]: JsonLd } {
-    return value !== null && typeof value === "object" && !Array.isArray(value)
+function isJsonLdObject(node: JsonLd): node is { [key: string]: JsonLd } {
+    return node !== null && typeof node === "object" && !Array.isArray(node)
 }
 
-export function toJsonLd(value: JsonLd): JsonLd {
-    if (Array.isArray(value)) {
-        return value.map((entry) => toJsonLd(entry))
+export function toJsonLd(node: JsonLd): JsonLd {
+    if (Array.isArray(node)) {
+        return node.map((arrayNode) => toJsonLd(arrayNode))
     }
-    return isJsonLdObject(value) ? toJsonLdObject(value) : value
+    return isJsonLdObject(node) ? toJsonLdObject(node) : node
 }
