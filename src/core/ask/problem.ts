@@ -15,6 +15,15 @@ export function malformedBodyProblem(): Problem {
     }
 }
 
+export function bodyTooLargeProblem(): Problem {
+    return {
+        status: 413,
+        detail: "The request body is too large.",
+        code: "INVALID_QUESTION",
+        hint: 'Send a question up to 500 characters as ?question= or {"question"}.',
+    }
+}
+
 export function invalidSummarizeProblem(raw: string): Problem {
     return {
         status: 400,
