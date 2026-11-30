@@ -30,7 +30,7 @@ export default defineConfig({
                 },
             },
         ],
-        ignorePatterns: ["pnpm-lock.yaml"],
+        ignorePatterns: ["pnpm-lock.yaml", ".agents/**"],
     },
     lint: {
         plugins: ["oxc", "typescript", "unicorn", "import", "jsx-a11y", "vitest"],
@@ -168,7 +168,7 @@ export default defineConfig({
                 },
             },
         ],
-        ignorePatterns: ["dist", "scripts/**", "!scripts/**/*.spec.ts"],
+        ignorePatterns: ["dist", "scripts/**", "!scripts/**/*.spec.ts", ".agents/**"],
         jsPlugins: [
             {
                 name: "kk",

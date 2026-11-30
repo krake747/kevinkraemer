@@ -114,6 +114,79 @@ const contentSecurityPolicyDirectives = [
     "frame-ancestors 'none'",
 ]
 
+// See ADR-0010.
+const scriptHashDirectives = new Set(["script-src", "script-src-elem"])
+
+// See ADR-0010.
+const executableScriptTypes = new Set([
+    "",
+    "module",
+    "application/ecmascript",
+    "application/javascript",
+    "application/x-ecmascript",
+    "application/x-javascript",
+    "text/ecmascript",
+    "text/javascript",
+    "text/javascript1.0",
+    "text/javascript1.1",
+    "text/javascript1.2",
+    "text/javascript1.3",
+    "text/javascript1.5",
+    "text/jscript",
+    "text/livescript",
+    "text/x-ecmascript",
+    "text/x-javascript",
+])
+
+const scriptTagPattern = /<script((?:"[^"]*"|'[^']*'|[^'">])*)>([\s\S]*?)<\/script\s*>/gi
+const srcAttributePattern = /\bsrc\s*=/i
+const typeAttributePattern = /\btype\s*=\s*("[^"]*"|'[^']*'|[^\s>]+)/i
+
+export function extractExecutableInlineScripts(html: string): string[] {
+    const scripts: string[] = []
+    for (const match of html.matchAll(scriptTagPattern)) {
+        const attributes = match[1] ?? ""
+        const body = match[2] ?? ""
+        if (srcAttributePattern.test(attributes)) {
+            continue
+        }
+        const typeMatch = typeAttributePattern.exec(attributes)
+        if (typeMatch !== null) {
+            const scriptType = (typeMatch[1] ?? "")
+                .replace(/^['"]|['"]$/g, "")
+                .trim()
+                .toLowerCase()
+            if (!executableScriptTypes.has(scriptType)) {
+                continue
+            }
+        }
+        scripts.push(body)
+    }
+    return scripts
+}
+
+const hashSourcePattern = /^'sha(256|384|512)[:-]/
+
+export function withScriptHashes(cspHeaderValue: string, hashSources: string[]): string {
+    const hashes = [...new Set(hashSources)].toSorted()
+    return cspHeaderValue
+        .split(";")
+        .map((directive) => directive.trim())
+        .filter((directive) => directive.length > 0)
+        .map((directive) => {
+            const name = directive.split(/\s+/, 1)[0] ?? ""
+            if (!scriptHashDirectives.has(name)) {
+                return directive
+            }
+            const sources = directive
+                .split(/\s+/)
+                .slice(1)
+                .filter((source) => source !== "'unsafe-inline'" && !hashSourcePattern.test(source))
+            return [name, ...sources, ...hashes].join(" ")
+        })
+        .join("; ")
+}
+
 const securityHeaders = [
     ["X-Content-Type-Options", "nosniff"],
     ["Referrer-Policy", "strict-origin-when-cross-origin"],

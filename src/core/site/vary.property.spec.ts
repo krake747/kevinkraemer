@@ -1,4 +1,4 @@
-import { addOriginToVary } from "@core/site/vary"
+import { addOriginToVary, mergeVary } from "@core/site/vary"
 import * as fc from "fast-check"
 import { describe, expect, it } from "vite-plus/test"
 
@@ -29,5 +29,12 @@ describe("vary merging", () => {
             }),
             { seed: 225, numRuns: 200 },
         )
+    })
+
+    it("merges new tokens without duplicating case-insensitively", () => {
+        expect(mergeVary("Accept-Encoding", "Accept")).toBe("Accept-Encoding, Accept")
+        expect(mergeVary("accept-encoding, accept", "Accept")).toBe("accept-encoding, accept")
+        expect(mergeVary(null, "Accept")).toBe("Accept")
+        expect(mergeVary("Origin, origin", "Origin")).toBe("Origin")
     })
 })

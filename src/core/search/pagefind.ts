@@ -1,4 +1,5 @@
 import { isNonEmpty, type NonEmpty } from "@core/non-empty"
+import { decodeHtmlEntities } from "@core/search/entities"
 import * as v from "valibot"
 
 export type SearchHit = {
@@ -28,16 +29,7 @@ const pagefindResultDataSchema = v.object({
 export type PagefindResultData = v.InferOutput<typeof pagefindResultDataSchema>
 
 export function stripHtml(html: string): string {
-    return html
-        .replace(/<[^>]*>/g, "")
-        .replace(/&quot;/g, '"')
-        .replace(/&#39;/g, "'")
-        .replace(/&apos;/g, "'")
-        .replace(/&nbsp;/g, " ")
-        .replace(/&lt;/g, "<")
-        .replace(/&gt;/g, ">")
-        .replace(/&#(\d+);/g, (_match, code: string) => String.fromCharCode(Number(code)))
-        .replace(/&amp;/g, "&")
+    return decodeHtmlEntities(html.replace(/<[^>]*>/g, ""))
 }
 
 function toPageHref(href: string): string {

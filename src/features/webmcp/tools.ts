@@ -1,6 +1,6 @@
 import { filterLogEntries, findById, getAllTags, type LogEntry } from "@core/content/model"
 import { canonicalUrlFor } from "@core/site/urls"
-import { compareDatesDesc } from "@core/time/date"
+import { compareDatesDesc, toDateOnly } from "@core/time/date"
 import { toJsonSchema, type JsonSchema } from "@valibot/to-json-schema"
 import * as v from "valibot"
 
@@ -244,7 +244,7 @@ function toSearchResult(logEntry: LogEntry): LogSearchResult {
         id: logEntry.id,
         title: logEntry.title,
         description: logEntry.description,
-        date: logEntry.date.slice(0, 10),
+        date: toDateOnly(logEntry.date),
         tags: logEntry.tags,
         url: canonicalUrlFor(`/logs/${logEntry.id}`),
         markdownUrl: `/logs/${logEntry.id}.md`,

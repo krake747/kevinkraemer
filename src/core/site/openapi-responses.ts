@@ -9,6 +9,7 @@ import type {
 } from "@core/site/openapi-types"
 import { DEPRECATION_SUNSET_DAYS } from "@core/site/policy"
 import type { ProblemCode } from "@core/site/problem"
+import { PROBLEM_TITLES } from "@core/site/problem"
 
 export const varyHeader = {
     description:
@@ -94,7 +95,7 @@ function encodedProblem(problemInput: EncodedProblemInput): SchemaRefOrObject {
 
 export const notFoundProblemSchema = encodedProblem({
     status: 404,
-    title: "Not Found",
+    title: PROBLEM_TITLES[404],
     code: "NOT_FOUND",
     problemSlug: "an unknown path",
     description: "No resource exists at this path. Same shape as Problem, with status and code pinned.",
@@ -103,7 +104,7 @@ export const notFoundProblemSchema = encodedProblem({
 
 export const rateLimitedProblemSchema = encodedProblem({
     status: 429,
-    title: "Too Many Requests",
+    title: PROBLEM_TITLES[429],
     code: "RATE_LIMITED",
     problemSlug: "rate limiting",
     description: "The rate limit for one address was exceeded.",
@@ -112,7 +113,7 @@ export const rateLimitedProblemSchema = encodedProblem({
 
 export const upstreamProblemSchema = encodedProblem({
     status: 502,
-    title: "Bad Gateway",
+    title: PROBLEM_TITLES[502],
     code: "UPSTREAM_ERROR",
     problemSlug: "representation negotiation",
     description: "The origin failed while negotiating this representation.",
@@ -121,7 +122,7 @@ export const upstreamProblemSchema = encodedProblem({
 
 export const unavailableProblemSchema = encodedProblem({
     status: 503,
-    title: "Service Unavailable",
+    title: PROBLEM_TITLES[503],
     code: "ASK_UNAVAILABLE",
     problemSlug: "ask configuration",
     description: "The ask endpoint is not configured on this deploy.",
@@ -130,7 +131,7 @@ export const unavailableProblemSchema = encodedProblem({
 
 export const methodNotAllowedProblemSchema = encodedProblem({
     status: 405,
-    title: "Method Not Allowed",
+    title: PROBLEM_TITLES[405],
     code: "METHOD_NOT_ALLOWED",
     problemSlug: "an unsupported method",
     description: "The request used a method this resource does not implement.",
@@ -139,7 +140,7 @@ export const methodNotAllowedProblemSchema = encodedProblem({
 
 export const invalidRequestProblemSchema = encodedProblem({
     status: 400,
-    title: "Bad Request",
+    title: PROBLEM_TITLES[400],
     code: "INVALID_QUESTION",
     problemSlug: "request validation",
     description: `The question failed validation: missing, blank, or over ${ASK_QUESTION_MAX_CHARS} characters.`,

@@ -2,9 +2,10 @@ import { siteContent } from "@core/content/site-content"
 import { sitemapPaths } from "@core/site/prerender-paths"
 import { xmlResponse } from "@core/site/respond"
 import { origin } from "@core/site/urls"
+import { toDateOnly } from "@core/time/date"
 
 const paths = sitemapPaths(siteContent)
-const lastmodByPath = new Map(siteContent.logs.map((logEntry) => [`/logs/${logEntry.id}`, logEntry.date.slice(0, 10)]))
+const lastmodByPath = new Map(siteContent.logs.map((logEntry) => [`/logs/${logEntry.id}`, toDateOnly(logEntry.date)]))
 
 export function GET(): Response {
     const urls = paths

@@ -9,7 +9,7 @@
     },
     "type": "module",
     "scripts": {
-        "build": "pnpm generate && vp build && node scripts/prerender.ts && node scripts/function.ts && pagefind --site dist/client",
+        "build": "pnpm generate && vp build && node --import ./scripts/alias-loader.mjs scripts/prerender.ts && node --import ./scripts/alias-loader.mjs scripts/csp-hashes.ts && node scripts/function.ts && pagefind --site dist/client",
         "check:docs": "node scripts/checks/docs.mjs",
         "check:comments": "node scripts/checks/no-prose-comments.mjs",
         "check:agents": "node scripts/checks/agent-reachability.mjs",

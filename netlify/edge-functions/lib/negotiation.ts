@@ -1,4 +1,5 @@
 import { problemResponse } from "../../../src/core/site/problem.ts"
+import { mergeVary } from "../../../src/core/site/vary.ts"
 
 const NEGOTIABLE_EXTENSIONS = new Set(["html", "md"])
 const NON_NEGOTIABLE_PREFIXES = ["/.well-known/", "/assets/", "/pagefind/", "/mcp/"]
@@ -103,18 +104,7 @@ export function originHtmlPath(pathname: string): string {
 
 export function withVary(response: Response, ...tokens: string[]): Response {
     const headers = new Headers(response.headers)
-    const existing = headers.get("Vary") ?? ""
-    const fields = existing
-        .split(",")
-        .map((field) => field.trim())
-        .filter((field) => field.length > 0)
-    for (const token of tokens) {
-        const duplicate = fields.some((field) => field.toLowerCase() === token.toLowerCase())
-        if (!duplicate) {
-            fields.push(token)
-        }
-    }
-    headers.set("Vary", fields.join(", "))
+    headers.set("Vary", mergeVary(headers.get("Vary"), ...tokens))
     return new Response(response.body, {
         status: response.status,
         statusText: response.statusText,

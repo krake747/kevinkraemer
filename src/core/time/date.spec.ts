@@ -1,4 +1,4 @@
-import { compareDatesDesc, formatDateLong, formatDateShort } from "@core/time/date"
+import { compareDatesDesc, formatDateLong, formatDateShort, toDateOnly } from "@core/time/date"
 import { describe, expect, it } from "vite-plus/test"
 
 describe("dates", () => {
@@ -26,5 +26,19 @@ describe("date comparison", () => {
 
     it("treats the same instant as equal across string and Date", () => {
         expect(compareDatesDesc("2025-04-28T00:00:00.000Z", new Date("2025-04-28T00:00:00.000Z"))).toBe(0)
+    })
+})
+
+describe("date only", () => {
+    it("keeps the calendar day of a timestamp", () => {
+        expect(toDateOnly("2025-04-28T00:00:00.000Z")).toBe("2025-04-28")
+    })
+
+    it("keeps the calendar day at the end of the day", () => {
+        expect(toDateOnly("2025-12-31T23:59:59.000Z")).toBe("2025-12-31")
+    })
+
+    it("passes a calendar day through", () => {
+        expect(toDateOnly("2025-04-28")).toBe("2025-04-28")
     })
 })

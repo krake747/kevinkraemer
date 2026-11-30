@@ -1,10 +1,23 @@
+export function mergeVary(existingVary: string | null, ...tokens: string[]): string {
+    const merged: string[] = []
+    const seen = new Set<string>()
+    const push = (token: string) => {
+        const key = token.trim().toLowerCase()
+        if (key.length === 0 || seen.has(key)) {
+            return
+        }
+        seen.add(key)
+        merged.push(key === "origin" ? "Origin" : token.trim())
+    }
+    for (const part of (existingVary ?? "").split(",")) {
+        push(part)
+    }
+    for (const token of tokens) {
+        push(token)
+    }
+    return merged.join(", ")
+}
+
 export function addOriginToVary(existingVary: string | null): string {
-    const seen = new Set(
-        (existingVary ?? "")
-            .split(",")
-            .map((part) => part.trim().toLowerCase())
-            .filter((part) => part.length > 0),
-    )
-    seen.add("origin")
-    return [...seen].map((part) => (part === "origin" ? "Origin" : part)).join(", ")
+    return mergeVary(existingVary, "Origin")
 }
