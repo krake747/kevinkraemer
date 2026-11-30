@@ -1,3 +1,4 @@
+import { MAX_BODY_BYTES, bodyExceedsCap } from "@core/ask/body"
 import type { Ask } from "@core/ask/create-ask"
 import {
     askProblem,
@@ -49,15 +50,13 @@ function parseBodyText(body: string): RequestInput {
     }
 }
 
-const MAX_BODY_BYTES = 16_384
-
 async function readPostInput(request: Request): Promise<RequestInput | { kind: "too-large" }> {
     const length = Number(request.headers.get("content-length") ?? "0")
     if (Number.isFinite(length) && length > MAX_BODY_BYTES) {
         return { kind: "too-large" }
     }
     const body = await request.text()
-    if (new TextEncoder().encode(body).length > MAX_BODY_BYTES) {
+    if (bodyExceedsCap(body)) {
         return { kind: "too-large" }
     }
     return parseBodyText(body)
