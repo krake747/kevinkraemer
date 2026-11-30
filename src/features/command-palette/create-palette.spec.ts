@@ -3,14 +3,14 @@ import { getCommandPaletteCommands, type CommandPaletteActionId } from "@feature
 import { buildCommandPaletteGroups } from "@features/command-palette/create-palette"
 import { describe, expect, it } from "vite-plus/test"
 
-function makeDeps() {
+function makePaletteDeps() {
     const navigated: string[] = []
     const external: string[] = []
     const actions: CommandPaletteActionId[] = []
     const calls = { closed: 0, navigated, external, actions }
     return {
         calls,
-        deps: {
+        paletteDeps: {
             close: () => {
                 calls.closed += 1
             },
@@ -28,8 +28,8 @@ function makeDeps() {
 }
 
 function findRow(label: string, hits: SearchHit[] = []) {
-    const { deps, calls } = makeDeps()
-    const groups = buildCommandPaletteGroups(getCommandPaletteCommands(), hits, deps)
+    const { paletteDeps, calls } = makePaletteDeps()
+    const groups = buildCommandPaletteGroups(getCommandPaletteCommands(), hits, paletteDeps)
     const row = groups.flatMap((group) => group.rows).find((candidate) => candidate.label === label)
     return { row, calls }
 }
@@ -66,8 +66,10 @@ describe("palette rows", () => {
     })
 
     it("carries the copied label only on the copy action", () => {
-        const { deps } = makeDeps()
-        const rows = buildCommandPaletteGroups(getCommandPaletteCommands(), [], deps).flatMap((group) => group.rows)
+        const { paletteDeps } = makePaletteDeps()
+        const rows = buildCommandPaletteGroups(getCommandPaletteCommands(), [], paletteDeps).flatMap(
+            (group) => group.rows,
+        )
         expect(rows.find((row) => row.label === "copy email")?.flash).toEqual({
             kind: "flash",
             id: "copy-email",
@@ -77,11 +79,11 @@ describe("palette rows", () => {
     })
 
     it("exposes href only on navigation rows", () => {
-        const { deps } = makeDeps()
+        const { paletteDeps } = makePaletteDeps()
         const rows = buildCommandPaletteGroups(
             getCommandPaletteCommands(),
             [{ title: "Log entry", excerpt: "excerpt", href: "/logs/log-entry" }],
-            deps,
+            paletteDeps,
         ).flatMap((group) => group.rows)
         expect(rows.find((row) => row.label === "~/cv")?.href).toBe("/cv")
         expect(rows.find((row) => row.label === "Log entry")?.href).toBe("/logs/log-entry")

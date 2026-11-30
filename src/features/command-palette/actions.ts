@@ -2,7 +2,7 @@ import { site } from "@core/site/site-meta"
 import { CV_PDF_PATH } from "@core/site/urls"
 import type { CommandPaletteActionId } from "@features/command-palette/commands"
 
-type CommandPaletteActionDeps = {
+type CommandPaletteActionDependencies = {
     scheme: "light" | "dark"
     setScheme: (scheme: "light" | "dark") => void
     flash: (id: CommandPaletteActionId) => void
@@ -16,29 +16,32 @@ function triggerDownload(href: string, filename: string): void {
     link.click()
 }
 
-function copyEmail(deps: CommandPaletteActionDeps): void {
+function copyEmail(actionDeps: CommandPaletteActionDependencies): void {
     navigator.clipboard
         .writeText(site.email)
         .then(() => {
-            deps.flash("copy-email")
+            actionDeps.flash("copy-email")
         })
         .catch(() => {
             window.location.assign(`mailto:${site.email}`)
         })
 }
 
-const actionHandlers: Record<CommandPaletteActionId, (deps: CommandPaletteActionDeps) => void> = {
-    "toggle-theme": (deps) => {
-        deps.setScheme(deps.scheme === "dark" ? "light" : "dark")
-        deps.close()
+const actionHandlers: Record<CommandPaletteActionId, (actionDeps: CommandPaletteActionDependencies) => void> = {
+    "toggle-theme": (actionDeps) => {
+        actionDeps.setScheme(actionDeps.scheme === "dark" ? "light" : "dark")
+        actionDeps.close()
     },
-    "download-cv": (deps) => {
+    "download-cv": (actionDeps) => {
         triggerDownload(CV_PDF_PATH, "kevinkraemer-cv.pdf")
-        deps.close()
+        actionDeps.close()
     },
     "copy-email": copyEmail,
 }
 
-export function runCommandPaletteAction(id: CommandPaletteActionId, deps: CommandPaletteActionDeps): void {
-    actionHandlers[id](deps)
+export function runCommandPaletteAction(
+    id: CommandPaletteActionId,
+    actionDeps: CommandPaletteActionDependencies,
+): void {
+    actionHandlers[id](actionDeps)
 }
