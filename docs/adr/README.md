@@ -56,6 +56,7 @@ them via `docs/agents/domain.md`.
 | 0007 | SEO from one source with readable feeds            | Accepted | 2026-11-21 |
 | 0008 | Typed boundaries and behavioral tests              | Accepted | 2026-11-21 |
 | 0009 | Agent discovery without a robots directive         | Accepted | 2026-11-22 |
+| 0010 | Build-time script hashes for a strict CSP          | Accepted | 2026-11-30 |
 
 ## Review
 
