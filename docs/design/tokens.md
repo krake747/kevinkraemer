@@ -8,12 +8,13 @@ former per-token pages; `system.md` stays the index.
 Two hues on warm charcoal: **stone** carries every ground and text, **emerald** is the one signal
 capped at `≤10%` of any screen, **amber** is reserved for warnings. No other color.
 
-| Ground                    | Light               | Dark                     |
-| ------------------------- | ------------------- | ------------------------ |
-| Page                      | `bg-stone-50`       | `dark:bg-stone-950`      |
-| Panel, input, inline code | `bg-stone-100`      | `dark:bg-stone-900`      |
-| Code block                | `bg-stone-900`      | `dark:bg-stone-950`      |
-| Selected chip             | `bg-emerald-500/10` | `dark:bg-emerald-500/20` |
+| Ground        | Light               | Dark                     |
+| ------------- | ------------------- | ------------------------ |
+| Page          | `bg-stone-50`       | `dark:bg-stone-950`      |
+| Panel, input  | `bg-stone-100`      | `dark:bg-stone-900`      |
+| Inline code   | `bg-stone-100`      | `dark:bg-stone-800`      |
+| Code block    | `bg-stone-900`      | `dark:bg-stone-950`      |
+| Selected chip | `bg-emerald-500/10` | `dark:bg-emerald-500/20` |
 
 Text stays on the stone scale; never emerald body text. Borders stay stone, active
 `border-emerald-500/30`. Dark mode gets one wash only. Theme follows system until chosen, persisted
@@ -43,11 +44,11 @@ cells are columns of one panel, not list rows.
 URL change goes to `Anchor`; filter toggle to `Chip`; action to `Button`; label to `Badge`. `Anchor`
 variants: `prose` default, `channel`, `muted`, `title`, `nav`, `subtle`, `mono`: seven only, no
 call-site restyle. `Button` intents `quiet` / `muted` / `link`; never navigates, never disabled:
-omit instead. `Chip` is `aria-pressed` filter state only. `Badge` tones `neutral` / `emerald`, sizes
-`sm` / `xs`; `interactive` only when `Badge` is rendered as an `a`. Off-site links take the
-`external` prop on `Anchor` (and on a `Badge` rendered as an `a`): new tab plus the `sr-only` note,
-no call-site attrs. Same-site documents (feeds, text files, the PDF) keep `rel="external"`: the
-value is the router's opt-out from client-side navigation, not a new tab.
+omit instead. `Chip` is `aria-pressed` filter state only. `Badge` tones `neutral` / `emerald`, size
+`sm`; `interactive` only when `Badge` is rendered as an `a`. Off-site links take
+`target={{ kind: "external" }}` on `Anchor` (and on a `Badge` rendered as an `a`): new tab plus the
+`sr-only` note, no call-site attrs. Same-site documents (feeds, text files, the PDF) keep
+`rel="external"`: the value is the router's opt-out from client-side navigation, not a new tab.
 
 ## Forms: `Input`, focus, hit areas
 
@@ -56,6 +57,6 @@ value is the router's opt-out from client-side navigation, not a new tab.
 screens; never gate it on a width breakpoint. Focus is `focus-within:border-emerald-500` plus
 `ring-emerald-500/20`; the global default is `:focus-visible outline-emerald-500`. Never ship
 `outline-none` alone. Small targets grow via `hit-area-*`; `Button` and `Chip` already carry theirs.
-Scroll containers use `kk-scrollbar` plus `scroll-fade-y` / `scroll-fade-x`. No checkbox, radio,
-switch, select, or textarea ships; a needed toggle is a feature-owned `StackRow compact`
-`role="switch"` row promoted to `src/ui` only on second use.
+Scroll containers use `kk-scrollbar` plus `scroll-fade-y`. No checkbox, radio, switch, select, or
+textarea ships; a needed toggle is a feature-owned `StackRow compact` `role="switch"` row promoted
+to `src/ui` only on second use.

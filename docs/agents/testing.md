@@ -72,13 +72,14 @@ after each spec.
 Why an agent that stops a server destroys the developer's session and its own HMR state. Solve check
 first with `curl -sf http://localhost:5173/`; if it answers, work against it. Never stop or kill a
 server you did not start. If you must start one, leave it running when you are done or ask first.
-`pnpm dev` serves 5173; `pnpm preview` and Playwright serve 4321.
+`pnpm dev` serves 5173; Playwright runs `pnpm preview --port 4321`, while a bare `pnpm preview`
+keeps the Netlify CLI default port.
 
 ## Visual probing: `scripts/probe.mts`
 
 Why rendered geometry is the one claim the source cannot settle. Solve run the probe against a
-server that is already up; see `probe --help` for flags. It waits for `html[data-hydrated]` before
-reading and exits 1 when a selector matches nothing. `--viewport` is required. Run multi-step sweeps
-against `pnpm preview`, because HMR reloads drop the execution context mid-sweep. Probing is a
-checkpoint, not a per-edit step; [verification.md](verification.md) settles when the cost is worth
-it.
+server that is already up; the flags are parsed in `parseProbeArgs` (run without a URL, it prints
+only the usage line). It waits for `html[data-hydrated]` before reading and exits 1 when a selector
+matches nothing. `--viewport` is required. Run multi-step sweeps against `pnpm preview`, because HMR
+reloads drop the execution context mid-sweep. Probing is a checkpoint, not a per-edit step;
+[verification.md](verification.md) settles when the cost is worth it.

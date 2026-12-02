@@ -18,7 +18,7 @@ cross-cutting rule.
 
 ## How
 
-Copy `_template.md` to `NNNN-kebab-title.md`. Fill the four rungs:
+Copy `_template.md` to `NNNN-kebab-title.md`. Fill the rungs:
 
 - **Date**: creation date (`YYYY-MM-DD`)
 - **Status**: `Proposed | Accepted | Superseded by ADR-XXXX | Deprecated`
@@ -26,6 +26,7 @@ Copy `_template.md` to `NNNN-kebab-title.md`. Fill the four rungs:
 - **Decision**: what we chose and what we ruled out; state the principle, not file paths or literal
   values. Optional first line as a Y-Statement
 - **Consequences**: what becomes easier or harder; trade-offs accepted. No implementation inventory.
+- **Reversibility**: one-way or two-way door: what unpicking it costs, and what would force it.
 
 Keep it to 21–40 lines and plain prose.
 
