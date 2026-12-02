@@ -42,6 +42,16 @@ tester.run("kk/feature-names", featureNames, {
             filename: "src/features/ask/create-handler.browser.spec.ts",
             code: `export {}`,
         },
+        {
+            name: "property spec keeps the part stem",
+            filename: "src/features/webmcp/routing-limits.property.spec.ts",
+            code: `export {}`,
+        },
+        {
+            name: "property spec for a builder",
+            filename: "src/features/ask/create-handler.property.spec.ts",
+            code: `export {}`,
+        },
     ],
     invalid: [
         {

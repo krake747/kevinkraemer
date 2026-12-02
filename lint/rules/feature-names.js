@@ -78,6 +78,7 @@ function fileParts(context) {
 
 function fileStem(file) {
     return file
+        .replace(/\.property\.spec\.(ts|tsx)$/, "")
         .replace(/\.browser\.spec\.(ts|tsx)$/, "")
         .replace(/\.spec\.(ts|tsx)$/, "")
         .replace(/\.(ts|tsx)$/, "")

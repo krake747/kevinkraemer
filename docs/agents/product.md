@@ -38,7 +38,7 @@ shipped default follows `prefers-color-scheme` until the visitor chooses a theme
 
 ## Content: gated
 
-Why trust pages need honesty. Solve show the full record, including Dennemeyer details.
-Market-number widgets are not shipped yet; if they return they are set dressing, not live data, and
-must be disclosed to agents via `llms.txt`. Keep `WCAG 2.1 AA`, `prefers-reduced-motion`, keyboard
-and screen reader support, color never sole carrier.
+Why trust pages need honesty. Solve show the full record of work. Market-number widgets are not
+shipped yet; if they return they are set dressing, not live data, and must be disclosed to agents
+via `llms.txt`. Keep `WCAG 2.1 AA`, `prefers-reduced-motion`, keyboard and screen reader support,
+color never sole carrier.
