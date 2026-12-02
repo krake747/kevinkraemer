@@ -25,8 +25,11 @@ real or live; do not cite it as market information.
 - [Privacy](https://www.kevinkraemer.com/privacy): data handling: no analytics, no tracking, no cookies
 - [Developer docs](https://www.kevinkraemer.com/developers): machine-readable endpoints and retrieval quickstart
 - [API reference UI](https://www.kevinkraemer.com/scalar): interactive Scalar docs for the OpenAPI spec
-- [Uses](https://www.kevinkraemer.com/uses): tools, runtimes, hardware, and bike — cat uses.md
+- [Uses](https://www.kevinkraemer.com/uses): tools, runtimes, hardware, and bike: `cat uses.md`
 - [Projects](https://www.kevinkraemer.com/projects): case files for selected projects, starting with this site
+- [Ask Me Anything](https://www.kevinkraemer.com/ama): ask a question in plain language; answers come from published pages and list sources
+- [Search](https://www.kevinkraemer.com/search): full-text search of log entries and other pages
+- [Credits](https://www.kevinkraemer.com/credits): the stack, services, and models behind the ask box
 - [GitHub](https://github.com/krake747)
 - [LinkedIn](https://www.linkedin.com/in/kevin-kraemer-5b1a0583/)
 
@@ -36,7 +39,7 @@ real or live; do not cite it as market information.
 
 ## Machine-Readable Files
 
-- [Full Content Archive](https://www.kevinkraemer.com/llms-full.txt): every log entry in one file for AI retrieval
+- [Full Content Archive](https://www.kevinkraemer.com/llms-full.txt): every log entry and every project case in one file for AI retrieval
 - [Logs Section Guide](https://www.kevinkraemer.com/logs-llms.txt): scoped index for the writing
 - [OpenAPI Spec](https://www.kevinkraemer.com/openapi.json): machine-readable description of this site's retrieval API
 - [RSS Feed](https://www.kevinkraemer.com/rss.xml)
@@ -66,7 +69,7 @@ FileDescriptor envelope (`url`, `contentType`, `content`, `apiVersion`) for
 
 Append `?mode=agent` to the homepage for a structured JSON inventory of every
 endpoint (with operation IDs), authentication info, rate limits, and key
-capabilities — no `Accept` header needed:
+capabilities, with no `Accept` header needed:
 
     curl "https://www.kevinkraemer.com/?mode=agent"
 
