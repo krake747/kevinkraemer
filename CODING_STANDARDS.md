@@ -28,8 +28,8 @@ Enforced at diff time by `docs/agents/review.md`. Mechanical parts enforced by `
    (`src/core/site/navigation.ts`).
 
 6. **Explicit machines.** Agreeing flags are a discriminated union, not booleans. Why: flags admit
-   impossible states. Solve: one `kind` field, transitions in one place, exhaustive `match` with
-   `matchNever`.
+   impossible states. Solve: one `kind` field, transitions in one place, an exhaustive `switch`
+   whose `default` assigns the value to `const exhaustive: never`.
 
 7. **Named from speech.** Shared names pair a closed kind with a spoken or industry word. Why:
    inventions hide meaning. Solve: kind from `Page`, `Section`, `Row`, `Panel`, `Header`, `Heading`,

@@ -96,9 +96,8 @@ as the only binding is the smell.
 ## Icons: one home, no `aria-hidden` (Standards 4)
 
 Why duplicated icon sets drift in stroke and size. Solve import icons from `src/ui/icon.tsx` and
-drop `aria-hidden` where the component already sets it. Enforced by `pnpm lint`. Each export there
-is a vendored Keyline drawing named `{Name}Icon` (`ZapIcon`, `HashIcon`); a new icon keeps that
-suffix.
+drop `aria-hidden` where the component already sets it. Each export there is a vendored Keyline
+drawing named `{Name}Icon` (`ZapIcon`, `HashIcon`); a new icon keeps that suffix.
 
 ## Lists: keep row identity, derive the visible set (Standards 1)
 
@@ -111,7 +110,8 @@ at the top of the callback. Check via `grep -n "<For" src`: a list of fetched re
 ## Control flow: Show, Switch, For (Standards 1)
 
 Control flow in JSX uses Solid's `Show`, `Switch`/`Match` and `For`, never ternaries, `&&` or
-`.map`. Enforced by `kk/prefer-solid-control-flow`.
+`.map`. Enforced by `kk/prefer-solid-control-flow` (ternaries and `&&`) and `solid/prefer-for`
+(`.map`).
 
 ## Async reads: promise in a memo, failure in `Errored` (Standards 1, 6, 8)
 

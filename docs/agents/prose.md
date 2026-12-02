@@ -2,7 +2,7 @@
 
 Source of truth: `content/logs/*.md`, `src/features/log/prose.css`, `GLOSSARY.md` **Logs** /
 **Passer-by**, `docs/design/tokens.md`, `src/features/log/graph-flow.tsx` with data in
-`src/core/content/graphs.ts` for graph directives (`:::graph-flow`, `:::graph-table`).
+`src/core/content/graphs.ts` for the graph directive (`:::graph-flow`).
 
 A Log is done when a **Passer-by** can act without the manual. **Logs** are log entries under
 `tail -f ~/logs`, not a blog roll. Each entry stands alone.

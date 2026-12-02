@@ -20,6 +20,10 @@ in its inline `config`. The MCP server card is a static file; the edge layer sta
 exercising negotiation; e2e runs against it. Keep `netlify/edge-functions/` to production
 entrypoints plus `lib/`; no top-level specs there.
 
+Response headers come from `buildHeaders()` in `src/core/site/site-files.ts`, which `pnpm generate`
+writes to `public/_headers` on every build, so edit the builder, never the file. After prerender,
+`scripts/csp-hashes.ts` swaps the inline script allowance for hashes.
+
 ## In-browser tools
 
 Where a browser exposes `document.modelContext` or `navigator.modelContext`, the app registers three

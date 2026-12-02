@@ -2,8 +2,8 @@
 
 Source of truth: `@theme inline` (easing curves, `--animate-fade-up`, `--animate-rise`,
 `--animate-confirm-in`), `@utility kk-cascade`, `@utility filter-enter`, `@utility accordion`,
-`scroll-fade-y` / `scroll-fade-x`, `.reveal-item` in `src/app.css`,
-`src/pattern/create-scroll-reveal.ts`, `src/features/theme/toggle.tsx`.
+`scroll-fade-y`, `.reveal-item` in `src/app.css`, `src/pattern/create-scroll-reveal.ts`,
+`src/features/theme/toggle.tsx`.
 
 Motion is the terminal's cursor, not an entrance effect. The page arrives once, then reacts to
 pointing and pressing. If a new animation makes the reader wait or look at it, delete it.
@@ -18,7 +18,7 @@ layout, width, height, top/left, filter, box-shadow, background-color
 
 Why: those force layout or paint every frame, and the page is mostly text, the one thing a reflow
 hurts most. Color is different: a row's ground and border may transition with `transition-colors`
-(`duration-150` on a control, `duration-200` on a log row), because color does not reflow.
+(`duration-150` on a control, the default duration on a framed row), because color does not reflow.
 
 - Accordion open/close is the one layout exception. `.accordion` transitions `::details-content`
   `block-size`, because a collapsible has to change how much page it occupies and no transform
@@ -66,15 +66,15 @@ A staggered reveal is a property of the **container**, not of each child:
 - `kk-cascade` sets `animation-delay` on children 1–4, then holds the 5th step for everything after.
 - Override the step with the `--kk-cascade-step` custom property. The default lives in
   `@utility kk-cascade`; the 404 page overrides the step to a tighter value.
-- The hero is the exception: its blocks use explicit `[animation-delay:*]` literals and
+- The hero is the exception: its command block uses an explicit `[animation-delay:*]` literal and
   `HomeHeroName` sets a per-character delay, because character timing cannot come from a child
   index.
-- The hero lede, about block, and contact block use `animate-rise`, not `animate-fade-up`, as do the
-  `DocumentPage` and CV headers. A fade starts at `opacity: 0`, and the browser does not count an
-  invisible element as painted, so the entrance would push LCP to the end of the animation. Rise
-  animates `transform` only: the text is painted on the first frame and still settles into place.
-  Use `animate-rise` for any entrance that carries the page's largest text block, never a fade. The
-  hero name keeps its character slide, also transform only.
+- The `DocumentPage`, `/ama`, CV, and case-page headers use `animate-rise`, not `animate-fade-up`. A
+  fade starts at `opacity: 0`, and the browser does not count an invisible element as painted, so
+  the entrance would push LCP to the end of the animation. Rise animates `transform` only: the text
+  is painted on the first frame and still settles into place. Use `animate-rise` for any entrance
+  that carries the page's largest text block, never a fade. On `/` the hero lede and About block
+  carry no entrance, and the hero name keeps its character slide, also transform only.
 
 A filterable list splits the two jobs. The container keeps the arrival (`animate-fade-up`) and never
 replays it; only rows that a filter inserts get `filter-enter`, an opacity transition from
@@ -91,10 +91,10 @@ observer entry never fires and the reader would meet hidden content on the way b
 
 ## Scroll edges
 
-`scroll-fade-y` and `scroll-fade-x` fade a scroll container's edge while there is content past it,
-and stop at the end. Two registered custom properties are driven by `animation-timeline: scroll()`
-and composed into a `mask-image`. It is position feedback, not time-based motion: nothing moves, the
-fade tracks the thumb.
+`scroll-fade-y` fades a scroll container's edge while there is content past it, and stops at the
+end. Two registered custom properties are driven by `animation-timeline: scroll()` and composed into
+a `mask-image`. It is position feedback, not time-based motion: nothing moves, the fade tracks the
+thumb.
 
 - Build it from longhands. The `animation` shorthand next to `animation-timeline` gets minified into
   one invalid declaration that the browser drops, leaving no animation at all.

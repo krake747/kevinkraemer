@@ -74,8 +74,8 @@ with a sticky case-file rail: meta and section index on the side, prose in the m
 - Standard page `header` on the index. The index name uses `Anchor` `title` (mono `text-2xl`); the
   case-page `h1` is Geist `text-2xl`; section `h2` is `SectionHeading` (mono `text-xs` with the
   emerald `#`); decision titles are `h3` at body size, semibold.
-- Body and notes: muted stone, `leading-[1.8]` in prose blocks, mono on metadata and captions. The
-  index tagline is UI copy at `text-base leading-relaxed`, capped at the measure.
+- Body and notes: muted stone, `text-base/[1.8]` in prose blocks, mono on metadata and captions. The
+  index tagline is UI copy at `text-base/relaxed`, capped at the measure.
 - Emerald is the single signal: only the primary live-site link uses `Anchor` `channel`, and a name
   turns emerald on row hover. Case-page repo and the back link use `muted`. No extra palette, no
   shadows, no gradients, no icon grids, and one Headline Figure per project at most, never a grid of
