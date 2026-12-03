@@ -19,7 +19,6 @@ export function CommandPaletteDialog(props: VoidProps<{ open: boolean; onOpenCha
 
 function CommandPaletteDialogBody(props: VoidProps<{ open: boolean; onOpenChange: (next: boolean) => void }>) {
     const { state, actions } = useCommandPalette()
-    const close = () => props.onOpenChange(false)
     const isCoarsePointer = useIsCoarsePointer()
     const preload = usePreloadRoute()
 
@@ -45,22 +44,10 @@ function CommandPaletteDialogBody(props: VoidProps<{ open: boolean; onOpenChange
         },
     )
 
-    const handleKeyDown = (event: KeyboardEvent) => {
-        if (event.key === "Escape") {
-            event.preventDefault()
-            event.stopPropagation()
-            close()
-        }
-    }
-
     return (
         <Dialog open={props.open} onOpenChange={props.onOpenChange}>
             <DialogBackdrop />
-            <DialogContent
-                align="top"
-                initialFocus={isCoarsePointer() ? "content" : "#command-palette-input"}
-                onKeyDown={handleKeyDown}
-            >
+            <DialogContent align="top" initialFocus={isCoarsePointer() ? "content" : "#command-palette-input"}>
                 <DialogTitle class="sr-only">Command palette</DialogTitle>
                 <Command
                     query={latest(state.input)}

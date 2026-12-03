@@ -1,10 +1,9 @@
-import { WindowEventListener } from "@solid-primitives/event-listener"
-import { ariaKeyshortcuts, formatShortcut, matchesShortcut } from "@ui-sdk/core"
+import { useShortcut, useShortcutHint } from "@ui-sdk/solid/shortcuts"
 import { anchor } from "@ui/anchor"
 import { cx } from "@ui/cva.config"
 import { SearchIcon } from "@ui/icon"
 import { Kbd } from "@ui/kbd"
-import { Loading, Show, createSignal, lazy, onSettled } from "solid-js"
+import { Loading, Show, createSignal, lazy } from "solid-js"
 
 const PaletteDialog = lazy(() =>
     import("@features/command-palette/dialog").then((module) => ({
@@ -15,13 +14,7 @@ const PaletteDialog = lazy(() =>
 export function CommandPalette() {
     const [open, setOpen] = createSignal(false)
     const [mounted, setMounted] = createSignal(false)
-    const [shortcutHint, setShortcutHint] = createSignal({
-        label: formatShortcut("mod+k", false),
-        aria: ariaKeyshortcuts("mod+k", false),
-    })
-    onSettled(() => {
-        setShortcutHint({ label: formatShortcut("mod+k"), aria: ariaKeyshortcuts("mod+k") })
-    })
+    const shortcutHint = useShortcutHint("mod+k")
 
     const ensureMounted = () => {
         if (!mounted()) {
@@ -29,21 +22,17 @@ export function CommandPalette() {
         }
     }
 
-    const handleShortcut = (event: KeyboardEvent) => {
-        if (matchesShortcut(event, "mod+k")) {
-            event.preventDefault()
-            ensureMounted()
-            setOpen((wasOpen) => !wasOpen)
-        }
-    }
+    useShortcut("mod+k", () => {
+        ensureMounted()
+        setOpen((wasOpen) => !wasOpen)
+    })
 
     return (
         <>
-            <WindowEventListener onKeydown={handleShortcut} />
             <button
                 type="button"
                 aria-label="Open command palette"
-                aria-keyshortcuts={shortcutHint().aria}
+                aria-keyshortcuts={shortcutHint.ariaKeyshortcuts()}
                 aria-haspopup="dialog"
                 aria-expanded={open() ? "true" : "false"}
                 onMouseEnter={ensureMounted}
@@ -55,7 +44,7 @@ export function CommandPalette() {
                 class={cx("hit-area-x-3 hit-area-y-3 flex items-center gap-1.5", anchor({ variant: "subtle" }))}
             >
                 <SearchIcon class="size-4 opacity-70" />
-                <Kbd>{shortcutHint().label}</Kbd>
+                <Kbd>{shortcutHint.text()}</Kbd>
             </button>
             <Show when={mounted()}>
                 <Loading fallback={null}>
