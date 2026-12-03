@@ -1,10 +1,12 @@
 import { useLogFilter } from "@features/log/filter-provider"
+import { inputHints } from "@ui-sdk/core"
 import { Button } from "@ui/button"
 import { Input, InputPrompt } from "@ui/input"
 import { Show } from "solid-js"
 
 export function LogFilterSearch() {
     const { state, actions } = useLogFilter()
+    const searchHints = inputHints("search")
 
     return (
         <div class="flex items-center gap-3">
@@ -16,9 +18,11 @@ export function LogFilterSearch() {
                     actions.updateQuery(event.currentTarget.value)
                 }}
                 aria-label="Search logs"
-                autocomplete="off"
-                spellcheck={false}
-                enterkeyhint="search"
+                autocomplete={searchHints.autoComplete}
+                autocapitalize={searchHints.autoCapitalize}
+                spellcheck={searchHints.spellCheck !== "false"}
+                enterkeyhint={searchHints.enterKeyHint}
+                inputmode={searchHints.inputMode}
             >
                 <InputPrompt />
             </Input>

@@ -3,7 +3,7 @@ import { CommandPaletteFailed } from "@features/command-palette/failed"
 import { CommandPaletteHints } from "@features/command-palette/hints"
 import { CommandPaletteProvider, useCommandPalette } from "@features/command-palette/provider"
 import { CommandPaletteRowItem } from "@features/command-palette/row-item"
-import { createMediaQuery } from "@solid-primitives/media"
+import { useIsCoarsePointer } from "@pattern/pointer-kind"
 import { usePreloadRoute } from "@solidjs/router"
 import { Command, CommandEmpty, CommandGroup, CommandGroupLabel, CommandInput, CommandList } from "@ui/command"
 import { Dialog, DialogBackdrop, DialogContent, DialogTitle } from "@ui/dialog"
@@ -20,7 +20,7 @@ export function CommandPaletteDialog(props: VoidProps<{ open: boolean; onOpenCha
 function CommandPaletteDialogBody(props: VoidProps<{ open: boolean; onOpenChange: (next: boolean) => void }>) {
     const { state, actions } = useCommandPalette()
     const close = () => props.onOpenChange(false)
-    const isCoarsePointer = createMediaQuery("(pointer: coarse)")
+    const isCoarsePointer = useIsCoarsePointer()
     const preload = usePreloadRoute()
 
     const preloadHighlighted = (rowId: string | null) => {

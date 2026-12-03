@@ -5,7 +5,8 @@ import { SearchOutcomeView } from "@features/search/outcome-view"
 import { SearchSkeleton } from "@features/search/skeleton"
 import { createPagefindSearch } from "@pattern/create-pagefind-search"
 import { createUrlQuery } from "@pattern/create-url-query"
-import { createMediaQuery } from "@solid-primitives/media"
+import { useIsCoarsePointer } from "@pattern/pointer-kind"
+import { inputHints } from "@ui-sdk/core"
 import { Button } from "@ui/button"
 import { cx } from "@ui/cva.config"
 import { Input, InputPrompt } from "@ui/input"
@@ -15,7 +16,8 @@ export function SearchInterface() {
     const query = createUrlQuery({ paramName: "q", waitMs: PAGEFIND_DEBOUNCE_MS })
     const committedQuery = createMemo(() => query.query()?.trim() ?? "")
     const { outcome, total, isLoading: isStale } = createPagefindSearch(committedQuery, 10)
-    const isCoarsePointer = createMediaQuery("(pointer: coarse)")
+    const isCoarsePointer = useIsCoarsePointer()
+    const searchHints = inputHints("search")
     let input!: HTMLInputElement
 
     const resetQuery = () => {
@@ -35,9 +37,11 @@ export function SearchInterface() {
                     }}
                     placeholder={SEARCH_PLACEHOLDER}
                     aria-label="Search site"
-                    autocomplete="off"
-                    spellcheck={false}
-                    enterkeyhint="search"
+                    autocomplete={searchHints.autoComplete}
+                    autocapitalize={searchHints.autoCapitalize}
+                    spellcheck={searchHints.spellCheck !== "false"}
+                    enterkeyhint={searchHints.enterKeyHint}
+                    inputmode={searchHints.inputMode}
                     autofocus={!isCoarsePointer()}
                 >
                     <InputPrompt />

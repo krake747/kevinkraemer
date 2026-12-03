@@ -8,6 +8,7 @@ import { RegisterWithRail, RegisterWithRailMain, RegisterWithRailRail } from "@p
 import { DocumentSection, PanelLabel, SectionHeading } from "@pattern/section"
 import { createMediaQuery } from "@solid-primitives/media"
 import { useSearchParams } from "@solidjs/router"
+import { inputHints } from "@ui-sdk/core"
 import { clamp } from "@ui-sdk/core/number"
 import { Button } from "@ui/button"
 import { Input, InputPrompt } from "@ui/input"
@@ -54,6 +55,7 @@ export function AmaInterface() {
     let nextId = 1
     const busy = createMemo(() => entries().some((amaEntry) => amaEntry.status === "loading"))
     const prefersReducedMotion = createMediaQuery("(prefers-reduced-motion: reduce)")
+    const messageHints = inputHints("message", { enter: "send" })
     let inputElement!: HTMLInputElement
     function submitTopic(question: string): void {
         void submit(question)
@@ -245,10 +247,12 @@ export function AmaInterface() {
                                     }}
                                     placeholder={AMA_QUESTIONS[0]}
                                     aria-label="Your question"
-                                    autocomplete="off"
-                                    spellcheck={false}
+                                    autocomplete={messageHints.autoComplete}
+                                    autocapitalize={messageHints.autoCapitalize}
+                                    autocorrect={messageHints.autoCorrect}
+                                    spellcheck={messageHints.spellCheck !== "false"}
                                     required
-                                    enterkeyhint="send"
+                                    enterkeyhint={messageHints.enterKeyHint}
                                     maxlength={ASK_QUESTION_MAX_CHARS}
                                 >
                                     <InputPrompt />
