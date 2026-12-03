@@ -1,4 +1,5 @@
 import { applyWithoutTransitions, colorScheme } from "@core/theme"
+import { announce } from "@ui-sdk/core"
 import { usePreference } from "@ui-sdk/solid/preferences"
 import { Toggle } from "@ui-sdk/solid/toggle"
 import { cx } from "@ui/cva.config"
@@ -12,7 +13,12 @@ export function ThemeToggle() {
         <Toggle
             aria-label={`Switch to ${isDark() ? "light" : "dark"} theme`}
             pressed={isDark()}
-            onPressedChange={(pressed) => applyWithoutTransitions(() => colorScheme.set(pressed ? "dark" : "light"))}
+            onPressedChange={(pressed) =>
+                applyWithoutTransitions(() => {
+                    colorScheme.set(pressed ? "dark" : "light")
+                    announce(`Switched to ${pressed ? "dark" : "light"} theme`)
+                })
+            }
             class={cx(
                 "hit-area-x-3 hit-area-y-3 flex size-5 items-center justify-center",
                 "text-emerald-800 transition-[color,scale] duration-150 ease-out-quart",

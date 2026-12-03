@@ -8,7 +8,7 @@ import { RegisterWithRail, RegisterWithRailMain, RegisterWithRailRail } from "@p
 import { DocumentSection, PanelLabel, SectionHeading } from "@pattern/section"
 import { createMediaQuery } from "@solid-primitives/media"
 import { useSearchParams } from "@solidjs/router"
-import { inputHints } from "@ui-sdk/core"
+import { announce, inputHints } from "@ui-sdk/core"
 import { clamp } from "@ui-sdk/core/number"
 import { Button } from "@ui/button"
 import { Input, InputPrompt } from "@ui/input"
@@ -82,6 +82,7 @@ export function AmaInterface() {
         try {
             const answer = await askSite(question, controller.signal)
             setEntries((current) => replaceEntry(current, { id, question, status: "ready", answer }))
+            announce("Answer ready")
         } catch (error) {
             if (controller.signal.aborted) {
                 return
@@ -90,6 +91,7 @@ export function AmaInterface() {
             setEntries((current) =>
                 replaceEntry(current, { id, question, status: "failed", detail: failure.detail, hint: failure.hint }),
             )
+            announce("Answer failed", { priority: "assertive" })
         } finally {
             controllers.delete(id)
             if (!controller.signal.aborted && scroll) {
@@ -158,6 +160,7 @@ export function AmaInterface() {
         setAskedFromUrl(last?.question)
         setSearchParams({ q: last?.question }, { replace: true })
         const neighbor = next[clamp(at, 0, next.length - 1)]
+        announce("Answer dismissed")
         requestAnimationFrame(() => {
             if (neighbor === undefined) {
                 inputElement.focus()
@@ -174,6 +177,7 @@ export function AmaInterface() {
         controllers.clear()
         setEntries([])
         setSearchParams({ q: undefined }, { replace: true })
+        announce("Transcript cleared")
         requestAnimationFrame(() => {
             inputElement.focus()
         })

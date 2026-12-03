@@ -7,7 +7,7 @@ import { registerWebMcpTools } from "@features/webmcp/register"
 import { createRouter, intentPreload, useNavigate } from "@solidjs/router"
 import { fileRoutes } from "@solidjs/router/fs"
 import { isServer } from "@solidjs/web"
-import { bindViewport } from "@ui-sdk/core"
+import { bindViewport, prepareAnnouncements } from "@ui-sdk/core"
 import { Preferences } from "@ui-sdk/solid/preferences"
 import { onCleanup, onHydrationEnd, type ParentProps } from "solid-js"
 import { pageRoutes } from "virtual:file-routes"
@@ -26,6 +26,7 @@ function Layout(props: ParentProps) {
             return
         }
         registerWebMcpTools(siteContent.logs, navigate, webMcp.signal)
+        prepareAnnouncements(document)
         const cleanupViewport = bindViewport(document.documentElement)
         onCleanup(cleanupViewport)
     })
