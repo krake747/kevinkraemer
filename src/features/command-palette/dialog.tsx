@@ -5,6 +5,7 @@ import { CommandPaletteProvider, useCommandPalette } from "@features/command-pal
 import { CommandPaletteRowItem } from "@features/command-palette/row-item"
 import { useIsCoarsePointer } from "@pattern/pointer-kind"
 import { usePreloadRoute } from "@solidjs/router"
+import { inputHints } from "@ui-sdk/core"
 import { Command, CommandEmpty, CommandGroup, CommandGroupLabel, CommandInput, CommandList } from "@ui/command"
 import { Dialog, DialogBackdrop, DialogContent, DialogTitle } from "@ui/dialog"
 import { Errored, For, createEffect, latest, type VoidProps } from "solid-js"
@@ -20,6 +21,7 @@ export function CommandPaletteDialog(props: VoidProps<{ open: boolean; onOpenCha
 function CommandPaletteDialogBody(props: VoidProps<{ open: boolean; onOpenChange: (next: boolean) => void }>) {
     const { state, actions } = useCommandPalette()
     const isCoarsePointer = useIsCoarsePointer()
+    const searchHints = inputHints("search")
     const preload = usePreloadRoute()
 
     const preloadHighlighted = (rowId: string | null) => {
@@ -67,8 +69,11 @@ function CommandPaletteDialogBody(props: VoidProps<{ open: boolean; onOpenChange
                             id="command-palette-input"
                             aria-label="Search commands and pages"
                             placeholder={SEARCH_PLACEHOLDER}
-                            autocomplete="off"
-                            spellcheck={false}
+                            autocomplete={searchHints.autoComplete}
+                            autocapitalize={searchHints.autoCapitalize}
+                            spellcheck={searchHints.spellCheck !== "false"}
+                            enterkeyhint={searchHints.enterKeyHint}
+                            inputmode={searchHints.inputMode}
                         />
                     </div>
                     <Errored

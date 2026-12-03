@@ -2,6 +2,7 @@ import { siteContent } from "@core/content/site-content"
 import { isLogsPath } from "@core/site/navigation"
 import { FooterPixelAvatar, type PixelMood } from "@features/footer/pixel-avatar"
 import { useLocation } from "@solidjs/router"
+import { bindAvoidKeyboard } from "@ui-sdk/core"
 import { Anchor } from "@ui/anchor"
 import { DecorMark } from "@ui/decor-mark"
 import { ZapIcon } from "@ui/icon"
@@ -24,17 +25,21 @@ function isNightNow(): boolean {
 export function Footer() {
     const location = useLocation()
     const [night, setNight] = createSignal(false)
+    let footerElement!: HTMLElement
     onSettled(() => {
         setNight(isNightNow())
         const timer = setInterval(() => {
             setNight(isNightNow())
         }, 60_000)
+        const cleanupKeyboard = bindAvoidKeyboard(footerElement)
         return () => {
             clearInterval(timer)
+            cleanupKeyboard()
         }
     })
     return (
         <footer
+            ref={footerElement}
             data-pagefind-ignore
             class="fixed right-0 bottom-0 left-0 z-40 border-t border-stone-200 bg-stone-50/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-sm dark:border-stone-800 dark:bg-stone-950/95 print:hidden"
         >
