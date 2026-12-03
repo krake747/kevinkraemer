@@ -4,7 +4,7 @@ import type { CommandPaletteActionId } from "@features/command-palette/commands"
 
 type CommandPaletteActionDependencies = {
     scheme: "light" | "dark"
-    setScheme: (scheme: "light" | "dark") => void
+    setScheme: (scheme: "light" | "dark" | "system") => void
     flash: (id: CommandPaletteActionId) => void
     close: () => void
 }
@@ -30,6 +30,10 @@ function copyEmail(actionDeps: CommandPaletteActionDependencies): void {
 const actionHandlers: Record<CommandPaletteActionId, (actionDeps: CommandPaletteActionDependencies) => void> = {
     "toggle-theme": (actionDeps) => {
         actionDeps.setScheme(actionDeps.scheme === "dark" ? "light" : "dark")
+        actionDeps.close()
+    },
+    "use-system-theme": (actionDeps) => {
+        actionDeps.setScheme("system")
         actionDeps.close()
     },
     "download-cv": (actionDeps) => {

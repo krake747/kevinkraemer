@@ -42,7 +42,8 @@ export function CommandPaletteProvider(props: ParentProps<{ close: () => void }>
         runAction: (id) =>
             runCommandPaletteAction(id, {
                 scheme: colorScheme.get().resolved === "dark" ? "dark" : "light",
-                setScheme: (scheme) => applyWithoutTransitions(() => colorScheme.set(scheme)),
+                setScheme: (scheme: "light" | "dark" | "system") =>
+                    applyWithoutTransitions(() => colorScheme.set(scheme)),
                 flash,
                 close,
             }),

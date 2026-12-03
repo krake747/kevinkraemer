@@ -3,7 +3,7 @@ import type { ParentProps } from "solid-js"
 
 export default function Document(props: ParentProps) {
     return (
-        <html lang="en" class="kk-scrollbar">
+        <html lang="en" class="kk-scrollbar" data-color-scheme="system">
             <head>
                 <script innerHTML={'document.documentElement.classList.add("js")'} />
                 <meta charset="UTF-8" />

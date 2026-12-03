@@ -4,7 +4,7 @@ import { RSS_PATH } from "@core/site/urls"
 import { BriefcaseBusinessIcon, CodeXmlIcon, DownloadIcon, MailIcon, RssIcon, SunMoonIcon } from "@ui/icon"
 import type { Component } from "solid-js"
 
-export type CommandPaletteActionId = "toggle-theme" | "copy-email" | "download-cv"
+export type CommandPaletteActionId = "toggle-theme" | "use-system-theme" | "copy-email" | "download-cv"
 
 type CommandPaletteIcon = Component<{ class?: string }>
 
@@ -38,6 +38,14 @@ const ACTION_COMMANDS = [
         id: "toggle-theme",
         label: "toggle theme",
         keywords: ["theme", "dark", "light", "mode"],
+        icon: SunMoonIcon,
+    },
+    {
+        kind: "action",
+        group: "actions",
+        id: "use-system-theme",
+        label: "use system theme",
+        keywords: ["theme", "system", "auto", "mode"],
         icon: SunMoonIcon,
     },
     {
