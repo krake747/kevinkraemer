@@ -51,7 +51,7 @@ export function createLogFilter(entries: () => LogEntry[]) {
     }))
 
     return {
-        state: { input: query.input, tags, selectedTags, hasActiveFilters, visibleEntries, counts },
+        state: { input: query.input, query: query.query, tags, selectedTags, hasActiveFilters, visibleEntries, counts },
         actions: { updateQuery: query.update, toggleTag, clear },
     }
 }

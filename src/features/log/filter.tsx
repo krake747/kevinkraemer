@@ -12,6 +12,7 @@ import { For, type VoidProps } from "solid-js"
 
 function LogFilterList() {
     const { state } = useLogFilter()
+    const query = () => state.query() ?? ""
 
     return (
         <Stack
@@ -25,7 +26,7 @@ function LogFilterList() {
             <For each={state.visibleEntries()} keyed={(logEntry) => logEntry.id}>
                 {(logEntry) => (
                     <div class="filter-enter">
-                        <LogEntryPanel logEntry={logEntry()} />
+                        <LogEntryPanel logEntry={logEntry()} query={query()} />
                     </div>
                 )}
             </For>
