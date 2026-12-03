@@ -1,5 +1,5 @@
 import { useLogFilter } from "@features/log/filter-provider"
-import { inputHints } from "@ui-sdk/core"
+import { inputHints, isComposing } from "@ui-sdk/core"
 import { Button } from "@ui/button"
 import { Input, InputPrompt } from "@ui/input"
 import { Show } from "solid-js"
@@ -15,6 +15,12 @@ export function LogFilterSearch() {
                 placeholder="Search logs…"
                 value={state.input()}
                 onInput={(event) => {
+                    if (isComposing(event)) {
+                        return
+                    }
+                    actions.updateQuery(event.currentTarget.value)
+                }}
+                onCompositionEnd={(event) => {
                     actions.updateQuery(event.currentTarget.value)
                 }}
                 aria-label="Search logs"

@@ -6,7 +6,7 @@ import { SearchSkeleton } from "@features/search/skeleton"
 import { createPagefindSearch } from "@pattern/create-pagefind-search"
 import { createUrlQuery } from "@pattern/create-url-query"
 import { useIsCoarsePointer } from "@pattern/pointer-kind"
-import { inputHints } from "@ui-sdk/core"
+import { inputHints, isComposing } from "@ui-sdk/core"
 import { Button } from "@ui/button"
 import { cx } from "@ui/cva.config"
 import { Input, InputPrompt } from "@ui/input"
@@ -33,6 +33,12 @@ export function SearchInterface() {
                     type="search"
                     value={latest(query.input)}
                     onInput={(event) => {
+                        if (isComposing(event)) {
+                            return
+                        }
+                        query.update(event.currentTarget.value)
+                    }}
+                    onCompositionEnd={(event) => {
                         query.update(event.currentTarget.value)
                     }}
                     placeholder={SEARCH_PLACEHOLDER}
