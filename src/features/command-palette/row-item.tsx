@@ -1,5 +1,6 @@
 import type { CommandPaletteRow } from "@features/command-palette/create-palette"
 import { useCommandPalette } from "@features/command-palette/provider"
+import { MatchHighlight } from "@pattern/match-highlight"
 import { dynamic } from "@solidjs/web"
 import { CommandItem } from "@ui/command"
 import { ArrowRightIcon } from "@ui/icon"
@@ -14,6 +15,7 @@ export function CommandPaletteRowItem(props: VoidProps<{ row: CommandPaletteRow 
         }
         return { text: props.row.label, flashed: false }
     })
+    const query = () => state.input()
 
     return (
         <CommandItem value={props.row.rowId} label={label().text}>
@@ -24,7 +26,7 @@ export function CommandPaletteRowItem(props: VoidProps<{ row: CommandPaletteRow 
                 }}
             </Show>
             <span class="min-w-0 flex-1 truncate">
-                <Show when={label().flashed} fallback={label().text}>
+                <Show when={label().flashed} fallback={<MatchHighlight text={label().text} query={query()} />}>
                     <span class="animate-confirm-in">{label().text}</span>
                 </Show>
             </span>

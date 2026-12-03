@@ -15,7 +15,7 @@ export function SearchOutcomeView(props: VoidProps<{ outcome: SearchOutcome; que
             <Match when={props.outcome.kind === "empty"}>
                 <SearchNoResults query={props.query} onClear={props.onClear} />
             </Match>
-            <Match when={hits()}>{(matched) => <SearchResults hits={matched()} />}</Match>
+            <Match when={hits()}>{(matched) => <SearchResults hits={matched()} query={props.query} />}</Match>
         </Switch>
     )
 }
