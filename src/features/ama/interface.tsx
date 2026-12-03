@@ -8,7 +8,7 @@ import { RegisterWithRail, RegisterWithRailMain, RegisterWithRailRail } from "@p
 import { DocumentSection, PanelLabel, SectionHeading } from "@pattern/section"
 import { createMediaQuery } from "@solid-primitives/media"
 import { useSearchParams } from "@solidjs/router"
-import { announce, inputHints } from "@ui-sdk/core"
+import { announce, createInputHistory, inputHints } from "@ui-sdk/core"
 import { clamp } from "@ui-sdk/core/number"
 import { Button } from "@ui/button"
 import { Input, InputPrompt } from "@ui/input"
@@ -56,6 +56,13 @@ export function AmaInterface() {
     const busy = createMemo(() => entries().some((amaEntry) => amaEntry.status === "loading"))
     const prefersReducedMotion = createMediaQuery("(prefers-reduced-motion: reduce)")
     const messageHints = inputHints("message", { enter: "send" })
+    const inputHistory = createInputHistory({
+        entries: () => entries().map((entry) => entry.question),
+        read: input,
+        write: (value) => {
+            setInput(value)
+        },
+    })
     let inputElement!: HTMLInputElement
     function submitTopic(question: string): void {
         void submit(question)
@@ -113,6 +120,7 @@ export function AmaInterface() {
         const id = nextEntryId()
         setEntries((current) => [...current, { id, question, status: "loading" }])
         setInput("")
+        inputHistory.reset()
         setAskedFromUrl(question)
         setSearchParams({ q: question }, { replace: true })
         await runAsk(id, question, scroll)
@@ -248,6 +256,9 @@ export function AmaInterface() {
                                     value={input()}
                                     onInput={(event) => {
                                         setInput(event.currentTarget.value)
+                                    }}
+                                    onKeyDown={(event) => {
+                                        inputHistory.keydown(event)
                                     }}
                                     placeholder={AMA_QUESTIONS[0]}
                                     aria-label="Your question"
