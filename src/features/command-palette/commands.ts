@@ -1,6 +1,7 @@
 import { NAV_ENTRIES } from "@core/site/navigation"
 import { site } from "@core/site/site-meta"
 import { RSS_PATH } from "@core/site/urls"
+import { fuzzyScore } from "@ui-sdk/core/text-match"
 import { BriefcaseBusinessIcon, CodeXmlIcon, DownloadIcon, MailIcon, RssIcon, SunMoonIcon } from "@ui/icon"
 import type { Component } from "solid-js"
 
@@ -98,24 +99,36 @@ export function getCommandPaletteCommands(): CommandPaletteCommand[] {
     return [...PAGE_COMMANDS, ...ACTION_COMMANDS, ...EXTERNAL_COMMANDS]
 }
 
-type MatchScore = 0 | 1
+type ScoredCommand = { command: CommandPaletteCommand; labelMatch: boolean; score: number }
 
-function scoreCommand(command: CommandPaletteCommand, query: string): MatchScore | null {
-    const haystack = [command.label, ...(command.keywords ?? [])].join(" ").toLowerCase()
-    if (!haystack.includes(query)) {
+function scoreCommand(command: CommandPaletteCommand, query: string): ScoredCommand | null {
+    const labelScore = fuzzyScore(command.label, query)
+    let bestKeyword = 0
+    for (const keyword of command.keywords ?? []) {
+        const keywordScore = fuzzyScore(keyword, query) * 0.95
+        if (keywordScore > bestKeyword) {
+            bestKeyword = keywordScore
+        }
+    }
+    const combined = [command.label, ...(command.keywords ?? [])].join(" ")
+    const combinedScore = fuzzyScore(combined, query) * 0.99
+    const best = Math.max(labelScore, bestKeyword, combinedScore)
+    if (best <= 0) {
         return null
     }
-    return command.label.toLowerCase().startsWith(query) ? 0 : 1
+    return { command, labelMatch: labelScore > 0, score: best }
 }
 
 export function matchCommandPaletteCommands(query: string, commands: CommandPaletteCommand[]): CommandPaletteCommand[] {
-    const trimmed = query.trim().toLowerCase()
+    const trimmed = query.trim()
     if (trimmed === "") {
         return commands
     }
     return commands
-        .map((command) => ({ command, score: scoreCommand(command, trimmed) }))
-        .filter((scored) => scored.score !== null)
-        .toSorted((scoreA, scoreB) => (scoreA.score ?? 1) - (scoreB.score ?? 1))
+        .map((command) => scoreCommand(command, trimmed))
+        .filter((scored): scored is ScoredCommand => scored !== null)
+        .toSorted(
+            (scoreA, scoreB) => Number(scoreB.labelMatch) - Number(scoreA.labelMatch) || scoreB.score - scoreA.score,
+        )
         .map((scored) => scored.command)
 }

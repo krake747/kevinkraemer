@@ -1,3 +1,5 @@
+import { userLocale } from "@ui-sdk/core"
+
 export function getWordCount(body: string): number {
     const trimmed = body.trim()
     if (trimmed === "") {
@@ -11,7 +13,7 @@ function createWordCountFormatter(locale: string): (count: number) => string {
     return (count) => format.format(count)
 }
 
-const formatCount = createWordCountFormatter("en-US")
+const formatCount = createWordCountFormatter(userLocale() ?? "en-US")
 
 const READ_WORDS_PER_MINUTE = 200
 

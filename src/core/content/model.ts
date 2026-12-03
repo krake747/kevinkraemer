@@ -1,6 +1,7 @@
 import type { FlowName } from "@core/content/graphs"
 import type { ProjectCategory } from "@core/content/project-category"
 import { compareDatesDesc } from "@core/time/date"
+import { fuzzyScore } from "@ui-sdk/core/text-match"
 
 export type GraphFlowSpec =
     | { kind: "single"; title: string; flow: FlowName }
@@ -153,8 +154,8 @@ function matchesTags(entry: FilterableLogEntry, selectedTags: string[]): boolean
 function matchesQuery(entry: FilterableLogEntry, normalizedQuery: string): boolean {
     return (
         normalizedQuery.length === 0 ||
-        entry.title.toLowerCase().includes(normalizedQuery) ||
-        entry.description.toLowerCase().includes(normalizedQuery)
+        fuzzyScore(entry.title, normalizedQuery) > 0 ||
+        fuzzyScore(entry.description, normalizedQuery) > 0
     )
 }
 
@@ -163,7 +164,7 @@ export function filterLogEntries<T extends FilterableLogEntry>(
     selectedTags: string[],
     rawQuery: string,
 ): T[] {
-    const normalizedQuery = rawQuery.trim().toLowerCase()
+    const normalizedQuery = rawQuery.trim()
     return entries.filter((entry) => matchesTags(entry, selectedTags) && matchesQuery(entry, normalizedQuery))
 }
 
