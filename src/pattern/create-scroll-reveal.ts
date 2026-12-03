@@ -1,12 +1,13 @@
 import { makeIntersectionObserver } from "@solid-primitives/intersection-observer"
 import { createMediaQuery } from "@solid-primitives/media"
+import { clamp } from "@ui-sdk/core/number"
 
 export function createScrollReveal() {
     const prefersReducedMotion = createMediaQuery("(prefers-reduced-motion: reduce)")
     const revealItems = (sectionElement: Element, shouldStagger: boolean) => {
         sectionElement.querySelectorAll(".reveal-item").forEach((revealItem, itemIndex) => {
             if (shouldStagger && !prefersReducedMotion() && revealItem instanceof HTMLElement) {
-                revealItem.style.animationDelay = `${Math.min(itemIndex, 3) * 40}ms`
+                revealItem.style.animationDelay = `${clamp(itemIndex, 0, 3) * 40}ms`
             }
             revealItem.classList.add("is-visible")
         })

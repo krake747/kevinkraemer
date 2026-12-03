@@ -1,6 +1,7 @@
 import { filterLogEntries, findById, getAllTags, type LogEntry } from "@core/content/model"
 import { canonicalUrlFor } from "@core/site/urls"
 import { compareDatesDesc, toDateOnly } from "@core/time/date"
+import { clamp } from "@ui-sdk/core/number"
 import { toJsonSchema, type JsonSchema } from "@valibot/to-json-schema"
 import * as v from "valibot"
 
@@ -91,7 +92,7 @@ function clampedLimit(rawLimit: unknown): unknown {
     if (typeof rawLimit !== "number" || !Number.isFinite(rawLimit)) {
         return rawLimit
     }
-    return Math.min(Math.max(Math.trunc(rawLimit), 1), maxLimit)
+    return clamp(Math.trunc(rawLimit), 1, maxLimit)
 }
 
 export function parseSearchInput(rawInput: unknown): LogSearchInput {

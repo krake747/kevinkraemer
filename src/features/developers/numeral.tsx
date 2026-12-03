@@ -1,4 +1,5 @@
 import type { ComponentProps } from "@solidjs/web"
+import { formatNumber } from "@ui-sdk/core/number"
 import { cx } from "@ui/cva.config"
 import { omit, type VoidProps } from "solid-js"
 
@@ -10,7 +11,7 @@ export function DevelopersNumeral(props: VoidProps<ComponentProps<"span"> & { in
             aria-hidden="true"
             class={cx("font-mono text-xs text-stone-600 tabular-nums dark:text-stone-400", props.class)}
         >
-            {String(props.index + 1).padStart(2, "0")}
+            {formatNumber(props.index + 1, undefined, { minimumIntegerDigits: 2, useGrouping: false })}
         </span>
     )
 }

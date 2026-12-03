@@ -1,4 +1,5 @@
 import { WindowEventListener } from "@solid-primitives/event-listener"
+import { clamp, fractionOf } from "@ui-sdk/core/number"
 import { onSettled } from "solid-js"
 
 const hasScrollTimeline = () => typeof CSS !== "undefined" && CSS.supports("animation-timeline: scroll()")
@@ -14,7 +15,7 @@ export function LogReadingProgress() {
             return
         }
         const docHeight = document.documentElement.scrollHeight - window.innerHeight
-        const progress = docHeight > 0 ? Math.min(1, window.scrollY / docHeight) : 1
+        const progress = docHeight > 0 ? clamp(fractionOf(window.scrollY, { min: 0, max: docHeight }), 0, 1) : 1
         progressBar.style.transform = `scaleX(${progress})`
     }
 

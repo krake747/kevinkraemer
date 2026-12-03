@@ -8,6 +8,7 @@ import { RegisterWithRail, RegisterWithRailMain, RegisterWithRailRail } from "@p
 import { DocumentSection, PanelLabel, SectionHeading } from "@pattern/section"
 import { createMediaQuery } from "@solid-primitives/media"
 import { useSearchParams } from "@solidjs/router"
+import { clamp } from "@ui-sdk/core/number"
 import { Button } from "@ui/button"
 import { Input, InputPrompt } from "@ui/input"
 import { Show, createEffect, createMemo, createSignal } from "solid-js"
@@ -154,7 +155,7 @@ export function AmaInterface() {
         const last = next[next.length - 1]
         setAskedFromUrl(last?.question)
         setSearchParams({ q: last?.question }, { replace: true })
-        const neighbor = next[Math.min(at, next.length - 1)]
+        const neighbor = next[clamp(at, 0, next.length - 1)]
         requestAnimationFrame(() => {
             if (neighbor === undefined) {
                 inputElement.focus()
