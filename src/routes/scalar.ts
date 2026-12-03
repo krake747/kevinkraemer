@@ -46,7 +46,7 @@ function htmlDocument(): string {
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" media="(prefers-color-scheme: light)" />
         <link rel="icon" type="image/svg+xml" href="/favicon-light.svg" media="(prefers-color-scheme: dark)" />
         <title>${pageTitle}</title>
-        <link rel="preload" href="/fonts/geist-variable.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+        <link rel="preload" href="/fonts/openmono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
         <style>
             html,
             body {

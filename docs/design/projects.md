@@ -72,7 +72,7 @@ with a sticky case-file rail: meta and section index on the side, prose in the m
 ## Type & colour accents
 
 - Standard page `header` on the index. The index name uses `Anchor` `title` (mono `text-2xl`); the
-  case-page `h1` is Geist `text-2xl`; section `h2` is `SectionHeading` (mono `text-xs` with the
+  case-page `h1` is OpenMono `text-2xl`; section `h2` is `SectionHeading` (mono `text-xs` with the
   emerald `#`); decision titles are `h3` at body size, semibold.
 - Body and notes: muted stone, `text-base/[1.8]` in prose blocks, mono on metadata and captions. The
   index tagline is UI copy at `text-base/relaxed`, capped at the measure.
@@ -99,8 +99,8 @@ standard link hover. No scroll reveal. Collapse under `prefers-reduced-motion`.
 
 - Do keep one rule per entry and no frame, even with a single entry. This is the page's one
   sanctioned departure from the framed-panel rule in [tokens.md](./tokens.md).
-- Do keep the tagline in Geist on the measure; a mono one-liner is the old register and drops the
-  page back into a filename listing.
+- Do keep the tagline in regular weight on the measure; a semibold one-liner reads as a second
+  heading.
 - Do keep an `h2` `SectionHeading` per case section, and a 70ch reading measure.
 - Do keep Email-style restraint: one emerald action, the live site.
 - Do keep featured entries out of the compact list, and omit the compact section when nothing is

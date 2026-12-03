@@ -34,8 +34,8 @@ Keep headings in one register per entry (all principle-shaped or all memoir-shap
 
 ## Type: quotes versus code
 
-Why `prose.css :not(pre) > code` pill signals system (Mono) versus human (Geist) per
-`docs/design/tokens.md`. Solve:
+Why `prose.css :not(pre) > code` pill signals system versus human per `docs/design/tokens.md`. Both
+set in OpenMono, so the pill background and the curly quotes carry the distinction. Solve:
 
 - `“ ”` curly quotes for rule text: `“Curly braces on all control statements.”`
 - `` `AGENTS.md` `` for file, `tail -f ~/logs` for command, `oxlint`/`tsc`/`fallow audit`/`Lefthook`
