@@ -1,5 +1,7 @@
+import { dateFormatter, toISODate } from "@ui-sdk/core/date"
+
 function createUtcDateFormatter(month: "long" | "short"): (date: string | Date) => string {
-    const format = new Intl.DateTimeFormat("en-US", {
+    const format = dateFormatter("en-US", {
         year: "numeric",
         month,
         day: "numeric",
@@ -24,5 +26,5 @@ export function compareDatesDesc(dateA: string | Date, dateB: string | Date): nu
 }
 
 export function toDateOnly(date: string): string {
-    return date.slice(0, 10)
+    return toISODate(date) ?? date.slice(0, 10)
 }
