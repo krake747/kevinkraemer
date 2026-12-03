@@ -1,3 +1,4 @@
+import { wrap } from "@ui-sdk/core/number"
 import { For } from "solid-js"
 
 const FIRST_NAME_CHARS = ["K", "e", "v", "i", "n"]
@@ -10,7 +11,7 @@ const CHAR_DELAYS_MS = TYPE_CADENCE_MS.map((_, index) =>
 )
 
 function charDelayStyle(index: number): string {
-    return `animation-delay: ${CHAR_DELAYS_MS[index % CHAR_DELAYS_MS.length] ?? 28}ms`
+    return `animation-delay: ${CHAR_DELAYS_MS[wrap(index, 0, CHAR_DELAYS_MS.length)] ?? 28}ms`
 }
 
 export function HomeHeroName() {

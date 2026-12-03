@@ -3,6 +3,7 @@ import { mkdir, readdir, readFile, writeFile } from "node:fs/promises"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
 
+import { monthNames } from "@ui-sdk/core/date"
 import GithubSlugger from "github-slugger"
 import { defineHastPlugin, defineMdastPlugin, markdownToHtml } from "satteri"
 import * as v from "valibot"
@@ -247,7 +248,7 @@ function readCvUpdated(): string {
     if (year === undefined || month === undefined || day === undefined) {
         throw new Error("unexpected git date format for CV updated stamp")
     }
-    const months = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"]
+    const months = monthNames("en-US", "short")
     const monthName = months[Number.parseInt(month, 10) - 1]
     if (monthName === undefined) {
         throw new Error("unexpected git month for CV updated stamp")
