@@ -22,10 +22,14 @@ export function CommandPalette() {
         }
     }
 
-    useShortcut("mod+k", () => {
-        ensureMounted()
-        setOpen((wasOpen) => !wasOpen)
-    })
+    useShortcut(
+        "mod+k",
+        () => {
+            ensureMounted()
+            setOpen((wasOpen) => !wasOpen)
+        },
+        { description: "Open command palette" },
+    )
 
     return (
         <>

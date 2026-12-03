@@ -1,11 +1,11 @@
 import { SearchShortcuts } from "@features/search/shortcuts"
 import { StackRow } from "@pattern/stack"
 import type { ComponentProps } from "@solidjs/web"
-import { formatShortcut } from "@ui-sdk/core"
+import { useShortcutHint } from "@ui-sdk/solid/shortcuts"
 import { cx } from "@ui/cva.config"
 import { InlineCode } from "@ui/inline-code"
 import { Kbd } from "@ui/kbd"
-import { createSignal, omit, onSettled } from "solid-js"
+import { omit } from "solid-js"
 
 function SearchIntroNote(props: ComponentProps<"p">) {
     const rest = omit(props, "class", "children")
@@ -17,10 +17,7 @@ function SearchIntroNote(props: ComponentProps<"p">) {
 }
 
 export function SearchIntro() {
-    const [shortcutHint, setShortcutHint] = createSignal(formatShortcut("mod+k", false))
-    onSettled(() => {
-        setShortcutHint(formatShortcut("mod+k"))
-    })
+    const shortcutHint = useShortcutHint("mod+k")
 
     return (
         <StackRow size="roomy">
@@ -30,7 +27,7 @@ export function SearchIntro() {
                 Tip 1: every search has a shareable URL: <InlineCode>/search?q={"<query>"}</InlineCode>
             </SearchIntroNote>
             <SearchIntroNote class="mt-4">
-                Tip 2: press <Kbd>{shortcutHint()}</Kbd> anywhere to open the command palette.
+                Tip 2: press <Kbd>{shortcutHint.text()}</Kbd> anywhere to open the command palette.
             </SearchIntroNote>
         </StackRow>
     )

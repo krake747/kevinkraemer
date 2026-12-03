@@ -25,7 +25,7 @@ export function CommandPaletteHints() {
                 when={state.isLoading()}
                 fallback={
                     <span class="ml-auto flex items-center gap-1">
-                        <Kbd>esc</Kbd>
+                        <Kbd>Esc</Kbd>
                         close
                     </span>
                 }
