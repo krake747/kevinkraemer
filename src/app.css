@@ -20,8 +20,8 @@
 }
 
 @font-face {
-    font-family: "JetBrains Mono";
-    src: url("/fonts/jetbrains-mono-latin-400-normal.woff2") format("woff2");
+    font-family: "OpenMono";
+    src: url("/fonts/openmono-latin-400-normal.woff2") format("woff2");
     font-weight: 400;
     font-style: normal;
     font-display: optional;
@@ -31,8 +31,8 @@
 }
 
 @font-face {
-    font-family: "JetBrains Mono";
-    src: url("/fonts/jetbrains-mono-latin-ext-400-normal.woff2") format("woff2");
+    font-family: "OpenMono";
+    src: url("/fonts/openmono-latin-ext-400-normal.woff2") format("woff2");
     font-weight: 400;
     font-style: normal;
     font-display: optional;
@@ -42,11 +42,11 @@
 }
 
 @font-face {
-    font-family: "JetBrains Mono Fallback";
+    font-family: "OpenMono Fallback";
     src: local("Menlo"), local("Consolas"), local("Courier New"), local("Liberation Mono"), local("DejaVu Sans Mono");
     size-adjust: 100%;
-    ascent-override: 102%;
-    descent-override: 30%;
+    ascent-override: 96.5%;
+    descent-override: 28.5%;
     line-gap-override: 0%;
 }
 
@@ -68,7 +68,7 @@
 
 @theme inline {
     --font-display: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
-    --font-mono: "JetBrains Mono", "JetBrains Mono Fallback", ui-monospace, "SF Mono", monospace;
+    --font-mono: "OpenMono", "OpenMono Fallback", ui-monospace, "SF Mono", monospace;
 
     --header-h: 2.5625rem;
     --spacing-page-top: 8.5rem;

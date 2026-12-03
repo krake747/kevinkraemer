@@ -22,13 +22,12 @@ in `src/core/theme.ts`.
 
 ## Type: `Pairing`
 
-**Geist** (`--font-display`) for headings, display, body, prose. **JetBrains Mono** (`--font-mono`)
-for commands, nav, data, labels, buttons, tags, counts, code. Sizes: `text-xs` mono chrome,
-`text-sm` secondary mono, `text-base` body and inputs, floor `text-[11px]` dense data only. One
-prose measure: `max-w-prose` at `text-*/[1.8]`; UI copy at component width. Size and leading combine
-in one class, never a separate `leading-*`. `tracking-tight` on Geist headings, `tracking-widest` on
-uppercase mono labels. Headings `text-balance`, body `text-pretty`. `tabular-nums` on dates, counts,
-figures.
+**Geist** (`--font-display`) for headings, display, body, prose. **OpenMono** (`--font-mono`) for
+commands, nav, data, labels, buttons, tags, counts, code. Sizes: `text-xs` mono chrome, `text-sm`
+secondary mono, `text-base` body and inputs, floor `text-[11px]` dense data only. One prose measure:
+`max-w-prose` at `text-*/[1.8]`; UI copy at component width. Size and leading combine in one class,
+never a separate `leading-*`. `tracking-tight` on Geist headings, `tracking-widest` on uppercase
+mono labels. Headings `text-balance`, body `text-pretty`. `tabular-nums` on dates, counts, figures.
 
 ## Surfaces: `Panel, Not Hairline`
 

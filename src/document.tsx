@@ -24,7 +24,7 @@ export default function Document(props: ParentProps) {
                 />
                 <link
                     rel="preload"
-                    href="/fonts/jetbrains-mono-latin-400-normal.woff2"
+                    href="/fonts/openmono-latin-400-normal.woff2"
                     as="font"
                     type="font/woff2"
                     crossorigin="anonymous"
