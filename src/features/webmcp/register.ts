@@ -3,6 +3,7 @@ import { webMcpTools, type Navigate, type WebMcpTool } from "@features/webmcp/to
 
 type ModelContext = {
     registerTool(tool: WebMcpTool, options?: { signal?: AbortSignal }): Promise<void> | void
+    waitForToolsUntil?: (promise: Promise<unknown>) => void
 }
 
 export function registerWebMcpTools(entries: readonly LogEntry[], navigate: Navigate, signal: AbortSignal): void {
@@ -10,10 +11,13 @@ export function registerWebMcpTools(entries: readonly LogEntry[], navigate: Navi
     if (modelContext === undefined) {
         return
     }
-    for (const tool of webMcpTools(entries, navigate)) {
-        void Promise.resolve(modelContext.registerTool(tool, { signal })).catch((error: unknown) => {
+    const registrations = webMcpTools(entries, navigate).map((tool) =>
+        Promise.resolve(modelContext.registerTool(tool, { signal })).catch((error: unknown) => {
             console.error(`Failed to register the WebMCP tool "${tool.name}".`, error)
-        })
+        }),
+    )
+    if (typeof modelContext.waitForToolsUntil === "function") {
+        modelContext.waitForToolsUntil(Promise.allSettled(registrations))
     }
 }
 
