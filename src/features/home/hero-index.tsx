@@ -16,7 +16,7 @@ export function HomeHeroIndex() {
             <dl class="flex flex-col gap-3 font-mono text-sm">
                 <For each={HERO_INDEX}>
                     {(heroLink) => (
-                        <div class="flex items-baseline gap-4">
+                        <div class="grid grid-cols-[6rem_1fr] items-baseline gap-4">
                             <RecordRowLabel>{heroLink.label}</RecordRowLabel>
                             <dd>
                                 <Anchor href={heroLink.href} variant="channel" class="hit-area-y-2">
