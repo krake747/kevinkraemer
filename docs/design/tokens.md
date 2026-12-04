@@ -33,11 +33,11 @@ figures.
 ## Surfaces: `Panel, Not Hairline`
 
 A surface is open text or one framed `1px` panel. No shadows. `rounded-none` everywhere except
-`InlineCode` and the focus ring. `Stack` is `flex-col gap-2` with no dividers; `StackRow` is the
-framed panel in `default` / `compact` / `relaxed` / `roomy` / `spacious`. Entry rows link once with
-group hover; record rows never hover. No padding overrides, no `divide-y`. One `border-t` rule
-allowed between landing sections; the `/projects` ruled register is the documented exception. Board
-cells are columns of one panel, not list rows.
+`InlineCode`. `Stack` is `flex-col gap-2` with no dividers; `StackRow` is the framed panel in
+`default` / `compact` / `relaxed` / `roomy` / `spacious`. Entry rows link once with group hover;
+record rows never hover. No padding overrides, no `divide-y`. One `border-t` rule allowed between
+landing sections; the `/projects` ruled register is the documented exception. Board cells are
+columns of one panel, not list rows.
 
 ## Controls: which component
 
