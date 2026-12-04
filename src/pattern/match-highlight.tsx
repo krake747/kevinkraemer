@@ -20,7 +20,7 @@ export function MatchHighlight(
         <For each={segments()} fallback={props.text}>
             {(segment) => (
                 <Show when={segment.match} fallback={segment.text}>
-                    <mark class="rounded-[2px] bg-emerald-500/25 text-inherit">{segment.text}</mark>
+                    <mark class="rounded-xs bg-emerald-500/25 text-inherit">{segment.text}</mark>
                 </Show>
             )}
         </For>
