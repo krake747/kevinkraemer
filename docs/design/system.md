@@ -94,4 +94,5 @@ sanctioned exceptions to the no-hairline rule in `tokens.md`.
 - Skip link is first in the document's tab order (`document.tsx`). Theme follows
   `prefers-color-scheme` until the visitor chooses; the choice persists through `createColorScheme`
   with `createLocalStorage("kk-color-scheme")` in `src/core/theme.ts`, wired via `<Preferences>` in
-  `src/app.tsx`.
+  `src/app.tsx`. The palette command `use system theme` clears the choice. `ThemeSync`
+  (`src/features/theme/sync.tsx`) keeps the `theme-color` meta and favicons on the resolved scheme.
