@@ -66,7 +66,7 @@ Disclosure pattern for the no-role confirmation.
 - `main`: "the dominant contents of the document. A document must not have more than one `main`
   element that does not have the `hidden` attribute specified", and it must be hierarchically
   correct (not descended from forbidden ancestors) (§4.4.14). Our shell owns exactly one:
-  `src/app.tsx:32` (`<main id="main">`). Implicit `main` landmark.
+  `src/app.tsx:38` (`<main id="main">`). Implicit `main` landmark.
 - `search`: "a part of a document … that contains a collection of form controls or other content
   related to performing a search or filtering operation … semantically identifies the purpose of the
   element's contents" (§4.4.15). Implicit `search` landmark.
@@ -138,7 +138,7 @@ Disclosure pattern for the no-role confirmation.
    and violates "not a generic container" (§4.3.3). `DocumentSection` is the reference shape
    (`aria-labelledby` + `h2`); `TerminalSection` meets it by naming itself with its command.
 3. **Landmark uniqueness is a SHOULD/ MUST pair: enforce both.** At most one non-hidden `main` per
-   document (§4.4.14, owned by `src/app.tsx:32`); ARIA authors SHOULD mark no more than one `banner`
+   document (§4.4.14, owned by `src/app.tsx:38`); ARIA authors SHOULD mark no more than one `banner`
    and one `contentinfo` (ARIA `#banner`, `#contentinfo`); every `region` MUST carry a brief label
    (ARIA `#region`). Never add a second page-level `header`/`footer`/`main`; name every
    `region`-exposed `section`.

@@ -10,8 +10,8 @@ The portfolio presents the developer's career as a traded instrument. All market
 metaphor: nothing here connects to real markets or live data.
 
 **Theme**: The color mode a visitor can toggle (light or dark); until they choose, it follows the
-system preference, and the choice persists per visitor. _Avoid_: skin, appearance, display mode,
-market theme
+system preference, the choice persists per visitor, and the `use system theme` command hands it back
+to the system. _Avoid_: skin, appearance, display mode, market theme
 
 **Headline Figure**: The one sourced number a project carries on the `/projects` index, with its
 unit (`16 routes prerendered`). At most one per project, and it is proof rather than a KPI. _Avoid_:
