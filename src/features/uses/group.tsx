@@ -41,7 +41,7 @@ function UsesRow(props: VoidProps<{ usesItem: UsesItem }>) {
             <span class="sm:w-56 sm:shrink-0">
                 <UsesToolName usesItem={props.usesItem} variant="muted" />
             </span>
-            <span class="min-w-0 text-sm/relaxed text-stone-600 sm:flex-1 dark:text-stone-400">
+            <span class="min-w-0 font-sans text-sm/relaxed text-stone-600 sm:flex-1 dark:text-stone-400">
                 {props.usesItem.note}
             </span>
         </StackRow>
@@ -64,7 +64,9 @@ function UsesDailyPanel(props: VoidProps<{ usesItems: UsesItem[] }>) {
                     {(usesItem) => (
                         <li class="flex flex-col gap-1">
                             <UsesToolName usesItem={usesItem} variant="channel" />
-                            <span class="text-sm/relaxed text-stone-600 dark:text-stone-400">{usesItem.note}</span>
+                            <span class="font-sans text-sm/relaxed text-stone-600 dark:text-stone-400">
+                                {usesItem.note}
+                            </span>
                         </li>
                     )}
                 </For>
@@ -101,7 +103,7 @@ function UsesPlain(props: VoidProps<{ usesItems: UsesItem[] }>) {
                         <dt class="sm:w-32 sm:shrink-0">
                             <UsesToolName usesItem={usesItem} variant="muted" />
                         </dt>
-                        <dd class="m-0 min-w-0 text-sm/relaxed text-stone-600 sm:flex-1 dark:text-stone-400">
+                        <dd class="m-0 min-w-0 font-sans text-sm/relaxed text-stone-600 sm:flex-1 dark:text-stone-400">
                             {usesItem.note}
                         </dd>
                     </div>
@@ -120,7 +122,9 @@ export function UsesGroup(props: VoidProps<{ group: UsesGroupData }>) {
                 <PanelLabel class={props.group.note ? "mb-2" : "mb-4"}>{props.group.label}</PanelLabel>
             </Show>
             <Show when={props.group.note}>
-                <p class="mb-4 max-w-prose text-sm/relaxed text-stone-600 dark:text-stone-400">{props.group.note}</p>
+                <p class="mb-4 max-w-prose font-sans text-sm/relaxed text-stone-600 dark:text-stone-400">
+                    {props.group.note}
+                </p>
             </Show>
             <Switch>
                 <Match when={layout() === "daily"}>

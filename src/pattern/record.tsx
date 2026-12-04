@@ -7,6 +7,7 @@ const recordRow = cva({
     base: "grid gap-1 sm:items-baseline sm:gap-4",
     variants: {
         width: {
+            xs: "sm:grid-cols-[auto_1fr]",
             sm: "sm:grid-cols-[minmax(0,10rem)_1fr]",
             md: "sm:grid-cols-[minmax(0,12rem)_1fr]",
             lg: "sm:grid-cols-[minmax(0,16rem)_1fr]",

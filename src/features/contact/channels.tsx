@@ -6,7 +6,7 @@ import { ArrowUpRightIcon } from "@ui/icon"
 import { For, Show } from "solid-js"
 
 const contactCell = cva({
-    base: "group flex h-full min-h-40 flex-col justify-between gap-8 p-5 transition-colors duration-150 ease-out-quart md:min-h-56 md:gap-10 md:p-6",
+    base: "group flex h-full min-h-40 flex-col justify-between gap-8 p-5 no-underline transition-colors duration-150 ease-out-quart md:min-h-56 md:gap-10 md:p-6",
     variants: {
         primary: {
             true: "bg-stone-900 text-stone-50 hover:bg-stone-800 dark:bg-stone-800 dark:hover:bg-stone-700",
@@ -32,7 +32,7 @@ const contactTitle = cva({
 })
 
 const contactNote = cva({
-    base: "mt-3 block max-w-[26ch] text-sm/relaxed",
+    base: "mt-3 block max-w-[26ch] font-sans text-sm/relaxed",
     variants: {
         primary: {
             true: "text-stone-300",

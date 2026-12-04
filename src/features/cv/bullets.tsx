@@ -21,7 +21,7 @@ export function CvBullets(props: VoidProps<{ bullets: string[]; tone?: VariantPr
                 {(bullet) => (
                     <li class="flex items-start gap-2 text-sm text-pretty">
                         <span class={tone()}>#</span>
-                        <span class="text-stone-600 dark:text-stone-400">{bullet}</span>
+                        <span class="font-sans text-stone-600 dark:text-stone-400">{bullet}</span>
                     </li>
                 )}
             </For>

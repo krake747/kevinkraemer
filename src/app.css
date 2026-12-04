@@ -3,6 +3,23 @@
 @import "tailwindcss";
 
 @font-face {
+    font-family: "Geist";
+    src: url("/fonts/geist-variable.woff2") format("woff2");
+    font-weight: 100 900;
+    font-style: normal;
+    font-display: optional;
+}
+
+@font-face {
+    font-family: "Geist Fallback";
+    src: local("Arial"), local("Helvetica Neue"), local("Liberation Sans");
+    size-adjust: 100.34%;
+    ascent-override: 100.5%;
+    descent-override: 29.5%;
+    line-gap-override: 0%;
+}
+
+@font-face {
     font-family: "OpenMono";
     src: url("/fonts/openmono-latin-600-normal.woff2") format("woff2");
     font-weight: 600;
@@ -74,6 +91,7 @@
 @theme inline {
     --font-display: "OpenMono", "OpenMono Fallback", ui-monospace, "SF Mono", monospace;
     --font-mono: "OpenMono", "OpenMono Fallback", ui-monospace, "SF Mono", monospace;
+    --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
 
     --header-h: 2.5625rem;
     --spacing-page-top: 8.5rem;
@@ -253,6 +271,12 @@
 }
 
 @layer components {
+    .font-sans {
+        font-feature-settings:
+            "ss01" 1,
+            "ss02" 1;
+    }
+
     [data-color-scheme="dark"] {
         --graph-accent: oklch(0.76 0.14 160);
         --graph-frame: var(--color-stone-700);

@@ -17,6 +17,13 @@ export default function Document(props: ParentProps) {
                 <link rel="icon" type="image/svg+xml" href="/favicon-light.svg" media="(prefers-color-scheme: dark)" />
                 <link
                     rel="preload"
+                    href="/fonts/geist-variable.woff2"
+                    as="font"
+                    type="font/woff2"
+                    crossorigin="anonymous"
+                />
+                <link
+                    rel="preload"
                     href="/fonts/openmono-latin-400-normal.woff2"
                     as="font"
                     type="font/woff2"

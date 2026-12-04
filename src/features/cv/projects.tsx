@@ -61,7 +61,7 @@ export function CvProjects(props: VoidProps<{ id: string }>) {
                                     </Show>
                                 </div>
                             </div>
-                            <p class="mt-1 text-sm text-pretty text-stone-600 dark:text-stone-400">
+                            <p class="mt-1 font-sans text-sm text-pretty text-stone-600 dark:text-stone-400">
                                 {project.description}
                             </p>
                             <p class="mt-2 font-mono text-xs text-stone-600 dark:text-stone-300">

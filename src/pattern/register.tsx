@@ -39,7 +39,7 @@ export function RegisterRowTitle(props: ComponentProps<"span"> & WithRender) {
 }
 
 const registerRowDescription = cva({
-    base: "mt-1 block text-sm/relaxed text-stone-600 dark:text-stone-400",
+    base: "mt-1 block font-sans text-sm/relaxed text-stone-600 dark:text-stone-400",
     variants: {
         lines: {
             1: "line-clamp-1",

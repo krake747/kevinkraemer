@@ -15,9 +15,11 @@ function ContactStatusRows() {
         <Stack render={(renderProps) => <dl {...renderProps} />} class="font-mono text-xs">
             <For each={STATUS_ROWS}>
                 {(row) => (
-                    <RecordRow>
+                    <RecordRow width="xs">
                         <RecordRowLabel>{row.label}</RecordRowLabel>
-                        <dd class="text-stone-700 tabular-nums dark:text-stone-300">{row.value}</dd>
+                        <dd class="whitespace-nowrap text-stone-700 tabular-nums sm:text-right dark:text-stone-300">
+                            {row.value}
+                        </dd>
                     </RecordRow>
                 )}
             </For>

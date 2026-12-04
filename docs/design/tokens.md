@@ -20,15 +20,16 @@ Text stays on the stone scale; never emerald body text. Borders stay stone, acti
 `border-emerald-500/30`. Dark mode gets one wash only. Theme follows system until chosen, persisted
 in `src/core/theme.ts`.
 
-## Type: `One Voice`
+## Type: `Mono Chrome, Geist Body`
 
-**OpenMono** is the only voice: `--font-display` and `--font-mono` both resolve to it, in `400` and
-`600`. Hierarchy comes from size and weight, never a second family. Sizes: `text-xs` chrome,
-`text-sm` secondary, `text-base` body and inputs, floor `text-[11px]` dense data only. One prose
-measure: `max-w-prose` at `text-*/[1.8]`; UI copy at component width. Size and leading combine in
-one class, never a separate `leading-*`. `tracking-tight` on headings, `tracking-widest` on
-uppercase labels. Headings `text-balance`, body `text-pretty`. `tabular-nums` on dates, counts,
-figures.
+**OpenMono** carries the chrome: `--font-display` and `--font-mono` both resolve to it, in `400` and
+`600`. **Geist** (`--font-sans`) carries body copy only: `DocumentSectionBody` and `.log-entry`
+paragraphs, with `ss01`/`ss02`. Log and section headings stay mono. Hierarchy elsewhere comes from
+size and weight, never a second family. Sizes: `text-xs` chrome, `text-sm` secondary, `text-base`
+body and inputs, floor `text-[11px]` dense data only. One prose measure: `max-w-prose` at
+`text-*/[1.8]`; UI copy at component width. Size and leading combine in one class, never a separate
+`leading-*`. `tracking-tight` on headings, `tracking-widest` on uppercase labels. Headings
+`text-balance`, body `text-pretty`. `tabular-nums` on dates, counts, figures.
 
 ## Surfaces: `Panel, Not Hairline`
 

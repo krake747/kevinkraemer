@@ -4,6 +4,10 @@
 @layer components {
     .log-entry {
         max-width: var(--max-width-prose);
+        font-family: var(--font-sans);
+        font-feature-settings:
+            "ss01" 1,
+            "ss02" 1;
         line-height: 1.8;
     }
 
@@ -11,7 +15,7 @@
     .log-entry h2,
     .log-entry h3,
     .log-entry h4 {
-        @apply mt-8 mb-2 font-semibold tracking-tight text-stone-900 dark:text-stone-100;
+        @apply mt-8 mb-2 font-mono font-semibold tracking-tight text-stone-900 dark:text-stone-100;
     }
 
     .log-entry h1 {

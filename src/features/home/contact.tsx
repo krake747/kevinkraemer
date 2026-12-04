@@ -9,7 +9,7 @@ export function HomeContact(props: VoidProps<{ id: string }>) {
         <TerminalSection id={props.id}>
             <TerminalCommandHeader id={`${props.id}-command`} command="say hello" class="reveal-item mb-8" />
             <div class="flex max-w-prose flex-col gap-6">
-                <p class="reveal-item text-base/[1.8] text-stone-600 dark:text-stone-400">
+                <p class="reveal-item font-sans text-base/[1.8] text-stone-600 dark:text-stone-400">
                     Got something you want to build, a role to fill, or feel like talking shop? Write me. I reply to
                     every note, usually within a couple of business days.
                 </p>
