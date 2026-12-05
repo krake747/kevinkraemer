@@ -1,6 +1,7 @@
 import { StackRow } from "@pattern/stack"
 import type { ComponentProps } from "@solidjs/web"
 import { cva, cx, type VariantProps } from "@ui/cva.config"
+import type { WithRender } from "@ui/render"
 import { omit } from "solid-js"
 
 const recordRow = cva({
@@ -18,10 +19,10 @@ const recordRow = cva({
     },
 })
 
-export function RecordRow(props: ComponentProps<"div"> & VariantProps<typeof recordRow> & { render?: never }) {
-    const rest = omit(props, "class", "children", "width", "render")
+export function RecordRow(props: ComponentProps<"div"> & VariantProps<typeof recordRow> & WithRender) {
+    const rest = omit(props, "class", "children", "width")
     return (
-        <StackRow {...rest} class={cx(recordRow({ width: props.width, class: props.class }))}>
+        <StackRow {...rest} render={props.render} class={cx(recordRow({ width: props.width, class: props.class }))}>
             {props.children}
         </StackRow>
     )
