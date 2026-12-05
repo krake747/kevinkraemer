@@ -1,5 +1,5 @@
 import { debounce } from "@solid-primitives/scheduled"
-import { createSignal } from "solid-js"
+import { createSignal, onCleanup } from "solid-js"
 
 export function createDebouncedInput(options: {
     commitValue: (inputText: string) => void
@@ -16,5 +16,10 @@ export function createDebouncedInput(options: {
         commitDebounced.clear()
         setInput("")
     }
+
+    onCleanup(() => {
+        commitDebounced.clear()
+    })
+
     return { input, update, reset }
 }
