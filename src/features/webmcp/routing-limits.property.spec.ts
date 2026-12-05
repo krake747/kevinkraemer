@@ -2,7 +2,9 @@ import { logIdFromPath, parseSearchInput } from "@features/webmcp/tools"
 import * as fc from "fast-check"
 import { describe, expect, it } from "vite-plus/test"
 
-const slug = fc.stringMatching(/^[a-z0-9-]{1,12}$/)
+const slug = fc
+    .array(fc.stringMatching(/^[a-z0-9]{1,6}$/), { minLength: 1, maxLength: 3 })
+    .map((parts) => parts.join("-"))
 
 describe("log routing", () => {
     it("round-trips any slug through its canonical path", () => {

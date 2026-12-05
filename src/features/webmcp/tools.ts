@@ -112,7 +112,8 @@ export function searchLogEntries(
 }
 
 export function logIdFromPath(pathname: string): string | undefined {
-    return logPath.exec(pathname)?.[1]
+    const id = logPath.exec(pathname)?.[1]
+    return id !== undefined && slugPattern.test(id) ? id : undefined
 }
 
 function logEntryPath(rawInput: unknown): string {
