@@ -53,6 +53,7 @@ export default defineConfig({
                 "error",
                 { fixStyle: "inline-type-imports", prefer: "type-imports" },
             ],
+            "typescript/no-inferrable-types": "error",
             "unicorn/filename-case": ["error", { case: "kebabCase" }],
             "import/extensions": "off",
             "import/no-duplicates": "error",
