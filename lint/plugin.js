@@ -21,6 +21,7 @@ import { routeSeoPath } from "./rules/route-seo-path.js"
 import { routeShape } from "./rules/route-shape.js"
 import { singleSourceLiteral } from "./rules/single-source-literal.js"
 import { strictTypes } from "./rules/strict-types.js"
+import { suppressionNeedsReason } from "./rules/suppression-needs-reason.js"
 
 export default definePlugin({
     meta: { name: "kk" },
@@ -46,5 +47,6 @@ export default definePlugin({
         "route-shape": routeShape,
         "single-source-literal": singleSourceLiteral,
         "strict-types": strictTypes,
+        "suppression-needs-reason": suppressionNeedsReason,
     },
 })

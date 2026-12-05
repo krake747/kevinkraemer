@@ -123,7 +123,7 @@ type SectionLink = {
 }
 
 declare module "@solidjs/router" {
-    // oxlint-disable-next-line typescript/consistent-type-definitions
+    // oxlint-disable-next-line typescript/consistent-type-definitions -- declaration merging with RouteInfo from @solidjs/router needs an interface
     interface RouteInfo {
         sections?: NonEmpty<SectionLink>
     }

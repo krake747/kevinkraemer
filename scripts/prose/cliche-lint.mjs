@@ -72,17 +72,11 @@ function parseArgs(argv) {
 function expandGlobs(globPatterns) {
     const matchedFiles = []
     for (const pattern of globPatterns) {
-        try {
-            // @ts-ignore - globSync may not exist on older Node but we check
-            if (typeof globSync === "function") {
-                // eslint-disable-next-line no-undef
-                const hits = globSync(pattern)
-                if (hits.length) {
-                    matchedFiles.push(...hits)
-                    continue
-                }
-            }
-        } catch {}
+        const hits = globSync(pattern)
+        if (hits.length) {
+            matchedFiles.push(...hits)
+            continue
+        }
 
         try {
             const st = statSync(pattern)

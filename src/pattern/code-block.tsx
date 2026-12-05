@@ -68,9 +68,9 @@ export function CodeBlock(props: CodeBlockProps) {
                     {actions(false)}
                 </div>
             </Show>
-            {/* oxlint-disable jsx-a11y/no-noninteractive-tabindex */}
             <pre
                 dir="ltr"
+                // oxlint-disable-next-line jsx-a11y/no-noninteractive-tabindex -- a scrollable code region must take focus so keyboards can scroll it
                 tabindex={0}
                 class={cx(
                     "kk-scrollbar p-4 font-mono text-sm text-stone-900 dark:text-stone-200",
