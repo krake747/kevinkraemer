@@ -8,7 +8,7 @@ import * as v from "valibot"
 const pagePrefix = "page_"
 const answerabilityKey = "answerable"
 
-const NoulAnswerSchema = v.object({ noul: v.number() })
+const NoulAnswerSchema = v.object({ noul: v.pipe(v.number(), v.minValue(0), v.maxValue(1)) })
 
 const AnswersSchema = v.record(v.string(), v.unknown())
 
