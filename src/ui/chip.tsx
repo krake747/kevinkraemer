@@ -1,4 +1,5 @@
 import type { ComponentProps } from "@solidjs/web"
+import { Toggle } from "@ui-sdk/solid/toggle"
 import { cva, cx, type VariantProps } from "@ui/cva.config"
 import { omit } from "solid-js"
 
@@ -15,17 +16,18 @@ const chip = cva({
     },
 })
 
-export function Chip(props: Omit<ComponentProps<"button">, "type"> & VariantProps<typeof chip>) {
+export function Chip(
+    props: Omit<ComponentProps<typeof Toggle>, "pressed"> & { selected?: boolean } & VariantProps<typeof chip>,
+) {
     const rest = omit(props, "selected", "class", "children")
 
     return (
-        <button
+        <Toggle
             {...rest}
-            type="button"
-            aria-pressed={props.selected === true ? "true" : "false"}
+            pressed={props.selected === true}
             class={cx(chip({ selected: props.selected, class: props.class }))}
         >
             {props.children}
-        </button>
+        </Toggle>
     )
 }
