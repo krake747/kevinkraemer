@@ -9,10 +9,9 @@ Proposed
 ## Context
 
 The site is prerendered, but the client hydrates and the router intercepts internal links, so a
-click is an in-place swap rather than a document load. The browser's cross-document transition never
-sees it, and the page jumps between two layouts that share the same fixed chrome. The motion
-language treats the page as something that arrives once and then reacts, and settles every control
-on one short beat. A page transition must bridge two routes and never become an entrance.
+click is an in-place swap. The cross-document transition never sees it, and the page jumps between
+two layouts that share the same fixed chrome. The motion language treats the page as arriving once
+and then reacting, on one short beat; a transition must bridge two routes, never become an entrance.
 
 ## Decision
 
@@ -35,5 +34,6 @@ let the router navigate untouched. Chrome is not named until a real browser conf
 
 ## Reversibility
 
-Two-way door. One listener and one animation override; removing them restores the instant swap. A
-browser regression in snapshot compositing would force it.
+Two-way door. One listener and one animation override; removing them restores the instant swap.
+Retire this listener once `@solidjs/web` ships `ViewTransition` and the router owns the navigation
+commit; do not wrap it, and leave the theme sweep as the document-level exception.
