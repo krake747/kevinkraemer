@@ -1,6 +1,6 @@
 import type { CatalogEntry } from "@core/site/catalog"
 import type { Endpoint } from "@core/site/endpoints"
-import { CV_PDF_PATH } from "@core/site/urls"
+import { CV_PDF_PATH, slugPattern } from "@core/site/urls"
 import { userLocale } from "@ui-sdk/core"
 import * as v from "valibot"
 import { parse as parseYaml } from "yaml"
@@ -10,7 +10,6 @@ export type SkillFile = {
     markdown: string
 }
 
-const skillNamePattern = /^(?!.*--)[a-z0-9][a-z0-9-]{0,63}$/
 const skillFrontmatter = /^---\r?\n([\s\S]*?)\r?\n---/
 const skillNameCollator = new Intl.Collator(userLocale() ?? "en")
 const textEncoder = new TextEncoder()
@@ -44,7 +43,7 @@ function skillAttributes(name: string, markdown: string): { name: string; descri
     }
 }
 
-const SkillNameSchema = v.pipe(v.string(), v.regex(skillNamePattern))
+const SkillNameSchema = v.pipe(v.string(), v.regex(slugPattern))
 
 const SkillDescriptionSchema = v.pipe(v.string(), v.trim(), v.minLength(1), v.maxLength(SKILL_DESCRIPTION_MAX_LENGTH))
 

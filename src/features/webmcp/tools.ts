@@ -1,5 +1,5 @@
 import { filterNewestFirst, findById, getAllTags, type LogEntry } from "@core/content/model"
-import { canonicalUrlFor } from "@core/site/urls"
+import { canonicalUrlFor, slugPattern } from "@core/site/urls"
 import { toDateOnly } from "@core/time/date"
 import { clamp } from "@ui-sdk/core/number"
 import { toJsonSchema, type JsonSchema } from "@valibot/to-json-schema"
@@ -22,7 +22,6 @@ type LogSearchResult = Pick<LogEntry, "id" | "title" | "description" | "tags"> &
     markdownUrl: string
 }
 
-const slugPattern = /^[a-z0-9-]+$/
 const logPath = /^\/logs\/([a-z0-9-]+)\/?$/
 const defaultLimit = 10
 const maxLimit = 50

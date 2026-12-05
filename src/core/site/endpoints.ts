@@ -15,7 +15,7 @@ import {
     upstreamErrorResponse,
 } from "@core/site/openapi-responses"
 import type { PathItemObject } from "@core/site/openapi-types"
-import { CV_PDF_PATH } from "@core/site/urls"
+import { CV_PDF_PATH, slugPattern } from "@core/site/urls"
 
 type CatalogMetadata = {
     type: string
@@ -454,7 +454,7 @@ export const endpoints: Endpoint[] = [
                     in: "path",
                     required: true,
                     description: "URL slug of the log entry, e.g. something-visible.",
-                    schema: { type: "string", pattern: "^[a-z0-9-]+$" },
+                    schema: { type: "string", pattern: slugPattern.source },
                     example: "something-visible",
                 },
             ],
@@ -474,7 +474,7 @@ export const endpoints: Endpoint[] = [
                     in: "path",
                     required: true,
                     description: "URL slug of the case file, e.g. kevinkraemer-com.",
-                    schema: { type: "string", pattern: "^[a-z0-9-]+$" },
+                    schema: { type: "string", pattern: slugPattern.source },
                     example: "kevinkraemer-com",
                 },
             ],
