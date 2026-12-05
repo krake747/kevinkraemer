@@ -369,7 +369,7 @@
 
 @layer utilities {
     @media (prefers-reduced-motion: no-preference) {
-        .disable-transitions:not([data-theme-sweep]) .theme-toggle-icon {
+        .disable-transitions:not([data-theme-scan]) .theme-toggle-icon {
             transition-property: opacity, scale, rotate !important;
             transition-timing-function: var(--ease-out-quart) !important;
             transition-duration: 150ms !important;
@@ -642,32 +642,32 @@
         1px 100%;
 }
 
-@keyframes theme-sweep {
+@keyframes theme-scan {
     from {
-        clip-path: inset(0 100% 0 0);
+        clip-path: inset(0 0 100% 0);
     }
     to {
         clip-path: inset(0 0 0 0);
     }
 }
 
-html[data-theme-sweep]::view-transition-old(root),
-html[data-theme-sweep]::view-transition-new(root) {
+html[data-theme-scan]::view-transition-old(root),
+html[data-theme-scan]::view-transition-new(root) {
     animation: none;
     mix-blend-mode: normal;
 }
 
-html[data-theme-sweep]::view-transition-old(root) {
+html[data-theme-scan]::view-transition-old(root) {
     z-index: 1;
 }
 
-html[data-theme-sweep]::view-transition-new(root) {
+html[data-theme-scan]::view-transition-new(root) {
     z-index: 2;
-    animation: theme-sweep 150ms var(--ease-in-out-quart) both;
+    animation: theme-scan 100ms steps(6, end) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    html[data-theme-sweep]::view-transition-new(root) {
+    html[data-theme-scan]::view-transition-new(root) {
         animation: none;
     }
 }

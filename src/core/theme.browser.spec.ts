@@ -4,10 +4,10 @@ import { afterEach, describe, expect, it, vi } from "vite-plus/test"
 const root = document.documentElement
 
 function stubTransition() {
-    let sweepDuring: string | undefined
+    let scanDuring: string | undefined
     let transitionsDuring: boolean | undefined
     const stub = vi.fn<(callback: () => void) => { finished: Promise<void> }>((callback) => {
-        sweepDuring = root.dataset.themeSweep
+        scanDuring = root.dataset.themeScan
         transitionsDuring = root.classList.contains("disable-transitions")
         callback()
 
@@ -15,18 +15,18 @@ function stubTransition() {
     })
     Object.defineProperty(document, "startViewTransition", { configurable: true, value: stub })
 
-    return { stub, during: () => ({ sweep: sweepDuring, transitions: transitionsDuring }) }
+    return { stub, during: () => ({ scan: scanDuring, transitions: transitionsDuring }) }
 }
 
 afterEach(() => {
     Reflect.deleteProperty(document, "startViewTransition")
     root.classList.remove("disable-transitions")
-    delete root.dataset.themeSweep
+    delete root.dataset.themeScan
     vi.restoreAllMocks()
 })
 
 describe("theme change", () => {
-    it("sweeps the update inside a view transition", async () => {
+    it("scans the update inside a view transition", async () => {
         const { stub, during } = stubTransition()
         const update = vi.fn<() => void>()
 
@@ -34,8 +34,8 @@ describe("theme change", () => {
 
         expect(stub).toHaveBeenCalledOnce()
         expect(update).toHaveBeenCalledOnce()
-        expect(during()).toEqual({ sweep: expect.any(String), transitions: true })
-        await vi.waitFor(() => expect(root.dataset.themeSweep).toBeUndefined())
+        expect(during()).toEqual({ scan: expect.any(String), transitions: true })
+        await vi.waitFor(() => expect(root.dataset.themeScan).toBeUndefined())
         expect(root.classList.contains("disable-transitions")).toBe(false)
     })
 
@@ -46,10 +46,10 @@ describe("theme change", () => {
         applyThemeChange(update, true)
 
         expect(update).toHaveBeenCalledOnce()
-        expect(root.dataset.themeSweep).toBeUndefined()
+        expect(root.dataset.themeScan).toBeUndefined()
     })
 
-    it("applies the update directly when a sweep is not wanted", () => {
+    it("applies the update directly when a scan is not wanted", () => {
         const { stub } = stubTransition()
         const update = vi.fn<() => void>()
 
@@ -57,6 +57,6 @@ describe("theme change", () => {
 
         expect(stub).not.toHaveBeenCalled()
         expect(update).toHaveBeenCalledOnce()
-        expect(root.dataset.themeSweep).toBeUndefined()
+        expect(root.dataset.themeScan).toBeUndefined()
     })
 })

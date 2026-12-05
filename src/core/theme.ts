@@ -2,7 +2,7 @@ import { createColorScheme, createLocalStorage } from "@ui-sdk/core"
 
 export const THEME_KEY = "kk-color-scheme"
 
-let sweepId = 0
+let scanId = 0
 
 export function applyWithoutTransitions(updateTheme: () => void) {
     const root = document.documentElement
@@ -15,29 +15,29 @@ export function applyWithoutTransitions(updateTheme: () => void) {
     })
 }
 
-export function applyThemeChange(updateTheme: () => void, sweep: boolean) {
-    if (!sweep || typeof document.startViewTransition !== "function") {
+export function applyThemeChange(updateTheme: () => void, scan: boolean) {
+    if (!scan || typeof document.startViewTransition !== "function") {
         applyWithoutTransitions(updateTheme)
 
         return
     }
     const root = document.documentElement
-    const id = String(++sweepId)
+    const id = String(++scanId)
     root.classList.add("disable-transitions")
-    root.dataset.themeSweep = id
+    root.dataset.themeScan = id
     try {
         const transition = document.startViewTransition(updateTheme)
         void transition.finished
             .catch(() => {})
             .finally(() => {
                 root.classList.remove("disable-transitions")
-                if (root.dataset.themeSweep === id) {
-                    delete root.dataset.themeSweep
+                if (root.dataset.themeScan === id) {
+                    delete root.dataset.themeScan
                 }
             })
     } catch {
         root.classList.remove("disable-transitions")
-        delete root.dataset.themeSweep
+        delete root.dataset.themeScan
         applyWithoutTransitions(updateTheme)
     }
 }

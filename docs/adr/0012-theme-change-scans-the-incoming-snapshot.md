@@ -1,4 +1,4 @@
-# ADR-0012: The theme change wipes the incoming snapshot
+# ADR-0012: The theme change scans the incoming snapshot
 
 Date: 2026-12-05
 
@@ -19,19 +19,19 @@ language rejects. A same-document view transition can reveal the incoming snapsh
 ## Decision
 
 A theme change runs inside a same-document view transition when the API exists and motion is
-allowed, and the incoming snapshot is revealed with a short wipe on the control beat. The swap stays
-instantaneous inside the snapshot: transitions remain suppressed so every colour arrives at once and
-the wipe is the only motion. Without the API, or under reduced motion, the change applies through
-the existing transition-suppressed path and the page snaps. The icons travel with the snapshot, so
-the wipe confirms the new state.
+allowed, and the incoming snapshot is revealed with a short stepped scan on the control beat. The
+swap stays instantaneous inside the snapshot: transitions remain suppressed so every colour arrives
+at once and the scan is the only motion. Without the API, or under reduced motion, the change
+applies through the existing transition-suppressed path and the page snaps. The icons travel with
+the snapshot, so the scan confirms the new state.
 
 ## Consequences
 
 - One mechanism replaces the two-frame suppression on the supported path, and the control gains a
-  gesture that reads from left to right.
-- The page is rasterised while the wipe runs, so continuous loops freeze for its duration.
-- The icon crossfade is lost on the supported path; the control confirms through the wipe instead.
-- The wipe is a paint on a snapshot, not on the live page, so the layout is untouched.
+  gesture that reads top to bottom, like a raster refresh.
+- The page is rasterised while the scan runs, so continuous loops freeze for its duration.
+- The icon crossfade is lost on the supported path; the control confirms through the scan instead.
+- The scan is a paint on a snapshot, not on the live page, so the layout is untouched.
 
 ## Reversibility
 
