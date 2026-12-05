@@ -1,5 +1,5 @@
 import type { LogEntry } from "@core/content/model"
-import { webMcpTools, type Navigate, type WebMcpTool } from "@features/webmcp/tools"
+import { webMcpTools, type Navigate, type WebMcpTool, type WebMcpToolOptions } from "@features/webmcp/tools"
 
 type ModelContext = {
     registerTool(tool: WebMcpTool, options?: { signal?: AbortSignal }): Promise<void> | void
@@ -11,7 +11,11 @@ export function registerWebMcpTools(entries: readonly LogEntry[], navigate: Navi
     if (modelContext === undefined) {
         return
     }
-    const registrations = webMcpTools(entries, navigate).map((tool) =>
+    const toolOptions: WebMcpToolOptions = {
+        currentPath: typeof location === "undefined" ? undefined : location.pathname,
+        signal,
+    }
+    const registrations = webMcpTools(entries, navigate, toolOptions).map((tool) =>
         Promise.resolve(modelContext.registerTool(tool, { signal })).catch((error: unknown) => {
             console.error(`Failed to register the WebMCP tool "${tool.name}".`, error)
         }),

@@ -8,7 +8,7 @@ import {
     type Navigate,
 } from "@features/webmcp/tools"
 import * as v from "valibot"
-import { describe, expect, it } from "vite-plus/test"
+import { describe, expect, it, vi } from "vite-plus/test"
 
 const navigate: Navigate = () => undefined
 
@@ -118,6 +118,63 @@ describe("page paths", () => {
             'The "log" page needs the id of a log entry.',
         )
         expect(() => logPagePath({ page: "search" })).toThrow("The page must be one of")
+    })
+})
+
+function readLogTool(toolOptions?: { currentPath?: string; signal?: AbortSignal }) {
+    const readLog = webMcpTools(entries, navigate, toolOptions).find((tool) => tool.name === "read_log")
+    if (readLog === undefined) {
+        throw new Error("read_log is not registered")
+    }
+
+    return readLog
+}
+
+describe("reading a log entry", () => {
+    it("reads the requested entry as markdown", async () => {
+        vi.stubGlobal(
+            "fetch",
+            vi.fn(async () => new Response("# kept small", { status: 200 })),
+        )
+        try {
+            const result = await readLogTool().execute({ id: "kept-small" })
+            expect(result).toMatchObject({ id: "kept-small", markdownUrl: "/logs/kept-small.md" })
+        } finally {
+            vi.unstubAllGlobals()
+        }
+    })
+
+    it("falls back to the injected current path instead of a host global", async () => {
+        vi.stubGlobal(
+            "fetch",
+            vi.fn(async () => new Response("# process", { status: 200 })),
+        )
+        try {
+            const result = await readLogTool({ currentPath: "/logs/process" }).execute({})
+            expect(result).toMatchObject({ id: "process" })
+        } finally {
+            vi.unstubAllGlobals()
+        }
+    })
+
+    it("aborts the markdown fetch when the host scope goes away", async () => {
+        vi.stubGlobal(
+            "fetch",
+            vi.fn(async (_url: unknown, init?: { signal?: AbortSignal }) => {
+                init?.signal?.throwIfAborted()
+
+                return new Response("# kept small", { status: 200 })
+            }),
+        )
+        try {
+            const controller = new AbortController()
+            controller.abort()
+            await expect(readLogTool({ signal: controller.signal }).execute({ id: "kept-small" })).rejects.toThrow(
+                /abort/i,
+            )
+        } finally {
+            vi.unstubAllGlobals()
+        }
     })
 })
 

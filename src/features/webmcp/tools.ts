@@ -152,7 +152,16 @@ export function logPagePath(rawInput: unknown): string {
     return staticPagePath(parsed.output.page)
 }
 
-export function webMcpTools(entries: readonly LogEntry[], navigate: Navigate): WebMcpTool[] {
+export type WebMcpToolOptions = {
+    currentPath?: string
+    signal?: AbortSignal
+}
+
+export function webMcpTools(
+    entries: readonly LogEntry[],
+    navigate: Navigate,
+    toolOptions: WebMcpToolOptions = {},
+): WebMcpTool[] {
     return [
         {
             name: "search_logs",
@@ -170,7 +179,7 @@ export function webMcpTools(entries: readonly LogEntry[], navigate: Navigate): W
                 "Read a log entry as the authored Markdown, including YAML front matter. Omit the id to read the entry that is currently open.",
             inputSchema: readLogInputJsonSchema,
             annotations: { readOnlyHint: true },
-            execute: async (rawInput) => readLogEntry(entries, rawInput),
+            execute: async (rawInput) => readLogEntry(entries, rawInput, toolOptions),
         },
         {
             name: "open_page",
@@ -217,10 +226,10 @@ function withTagEnum(schema: JsonSchema, tags: readonly string[]): JsonSchema {
     }
 }
 
-async function readLogEntry(entries: readonly LogEntry[], rawInput: unknown) {
+async function readLogEntry(entries: readonly LogEntry[], rawInput: unknown, toolOptions: WebMcpToolOptions) {
     const parsed = v.safeParse(readLogInputSchema, rawInput)
     const requested = parsed.success ? parsed.output.id : undefined
-    const id = requested ?? (typeof location === "undefined" ? undefined : logIdFromPath(location.pathname))
+    const id = requested ?? (toolOptions.currentPath === undefined ? undefined : logIdFromPath(toolOptions.currentPath))
     if (id === undefined || !slugPattern.test(id)) {
         throw new Error("No log entry is open, pass the id of an entry as returned by search_logs.")
     }
@@ -229,7 +238,7 @@ async function readLogEntry(entries: readonly LogEntry[], rawInput: unknown) {
         throw new Error(`There is no log entry with the id "${id}".`)
     }
     const markdownUrl = `/logs/${entry.id}.md`
-    const response = await fetch(markdownUrl)
+    const response = await fetch(markdownUrl, { signal: toolOptions.signal })
     if (!response.ok) {
         throw new Error(`Failed to read "${id}" (${response.status}).`)
     }
