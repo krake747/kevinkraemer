@@ -642,23 +642,6 @@
         1px 100%;
 }
 
-@view-transition {
-    navigation: auto;
-}
-
-::view-transition-old(root),
-::view-transition-new(root) {
-    animation-duration: 150ms;
-    animation-timing-function: var(--ease-out-quart);
-}
-
-@media (prefers-reduced-motion: reduce) {
-    ::view-transition-old(root),
-    ::view-transition-new(root) {
-        animation: none;
-    }
-}
-
 @keyframes theme-sweep {
     from {
         clip-path: inset(0 100% 0 0);

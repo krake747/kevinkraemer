@@ -46,20 +46,20 @@ them via `docs/agents/domain.md`.
 
 ## Log
 
-| #    | Title                                              | Status   | Date       |
-| ---- | -------------------------------------------------- | -------- | ---------- |
-| 0001 | Prerendered Solid pages with full hydration        | Accepted | 2026-11-21 |
-| 0002 | Headless primitives and owned preferences          | Accepted | 2026-11-21 |
-| 0003 | One styling hook and a shared mechanism layer      | Accepted | 2026-11-21 |
-| 0004 | Edge-local negotiation with shared conversion      | Accepted | 2026-11-21 |
-| 0005 | Build-time search for a static site                | Accepted | 2026-11-21 |
-| 0006 | Consolidated agent discovery with ARD and MCP card | Accepted | 2026-11-21 |
-| 0007 | SEO from one source with readable feeds            | Accepted | 2026-11-21 |
-| 0008 | Typed boundaries and behavioral tests              | Accepted | 2026-11-21 |
-| 0009 | Agent discovery without a robots directive         | Accepted | 2026-11-22 |
-| 0010 | Build-time script hashes for a strict CSP          | Accepted | 2026-11-30 |
-| 0011 | Page transitions between routes                    | Proposed | 2026-12-05 |
-| 0012 | The theme change wipes the incoming snapshot       | Proposed | 2026-12-05 |
+| #    | Title                                              | Status     | Date       |
+| ---- | -------------------------------------------------- | ---------- | ---------- |
+| 0001 | Prerendered Solid pages with full hydration        | Accepted   | 2026-11-21 |
+| 0002 | Headless primitives and owned preferences          | Accepted   | 2026-11-21 |
+| 0003 | One styling hook and a shared mechanism layer      | Accepted   | 2026-11-21 |
+| 0004 | Edge-local negotiation with shared conversion      | Accepted   | 2026-11-21 |
+| 0005 | Build-time search for a static site                | Accepted   | 2026-11-21 |
+| 0006 | Consolidated agent discovery with ARD and MCP card | Accepted   | 2026-11-21 |
+| 0007 | SEO from one source with readable feeds            | Accepted   | 2026-11-21 |
+| 0008 | Typed boundaries and behavioral tests              | Accepted   | 2026-11-21 |
+| 0009 | Agent discovery without a robots directive         | Accepted   | 2026-11-22 |
+| 0010 | Build-time script hashes for a strict CSP          | Accepted   | 2026-11-30 |
+| 0011 | Page transitions between routes                    | Deprecated | 2026-12-05 |
+| 0012 | The theme change wipes the incoming snapshot       | Proposed   | 2026-12-05 |
 
 ## Review
 

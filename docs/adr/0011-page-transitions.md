@@ -4,7 +4,7 @@ Date: 2026-12-05
 
 ## Status
 
-Proposed
+Deprecated. The crossfade competed with the page composition, so navigation stays a hard cut.
 
 ## Context
 
@@ -34,6 +34,4 @@ let the router navigate untouched. Chrome is not named until a real browser conf
 
 ## Reversibility
 
-Two-way door. One listener and one animation override; removing them restores the instant swap.
-Retire this listener once `@solidjs/web` ships `ViewTransition` and the router owns the navigation
-commit; do not wrap it, and leave the theme sweep as the document-level exception.
+Two-way door. Deleting the listener and the document opt-in restored the hard cut.

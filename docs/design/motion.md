@@ -3,7 +3,7 @@
 Source of truth: `@theme inline` (easing curves, `--animate-fade-up`, `--animate-rise`,
 `--animate-confirm-in`), `@utility kk-cascade`, `@utility filter-enter`, `@utility accordion`,
 `scroll-fade-y`, `.reveal-item` in `src/app.css`, `src/pattern/create-scroll-reveal.ts`,
-`src/pattern/create-page-transition.ts`, `src/core/theme.ts`.
+`src/core/theme.ts`.
 
 Motion is the terminal's cursor, not an entrance effect. The page arrives once, then reacts to
 pointing and pressing. If a new animation makes the reader wait or look at it, delete it.
@@ -111,12 +111,10 @@ thumb.
 
 ## Navigation
 
-Internal links are router navigations, so `createPageTransition()` wraps each one in a same-document
-view transition: the outgoing page crossfades into the arriving one over 150ms, `ease-out-quart`,
-once routing settles. Hard loads opt in at the document level (`@view-transition` in `src/app.css`)
-and use the same beat. It is a transition, not an entrance: the arriving page still plays its own
-entrance once. Reduced motion and browsers without the API let the router navigate untouched. See
-`docs/adr/0011-page-transitions.md`.
+Navigation is a hard cut. The router swaps the page in place and the arriving page plays its own
+entrance once: no transition bridges the two documents, and hard loads do not opt into the
+cross-document one. A terminal repaints, it does not dissolve. See
+`docs/adr/0011-page-transitions.md` for the crossfade this replaced.
 
 ## Reduced motion
 

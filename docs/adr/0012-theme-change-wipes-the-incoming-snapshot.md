@@ -14,7 +14,7 @@ Sun/Moon icon is given a scoped exception so the control still confirms the chan
 correct but the suppression is a per-element trick, and the page-wide change has no gesture.
 
 A colour transition on registered custom properties would fade the whole page, which this motion
-language rejects. The router's view transition can reveal the incoming snapshot instead.
+language rejects. A same-document view transition can reveal the incoming snapshot instead.
 
 ## Decision
 
