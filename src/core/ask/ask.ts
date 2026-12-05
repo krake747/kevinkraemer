@@ -22,7 +22,7 @@ type RankedSelection = { kind: "supported"; sources: NonEmpty<TapePrint> } | { k
 
 const notExcluded =
     (excludedPaths: string[]) =>
-    ({ page }: AskPageJudgment["pageRelevance"][number]): boolean => {
+    ({ page }: AskPageJudgment["pageRelevance"][number]) => {
         return !excludedPaths.includes(page.path)
     }
 

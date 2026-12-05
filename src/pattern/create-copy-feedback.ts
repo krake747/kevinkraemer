@@ -32,11 +32,11 @@ export function createCopyFeedback(): CopyFeedback {
 
     const copyLabel = () => COPY_LABEL_BY_STATUS[status()]
 
-    const isLatestRequest = (requestId: number): boolean => {
+    const isLatestRequest = (requestId: number) => {
         return requestId === latestRequestId
     }
 
-    const resolveCopyRequest = (requestId: number, outcome: CopyOutcome): CopyOutcome => {
+    const resolveCopyRequest = (requestId: number, outcome: CopyOutcome) => {
         if (!isLatestRequest(requestId)) {
             return outcome
         }
@@ -48,7 +48,7 @@ export function createCopyFeedback(): CopyFeedback {
         return outcome
     }
 
-    const copy = (textToCopy: string): Promise<CopyOutcome> => {
+    const copy = (textToCopy: string) => {
         const requestId = ++latestRequestId
         return Promise.resolve()
             .then(() => navigator.clipboard.writeText(textToCopy))

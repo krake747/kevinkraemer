@@ -67,11 +67,11 @@ export function AmaInterface() {
         },
     })
     let inputElement!: HTMLInputElement
-    function submitTopic(question: string): void {
+    function submitTopic(question: string) {
         void submit(question)
     }
 
-    function revealEntry(id: number): void {
+    function revealEntry(id: number) {
         requestAnimationFrame(() => {
             const target = document.querySelector(`[data-ama-entry="${id}"]`)
             if (!(target instanceof HTMLElement)) {
@@ -86,7 +86,7 @@ export function AmaInterface() {
         })
     }
 
-    async function runAsk(id: number, question: string, scroll: boolean): Promise<void> {
+    async function runAsk(id: number, question: string, scroll: boolean) {
         const controller = new AbortController()
         controllers.set(id, controller)
         try {
@@ -110,13 +110,13 @@ export function AmaInterface() {
         }
     }
 
-    function nextEntryId(): number {
+    function nextEntryId() {
         nextId += 1
 
         return nextId - 1
     }
 
-    async function submit(raw: string, scroll = true): Promise<void> {
+    async function submit(raw: string, scroll = true) {
         const question = raw.trim()
         if (!canAsk(question, busy())) {
             return
@@ -130,7 +130,7 @@ export function AmaInterface() {
         await runAsk(id, question, scroll)
     }
 
-    function askFromUrl(question: string): void {
+    function askFromUrl(question: string) {
         if (question.length > ASK_QUESTION_MAX_CHARS) {
             const id = nextEntryId()
             setEntries((current) => [
@@ -149,7 +149,7 @@ export function AmaInterface() {
         void submit(question, false)
     }
 
-    function retry(id: number): void {
+    function retry(id: number) {
         if (busy()) {
             return
         }
@@ -163,7 +163,7 @@ export function AmaInterface() {
         void runAsk(id, amaEntry.question, true)
     }
 
-    function dismiss(id: number): void {
+    function dismiss(id: number) {
         controllers.get(id)?.abort()
         controllers.delete(id)
         const at = entries().findIndex((candidate) => candidate.id === id)
@@ -184,7 +184,7 @@ export function AmaInterface() {
         })
     }
 
-    function clear(): void {
+    function clear() {
         for (const controller of controllers.values()) {
             controller.abort()
         }

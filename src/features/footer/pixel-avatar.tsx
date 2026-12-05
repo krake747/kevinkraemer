@@ -216,7 +216,7 @@ export function FooterPixelAvatar(footerPixelAvatarProps: VoidProps<ComponentPro
         return mood() === "scan"
     })
     const sayingHi = createGreeting(() => mood() === "talk" && !prefersReducedMotion())
-    const rows = createMemo((): Face => {
+    const rows = createMemo(() => {
         if (mood() === "scan") {
             return scanFace(glanceLeft())
         }

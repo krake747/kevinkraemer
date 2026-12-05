@@ -40,7 +40,7 @@ export function AmaTranscript(
         onDismiss: (id: number) => void
     }>,
 ) {
-    const busy = (): boolean => props.entries.some((amaEntry) => amaEntry.status === "loading")
+    const busy = () => props.entries.some((amaEntry) => amaEntry.status === "loading")
     return (
         <div class="flex flex-col gap-2">
             <Show

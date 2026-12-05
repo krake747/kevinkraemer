@@ -6,8 +6,7 @@ import { OpenAI } from "openai"
 const ANSWER_MODEL = "gpt-6-luna"
 
 export const createAnswerer =
-    (apiKey: string) =>
-    (question: string, sources: TapePrint[], abortSignal: AbortSignal): Promise<Result<string, AskUpstream>> => {
+    (apiKey: string) => (question: string, sources: TapePrint[], abortSignal: AbortSignal) => {
         const client = new OpenAI({ apiKey })
         return Result.tryPromise(
             {

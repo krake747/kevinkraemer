@@ -35,8 +35,7 @@ export function Seo(seoProps: VoidProps<SeoProps>) {
     const props = merge({ type: "website" } as const, seoProps)
     const fullTitle = () => buildFullTitle(props.title)
     const description = () => props.description
-    const maybeLogEntry = (): Extract<SeoProps, { type: "article" }> | undefined =>
-        props.type === "article" ? props : undefined
+    const maybeLogEntry = () => (props.type === "article" ? props : undefined)
 
     return (
         <Head>

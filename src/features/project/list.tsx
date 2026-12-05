@@ -56,7 +56,7 @@ function FeaturedProject(props: VoidProps<{ project: Project }>) {
 }
 
 function CompactProjectRow(props: VoidProps<{ project: Project }>) {
-    const titleId = (): string => `project-${props.project.id}-title`
+    const titleId = () => `project-${props.project.id}-title`
     return (
         <li class="border-t border-stone-200/80 dark:border-stone-800">
             <a

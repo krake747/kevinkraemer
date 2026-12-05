@@ -44,9 +44,9 @@ function targetAttrs(target: AnchorTarget, rel: string | undefined): { target?: 
 export function Anchor(
     props: Omit<ComponentProps<"a">, "target"> & VariantProps<typeof anchor> & { target?: AnchorTarget },
 ) {
-    const target = (): AnchorTarget => props.target ?? { kind: "internal" }
-    const rel = (): string | undefined => (typeof props.rel === "string" ? props.rel : undefined)
-    const targetAttributes = (): { target?: "_blank"; rel?: string } => targetAttrs(target(), rel())
+    const target = () => props.target ?? { kind: "internal" }
+    const rel = () => (typeof props.rel === "string" ? props.rel : undefined)
+    const targetAttributes = () => targetAttrs(target(), rel())
     const rest = omit(props, "variant", "class", "children", "target", "rel")
 
     return (

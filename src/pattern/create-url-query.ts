@@ -28,7 +28,7 @@ export function createUrlQuery({ waitMs }: UrlQueryOptions) {
         setHydrated(true)
     })
 
-    const committed = (): string | undefined => (isHydrated() ? firstParamValue(searchParams[QUERY_PARAM]) : undefined)
+    const committed = () => (isHydrated() ? firstParamValue(searchParams[QUERY_PARAM]) : undefined)
     const { input, update, reset } = createDebouncedInput({
         commitValue: (inputText) => {
             const nextParams: UrlParams = { [QUERY_PARAM]: inputText.length > 0 ? inputText : undefined }

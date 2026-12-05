@@ -21,7 +21,7 @@ export function TerminalCommandHeader(props: VoidProps<ComponentProps<"p"> & { c
 type TerminalSectionProps = Omit<ComponentProps<"section">, "id"> & { id: string }
 
 export function TerminalSection(props: TerminalSectionProps) {
-    const commandId = (): string => `${props.id}-command`
+    const commandId = () => `${props.id}-command`
     const rest = omit(props, "class", "children", "id")
     const revealRef = createScrollReveal()
     return (

@@ -65,9 +65,9 @@ type BadgeProps = BadgeVariants &
 
 export function Badge(props: BadgeProps): JSX.Element {
     const rest = omit(props, "tone", "size", "interactive", "class", "children", "render", "target")
-    const target = (): BadgeTarget => props.target ?? { kind: "internal" }
+    const target = () => props.target ?? { kind: "internal" }
     const targetAttributes = createMemo(() => badgeTargetAttrs(target()))
-    const isExternal = (): boolean => target().kind === "external"
+    const isExternal = () => target().kind === "external"
     const merged = merge(rest, {
         get target() {
             return targetAttributes().target

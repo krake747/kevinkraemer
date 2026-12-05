@@ -108,7 +108,7 @@ const RegisterWithRailSpacing = createContext<() => VariantProps<typeof railMain
 
 export function RegisterWithRail(props: RegisterWithRailProps) {
     const rest = omit(props, "class", "children", "spacing", "width")
-    const spacing = (): VariantProps<typeof railMain>["spacing"] => props.spacing
+    const spacing = () => props.spacing
     return (
         <RegisterWithRailSpacing value={spacing}>
             <div {...rest} class={cx(railGrid({ width: props.width, class: props.class }))}>
