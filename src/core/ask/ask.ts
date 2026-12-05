@@ -15,12 +15,12 @@ export type AskAnswer = {
 
 const askSupportFloor = 0.85
 
-export const askSourceExclusions = ["/"]
+export const askSourceExclusions: readonly string[] = ["/"]
 
 type RankedSelection = { kind: "supported"; sources: NonEmpty<TapePrint> } | { kind: "unsupported" }
 
 const notExcluded =
-    (excludedPaths: string[]) =>
+    (excludedPaths: readonly string[]) =>
     ({ page }: AskPageJudgment["pageRelevance"][number]) => {
         return !excludedPaths.includes(page.path)
     }
@@ -41,7 +41,7 @@ const selectPage = ({ page }: AskPageJudgment["pageRelevance"][number]): TapePri
 export function rankSources(
     judgment: AskPageJudgment,
     shouldSummarize: boolean,
-    excludedPaths: string[] = askSourceExclusions,
+    excludedPaths: readonly string[] = askSourceExclusions,
 ): RankedSelection {
     const ranked = judgment.pageRelevance.filter(notExcluded(excludedPaths)).filter(isRelevant).toSorted(byScoreDesc)
     const sources = ranked.map(selectPage)
