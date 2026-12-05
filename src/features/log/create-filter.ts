@@ -17,7 +17,7 @@ export function createLogFilter(entries: () => LogEntry[]) {
     onSettled(() => {
         setReady(true)
     })
-    const query = createUrlQuery({ waitMs: 0 })
+    const urlQuery = createUrlQuery({ waitMs: 0 })
 
     const selectedTags = createMemo<string[]>(() => {
         const tag = searchParams.tag
@@ -36,13 +36,13 @@ export function createLogFilter(entries: () => LogEntry[]) {
     }
 
     const clear = () => {
-        query.clear({ tag: undefined })
+        urlQuery.clear({ tag: undefined })
     }
 
-    const hasActiveFilters = createMemo(() => selectedTags().length > 0 || (query.query() ?? "").length > 0)
+    const hasActiveFilters = createMemo(() => selectedTags().length > 0 || (urlQuery.query() ?? "").length > 0)
 
     const visibleEntries = createMemo(() =>
-        sortByDateDesc(filterLogEntries(summaries(), selectedTags(), query.query() ?? "")),
+        sortByDateDesc(filterLogEntries(summaries(), selectedTags(), urlQuery.query() ?? "")),
     )
 
     const counts = createMemo<LogFilterCounts>(() => ({
@@ -51,7 +51,15 @@ export function createLogFilter(entries: () => LogEntry[]) {
     }))
 
     return {
-        state: { input: query.input, query: query.query, tags, selectedTags, hasActiveFilters, visibleEntries, counts },
-        actions: { updateQuery: query.update, toggleTag, clear },
+        state: {
+            input: urlQuery.input,
+            query: urlQuery.query,
+            tags,
+            selectedTags,
+            hasActiveFilters,
+            visibleEntries,
+            counts,
+        },
+        actions: { updateQuery: urlQuery.update, toggleTag, clear },
     }
 }

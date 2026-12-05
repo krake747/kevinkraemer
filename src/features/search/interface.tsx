@@ -13,15 +13,15 @@ import { Input, InputPrompt } from "@ui/input"
 import { Errored, Loading, Show, createMemo, latest } from "solid-js"
 
 export function SearchInterface() {
-    const query = createUrlQuery({ waitMs: PAGEFIND_DEBOUNCE_MS })
-    const committedQuery = createMemo(() => query.query()?.trim() ?? "")
+    const urlQuery = createUrlQuery({ waitMs: PAGEFIND_DEBOUNCE_MS })
+    const committedQuery = createMemo(() => urlQuery.query()?.trim() ?? "")
     const { outcome, total, isLoading: isStale } = createPagefindSearch(committedQuery, 10)
     const isCoarsePointer = useIsCoarsePointer()
     const searchHints = inputHints("search")
     let input!: HTMLInputElement
 
     const resetQuery = () => {
-        query.clear()
+        urlQuery.clear()
         input.focus()
     }
 
@@ -31,15 +31,15 @@ export function SearchInterface() {
                 <Input
                     ref={input}
                     type="search"
-                    value={latest(query.input)}
+                    value={latest(urlQuery.input)}
                     onInput={(event) => {
                         if (isComposing(event)) {
                             return
                         }
-                        query.update(event.currentTarget.value)
+                        urlQuery.update(event.currentTarget.value)
                     }}
                     onCompositionEnd={(event) => {
-                        query.update(event.currentTarget.value)
+                        urlQuery.update(event.currentTarget.value)
                     }}
                     placeholder={SEARCH_PLACEHOLDER}
                     aria-label="Search site"
@@ -63,7 +63,7 @@ export function SearchInterface() {
                             </span>
                         </Show>
                     </Loading>
-                    <Show when={latest(query.input).length > 0}>
+                    <Show when={latest(urlQuery.input).length > 0}>
                         <Button class="shrink-0" onClick={resetQuery}>
                             clear
                         </Button>
