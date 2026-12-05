@@ -30,4 +30,5 @@ Where a browser exposes `document.modelContext` or `navigator.modelContext`, the
 WebMCP tools when hydration ends: `search_logs`, `read_log` (which fetches `/logs/{id}.md`), and
 `open_page`. Tool shapes and matching live in `src/features/webmcp/tools.ts`; registration in
 `src/features/webmcp/register.ts` no-ops in browsers without the API, so the feature ships
-everywhere and activates nowhere by default.
+everywhere and activates nowhere by default. Where the API offers `waitForToolsUntil`, registration
+hands it every `registerTool` call so the browser knows when the tools are ready.
