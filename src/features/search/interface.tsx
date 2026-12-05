@@ -13,7 +13,7 @@ import { Input, InputPrompt } from "@ui/input"
 import { Errored, Loading, Show, createMemo, latest } from "solid-js"
 
 export function SearchInterface() {
-    const query = createUrlQuery({ paramName: "q", waitMs: PAGEFIND_DEBOUNCE_MS })
+    const query = createUrlQuery({ waitMs: PAGEFIND_DEBOUNCE_MS })
     const committedQuery = createMemo(() => query.query()?.trim() ?? "")
     const { outcome, total, isLoading: isStale } = createPagefindSearch(committedQuery, 10)
     const isCoarsePointer = useIsCoarsePointer()

@@ -17,7 +17,7 @@ export function createLogFilter(entries: () => LogEntry[]) {
     onSettled(() => {
         setReady(true)
     })
-    const query = createUrlQuery({ paramName: "q", waitMs: 0 })
+    const query = createUrlQuery({ waitMs: 0 })
 
     const selectedTags = createMemo<string[]>(() => {
         const tag = searchParams.tag

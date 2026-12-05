@@ -7,9 +7,10 @@ type UrlParams = Record<string, string | string[] | undefined>
 type ClearParams = Record<string, undefined>
 
 type UrlQueryOptions = {
-    paramName: string
     waitMs: number
 }
+
+const QUERY_PARAM = "q"
 
 function firstParamValue(rawValue: string | string[] | undefined): string | undefined {
     if (Array.isArray(rawValue)) {
@@ -18,16 +19,16 @@ function firstParamValue(rawValue: string | string[] | undefined): string | unde
     return rawValue
 }
 
-export function createUrlQuery({ paramName, waitMs }: UrlQueryOptions) {
+export function createUrlQuery({ waitMs }: UrlQueryOptions) {
     const [searchParams, setSearchParams] = useSearchParams<UrlParams>()
     const [isHydrated, setHydrated] = createSignal(false)
     onSettled(() => {
         setHydrated(true)
     })
-    const committed = (): string | undefined => (isHydrated() ? firstParamValue(searchParams[paramName]) : undefined)
+    const committed = (): string | undefined => (isHydrated() ? firstParamValue(searchParams[QUERY_PARAM]) : undefined)
     const { input, update, reset } = createDebouncedInput({
         commitValue: (inputText) => {
-            const nextParams: UrlParams = { [paramName]: inputText.length > 0 ? inputText : undefined }
+            const nextParams: UrlParams = { [QUERY_PARAM]: inputText.length > 0 ? inputText : undefined }
             setSearchParams(nextParams, { replace: true })
         },
         waitMs,
@@ -35,7 +36,7 @@ export function createUrlQuery({ paramName, waitMs }: UrlQueryOptions) {
     })
     const clear = (additionalParams: ClearParams = {}) => {
         reset()
-        const nextParams: UrlParams = { [paramName]: undefined, ...additionalParams }
+        const nextParams: UrlParams = { [QUERY_PARAM]: undefined, ...additionalParams }
         setSearchParams(nextParams, { replace: true })
     }
     return { input, query: committed, update, clear }
