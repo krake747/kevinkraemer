@@ -20,7 +20,7 @@ export function bodyTooLargeProblem(): Problem {
         status: 413,
         detail: "The request body is too large.",
         code: "INVALID_QUESTION",
-        hint: 'Send a question up to 500 characters as ?question= or {"question"}.',
+        hint: `Send a question up to ${ASK_QUESTION_MAX_CHARS} characters as ?question= or {"question"}.`,
     }
 }
 
