@@ -20,7 +20,7 @@ export function ProjectMetadata(props: VoidProps<{ project: Project }>) {
             <RecordRow width="xs">
                 <RecordRowLabel>Status</RecordRowLabel>
                 <dd class="font-mono text-sm text-stone-600 tabular-nums dark:text-stone-400">
-                    <span class="tracking-widest uppercase">{props.project.status}</span>
+                    <span>{props.project.status}</span>
                     <Show when={props.project.year}>
                         {(year) => (
                             <>
