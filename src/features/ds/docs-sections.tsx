@@ -2,7 +2,7 @@ import type { DsAtomDocs, DsPractice, DsPropRow } from "@features/ds/button-docs
 import { CodeBlock } from "@pattern/code-block"
 import { RecordRow, RecordRowLabel } from "@pattern/record"
 import { DocumentSection, DocumentSectionBody, SectionHeading } from "@pattern/section"
-import { Stack, StackRow } from "@pattern/stack"
+import { Stack } from "@pattern/stack"
 import { Badge } from "@ui/badge"
 import { For, Show } from "solid-js"
 
@@ -58,23 +58,20 @@ function DsPracticesSection(props: { docs: DsAtomDocs }) {
     return (
         <DocumentSection>
             <SectionHeading>Best practices</SectionHeading>
-            <div class="flex flex-col gap-2">
+            <Stack render={(renderProps) => <dl {...renderProps} />} class="flex flex-col gap-2">
                 <For each={props.docs.practices}>
                     {(practice: DsPractice) => (
-                        <StackRow size="compact" class="flex items-baseline gap-4">
-                            <Badge
-                                tone={practice.kind === "do" ? "emerald" : "neutral"}
-                                class="w-16 shrink-0 justify-center"
-                            >
-                                {practice.kind === "do" ? "Do" : "Don't"}
-                            </Badge>
-                            <span class="font-sans text-sm/[1.8] text-stone-600 dark:text-stone-400">
-                                {practice.text}
-                            </span>
-                        </StackRow>
+                        <RecordRow class="sm:grid-cols-[minmax(0,7rem)_1fr] sm:items-center">
+                            <dt>
+                                <Badge tone={practice.kind === "do" ? "emerald" : "neutral"}>
+                                    {practice.kind === "do" ? "Do" : "Don't"}
+                                </Badge>
+                            </dt>
+                            <dd class="font-sans text-sm/[1.8] text-stone-600 dark:text-stone-400">{practice.text}</dd>
+                        </RecordRow>
                     )}
                 </For>
-            </div>
+            </Stack>
         </DocumentSection>
     )
 }
