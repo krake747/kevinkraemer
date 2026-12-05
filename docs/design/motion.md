@@ -107,6 +107,15 @@ thumb.
 - No scroll-timeline support means no mask. A permanent fade on a list that already fits is worse
   than no fade, so the whole utility sits inside `@supports`.
 
+## Navigation
+
+Internal links are router navigations, so `createPageTransition()` wraps each one in a same-document
+view transition: the outgoing page crossfades into the arriving one over 150ms, `ease-out-quart`,
+once routing settles. Hard loads opt in at the document level (`@view-transition` in `src/app.css`)
+and use the same beat. It is a transition, not an entrance: the arriving page still plays its own
+entrance once. Reduced motion and browsers without the API let the router navigate untouched. See
+`docs/adr/0011-page-transitions.md`.
+
 ## Reduced motion
 
 The block in `@layer base` clears every animation delay and collapses entrance animations to a

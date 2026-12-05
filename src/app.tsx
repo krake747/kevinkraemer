@@ -6,7 +6,8 @@ import { Header } from "@features/header/header"
 import { ThemeSync } from "@features/theme/sync"
 import { ThemeToggle } from "@features/theme/toggle"
 import { registerWebMcpTools } from "@features/webmcp/register"
-import { createRouter, intentPreload, useNavigate } from "@solidjs/router"
+import { createPageTransition } from "@pattern/create-page-transition"
+import { createRouter, intentPreload, useIsRouting, useNavigate } from "@solidjs/router"
 import { fileRoutes } from "@solidjs/router/fs"
 import { isServer } from "@solidjs/web"
 import { bindViewport, prepareAnnouncements } from "@ui-sdk/core"
@@ -20,6 +21,7 @@ const Router = createRouter({ routes: fileRoutes(pageRoutes), preloadLinks: inte
 
 function Layout(props: ParentProps) {
     const navigate = useNavigate()
+    const isRouting = useIsRouting()
     const webMcp = new AbortController()
 
     onCleanup(() => webMcp.abort())
@@ -28,6 +30,8 @@ function Layout(props: ParentProps) {
         const cleanupViewport = bindViewport(document.documentElement)
 
         onCleanup(cleanupViewport)
+
+        createPageTransition(navigate, isRouting)
     }
 
     onHydrationEnd(() => {
