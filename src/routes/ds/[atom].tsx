@@ -43,7 +43,9 @@ export default function DsAtomRoute(props: RouteProps<typeof route>) {
                     <PageColumn>
                         <Seo
                             title={`${dsAtom.title} · DS`}
-                            description={`${dsAtom.title}: ${dsAtom.blurb}, rendered with production styles.`}
+                            description={
+                                dsAtom.docs ? dsAtom.docs.usage : `${dsAtom.title} atom of the DS design system.`
+                            }
                             path={`/ds/${dsAtom.id}`}
                         />
                         <BreadcrumbSchema trail={sectionTrail("DS", "/ds", dsAtom.title)} />

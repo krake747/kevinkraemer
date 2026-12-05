@@ -1,7 +1,7 @@
 import { DS_ATOMS } from "@features/ds/atoms"
 import { DsTokensSection } from "@features/ds/tokens-section"
 import { PageColumn, PageHeaderTitle } from "@pattern/page"
-import { RegisterRow, RegisterRowDescription, RegisterRowMeta, RegisterRowTitle } from "@pattern/register"
+import { RegisterRow, RegisterRowMeta, RegisterRowTitle } from "@pattern/register"
 import { Seo } from "@pattern/seo"
 import { TerminalCommandHeader } from "@pattern/terminal"
 import { For } from "solid-js"
@@ -15,7 +15,7 @@ export default function DsIndexRoute() {
             </header>
             <Seo
                 title="DS: the design system"
-                description="The living atoms of this site: surfaces, links, buttons, badges, chips, inputs, and code, rendered with production styles."
+                description="The atoms of this site: surfaces, links, buttons, badges, chips, inputs, and code, rendered with production styles."
                 path="/ds"
             />
             <div class="mt-8 flex flex-col gap-12">
@@ -25,7 +25,6 @@ export default function DsIndexRoute() {
                         {(atom) => (
                             <RegisterRow href={`/ds/${atom.id}`}>
                                 <RegisterRowTitle>{atom.title}</RegisterRowTitle>
-                                <RegisterRowDescription>{atom.blurb}</RegisterRowDescription>
                                 <RegisterRowMeta>{atom.file}</RegisterRowMeta>
                             </RegisterRow>
                         )}
