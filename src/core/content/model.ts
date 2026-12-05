@@ -139,10 +139,8 @@ export function getRelatedLogEntries(
     tags: string[],
     maxEntries: number,
 ): LogEntry[] {
-    return entries
-        .filter((entry) => entry.id !== currentId && entry.tags.some((tag) => tags.includes(tag)))
-        .toSorted(compareByDateDesc)
-        .slice(0, maxEntries)
+    const related = entries.filter((entry) => entry.id !== currentId && entry.tags.some((tag) => tags.includes(tag)))
+    return sortByDateDesc(related).slice(0, maxEntries)
 }
 
 type FilterableLogEntry = Pick<LogEntry, "tags" | "title" | "description">
