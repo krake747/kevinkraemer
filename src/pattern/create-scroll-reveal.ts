@@ -8,7 +8,7 @@ export function createScrollReveal() {
     const revealItems = (sectionElement: Element, shouldStagger: boolean) => {
         sectionElement.querySelectorAll(".reveal-item").forEach((revealItem, itemIndex) => {
             if (shouldStagger && !prefersReducedMotion() && revealItem instanceof HTMLElement) {
-                revealItem.style.animationDelay = `${clamp(itemIndex, 0, 3) * 40}ms`
+                revealItem.style.animationDelay = `calc(var(--kk-stagger) * ${clamp(itemIndex, 0, 3)})`
             }
             revealItem.classList.add("is-visible")
         })

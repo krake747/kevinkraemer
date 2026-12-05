@@ -52,6 +52,11 @@ flashes dark between the end of the fade and the unmount.
 House curve is `ease-out-quart`: fast out, dead stop. No bounce, spring, or overshoot. Exit is
 faster than entry. Durations and tokens live in `src/app.css`.
 
+Three beats cover the site: a control settles in 150ms, an entrance in 300ms, and a stagger step is
+60ms. A new animation picks one of the three, or states why it needs its own. The named exceptions
+are the hero's per-character cadence, the scroll-driven masks, and the decorative loops (`zzz`,
+`hi`).
+
 ## Reveal cadence
 
 A staggered reveal is a property of the **container**, not of each child:
@@ -64,8 +69,9 @@ A staggered reveal is a property of the **container**, not of each child:
 ```
 
 - `kk-cascade` sets `animation-delay` on children 1–4, then holds the 5th step for everything after.
-- Override the step with the `--kk-cascade-step` custom property. The default lives in
-  `@utility kk-cascade`; the 404 page overrides the step to a tighter value.
+- The step is `--kk-stagger` (60ms). `createScrollReveal()` applies the same token to items inside a
+  revealed section, so a block sequence and an item sequence share one rhythm. Set the token on a
+  subtree to retune it; the 404 page tightens it to 20ms.
 - The hero is the exception: its command block uses an explicit `[animation-delay:*]` literal and
   `HomeHeroName` sets a per-character delay, because character timing cannot come from a child
   index.

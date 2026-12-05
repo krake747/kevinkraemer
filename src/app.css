@@ -100,6 +100,7 @@
 
     --header-h: 2.5625rem;
     --spacing-page-top: 8.5rem;
+    --kk-stagger: 60ms;
 
     --graph-accent: oklch(0.6 0.14 160);
     --graph-frame: var(--color-stone-300);
@@ -378,19 +379,19 @@
 
 @utility kk-cascade {
     & > *:nth-child(1) {
-        animation-delay: calc(var(--kk-cascade-step, 100ms) * 0);
+        animation-delay: calc(var(--kk-stagger) * 0);
     }
     & > *:nth-child(2) {
-        animation-delay: calc(var(--kk-cascade-step, 100ms) * 1);
+        animation-delay: calc(var(--kk-stagger) * 1);
     }
     & > *:nth-child(3) {
-        animation-delay: calc(var(--kk-cascade-step, 100ms) * 2);
+        animation-delay: calc(var(--kk-stagger) * 2);
     }
     & > *:nth-child(4) {
-        animation-delay: calc(var(--kk-cascade-step, 100ms) * 3);
+        animation-delay: calc(var(--kk-stagger) * 3);
     }
     & > *:nth-child(n + 5) {
-        animation-delay: calc(var(--kk-cascade-step, 100ms) * 4);
+        animation-delay: calc(var(--kk-stagger) * 4);
     }
 
     @media (prefers-reduced-motion: reduce) {
