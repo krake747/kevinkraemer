@@ -1,13 +1,11 @@
 import { getCurrentPageLabel, isActiveFor, TOP_NAV } from "@core/site/navigation"
-import { CommandPalette } from "@features/command-palette/command-palette"
-import { ThemeToggle } from "@features/theme/toggle"
 import { useLocation, useRouteMatches } from "@solidjs/router"
 import { anchor } from "@ui/anchor"
 import { cx } from "@ui/cva.config"
 import { DecorMark } from "@ui/decor-mark"
-import { For, Show, createMemo } from "solid-js"
+import { For, Show, createMemo, type ParentProps } from "solid-js"
 
-export function Header() {
+export function Header(props: ParentProps) {
     const location = useLocation()
     const pageLabel = createMemo(() => getCurrentPageLabel(location.pathname))
     const matches = useRouteMatches()
@@ -73,8 +71,7 @@ export function Header() {
                 </div>
                 <div class="relative flex shrink-0 items-center gap-2 px-2 sm:gap-3 sm:px-4">
                     <DecorMark position="bottom-left" arm="short" />
-                    <CommandPalette />
-                    <ThemeToggle />
+                    {props.children}
                 </div>
             </div>
         </header>

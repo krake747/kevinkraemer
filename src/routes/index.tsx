@@ -13,6 +13,7 @@ import { HomeContact } from "@features/home/contact"
 import { HomeHero } from "@features/home/hero"
 import { HomeLogs } from "@features/home/logs"
 import { LogSubscribe } from "@features/log/subscribe"
+import { PageColumn } from "@pattern/page"
 import { Seo } from "@pattern/seo"
 import { Script } from "@solidjs/meta"
 import { defineFileRoute } from "@solidjs/router/fs"
@@ -54,7 +55,9 @@ export default function HomeRoute() {
             <For each={homepageSchemas}>
                 {(schema) => <Script type="application/ld+json">{JSON.stringify(toJsonLd(schema))}</Script>}
             </For>
-            <HomeHero />
+            <PageColumn class="hero-intro">
+                <HomeHero />
+            </PageColumn>
             <HomeAbout id="story" />
             <HomeLogs entries={recentLogs} id="logs">
                 <LogSubscribe />

@@ -1,8 +1,10 @@
 import { siteContent } from "@core/content/site-content"
 import { colorScheme } from "@core/theme"
+import { CommandPalette } from "@features/command-palette/command-palette"
 import { Footer } from "@features/footer/footer"
 import { Header } from "@features/header/header"
 import { ThemeSync } from "@features/theme/sync"
+import { ThemeToggle } from "@features/theme/toggle"
 import { registerWebMcpTools } from "@features/webmcp/register"
 import { createRouter, intentPreload, useNavigate } from "@solidjs/router"
 import { fileRoutes } from "@solidjs/router/fs"
@@ -36,7 +38,10 @@ function Layout(props: ParentProps) {
     return (
         <>
             <ThemeSync />
-            <Header />
+            <Header>
+                <CommandPalette />
+                <ThemeToggle />
+            </Header>
             <main id="main" data-pagefind-body class="flex flex-1 flex-col pb-10">
                 {props.children}
             </main>

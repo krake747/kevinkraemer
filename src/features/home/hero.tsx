@@ -1,11 +1,10 @@
 import { HomeHeroIndex } from "@features/home/hero-index"
 import { HomeHeroName } from "@features/home/hero-name"
-import { PageColumn } from "@pattern/page"
 import { TerminalCommandHeader } from "@pattern/terminal"
 
 export function HomeHero() {
     return (
-        <PageColumn class="hero-intro">
+        <>
             <div class="mb-12 animate-fade-up [animation-delay:0ms]">
                 <TerminalCommandHeader command="whoami" />
             </div>
@@ -40,6 +39,6 @@ export function HomeHero() {
                 </div>
             </section>
             <HomeHeroIndex />
-        </PageColumn>
+        </>
     )
 }
