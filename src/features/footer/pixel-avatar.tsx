@@ -90,19 +90,9 @@ function createBlink(active: () => boolean): Accessor<boolean> {
         () => (active() ? BLINK_MIN_DELAY + Math.random() * BLINK_JITTER : false),
     )
 
-    createEffect(
-        () => active(),
-        (on) => {
-            if (!on) {
-                setBlinking(false)
-                close.stop()
-            }
-        },
-    )
-
     onCleanup(close.stop)
 
-    return blinking
+    return () => active() && blinking()
 }
 
 function createGlance(active: () => boolean): Accessor<boolean> {
@@ -113,16 +103,7 @@ function createGlance(active: () => boolean): Accessor<boolean> {
         () => (active() ? GLANCE_MIN_DELAY + Math.random() * GLANCE_JITTER : false),
     )
 
-    createEffect(
-        () => active(),
-        (on) => {
-            if (!on) {
-                setLeft(false)
-            }
-        },
-    )
-
-    return left
+    return () => active() && left()
 }
 
 function createGreeting(active: () => boolean): Accessor<boolean> {
