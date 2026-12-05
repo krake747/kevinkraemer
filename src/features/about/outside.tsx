@@ -1,12 +1,12 @@
+import { ABOUT_OUTSIDE_BODY, ABOUT_OUTSIDE_HEADING } from "@core/content/about-page"
 import { DocumentSection, DocumentSectionBody, SectionHeading } from "@pattern/section"
+
 export function AboutOutside() {
     return (
         <DocumentSection aria-labelledby="about-outside-heading">
-            <SectionHeading id="about-outside-heading">outside work</SectionHeading>
+            <SectionHeading id="about-outside-heading">{ABOUT_OUTSIDE_HEADING}</SectionHeading>
             <DocumentSectionBody render={(renderProps) => <p {...renderProps} />}>
-                Road or gravel bike when the weather allows, and working through the local food scene with friends. I'm
-                modeling finance domain logic in OCaml, with a bit of Rust on the side, and I still follow the markets I
-                no longer have to hedge.
+                {ABOUT_OUTSIDE_BODY}
             </DocumentSectionBody>
         </DocumentSection>
     )

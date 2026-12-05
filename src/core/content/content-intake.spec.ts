@@ -1,5 +1,6 @@
 import {
     AboutSchema,
+    BackgroundNoteSchema,
     CONTENT_BUNDLE_VERSION,
     ExperienceSchema,
     LogEntrySchema,
@@ -167,6 +168,39 @@ describe("project intake", () => {
                 order: 1,
                 problem: "Stand out.",
                 decisions: [],
+            }).success,
+        ).toBe(false)
+    })
+})
+
+describe("background note intake", () => {
+    it("accepts a minimal note with defaults", () => {
+        const output = v.parse(BackgroundNoteSchema, {
+            title: "Risk habits",
+            description: "What risk work taught about deciding with thin data.",
+            visibility: "ama",
+        })
+        expect(output.order).toBe(0)
+        expect(output.tags).toEqual([])
+        expect(output.links).toEqual([])
+    })
+
+    it("rejects a bad visibility", () => {
+        expect(
+            v.safeParse(BackgroundNoteSchema, {
+                title: "Risk habits",
+                description: "What risk work taught about deciding with thin data.",
+                visibility: "public",
+            }).success,
+        ).toBe(false)
+    })
+
+    it("rejects an empty title", () => {
+        expect(
+            v.safeParse(BackgroundNoteSchema, {
+                title: "",
+                description: "What risk work taught about deciding with thin data.",
+                visibility: "about",
             }).success,
         ).toBe(false)
     })
