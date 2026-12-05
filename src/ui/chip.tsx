@@ -3,7 +3,7 @@ import { Toggle } from "@ui-sdk/solid/toggle"
 import { cva, cx, type VariantProps } from "@ui/cva.config"
 import { omit } from "solid-js"
 
-const chip = cva({
+export const chip = cva({
     base: "hit-area-x-1 hit-area-y-3 inline-flex items-center border px-2 py-0.5 font-mono text-xs transition-[color,background-color,border-color,scale] duration-150 ease-out-quart active:scale-97",
     variants: {
         selected: {

@@ -3,7 +3,7 @@ import { cva, cx, type VariantProps } from "@ui/cva.config"
 import { renderElement, type RenderProps, type WithRender } from "@ui/render"
 import { Show, createMemo, merge, omit } from "solid-js"
 
-const badge = cva({
+export const badge = cva({
     base: "inline-flex items-center border font-mono transition-colors",
     variants: {
         tone: {

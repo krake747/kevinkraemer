@@ -14,6 +14,13 @@ const PRERENDER_STATIC_PATHS = [
     "/search",
     "/scalar",
     "/ama",
+    "/ds",
+    "/ds/anchor",
+    "/ds/badge",
+    "/ds/button",
+    "/ds/chip",
+    "/ds/code",
+    "/ds/input",
 ] as const
 
 type PathContent = {
