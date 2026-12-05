@@ -17,7 +17,7 @@ const dialogContent = cva({
     variants: {
         align: {
             center: "inset-x-4 inset-y-0 m-auto h-fit",
-            top: "inset-x-4 top-20 mx-auto",
+            top: "inset-x-4 top-20 mx-auto origin-top",
         },
         size: {
             sm: "max-w-sm",
