@@ -16,6 +16,7 @@ function toPeriod(experienceEntry: ExperienceEntry): EmploymentPeriod {
     if (experienceEntry.endDate === null) {
         return { kind: "current", start: experienceEntry.startDate }
     }
+
     return { kind: "past", start: experienceEntry.startDate, end: experienceEntry.endDate }
 }
 

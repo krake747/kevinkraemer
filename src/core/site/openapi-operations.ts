@@ -107,6 +107,7 @@ export function staticFileGet(fileInput: FileOperationInput): { get: OperationOb
     if (fileInput.jsonEnvelope === true) {
         fileContent["application/json"] = { schema: { $ref: "#/components/schemas/FileDescriptor" } }
     }
+
     return {
         get: {
             operationId: fileInput.operationId,

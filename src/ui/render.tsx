@@ -39,6 +39,7 @@ export function renderElement<Props extends { class?: string; children?: JSX.Ele
         if (renderOverride !== undefined) {
             return renderOverride(resolvedProps)
         }
+
         return options.defaultTag === "span" ? <span {...resolvedProps} /> : <div {...resolvedProps} />
     })
     return <>{content()}</>

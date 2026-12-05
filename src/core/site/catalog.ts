@@ -6,5 +6,6 @@ export const catalogEntries: CatalogEntry[] = endpoints.flatMap((endpoint) => {
     if (endpoint.catalog === undefined) {
         return []
     }
+
     return [{ path: endpoint.path, ...endpoint.catalog }]
 })

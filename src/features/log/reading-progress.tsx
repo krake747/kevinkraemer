@@ -27,6 +27,7 @@ export function LogReadingProgress() {
 
     onSettled(() => {
         update()
+
         return () => {
             if (frame) {
                 cancelAnimationFrame(frame)

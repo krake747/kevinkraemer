@@ -16,6 +16,7 @@ export function resolveLogDetail(entries: readonly LogEntry[], slug: string | un
         return undefined
     }
     const index = sorted.indexOf(logEntry)
+
     return {
         logEntry,
         older: index + 1 < sorted.length ? sorted[index + 1] : undefined,

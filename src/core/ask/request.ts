@@ -29,6 +29,7 @@ export function parseAskRequest(rawInput: unknown): Result<AskRequest, AskInvali
     if (!parsed.success) {
         return Result.err(new AskInvalidRequest({ message: "Invalid ask request", issues: parsed.issues }))
     }
+
     return Result.ok({ ...parsed.output, question: parsed.output.question.trim() })
 }
 
@@ -44,5 +45,6 @@ export function parseTapeFile(rawTapeFile: unknown): Result<TapeFile, AskTapeBro
             }),
         )
     }
+
     return Result.ok(parsed.output)
 }

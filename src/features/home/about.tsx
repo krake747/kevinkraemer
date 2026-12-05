@@ -21,6 +21,7 @@ function byId(id: string): AboutEntry {
     if (foundEntry === undefined) {
         throw new Error(`Missing about entry: ${id}`)
     }
+
     return foundEntry
 }
 

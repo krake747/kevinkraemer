@@ -34,5 +34,6 @@ export function ThemeSync() {
             syncFavicons(dark)
         },
     )
+
     return null
 }

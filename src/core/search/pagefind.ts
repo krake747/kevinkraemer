@@ -40,6 +40,7 @@ function toPageHref(href: string): string {
     if (trimmed === "" || trimmed === "/index") {
         return "/"
     }
+
     return trimmed
 }
 
@@ -64,5 +65,6 @@ export function toSearchOutcome(rawResults: unknown, totalHits: number): SearchO
     if (!isNonEmpty(hits)) {
         return { kind: "empty" }
     }
+
     return searchHits(hits, totalHits)
 }

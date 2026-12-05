@@ -29,6 +29,7 @@ function findPrint(path: string): TapePrint {
     if (match === undefined) {
         throw new Error(`the generated tape has no ${path} page`)
     }
+
     return match
 }
 
@@ -41,6 +42,7 @@ function getAskRequest(question?: string, summarizeToken?: string): Request {
         params.set("summarize", summarizeToken)
     }
     const query = params.toString()
+
     return new Request(`https://www.kevinkraemer.com/ask${query === "" ? "" : `?${query}`}`)
 }
 

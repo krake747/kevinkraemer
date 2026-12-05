@@ -16,6 +16,7 @@ function firstParamValue(rawValue: string | string[] | undefined): string | unde
     if (Array.isArray(rawValue)) {
         return rawValue[0]
     }
+
     return rawValue
 }
 
@@ -39,5 +40,6 @@ export function createUrlQuery({ waitMs }: UrlQueryOptions) {
         const nextParams: UrlParams = { [QUERY_PARAM]: undefined, ...additionalParams }
         setSearchParams(nextParams, { replace: true })
     }
+
     return { input, query: committed, update, clear }
 }

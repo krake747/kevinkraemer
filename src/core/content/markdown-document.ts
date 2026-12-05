@@ -37,6 +37,7 @@ function stepLine(origin: string): (state: FenceState, line: string) => FenceSta
         if (state.inFence) {
             return { inFence: state.inFence, lines: [...state.lines, line] }
         }
+
         return { inFence: state.inFence, lines: [...state.lines, absolutizeLine(line, origin)] }
     }
 }

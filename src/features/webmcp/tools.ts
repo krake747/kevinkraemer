@@ -92,6 +92,7 @@ function clampedLimit(rawLimit: unknown): unknown {
     if (typeof rawLimit !== "number" || !Number.isFinite(rawLimit)) {
         return rawLimit
     }
+
     return clamp(Math.trunc(rawLimit), 1, maxLimit)
 }
 
@@ -134,6 +135,7 @@ function logEntryPath(rawInput: unknown): string {
     if (id === undefined || !slugPattern.test(id)) {
         throw new Error('The "log" page needs the id of a log entry.')
     }
+
     return `/logs/${id}`
 }
 
@@ -142,6 +144,7 @@ function staticPagePath(page: string | undefined): string {
     if (path === undefined) {
         throw new Error(`The page must be one of ${pageNames.map((name) => `"${name}"`).join(", ")}.`)
     }
+
     return path
 }
 
@@ -150,6 +153,7 @@ export function logPagePath(rawInput: unknown): string {
     if (page === "log") {
         return logEntryPath(rawInput)
     }
+
     return staticPagePath(page)
 }
 
@@ -183,6 +187,7 @@ export function webMcpTools(entries: readonly LogEntry[], navigate: Navigate): W
             execute: async (rawInput) => {
                 const path = logPagePath(rawInput)
                 await navigate(path)
+
                 return { path }
             },
         },
@@ -198,6 +203,7 @@ function tagItemsSchema(schema: JsonSchema): { tag: JsonSchema; items: JsonSchem
     if (items === undefined || typeof items === "boolean" || Array.isArray(items)) {
         return undefined
     }
+
     return { tag, items }
 }
 
@@ -206,6 +212,7 @@ function withTagEnum(schema: JsonSchema, tags: readonly string[]): JsonSchema {
     if (tagSchemas === undefined) {
         return schema
     }
+
     return {
         ...schema,
         properties: {
@@ -231,6 +238,7 @@ async function readLogEntry(entries: readonly LogEntry[], rawInput: unknown) {
     if (!response.ok) {
         throw new Error(`Failed to read "${id}" (${response.status}).`)
     }
+
     return {
         id: entry.id,
         title: entry.title,

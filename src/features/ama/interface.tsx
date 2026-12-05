@@ -23,6 +23,7 @@ function toFailure(error: unknown): AmaFailure {
     if (error instanceof AmaError) {
         return error.failure
     }
+
     return { detail: "The answer did not arrive. Try again." }
 }
 
@@ -44,6 +45,7 @@ function initialQuestion(params: { q?: string | string[] }): string | undefined 
     if (rawQuestion === undefined || rawQuestion.trim().length === 0) {
         return undefined
     }
+
     return rawQuestion
 }
 
@@ -110,6 +112,7 @@ export function AmaInterface() {
 
     function nextEntryId(): number {
         nextId += 1
+
         return nextId - 1
     }
 
@@ -140,6 +143,7 @@ export function AmaInterface() {
                     hint: "Shorten it and ask again.",
                 },
             ])
+
             return
         }
         void submit(question, false)
@@ -173,6 +177,7 @@ export function AmaInterface() {
         requestAnimationFrame(() => {
             if (neighbor === undefined) {
                 inputElement.focus()
+
                 return
             }
             focusEntry(neighbor.id)

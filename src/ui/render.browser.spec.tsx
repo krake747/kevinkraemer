@@ -15,6 +15,7 @@ function renderAttached(renderView: () => JSX.Element) {
     const view = renderToContainer(renderView)
     document.body.appendChild(view)
     attached.push(view)
+
     return view
 }
 

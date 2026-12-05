@@ -195,5 +195,6 @@ export function toJsonLd(node: JsonLd): JsonLd {
     if (Array.isArray(node)) {
         return node.map((arrayNode) => toJsonLd(arrayNode))
     }
+
     return isJsonLdObject(node) ? toJsonLdObject(node) : node
 }

@@ -10,6 +10,7 @@ function blockFor(agent: string): string {
     const pattern = new RegExp(`User-agent: ${agent}\\n((?:.+\\n)+?)(?=\\nUser-agent:|\\n#|$)`, "m")
     const block = pattern.exec(robots())?.[1] ?? ""
     expect(block.length, `expected a robots.txt block for ${agent}`).toBeGreaterThan(0)
+
     return block
 }
 

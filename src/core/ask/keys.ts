@@ -17,6 +17,7 @@ export function getAskKeys(environment: unknown): Result<AskKeys, AskKeysMissing
     if (!parsed.success) {
         return Result.err(new AskKeysMissing({ message: "TYPESAFE_API_KEY or OPENAI_API_KEY is not set" }))
     }
+
     return Result.ok({
         typesafeApiKey: parsed.output.TYPESAFE_API_KEY,
         openaiApiKey: parsed.output.OPENAI_API_KEY,

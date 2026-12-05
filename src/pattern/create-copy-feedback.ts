@@ -44,6 +44,7 @@ export function createCopyFeedback(): CopyFeedback {
         announce(COPY_ANNOUNCEMENT_BY_OUTCOME[outcome.kind])
         clearTimeout(resetTimer)
         resetTimer = setTimeout(() => setStatus("idle"), CONFIRM_RESET_MS)
+
         return outcome
     }
 

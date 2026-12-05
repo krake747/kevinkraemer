@@ -29,6 +29,7 @@ function readFailure(body: unknown): AmaFailure {
     if (parsed.success && parsed.output.detail !== undefined && parsed.output.detail.length > 0) {
         return { detail: parsed.output.detail, hint: parsed.output.hint }
     }
+
     return { detail: "The answer did not arrive. Try again." }
 }
 
@@ -54,5 +55,6 @@ export async function askSite(question: string, signal?: AbortSignal): Promise<A
     if (!parsed.success) {
         throw new AmaError({ detail: "The answer had an unexpected shape. Try again." })
     }
+
     return parsed.output
 }

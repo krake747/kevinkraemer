@@ -49,6 +49,7 @@ export function rankSources(
     if (!isNonEmpty(sources) || (shouldSummarize && judgment.answerability <= answerabilityFloor)) {
         return { kind: "unsupported" }
     }
+
     return { kind: "supported", sources }
 }
 
@@ -70,6 +71,7 @@ function selectSources(judgment: AskPageJudgment, shouldSummarize: boolean): Res
     if (selection.kind === "unsupported") {
         return Result.err(new AskUnsupported({ message: "Nothing published here answers that" }))
     }
+
     return Result.ok(selection.sources)
 }
 
@@ -88,5 +90,6 @@ export const runAsk =
                 return Result.ok({ sources })
             }
             const summary = yield* Result.await(dependencies.answer(question, sources, abortSignal))
+
             return Result.ok({ sources, summary })
         })

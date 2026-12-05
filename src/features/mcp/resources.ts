@@ -30,5 +30,6 @@ export function readResource(tapePrints: TapePrint[], uri: string): McpResourceT
     if (page === undefined) {
         return undefined
     }
+
     return { uri, mimeType: "text/markdown", text: resourceBody(page) }
 }

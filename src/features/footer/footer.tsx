@@ -32,11 +32,13 @@ export function Footer() {
             setNight(isNightNow())
         }, 60_000)
         const cleanupKeyboard = bindAvoidKeyboard(footerElement)
+
         return () => {
             clearInterval(timer)
             cleanupKeyboard()
         }
     })
+
     return (
         <footer
             ref={footerElement}

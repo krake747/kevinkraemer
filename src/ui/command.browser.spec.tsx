@@ -20,6 +20,7 @@ function renderAttached(renderView: () => JSX.Element) {
     const view = renderToContainer(renderView)
     document.body.appendChild(view)
     attached.push(view)
+
     return view
 }
 
@@ -42,6 +43,7 @@ function search(view: HTMLElement, text: string) {
         input.value = text
         input.dispatchEvent(new Event("input", { bubbles: true }))
     }
+
     return input
 }
 

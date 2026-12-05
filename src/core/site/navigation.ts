@@ -86,6 +86,7 @@ export function getCurrentPageLabel(pathname: string): string {
     if (match === undefined) {
         return "~/"
     }
+
     return labelFor(match)
 }
 

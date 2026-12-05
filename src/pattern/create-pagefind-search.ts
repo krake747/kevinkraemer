@@ -36,6 +36,7 @@ async function loadPagefind(): Promise<PagefindModule | null> {
             return null
         }
         pagefindCache.current = { status: "ready", module: moduleValidation.output }
+
         return moduleValidation.output
     } catch {
         return null
@@ -50,6 +51,7 @@ async function searchPagefind(query: string, maxResults = 5): Promise<SearchOutc
 
     const response = await pagefind.search(query)
     const rawResults = await Promise.all(response.results.slice(0, maxResults).map((result) => result.data()))
+
     return toSearchOutcome(rawResults, response.results.length)
 }
 

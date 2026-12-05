@@ -19,6 +19,7 @@ function prefixSegment(html: string, from: number, to: number): Segment[] {
     if (to <= from) {
         return []
     }
+
     return [{ kind: "html", html: html.slice(from, to) }]
 }
 

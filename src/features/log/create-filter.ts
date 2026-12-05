@@ -24,6 +24,7 @@ export function createLogFilter(entries: () => LogEntry[]) {
         if (!isReady() || tag === undefined) {
             return []
         }
+
         return Array.isArray(tag) ? tag : [tag]
     })
 

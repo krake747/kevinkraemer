@@ -27,6 +27,7 @@ function pixelClass(closed: boolean, tone: Tone): string {
     if (closed && tone === "lid") {
         return "bg-stone-500 dark:bg-stone-400"
     }
+
     return TONE_CLASS[tone]
 }
 
@@ -72,6 +73,7 @@ function createBlink(active: () => boolean): Accessor<boolean> {
         (on) => {
             if (!on) {
                 setBlinking(false)
+
                 return () => {}
             }
             let open: ReturnType<typeof setTimeout> | undefined
@@ -92,12 +94,14 @@ function createBlink(active: () => boolean): Accessor<boolean> {
                 )
             }
             schedule()
+
             return () => {
                 clearTimeout(open)
                 clearTimeout(close)
             }
         },
     )
+
     return blinking
 }
 
@@ -108,6 +112,7 @@ function createGlance(active: () => boolean): Accessor<boolean> {
         (on) => {
             if (!on) {
                 setLeft(false)
+
                 return () => {}
             }
             let timer: ReturnType<typeof setTimeout> | undefined
@@ -121,11 +126,13 @@ function createGlance(active: () => boolean): Accessor<boolean> {
                 )
             }
             step()
+
             return () => {
                 clearTimeout(timer)
             }
         },
     )
+
     return left
 }
 
@@ -136,16 +143,19 @@ function createGreeting(active: () => boolean): Accessor<boolean> {
         (on) => {
             if (!on) {
                 setGreeting(false)
+
                 return () => {}
             }
             const open = setTimeout(() => setGreeting(true), GREET_OPEN_DELAY)
             const shut = setTimeout(() => setGreeting(false), GREET_SHUT_DELAY)
+
             return () => {
                 clearTimeout(open)
                 clearTimeout(shut)
             }
         },
     )
+
     return greeting
 }
 
@@ -192,12 +202,14 @@ export function FooterPixelAvatar(footerPixelAvatarProps: VoidProps<ComponentPro
         if (prefersReducedMotion()) {
             return false
         }
+
         return FACES[mood()].some((row) => row.includes("lid"))
     })
     const glanceLeft = createGlance(() => {
         if (prefersReducedMotion()) {
             return false
         }
+
         return mood() === "scan"
     })
     const sayingHi = createGreeting(() => mood() === "talk" && !prefersReducedMotion())
@@ -208,6 +220,7 @@ export function FooterPixelAvatar(footerPixelAvatarProps: VoidProps<ComponentPro
         if (mood() === "talk" && sayingHi()) {
             return TALKING_FACE
         }
+
         return FACES[mood()]
     })
     const forwarded = omit(props, "class", "mood", "children")

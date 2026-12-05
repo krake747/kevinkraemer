@@ -75,10 +75,12 @@ export function LogToc(props: VoidProps<{ entries: LogTocEntry[] }>) {
             for (const heading of headings) {
                 observer.observe(heading)
             }
+
             return () => {
                 observer.disconnect()
             }
         }
+
         return () => {}
     })
 

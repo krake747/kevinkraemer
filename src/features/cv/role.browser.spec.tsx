@@ -8,6 +8,7 @@ function periodOf(current: boolean | undefined): EmploymentPeriod {
     if (current === true) {
         return { kind: "current", start: "Jan 2020" }
     }
+
     return { kind: "past", start: "Jan 2018", end: "Dec 2019" }
 }
 

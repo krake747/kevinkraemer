@@ -7,6 +7,7 @@ import { httpStatus } from "@solidjs/web"
 
 export function LogNotFound() {
     httpStatus(404)
+
     return (
         <PageColumn>
             <Seo title="Log not found" description="The requested log entry does not exist." />

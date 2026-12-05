@@ -29,6 +29,7 @@ function scopeModelContext(hostObject: object): ModelContext | undefined {
     if (!("modelContext" in hostObject)) {
         return undefined
     }
+
     return isModelContext(hostObject.modelContext) ? hostObject.modelContext : undefined
 }
 

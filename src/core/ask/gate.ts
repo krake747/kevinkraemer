@@ -47,6 +47,7 @@ function relevance(answers: AskAnswers, answerName: string, pagePath: string): R
     if (!parsed.success) {
         return Result.err(new AskMalformedResponse({ message: "Missing relevance answer", page: pagePath }))
     }
+
     return Result.ok(parsed.output.noul)
 }
 
@@ -73,6 +74,7 @@ export function parseJudgment(
                 })),
             ),
         )
+
         return Result.ok({ answerability: answerable.output.noul, pageRelevance })
     })
 }

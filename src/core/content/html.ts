@@ -68,6 +68,7 @@ const cleaners: ((doc: Document) => void)[] = [removeSelectors, removeLambdaSpan
 function cleanWithDom(html: string): string {
     const doc = new DOMParser().parseFromString(html, "text/html")
     cleaners.forEach((cleaner) => cleaner(doc))
+
     return (doc.body?.innerHTML ?? "").replace(COLLAPSE_BLANK, "\n\n")
 }
 

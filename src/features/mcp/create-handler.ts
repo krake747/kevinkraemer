@@ -69,6 +69,7 @@ export function createMcpHandler(environment: unknown): (request: Request) => Pr
                     if (contents === undefined) {
                         throw new ResourceNotFoundError(resourceUri.href)
                     }
+
                     return { contents: [contents] }
                 },
             )

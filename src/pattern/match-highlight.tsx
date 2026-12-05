@@ -13,6 +13,7 @@ export function MatchHighlight(
         if (ranges.length === 0) {
             return null
         }
+
         return matchSegments(props.text, ranges)
     }
 

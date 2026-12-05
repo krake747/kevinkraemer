@@ -59,6 +59,7 @@ async function readPostInput(request: Request): Promise<RequestInput | { kind: "
     if (bodyExceedsByteLimit(body)) {
         return { kind: "too-large" }
     }
+
     return parseBodyText(body)
 }
 
@@ -69,6 +70,7 @@ function parseSummarizeToken(rawSummarize: string | null): SummarizeToken {
     if (FALSE_TOKENS.has(rawSummarize)) {
         return { kind: "value", enabled: false }
     }
+
     return { kind: "invalid", raw: rawSummarize }
 }
 
@@ -78,6 +80,7 @@ function readGetInput(request: Request): RequestInput {
     if (summarizeToken.kind === "invalid") {
         return { kind: "invalid-summarize", raw: summarizeToken.raw }
     }
+
     return {
         kind: "parsed",
         body: {
@@ -104,6 +107,7 @@ function caughtToResponse(error: unknown): Response {
     } else {
         console.error("ask defect", error)
     }
+
     return problemResponse(defectProblem(), corsHeaders)
 }
 

@@ -32,6 +32,7 @@ export function getOperation(path: string): OperationObject {
     if (operation === undefined) {
         throw new Error(`Missing GET operation for ${path}`)
     }
+
     return operation
 }
 
@@ -59,6 +60,7 @@ export function inlineResponse(
     if ("$ref" in response) {
         throw new Error(`${context} must declare an inline response`)
     }
+
     return response
 }
 
@@ -75,6 +77,7 @@ export function required<T>(value: T | undefined, context: string): T {
     if (value === undefined) {
         throw new Error(`${context} is not declared`)
     }
+
     return value
 }
 
@@ -82,6 +85,7 @@ function inlineSchema(schema: SchemaRefOrObject, context: string): SchemaRefOrOb
     if ("$ref" in schema) {
         throw new Error(`${context} must declare an inline schema`)
     }
+
     return schema
 }
 
@@ -127,6 +131,7 @@ function allResolvedParameters(): ResolvedParameter[] {
                 const name = parameter.$ref.split("/").pop() ?? ""
                 return { ref: parameter.$ref, resolved: openapiDocument.components.parameters[name] }
             }
+
             return { ref: null, resolved: parameter }
         })
 }
@@ -137,6 +142,7 @@ export function pageJsonCandidates(operation: OperationObject): SchemaRefOrObjec
     if (schema === undefined) {
         return []
     }
+
     return "$ref" in schema ? [schema] : (schema.oneOf ?? []).filter((entry) => typeof entry !== "boolean")
 }
 
@@ -151,6 +157,7 @@ export function untypedSuccesses(): { path: string; media: string }[] {
         if (entries.length === 0) {
             return [{ path, media: "(none)" }]
         }
+
         return entries.filter(([, value]) => value?.schema === undefined).map(([media]) => ({ path, media }))
     })
 }
@@ -200,6 +207,7 @@ function parameterDescriptionIssues(parameter: DeclaredParameter): string[] {
 function parameterSchemaIssues(parameter: DeclaredParameter): string[] {
     try {
         inlineSchema(parameter.schema, `parameter ${parameter.name}`)
+
         return []
     } catch {
         return [`parameter ${parameter.name} without inline schema`]
@@ -226,6 +234,7 @@ export function parameterIssues(): string[] {
     const parameters = resolved.map(({ ref, resolved: value }) => required(value, `parameter ${ref ?? "inline"}`))
     const pathParameters = parameters.filter((parameter) => parameter.in === "path")
     const missingPath = pathParameters.length === 0 ? ["no path parameters declared"] : []
+
     return [...parameters.flatMap(describeParameter), ...missingPath, ...pathParameters.flatMap(pathParameterIssues)]
 }
 

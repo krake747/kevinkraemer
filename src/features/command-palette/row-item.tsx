@@ -13,6 +13,7 @@ export function CommandPaletteRowItem(props: VoidProps<{ row: CommandPaletteRow 
         if (flash.kind === "flash" && flash.id === state.flashedAction()) {
             return { text: flash.label, flashed: true }
         }
+
         return { text: props.row.label, flashed: false }
     })
     const query = () => state.input()

@@ -6,6 +6,7 @@ export function getWordCount(body: string): number {
     if (trimmed === "") {
         return 0
     }
+
     return trimmed.split(/\s+/).length
 }
 

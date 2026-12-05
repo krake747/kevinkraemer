@@ -46,6 +46,7 @@ function makeTool(options: ToolOptions = {}) {
                         if (options.answerFails === true) {
                             return Promise.resolve(Result.err(new AskUpstream({ message: "failed", cause: null })))
                         }
+
                         return Promise.resolve(Result.ok("Kevin built a risk engine."))
                     },
                 }

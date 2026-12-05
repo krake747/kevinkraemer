@@ -9,5 +9,6 @@ export function mapToNonEmpty<T, U>(items: readonly T[], map: (item: T) => U, co
     if (!isNonEmpty(mapped)) {
         throw new Error(`${collectionName} is empty`)
     }
+
     return mapped
 }

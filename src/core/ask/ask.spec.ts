@@ -62,6 +62,7 @@ describe("asking a question", () => {
             judge: async () => Result.ok({ ...hit(tapePrints), answerability: 0.4 }),
             answer: async () => {
                 answerCalled = true
+
                 return Result.err(new AskUpstream({ message: "must not synthesize without summarize", cause: null }))
             },
         }

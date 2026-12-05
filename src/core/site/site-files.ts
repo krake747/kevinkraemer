@@ -61,6 +61,7 @@ function skillFrontmatterAttributes(name: string, markdown: string): SkillFrontm
     if (!parsed.success) {
         throw new Error(`Skill ${name} needs front matter`)
     }
+
     return parsed.output
 }
 
@@ -71,6 +72,7 @@ function skillNameEntry(candidate: { directory: string; rawValue: unknown }): st
     if (candidate.rawValue !== candidate.directory) {
         throw new Error(`Skill ${candidate.directory} needs a name that matches its directory`)
     }
+
     return candidate.rawValue
 }
 
@@ -83,6 +85,7 @@ function skillDescriptionEntry(candidate: { name: string; rawValue: unknown }): 
             `Skill ${candidate.name} needs a description of at most ${SKILL_DESCRIPTION_MAX_LENGTH} characters`,
         )
     }
+
     return candidate.rawValue
 }
 
@@ -163,6 +166,7 @@ export function extractExecutableInlineScripts(html: string): string[] {
         }
         scripts.push(body)
     }
+
     return scripts
 }
 
@@ -183,6 +187,7 @@ export function withScriptHashes(cspHeaderValue: string, hashSources: string[]):
                 .split(/\s+/)
                 .slice(1)
                 .filter((source) => source !== "'unsafe-inline'" && !hashSourcePattern.test(source))
+
             return [name, ...sources, ...hashes].join(" ")
         })
         .join("; ")
@@ -207,6 +212,7 @@ function headerBlock(endpoint: Endpoint, apiVersion: string): string {
     if (endpoint.headers?.cacheControl !== undefined) {
         lines.push(`  Cache-Control: ${endpoint.headers.cacheControl}`)
     }
+
     return lines.join("\n")
 }
 

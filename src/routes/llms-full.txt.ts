@@ -20,6 +20,7 @@ function formatLogEntry(logEntry: LogEntry): string[] {
         lines.push(`Tags: ${logEntry.tags.join(", ")}`)
     }
     lines.push("", logEntry.description, "---", "", logEntry.body, "---", "")
+
     return lines
 }
 

@@ -13,5 +13,6 @@ afterEach(() => {
 export function renderToContainer(renderView: () => JSX.Element): HTMLElement {
     const container = document.createElement("div")
     disposers.push(render(renderView, container))
+
     return container
 }

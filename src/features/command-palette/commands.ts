@@ -116,6 +116,7 @@ function scoreCommand(command: CommandPaletteCommand, query: string): ScoredComm
     if (best <= 0) {
         return null
     }
+
     return { command, labelMatch: labelScore > 0, score: best }
 }
 
@@ -124,6 +125,7 @@ export function matchCommandPaletteCommands(query: string, commands: CommandPale
     if (trimmed === "") {
         return commands
     }
+
     return commands
         .map((command) => scoreCommand(command, trimmed))
         .filter((scored): scored is ScoredCommand => scored !== null)

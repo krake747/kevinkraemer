@@ -27,6 +27,7 @@ export function createScrollReveal() {
     return (element: Element) => {
         if (element.getBoundingClientRect().bottom < 0) {
             revealItems(element, false)
+
             return
         }
         add(element)

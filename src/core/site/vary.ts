@@ -15,6 +15,7 @@ export function mergeVary(existingVary: string | null, ...tokens: string[]): str
     for (const token of tokens) {
         push(token)
     }
+
     return merged.join(", ")
 }
 

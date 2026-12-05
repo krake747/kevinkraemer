@@ -52,15 +52,18 @@ function executeRowAction(action: CommandPaletteRowAction, paletteDeps: CommandP
         case "navigate": {
             paletteDeps.close()
             paletteDeps.navigate(action.href)
+
             return
         }
         case "external": {
             paletteDeps.close()
             paletteDeps.openExternal(action.href)
+
             return
         }
         case "runAction": {
             paletteDeps.runAction(action.id)
+
             return
         }
         default: {
@@ -92,6 +95,7 @@ function rowFlash(command: CommandPaletteCommand): CommandPaletteRowFlash {
     if (command.kind === "action" && command.flashLabel !== undefined) {
         return { kind: "flash", id: command.id, label: command.flashLabel }
     }
+
     return { kind: "none" }
 }
 

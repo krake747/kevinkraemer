@@ -7,6 +7,7 @@ import { httpStatus } from "@solidjs/web"
 
 export function ProjectNotFound() {
     httpStatus(404)
+
     return (
         <PageColumn>
             <Seo title="Case file not found" description="The requested case file does not exist." />
