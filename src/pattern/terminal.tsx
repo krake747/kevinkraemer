@@ -31,7 +31,7 @@ export function TerminalSection(props: TerminalSectionProps) {
             aria-labelledby={commandId()}
             ref={revealRef}
             class={cx(
-                "reveal-section border-t border-stone-200 px-4 py-16 sm:px-6 sm:py-20 md:px-12 lg:px-24 dark:border-stone-800",
+                "reveal-section border-t border-kk-line px-4 py-16 sm:px-6 sm:py-20 md:px-12 lg:px-24",
                 props.class,
             )}
         >

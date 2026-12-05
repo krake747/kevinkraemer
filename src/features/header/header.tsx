@@ -14,10 +14,10 @@ export function Header(props: ParentProps) {
     return (
         <header
             data-pagefind-ignore
-            class="fixed top-0 right-0 left-0 z-40 h-[calc(var(--header-h)+env(safe-area-inset-top))] border-b border-stone-200 bg-stone-50/95 pt-[env(safe-area-inset-top)] backdrop-blur-sm dark:border-stone-800 dark:bg-stone-950/95 print:hidden"
+            class="fixed top-0 right-0 left-0 z-40 h-[calc(var(--header-h)+env(safe-area-inset-top))] border-b border-kk-line bg-kk-ground/95 pt-[env(safe-area-inset-top)] backdrop-blur-sm print:hidden"
         >
             <div class="flex h-full max-w-full items-stretch text-sm">
-                <div class="relative flex shrink-0 items-center gap-2 border-r border-stone-200 px-3 sm:px-4 dark:border-stone-800">
+                <div class="relative flex shrink-0 items-center gap-2 border-r border-kk-line px-3 sm:px-4">
                     <a
                         href="/"
                         class="hit-area-x-5 hit-area-y-3.5 font-mono text-xs text-emerald-800 dark:text-emerald-300"
@@ -27,10 +27,10 @@ export function Header(props: ParentProps) {
                     </a>
                     <DecorMark position="bottom-right" arm="short" />
                 </div>
-                <div class="flex flex-1 items-center border-r border-stone-200 px-3 md:hidden dark:border-stone-800">
+                <div class="flex flex-1 items-center border-r border-kk-line px-3 md:hidden">
                     <span class="font-mono text-xs text-stone-600 dark:text-stone-300">{pageLabel()}</span>
                 </div>
-                <div class="relative hidden flex-1 items-center justify-center border-r border-stone-200 px-2 sm:px-4 md:flex dark:border-stone-800">
+                <div class="relative hidden flex-1 items-center justify-center border-r border-kk-line px-2 sm:px-4 md:flex">
                     <nav class="flex items-center gap-4">
                         <For each={TOP_NAV}>
                             {(navEntry) => {
@@ -53,7 +53,7 @@ export function Header(props: ParentProps) {
                     </nav>
                     <DecorMark position="bottom-right" arm="short" />
                 </div>
-                <div class="hidden flex-1 items-center justify-center border-r border-stone-200 px-2 sm:px-4 md:flex dark:border-stone-800">
+                <div class="hidden flex-1 items-center justify-center border-r border-kk-line px-2 sm:px-4 md:flex">
                     <Show when={sectionLinks().length > 0}>
                         <nav class="flex items-center gap-4">
                             <For each={sectionLinks()}>

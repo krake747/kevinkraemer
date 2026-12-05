@@ -5,18 +5,21 @@ former per-token pages; `system.md` stays the index.
 
 ## Color: `Single Signal`
 
-Two hues on warm charcoal: **stone** carries every ground and text, **emerald** is the one signal
-capped at `≤10%` of any screen, **amber** is reserved for warnings. No other color.
+Two hues on warm charcoal: **stone** carries text and light grounds, **emerald** is the one signal
+capped at `≤10%` of any screen, **amber** is reserved for warnings. Dark surfaces are **`kk`
+tokens**: `kk-ground` page, `kk-panel` panel and input, `kk-tint` code and tinted fill, `kk-line`
+hairlines. Values are measured from the Grok marketing page in a live browser session, never
+Tailwind defaults. No other color.
 
-| Ground        | Light               | Dark                     |
-| ------------- | ------------------- | ------------------------ |
-| Page          | `bg-stone-50`       | `dark:bg-stone-950`      |
-| Panel, input  | `bg-stone-100`      | `dark:bg-stone-900`      |
-| Inline code   | `bg-stone-100`      | `dark:bg-stone-800`      |
-| Code block    | `bg-stone-900`      | `dark:bg-stone-950`      |
-| Selected chip | `bg-emerald-500/10` | `dark:bg-emerald-500/20` |
+| Ground        | Class                                | Light                       | Dark                        |
+| ------------- | ------------------------------------ | --------------------------- | --------------------------- |
+| Page          | `bg-kk-ground`                       | `oklch(97.96% …)` `#f9f8f7` | `oklch(18.3% …)` `#131211`  |
+| Panel, input  | `bg-kk-panel`                        | `oklch(99.65% …)` `#fefefc` | `oklch(20.54% …)` `#181716` |
+| Inline code   | `bg-kk-tint`                         | `oklch(95.81% …)` `#f1f1f1` | `oklch(23.96% …)` `#201f1d` |
+| Code block    | `bg-stone-900` / `dark:bg-kk-ground` | deliberate dark slab        | Grok canvas                 |
+| Selected chip | `bg-emerald-500/10`                  | unchanged                   | `dark:bg-emerald-500/20`    |
 
-Text stays on the stone scale; never emerald body text. Borders stay stone, active
+Text stays on the stone scale; never emerald body text. Hairlines are `border-kk-line`, active
 `border-emerald-500/30`. Dark mode gets one wash only. Theme follows system until chosen, persisted
 in `src/core/theme.ts`.
 

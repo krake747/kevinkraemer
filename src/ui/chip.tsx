@@ -8,7 +8,7 @@ const chip = cva({
     variants: {
         selected: {
             true: "border-emerald-500/30 bg-emerald-500/10 text-emerald-800 dark:border-emerald-500/30 dark:bg-emerald-500/20 dark:text-emerald-400",
-            false: "border-stone-300/60 bg-transparent text-stone-700 hover:border-stone-400 hover:bg-stone-100 dark:border-stone-700/60 dark:text-stone-400 dark:hover:border-stone-600 dark:hover:bg-stone-800/50",
+            false: "border-stone-300/60 bg-transparent text-stone-700 hover:border-stone-400 hover:bg-kk-tint dark:border-stone-700/60 dark:text-stone-400 dark:hover:border-stone-600 dark:hover:bg-kk-tint/50",
         },
     },
     defaultVariants: {

@@ -23,10 +23,7 @@ export function CodeBlock(props: ComponentProps<"pre">) {
         <pre
             {...rest}
             data-codeblock
-            class={cx(
-                "kk-scrollbar relative border border-stone-200 bg-stone-900 p-4 dark:border-stone-800 dark:bg-stone-950",
-                props.class,
-            )}
+            class={cx("kk-scrollbar relative border border-kk-line bg-stone-900 p-4 dark:bg-kk-ground", props.class)}
         >
             <Show when={isCopySupported()}>
                 <button

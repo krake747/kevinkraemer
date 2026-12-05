@@ -16,7 +16,7 @@ export function SearchShortcuts() {
                     <Anchor
                         href={link.href}
                         variant="subtle"
-                        class="hit-area-y-2.5 border border-stone-200 px-2.5 py-1 hover:border-emerald-500/30 dark:border-stone-800"
+                        class="hit-area-y-2.5 border border-kk-line px-2.5 py-1 hover:border-emerald-500/30"
                     >
                         {link.label}
                     </Anchor>

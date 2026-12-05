@@ -72,7 +72,7 @@ export function CommandItem(props: ComponentProps<typeof BaseCommandItem>) {
         <BaseCommandItem
             {...rest}
             class={cx(
-                "hit-area-y-0.5 flex w-full items-center gap-3 px-4 py-2.5 text-start font-mono text-sm text-stone-600 select-none data-highlighted:bg-stone-100 data-highlighted:text-emerald-800 dark:text-stone-300 dark:data-highlighted:bg-stone-900 dark:data-highlighted:text-emerald-400",
+                "hit-area-y-0.5 flex w-full items-center gap-3 px-4 py-2.5 text-start font-mono text-sm text-stone-600 select-none data-highlighted:bg-kk-panel data-highlighted:text-emerald-800 dark:text-stone-300 dark:data-highlighted:text-emerald-400",
                 props.class,
             )}
         >

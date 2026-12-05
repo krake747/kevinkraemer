@@ -86,6 +86,11 @@
 
 @theme {
     --max-width-prose: 70ch;
+
+    --color-kk-ground: oklch(97.96% 0.0017 67.8);
+    --color-kk-panel: oklch(99.65% 0.0026 106.4);
+    --color-kk-tint: oklch(95.81% 0 89.9);
+    --color-kk-line: oklch(92.21% 0.0029 84.6);
 }
 
 @theme inline {
@@ -203,20 +208,20 @@
         }
 
         &[data-color-scheme="dark"] {
-            background-color: var(--color-stone-950);
+            background-color: var(--color-kk-ground);
             color-scheme: dark;
         }
 
         @media (prefers-color-scheme: dark) {
             &[data-color-scheme="system"] {
-                background-color: var(--color-stone-950);
+                background-color: var(--color-kk-ground);
                 color-scheme: dark;
             }
         }
     }
 
     body {
-        @apply bg-stone-50 text-pretty text-stone-800 antialiased dark:bg-stone-950 dark:text-stone-200;
+        @apply bg-kk-ground text-pretty text-stone-800 antialiased dark:text-stone-200;
     }
 
     a,
@@ -279,6 +284,10 @@
 
     :root {
         @variant dark {
+            --color-kk-ground: oklch(18.3% 0.0026 67.7);
+            --color-kk-panel: oklch(20.54% 0.0025 67.7);
+            --color-kk-tint: oklch(23.96% 0.004 84.6);
+            --color-kk-line: oklch(28.23% 0.0047 67.6);
             --graph-accent: oklch(0.76 0.14 160);
             --graph-frame: var(--color-stone-700);
             --graph-muted: var(--color-stone-500);

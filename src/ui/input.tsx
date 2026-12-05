@@ -6,7 +6,7 @@ export function Input(props: ComponentProps<"input">) {
     const rest = omit(props, "class", "children", "ref")
 
     return (
-        <label class="flex min-w-0 flex-1 items-center gap-2 border border-stone-300/60 bg-stone-100 pr-4 pl-3 transition-colors focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-500/20 dark:border-stone-700/60 dark:bg-stone-900">
+        <label class="flex min-w-0 flex-1 items-center gap-2 border border-stone-300/60 bg-kk-panel pr-4 pl-3 transition-colors focus-within:border-emerald-500 focus-within:ring-2 focus-within:ring-emerald-500/20 dark:border-stone-700/60">
             {props.children}
             <input
                 {...rest}

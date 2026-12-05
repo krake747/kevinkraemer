@@ -24,8 +24,8 @@ type SeoLogEntry = SeoBase & {
 
 type SeoProps = SeoPage | SeoLogEntry
 
-export const themeColorLight = "#fafaf9"
-export const themeColorDark = "#0c0a09"
+export const themeColorLight = "#f9f8f7"
+export const themeColorDark = "#131211"
 
 export function BreadcrumbSchema(props: VoidProps<{ trail: Breadcrumb[] }>) {
     return <Script type="application/ld+json">{JSON.stringify(toJsonLd(makeBreadcrumbListSchema(props.trail)))}</Script>

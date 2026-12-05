@@ -36,8 +36,11 @@ Allowed, in this order of preference:
    `StackRow`, `TerminalCommandHeader`, `SectionHeading`, `PanelLabel` live in `src/pattern`
    (`stack.tsx`, `terminal.tsx`, `section.tsx`). The variant union is the source of truth for what
    exists.
-2. **Tailwind scale classes**: `stone-*` for grounds, borders, and text; `emerald-*` for signal;
-   `amber-*` for warning. Exact values and mix percentages: `src/app.css` and the `src/ui` variants.
+2. **Tailwind scale classes**: `stone-*` for light grounds, text, and all borders and text in both
+   schemes; `emerald-*` for signal; `amber-*` for warning. Exact values and mix percentages:
+   `src/app.css` and the `src/ui` variants. Dark surfaces are the exception: they read the `kk-*`
+   tokens (`bg-kk-ground`, `bg-kk-panel`, `bg-kk-tint`, `border-kk-line`), defined in `@theme` with
+   measured values, because no Tailwind default matches the target.
 3. **`@theme` tokens**: `--ease-out-quart` and the other easing curves, `--graph-accent`,
    `--graph-frame`, `--graph-muted`, `--graph-faint` for the graph utilities.
 
@@ -48,6 +51,8 @@ Never:
 - A new shade of stone, emerald, or amber. Match the nearest existing usage instead.
 - A background, text, or border color invented at a call site. If no component variant gives you the
   look, the variant is missing: add it to the component's inline CVA, do not override `class`.
+  Custom values live in exactly one place: `@theme` `--color-kk-*` tokens in `src/app.css`, prefixed
+  `kk` so no reviewer mistakes them for Tailwind defaults.
 - A second gradient. The one sanctioned gradient is `body::before`, dark mode only.
 
 ## Module shape

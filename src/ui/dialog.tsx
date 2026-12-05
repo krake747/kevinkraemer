@@ -13,7 +13,7 @@ import { omit } from "solid-js"
 export { Dialog, DialogTrigger }
 
 const dialogContent = cva({
-    base: "fixed z-50 overflow-hidden border border-stone-200 bg-stone-50 transition-[opacity,scale] duration-150 ease-out-quart data-closed:opacity-0 data-ending-style:scale-98 data-ending-style:opacity-0 data-ending-style:duration-100 data-starting-style:scale-98 data-starting-style:opacity-0 dark:border-stone-800 dark:bg-stone-950",
+    base: "fixed z-50 overflow-hidden border border-kk-line bg-kk-ground transition-[opacity,scale] duration-150 ease-out-quart data-closed:opacity-0 data-ending-style:scale-98 data-ending-style:opacity-0 data-ending-style:duration-100 data-starting-style:scale-98 data-starting-style:opacity-0",
     variants: {
         align: {
             center: "inset-x-4 inset-y-0 m-auto h-fit",
@@ -38,7 +38,7 @@ export function DialogBackdrop(props: ComponentProps<typeof BaseDialogBackdrop>)
         <BaseDialogBackdrop
             {...rest}
             class={cx(
-                "fixed inset-0 z-50 bg-stone-950/20 transition-opacity duration-150 ease-out-quart data-closed:opacity-0 data-ending-style:opacity-0 data-ending-style:duration-100 data-starting-style:opacity-0 dark:bg-stone-950/40",
+                "fixed inset-0 z-50 bg-stone-950/20 transition-opacity duration-150 ease-out-quart data-closed:opacity-0 data-ending-style:opacity-0 data-ending-style:duration-100 data-starting-style:opacity-0 dark:bg-kk-ground/40",
                 props.class,
             )}
         >

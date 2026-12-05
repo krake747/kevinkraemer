@@ -14,12 +14,12 @@ const RAIL_TOC = [
 export function ProjectRail(props: VoidProps<{ project: Project }>) {
     return (
         <>
-            <PanelLabel id="project-rail-label" class="mb-0 border-b border-stone-200 pb-2 dark:border-stone-800">
+            <PanelLabel id="project-rail-label" class="mb-0 border-b border-kk-line pb-2">
                 case file
             </PanelLabel>
             <ProjectMetadata project={props.project} />
             <nav aria-label="On this page" class="mt-2">
-                <PanelLabel class="border-b border-stone-200 pb-2 dark:border-stone-800">on this page</PanelLabel>
+                <PanelLabel class="border-b border-kk-line pb-2">on this page</PanelLabel>
                 <ol class="mt-2 flex flex-col gap-2 font-mono text-sm">
                     <For each={RAIL_TOC}>
                         {(railLink) => (

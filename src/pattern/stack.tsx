@@ -19,7 +19,7 @@ export function Stack(props: StackProps): JSX.Element {
 }
 
 export const stackRow = cva({
-    base: "border border-stone-200/80 bg-stone-100 dark:border-stone-800 dark:bg-stone-900",
+    base: "border border-kk-line/80 bg-kk-panel",
     variants: {
         size: {
             default: "px-4 py-5",

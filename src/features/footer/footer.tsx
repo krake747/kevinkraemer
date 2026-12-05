@@ -44,14 +44,14 @@ export function Footer() {
         <footer
             ref={footerElement}
             data-pagefind-ignore
-            class="fixed right-0 bottom-0 left-0 z-40 border-t border-stone-200 bg-stone-50/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-sm dark:border-stone-800 dark:bg-stone-950/95 print:hidden"
+            class="fixed right-0 bottom-0 left-0 z-40 border-t border-kk-line bg-kk-ground/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-sm print:hidden"
         >
             <div class="flex h-10 max-w-full items-stretch text-xs">
-                <div class="relative flex shrink-0 items-center gap-2 border-r border-stone-200 px-3 sm:px-4 dark:border-stone-800">
+                <div class="relative flex shrink-0 items-center gap-2 border-r border-kk-line px-3 sm:px-4">
                     <FooterPixelAvatar mood={moodForPathname(location.pathname, night())} />
                     <DecorMark position="top-right" arm="short" class="rotate-180" />
                 </div>
-                <div class="relative hidden flex-1 items-center justify-center gap-4 border-r border-stone-200 px-4 font-mono text-stone-600 sm:flex dark:border-stone-800 dark:text-stone-300">
+                <div class="relative hidden flex-1 items-center justify-center gap-4 border-r border-kk-line px-4 font-mono text-stone-600 sm:flex dark:border-kk-line dark:text-stone-300">
                     <span class="flex items-center gap-1.5">
                         Built with intent <ZapIcon class="inline size-4" />
                     </span>

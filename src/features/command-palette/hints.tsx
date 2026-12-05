@@ -10,7 +10,7 @@ export function CommandPaletteHints() {
         <div
             class={cx(
                 "flex items-center gap-3 border-t border-stone-200 px-4 py-2 font-mono text-xs",
-                "text-stone-600 dark:border-stone-800 dark:text-stone-400",
+                "text-stone-600 dark:border-kk-line dark:text-stone-400",
             )}
         >
             <span class="flex items-center gap-1">

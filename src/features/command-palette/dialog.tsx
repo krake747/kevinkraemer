@@ -61,7 +61,7 @@ function CommandPaletteDialogBody(props: VoidProps<{ open: boolean; onOpenChange
                         actions.run(rowId)
                     }}
                 >
-                    <div class="flex items-center gap-2 border-b border-stone-200 px-4 focus-within:border-emerald-600 dark:border-stone-800 dark:focus-within:border-emerald-400">
+                    <div class="flex items-center gap-2 border-b border-kk-line px-4 focus-within:border-emerald-600 dark:focus-within:border-emerald-400">
                         <span aria-hidden="true" class="font-mono text-sm text-emerald-800 dark:text-emerald-400">
                             $
                         </span>

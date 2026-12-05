@@ -48,20 +48,20 @@ export function LogGraphFlow(props: VoidProps<{ spec: GraphFlowSpec }>) {
     return (
         <figure class="not-prose relative my-8 graph-frame font-mono text-sm/6" aria-label={props.spec.title}>
             <div
-                class="absolute top-0 left-1/2 z-10 w-max -translate-x-1/2 -translate-y-1/2 bg-stone-50 px-3 text-xs tracking-widest text-(--graph-accent) dark:bg-stone-950"
+                class="absolute top-0 left-1/2 z-10 w-max -translate-x-1/2 -translate-y-1/2 bg-kk-ground px-3 text-xs tracking-widest text-(--graph-accent)"
                 aria-hidden="true"
             >
                 [ {props.spec.title} ]
             </div>
             <span
                 aria-hidden="true"
-                class="pointer-events-none absolute top-0 left-0 z-10 flex size-4 -translate-x-1/2 -translate-y-1/2 items-center justify-center bg-stone-50 font-mono text-sm/none text-(--graph-muted) dark:bg-stone-950"
+                class="pointer-events-none absolute top-0 left-0 z-10 flex size-4 -translate-x-1/2 -translate-y-1/2 items-center justify-center bg-kk-ground font-mono text-sm/none text-(--graph-muted)"
             >
                 +
             </span>
             <span
                 aria-hidden="true"
-                class="pointer-events-none absolute top-0 right-0 z-10 flex size-4 translate-x-1/2 -translate-y-1/2 items-center justify-center bg-stone-50 font-mono text-sm/none text-(--graph-muted) dark:bg-stone-950"
+                class="pointer-events-none absolute top-0 right-0 z-10 flex size-4 translate-x-1/2 -translate-y-1/2 items-center justify-center bg-kk-ground font-mono text-sm/none text-(--graph-muted)"
             >
                 +
             </span>
@@ -107,13 +107,13 @@ export function LogGraphFlow(props: VoidProps<{ spec: GraphFlowSpec }>) {
                 </div>
             </div>
             <span
-                class="pointer-events-none absolute bottom-0 left-0 z-10 flex size-4 -translate-x-1/2 translate-y-1/2 items-center justify-center bg-stone-50 font-mono text-sm/none text-(--graph-muted) dark:bg-stone-950"
+                class="pointer-events-none absolute bottom-0 left-0 z-10 flex size-4 -translate-x-1/2 translate-y-1/2 items-center justify-center bg-kk-ground font-mono text-sm/none text-(--graph-muted)"
                 aria-hidden="true"
             >
                 +
             </span>
             <span
-                class="pointer-events-none absolute right-0 bottom-0 z-10 flex size-4 translate-x-1/2 translate-y-1/2 items-center justify-center bg-stone-50 font-mono text-sm/none text-(--graph-muted) dark:bg-stone-950"
+                class="pointer-events-none absolute right-0 bottom-0 z-10 flex size-4 translate-x-1/2 translate-y-1/2 items-center justify-center bg-kk-ground font-mono text-sm/none text-(--graph-muted)"
                 aria-hidden="true"
             >
                 +

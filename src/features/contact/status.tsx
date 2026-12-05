@@ -44,7 +44,7 @@ export function ContactStatusDisclosure() {
 export function ContactStatusPanel() {
     return (
         <div>
-            <PanelLabel id="contact-status-label" class="border-b border-stone-200 pb-2 dark:border-stone-800">
+            <PanelLabel id="contact-status-label" class="border-b border-kk-line pb-2">
                 status
             </PanelLabel>
             <ContactStatusRows />

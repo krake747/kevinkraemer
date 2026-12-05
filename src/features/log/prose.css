@@ -56,11 +56,11 @@
     }
 
     .log-entry :not(pre) > code {
-        @apply rounded bg-stone-100 px-1.5 py-0.5 text-sm font-normal text-emerald-700 dark:bg-stone-800 dark:text-emerald-400;
+        @apply rounded bg-kk-tint px-1.5 py-0.5 text-sm font-normal text-emerald-700 dark:text-emerald-400;
     }
 
     .log-entry pre {
-        @apply my-6 overflow-x-auto border border-stone-200 bg-stone-900 dark:border-stone-800 dark:bg-stone-950;
+        @apply my-6 overflow-x-auto border border-kk-line bg-stone-900 dark:bg-kk-ground;
     }
 
     .log-entry pre code {
@@ -72,6 +72,6 @@
     }
 
     .log-entry hr {
-        @apply my-8 border-0 border-t border-stone-200 dark:border-stone-800;
+        @apply my-8 border-0 border-t border-kk-line;
     }
 }

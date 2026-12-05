@@ -12,7 +12,7 @@ import { For, Show, createMemo, type VoidProps } from "solid-js"
 
 function FeaturedProject(props: VoidProps<{ project: Project }>) {
     return (
-        <li class="group flex flex-col gap-6 border-t border-stone-200/80 py-10 md:flex-row md:gap-12 dark:border-stone-800">
+        <li class="group flex flex-col gap-6 border-t border-kk-line/80 py-10 md:flex-row md:gap-12">
             <div class="flex flex-col gap-4 md:w-60 md:shrink-0">
                 <div class="flex flex-col gap-2">
                     <span class="inline-block transition-transform duration-150 ease-out-quart group-hover:pointer-fine:translate-x-0.5">
@@ -58,7 +58,7 @@ function FeaturedProject(props: VoidProps<{ project: Project }>) {
 function CompactProjectRow(props: VoidProps<{ project: Project }>) {
     const titleId = () => `project-${props.project.id}-title`
     return (
-        <li class="border-t border-stone-200/80 dark:border-stone-800">
+        <li class="border-t border-kk-line/80">
             <a
                 href={`/projects/${props.project.id}`}
                 aria-labelledby={titleId()}
