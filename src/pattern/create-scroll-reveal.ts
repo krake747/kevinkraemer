@@ -1,6 +1,7 @@
 import { makeIntersectionObserver } from "@solid-primitives/intersection-observer"
 import { createMediaQuery } from "@solid-primitives/media"
 import { clamp } from "@ui-sdk/core/number"
+import { onCleanup } from "solid-js"
 
 export function createScrollReveal() {
     const prefersReducedMotion = createMediaQuery("(prefers-reduced-motion: reduce)")
@@ -12,7 +13,7 @@ export function createScrollReveal() {
             revealItem.classList.add("is-visible")
         })
     }
-    const { add, remove } = makeIntersectionObserver(
+    const { add, remove, stop } = makeIntersectionObserver(
         [],
         (entries) => {
             entries.forEach((entry) => {
@@ -24,6 +25,9 @@ export function createScrollReveal() {
         },
         { threshold: 0.1 },
     )
+
+    onCleanup(stop)
+
     return (element: Element) => {
         if (element.getBoundingClientRect().bottom < 0) {
             revealItems(element, false)
