@@ -19,6 +19,7 @@ import { preferSolidControlFlow } from "./rules/prefer-solid-control-flow.js"
 import { routeSeoPath } from "./rules/route-seo-path.js"
 import { routeShape } from "./rules/route-shape.js"
 import { strictTypes } from "./rules/strict-types.js"
+import { suppressionNeedsReason } from "./rules/suppression-needs-reason.js"
 
 export default definePlugin({
     meta: { name: "kk" },
@@ -42,5 +43,6 @@ export default definePlugin({
         "route-seo-path": routeSeoPath,
         "route-shape": routeShape,
         "strict-types": strictTypes,
+        "suppression-needs-reason": suppressionNeedsReason,
     },
 })
