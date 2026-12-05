@@ -25,12 +25,20 @@ type AskRequest = v.InferOutput<typeof askRequestSchema>
 export type AskRequestInput = v.InferInput<typeof askRequestSchema>
 
 export function parseAskRequest(rawInput: unknown): Result<AskRequest, AskInvalidRequest> {
-    const parsed = v.safeParse(askRequestSchema, rawInput)
+    const candidate =
+        typeof rawInput === "object" && rawInput !== null && "question" in rawInput
+            ? { ...rawInput, question: trimQuestion(rawInput.question) }
+            : rawInput
+    const parsed = v.safeParse(askRequestSchema, candidate)
     if (!parsed.success) {
         return Result.err(new AskInvalidRequest({ message: "Invalid ask request", issues: parsed.issues }))
     }
 
-    return Result.ok({ ...parsed.output, question: parsed.output.question.trim() })
+    return Result.ok(parsed.output)
+}
+
+function trimQuestion(question: unknown): unknown {
+    return typeof question === "string" ? question.trim() : question
 }
 
 export function parseTapeFile(rawTapeFile: unknown): Result<TapeFile, AskTapeBroken> {

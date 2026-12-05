@@ -20,6 +20,11 @@ describe("an ask request", () => {
         })
     })
 
+    it("measures length after trimming padding", () => {
+        const result = parseAskRequest({ question: `  ${"x".repeat(500)} ` })
+        expect(result.match({ ok: (request) => request.question.length, err: () => -1 })).toBe(500)
+    })
+
     it("rejects missing, blank, overlong, and mistyped input", () => {
         for (const input of [
             {},
