@@ -26,6 +26,7 @@ function syncFavicons(dark: boolean): void {
 
 export function ThemeSync() {
     const scheme = usePreference(colorScheme)
+
     createEffect(
         () => scheme().resolved,
         (resolved) => {

@@ -23,9 +23,11 @@ function firstParamValue(rawValue: string | string[] | undefined): string | unde
 export function createUrlQuery({ waitMs }: UrlQueryOptions) {
     const [searchParams, setSearchParams] = useSearchParams<UrlParams>()
     const [isHydrated, setHydrated] = createSignal(false)
+
     onSettled(() => {
         setHydrated(true)
     })
+
     const committed = (): string | undefined => (isHydrated() ? firstParamValue(searchParams[QUERY_PARAM]) : undefined)
     const { input, update, reset } = createDebouncedInput({
         commitValue: (inputText) => {

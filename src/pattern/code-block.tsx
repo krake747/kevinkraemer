@@ -7,9 +7,11 @@ export function CodeBlock(props: ComponentProps<"pre">) {
     const rest = omit(props, "class", "children")
     const { copyLabel, copy } = createCopyFeedback()
     const [isCopySupported, setIsCopySupported] = createSignal(true)
+
     onSettled(() => {
         setIsCopySupported(navigator.clipboard !== undefined && "writeText" in navigator.clipboard)
     })
+
     let codeElement!: HTMLElement
 
     const copyCodeToClipboard = () => {

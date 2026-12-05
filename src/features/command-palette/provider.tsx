@@ -27,6 +27,7 @@ export function CommandPaletteProvider(props: ParentProps<{ close: () => void }>
     const close = () => props.close()
     const [flashedAction, setFlashedAction] = createSignal<CommandPaletteActionId | null>(null)
     let flashTimer: ReturnType<typeof setTimeout> | undefined
+
     onSettled(() => () => clearTimeout(flashTimer))
 
     const flash = (id: CommandPaletteActionId) => {

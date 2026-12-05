@@ -26,6 +26,7 @@ export function Footer() {
     const location = useLocation()
     const [night, setNight] = createSignal(false)
     let footerElement!: HTMLElement
+
     onSettled(() => {
         setNight(isNightNow())
         const timer = setInterval(() => {

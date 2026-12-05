@@ -14,9 +14,11 @@ export function createLogFilter(entries: () => LogEntry[]) {
     const tags = createMemo(() => getAllTags(entries()))
     const [searchParams, setSearchParams] = useSearchParams<{ tag?: string | string[] }>()
     const [isReady, setReady] = createSignal(false)
+
     onSettled(() => {
         setReady(true)
     })
+
     const urlQuery = createUrlQuery({ waitMs: 0 })
 
     const selectedTags = createMemo<string[]>(() => {

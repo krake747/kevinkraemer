@@ -68,6 +68,7 @@ function scanRows(left: boolean): readonly [readonly Tone[], readonly Tone[]] {
 
 function createBlink(active: () => boolean): Accessor<boolean> {
     const [blinking, setBlinking] = createSignal(false)
+
     createEffect(
         () => active(),
         (on) => {
@@ -107,6 +108,7 @@ function createBlink(active: () => boolean): Accessor<boolean> {
 
 function createGlance(active: () => boolean): Accessor<boolean> {
     const [left, setLeft] = createSignal(false)
+
     createEffect(
         () => active(),
         (on) => {
@@ -138,6 +140,7 @@ function createGlance(active: () => boolean): Accessor<boolean> {
 
 function createGreeting(active: () => boolean): Accessor<boolean> {
     const [greeting, setGreeting] = createSignal(false)
+
     createEffect(
         () => active(),
         (on) => {

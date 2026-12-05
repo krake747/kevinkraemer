@@ -21,6 +21,7 @@ function Layout(props: ParentProps) {
     const webMcp = new AbortController()
 
     onCleanup(() => webMcp.abort())
+
     onHydrationEnd(() => {
         if (isServer) {
             return
@@ -28,6 +29,7 @@ function Layout(props: ParentProps) {
         registerWebMcpTools(siteContent.logs, navigate, webMcp.signal)
         prepareAnnouncements(document)
         const cleanupViewport = bindViewport(document.documentElement)
+
         onCleanup(cleanupViewport)
     })
 
