@@ -23,22 +23,23 @@ in `src/core/theme.ts`.
 ## Type: `Mono Chrome, Geist Body`
 
 **OpenMono** carries the chrome: `--font-display` and `--font-mono` both resolve to it, in `400` and
-`600`. **Geist** (`--font-sans`) carries body copy only: `DocumentSectionBody` and `.log-entry`
-paragraphs, with `ss01`/`ss02`. Log and section headings stay mono. Hierarchy elsewhere comes from
-size and weight, never a second family. Sizes: `text-xs` chrome, `text-sm` secondary, `text-base`
-body and inputs, floor `text-[11px]` dense data only. One prose measure: `max-w-prose` at
-`text-*/[1.8]`; UI copy at component width. Size and leading combine in one class, never a separate
-`leading-*`. `tracking-tight` on headings, `tracking-widest` on uppercase labels. Headings
-`text-balance`, body `text-pretty`. `tabular-nums` on dates, counts, figures.
+`600`. **Geist** (`--font-sans`) carries body copy only: `DocumentSectionBody`, `RegisterRow`
+descriptions, `.log-entry` paragraphs, and feature prose (home hero and contact copy, CV text,
+`/uses` and contact notes), with `ss01`/`ss02`. Log and section headings stay mono. Hierarchy
+elsewhere comes from size and weight, never a second family. Sizes: `text-xs` chrome, `text-sm`
+secondary, `text-base` body and inputs, floor `text-[11px]` dense data only. One prose measure:
+`max-w-prose` at `text-*/[1.8]`; UI copy at component width. Size and leading combine in one class,
+never a separate `leading-*`. `tracking-tight` on headings, `tracking-widest` on uppercase labels.
+Headings `text-balance`, body `text-pretty`. `tabular-nums` on dates, counts, figures.
 
 ## Surfaces: `Panel, Not Hairline`
 
 A surface is open text or one framed `1px` panel. No shadows. `rounded-none` everywhere except
-`InlineCode`. `Stack` is `flex-col gap-2` with no dividers; `StackRow` is the framed panel in
-`default` / `compact` / `relaxed` / `roomy` / `spacious`. Entry rows link once with group hover;
-record rows never hover. No padding overrides, no `divide-y`. One `border-t` rule allowed between
-landing sections; the `/projects` ruled register is the documented exception. Board cells are
-columns of one panel, not list rows.
+`InlineCode` and the `MatchHighlight` `mark` (`rounded-xs`). `Stack` is `flex-col gap-2` with no
+dividers; `StackRow` is the framed panel in `default` / `compact` / `relaxed` / `roomy` /
+`spacious`. Entry rows link once with group hover; record rows never hover. No padding overrides, no
+`divide-y`. One `border-t` rule allowed between landing sections; the `/projects` ruled register is
+the documented exception. Board cells are columns of one panel, not list rows.
 
 ## Controls: which component
 
