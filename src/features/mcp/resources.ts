@@ -1,13 +1,13 @@
 import type { TapePrint } from "@core/ask/tape"
 import { canonicalUrlFor } from "@core/site/urls"
 
-export type McpResource = Pick<TapePrint, "title" | "description"> & {
+type McpResource = Pick<TapePrint, "title" | "description"> & {
     name: string
     uri: string
     mimeType: "text/markdown"
 }
 
-export type McpResourceText = Pick<McpResource, "uri" | "mimeType"> & {
+type McpResourceText = Pick<McpResource, "uri" | "mimeType"> & {
     text: string
 }
 

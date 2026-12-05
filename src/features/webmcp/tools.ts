@@ -16,7 +16,7 @@ export type WebMcpTool = {
     execute: (rawInput: unknown) => Promise<unknown>
 }
 
-export type LogSearchResult = Pick<LogEntry, "id" | "title" | "description" | "tags"> & {
+type LogSearchResult = Pick<LogEntry, "id" | "title" | "description" | "tags"> & {
     date: string
     url: string
     markdownUrl: string
@@ -72,7 +72,7 @@ const openPageInputSchema = v.object({
     id: v.optional(v.pipe(v.string(), v.description('The log entry id, required when the page is "log".'))),
 })
 
-export type LogSearchInput = v.InferOutput<typeof searchInputSchema>
+type LogSearchInput = v.InferOutput<typeof searchInputSchema>
 
 const emptySearchInput: LogSearchInput = v.parse(searchInputSchema, {})
 const searchInputJsonSchema = toJsonSchema(searchInputSchema)

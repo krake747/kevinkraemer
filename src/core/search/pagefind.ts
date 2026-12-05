@@ -8,7 +8,7 @@ export type SearchHit = {
     href: string
 }
 
-export type SearchFailure = "unavailable"
+type SearchFailure = "unavailable"
 
 export type SearchOutcome =
     | { kind: "idle" }

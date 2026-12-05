@@ -36,7 +36,7 @@ export type HeaderParameterObject = {
 
 export type ParameterReference = { $ref: string }
 
-export type RequestBodyObject = {
+type RequestBodyObject = {
     description: string
     required: boolean
     content: Record<string, { schema: SchemaRefOrObject }>

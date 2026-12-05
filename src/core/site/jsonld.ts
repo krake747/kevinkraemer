@@ -120,7 +120,7 @@ export function makeHomepageBlogSchema(logEntries: HomepageLogEntry[]) {
     }
 }
 
-export type JsonLd = string | number | boolean | null | JsonLd[] | { [key: string]: JsonLd }
+type JsonLd = string | number | boolean | null | JsonLd[] | { [key: string]: JsonLd }
 
 export function makeBlogSchema(input: {
     headline: string

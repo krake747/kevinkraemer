@@ -26,7 +26,7 @@ function isUsesPath(pathname: string): boolean {
     return isSectionPath(pathname, "/uses")
 }
 
-export type NavEntry = {
+type NavEntry = {
     label: string
     href: string
     keywords: string[]

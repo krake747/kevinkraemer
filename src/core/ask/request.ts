@@ -20,7 +20,7 @@ export const askRequestSchema = v.object({
     ),
 })
 
-export type AskRequest = v.InferOutput<typeof askRequestSchema>
+type AskRequest = v.InferOutput<typeof askRequestSchema>
 
 export type AskRequestInput = v.InferInput<typeof askRequestSchema>
 

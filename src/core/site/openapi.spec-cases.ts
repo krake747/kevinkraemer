@@ -6,7 +6,7 @@ import type {
     SchemaRefOrObject,
 } from "@core/site/openapi-types"
 
-export type ResponseValue = OperationObject["responses"][string]
+type ResponseValue = OperationObject["responses"][string]
 
 export const PAGE_TAGS = ["Portfolio", "CV", "Logs", "Trust", "Docs"]
 

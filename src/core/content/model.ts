@@ -54,7 +54,7 @@ export type UsesItem =
     | (UsesItemBase & { kind: "link"; href: string; ariaLabel?: string })
     | (UsesItemBase & { kind: "text" })
 
-export type UsesGroupLayout = "rows" | "daily" | "hardware" | "plain"
+type UsesGroupLayout = "rows" | "daily" | "hardware" | "plain"
 
 export type UsesGroup = {
     label: string
@@ -75,7 +75,7 @@ export type ProjectDecision = {
     reason: string
 }
 
-export type ProjectFigure = {
+type ProjectFigure = {
     value: string
     label: string
     source?: "prerender-routes" | "manual"

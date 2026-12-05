@@ -7,7 +7,7 @@ type ToolText = {
     text: string
 }
 
-export type McpAskToolResult = {
+type McpAskToolResult = {
     content: ToolText[]
     isError?: boolean
 }

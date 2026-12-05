@@ -12,7 +12,7 @@ export const PROBLEM_TITLES = {
     504: "Gateway Timeout",
 } as const
 
-export type ProblemStatus = keyof typeof PROBLEM_TITLES
+type ProblemStatus = keyof typeof PROBLEM_TITLES
 
 export const PROBLEM_CODES = [
     "ASK_UNAVAILABLE",
