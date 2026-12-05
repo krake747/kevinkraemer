@@ -51,6 +51,8 @@ test("homepage loads and navigates to logs", async ({ page }) => {
     await page.goto("/")
     await expect(page.getByText("whoami")).toBeVisible()
     await expect(page.getByText(/Full-stack developer/)).toBeVisible()
+    await expect(page.getByRole("navigation", { name: "index" })).toBeVisible()
+    await expect(page.getByRole("link", { name: "ls ~/projects" })).toBeVisible()
     await expect(page.locator('link[rel="alternate"][type="application/rss+xml"]')).toHaveAttribute(
         "href",
         "https://www.kevinkraemer.com/rss.xml",
