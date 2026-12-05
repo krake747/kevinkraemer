@@ -24,15 +24,18 @@ function Layout(props: ParentProps) {
 
     onCleanup(() => webMcp.abort())
 
+    if (!isServer) {
+        const cleanupViewport = bindViewport(document.documentElement)
+
+        onCleanup(cleanupViewport)
+    }
+
     onHydrationEnd(() => {
         if (isServer) {
             return
         }
         registerWebMcpTools(siteContent.logs, navigate, webMcp.signal)
         prepareAnnouncements(document)
-        const cleanupViewport = bindViewport(document.documentElement)
-
-        onCleanup(cleanupViewport)
     })
 
     return (

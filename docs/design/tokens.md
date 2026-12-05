@@ -7,17 +7,18 @@ former per-token pages; `system.md` stays the index.
 
 Two hues on warm charcoal: **stone** carries text and light grounds, **emerald** is the one signal
 capped at `≤10%` of any screen, **amber** is reserved for warnings. Dark surfaces are **`kk`
-tokens**: `kk-ground` page, `kk-panel` panel and input, `kk-tint` code and tinted fill, `kk-line`
-hairlines. Values are measured from the Grok marketing page in a live browser session, never
-Tailwind defaults. No other color.
+tokens**: `kk-ground` page, `kk-panel` panel and input, `kk-tint` code and tinted fill, `kk-stage`
+specimen canvas, `kk-line` hairlines. Values are measured from the Grok marketing page in a live
+browser session, never Tailwind defaults. No other color.
 
-| Ground        | Class                                | Light                       | Dark                        |
-| ------------- | ------------------------------------ | --------------------------- | --------------------------- |
-| Page          | `bg-kk-ground`                       | `oklch(97.96% …)` `#f9f8f7` | `oklch(18.3% …)` `#131211`  |
-| Panel, input  | `bg-kk-panel`                        | `oklch(99.65% …)` `#fefefc` | `oklch(20.54% …)` `#181716` |
-| Inline code   | `bg-kk-tint`                         | `oklch(95.81% …)` `#f1f1f1` | `oklch(23.96% …)` `#201f1d` |
-| Code block    | `bg-stone-900` / `dark:bg-kk-ground` | deliberate dark slab        | Grok canvas                 |
-| Selected chip | `bg-emerald-500/10`                  | unchanged                   | `dark:bg-emerald-500/20`    |
+| Ground        | Class               | Light                       | Dark                        |
+| ------------- | ------------------- | --------------------------- | --------------------------- |
+| Page          | `bg-kk-ground`      | `oklch(97.96% …)` `#f9f8f7` | `oklch(18.3% …)` `#131211`  |
+| Panel, input  | `bg-kk-panel`       | `oklch(99.65% …)` `#fefefc` | `oklch(20.54% …)` `#181716` |
+| Inline code   | `bg-kk-tint`        | `oklch(95.81% …)` `#f1f1f1` | `oklch(23.96% …)` `#201f1d` |
+| Specimen      | `bg-kk-stage`       | `oklch(93.3% …)` `#e9e9e7`  | `oklch(26.5% …)` `#262523`  |
+| Code block    | `bg-kk-panel`       | Grok panel                  | `dark:bg-kk-panel`          |
+| Selected chip | `bg-emerald-500/10` | unchanged                   | `dark:bg-emerald-500/20`    |
 
 Text stays on the stone scale; never emerald body text. Hairlines are `border-kk-line`, active
 `border-emerald-500/30`. Theme follows system until chosen, persisted in `src/core/theme.ts`.

@@ -1,5 +1,6 @@
 import { sectionTrail } from "@core/site/urls"
 import { resolveDsAtom, type DsAtom } from "@features/ds/atoms"
+import { DsDocsSections } from "@features/ds/docs-sections"
 import { PageColumn, PageHeaderTitle } from "@pattern/page"
 import { ReturnToRegister } from "@pattern/register"
 import { BreadcrumbSchema, Seo } from "@pattern/seo"
@@ -35,9 +36,8 @@ export default function DsAtomRoute(props: RouteProps<typeof route>) {
     const atom = createMemo((): DsAtom | undefined => resolveDsAtom(props.params.atom))
 
     return (
-        <Show when={atom()} fallback={<DsAtomNotFoundPage />}>
-            {(found) => {
-                const dsAtom = found()
+        <Show when={atom()} fallback={<DsAtomNotFoundPage />} keyed>
+            {(dsAtom) => {
                 const Body = dsAtom.Body
                 return (
                     <PageColumn>
@@ -52,11 +52,18 @@ export default function DsAtomRoute(props: RouteProps<typeof route>) {
                             <PageHeaderTitle>{dsAtom.title}</PageHeaderTitle>
                             <p class="mt-2 font-mono text-xs text-stone-600 dark:text-stone-400">{dsAtom.file}</p>
                         </header>
-                        <StackRow size="spacious" class="mt-8 flex min-h-[46vh] flex-col justify-center">
+                        <StackRow size="spacious" class="mt-8 flex min-h-[46vh] flex-col justify-center bg-kk-stage">
                             <div class="mx-auto w-full max-w-prose">
                                 <Body />
                             </div>
                         </StackRow>
+                        <Show when={dsAtom.docs}>
+                            {(docs) => (
+                                <div class="mt-12 flex flex-col gap-12">
+                                    <DsDocsSections docs={docs()} />
+                                </div>
+                            )}
+                        </Show>
                         <ReturnToRegister href="/ds" class="mt-6">
                             Back to all atoms
                         </ReturnToRegister>

@@ -72,6 +72,20 @@ describe("the code block", () => {
         expect(writeText).toHaveBeenCalledWith("pnpm fmt\npnpm lint")
     })
 
+    it("marks the copy action copied after copying", async () => {
+        const view = renderAttached(() => <CodeBlock>{"pnpm verify"}</CodeBlock>)
+        await tick()
+
+        const copy = view.querySelector('[aria-label="Copy code snippet"]')
+        expect(copy?.textContent).toBe("copy")
+
+        copy?.dispatchEvent(new MouseEvent("click", { bubbles: true }))
+        await tick()
+
+        expect(writeText).toHaveBeenCalledWith("pnpm verify")
+        expect(copy?.textContent).toBe("copied")
+    })
+
     it("toggles wrapping from its wrap control", async () => {
         const view = renderAttached(() => <CodeBlock title="terminal">{"pnpm verify"}</CodeBlock>)
         await tick()

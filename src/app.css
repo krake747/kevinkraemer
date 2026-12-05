@@ -90,6 +90,7 @@
     --color-kk-ground: oklch(97.96% 0.0017 67.8);
     --color-kk-panel: oklch(99.65% 0.0026 106.4);
     --color-kk-tint: oklch(95.81% 0 89.9);
+    --color-kk-stage: oklch(93.3% 0.002 89.9);
     --color-kk-line: oklch(92.21% 0.0029 84.6);
 }
 
@@ -287,6 +288,7 @@
             --color-kk-ground: oklch(18.3% 0.0026 67.7);
             --color-kk-panel: oklch(20.54% 0.0025 67.7);
             --color-kk-tint: oklch(23.96% 0.004 84.6);
+            --color-kk-stage: oklch(26.5% 0.004 84.6);
             --color-kk-line: oklch(28.23% 0.0047 67.6);
             --graph-accent: oklch(0.76 0.14 160);
             --graph-frame: var(--color-stone-700);

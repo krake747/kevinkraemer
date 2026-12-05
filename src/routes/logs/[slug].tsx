@@ -38,25 +38,22 @@ export default function LogRoute(props: RouteProps<typeof route>) {
     const detail = createMemo(() => resolveLogDetail(siteContent.logs, props.params.slug))
 
     return (
-        <Show when={detail()} fallback={<LogNotFoundPage />}>
-            {(found) => {
-                const logEntry = () => found().logEntry
-                return (
-                    <DetailPage
-                        seo={{
-                            title: `${logEntry().title} · Logs`,
-                            description: logEntry().description,
-                            path: `/logs/${logEntry().id}`,
-                            type: "article",
-                            publishedTime: logEntry().date,
-                            tags: logEntry().tags,
-                        }}
-                    >
-                        <BreadcrumbSchema trail={sectionTrail("Logs", "/logs", logEntry().title)} />
-                        <LogEntry detail={found()} />
-                    </DetailPage>
-                )
-            }}
+        <Show when={detail()} fallback={<LogNotFoundPage />} keyed>
+            {(found) => (
+                <DetailPage
+                    seo={{
+                        title: `${found.logEntry.title} · Logs`,
+                        description: found.logEntry.description,
+                        path: `/logs/${found.logEntry.id}`,
+                        type: "article",
+                        publishedTime: found.logEntry.date,
+                        tags: found.logEntry.tags,
+                    }}
+                >
+                    <BreadcrumbSchema trail={sectionTrail("Logs", "/logs", found.logEntry.title)} />
+                    <LogEntry detail={found} />
+                </DetailPage>
+            )}
         </Show>
     )
 }

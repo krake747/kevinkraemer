@@ -1,6 +1,7 @@
 import { DsAnchorBody } from "@features/ds/anchor-body"
 import { DsBadgeBody } from "@features/ds/badge-body"
 import { DsButtonBody } from "@features/ds/button-body"
+import { DS_BUTTON_DOCS, type DsAtomDocs } from "@features/ds/button-docs"
 import { DsChipBody } from "@features/ds/chip-body"
 import { DsCodeBlockBody } from "@features/ds/code-block-body"
 import { DsCodeBody } from "@features/ds/code-body"
@@ -14,6 +15,7 @@ export type DsAtom = {
     file: string
     blurb: string
     Body: Component
+    docs?: DsAtomDocs
 }
 
 export const DS_ATOMS: DsAtom[] = [
@@ -30,6 +32,7 @@ export const DS_ATOMS: DsAtom[] = [
         file: "src/ui/button.tsx",
         blurb: `${BUTTON_INTENTS.length} intents · actions, never navigation`,
         Body: DsButtonBody,
+        docs: DS_BUTTON_DOCS,
     },
     {
         id: "badge",
