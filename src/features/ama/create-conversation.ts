@@ -1,8 +1,8 @@
 import { ASK_QUESTION_MAX_CHARS } from "@core/ask/errors"
-import { askSite, AmaError, type AmaFailure } from "@features/ama/client"
+import { ANSWER_DID_NOT_ARRIVE, askSite, AmaError, type AmaFailure } from "@features/ama/client"
 import { createAmaEntryScroller } from "@features/ama/create-entry-scroller"
 import type { AmaEntry } from "@features/ama/transcript"
-import { createMediaQuery } from "@solid-primitives/media"
+import { createPrefersReducedMotion } from "@pattern/create-prefers-reduced-motion"
 import { useSearchParams } from "@solidjs/router"
 import { announce, createInputHistory } from "@ui-sdk/core"
 import { clamp } from "@ui-sdk/core/number"
@@ -17,7 +17,7 @@ function toFailure(error: unknown): AmaFailure {
         return error.failure
     }
 
-    return { detail: "The answer did not arrive. Try again." }
+    return ANSWER_DID_NOT_ARRIVE
 }
 
 function replaceEntry(current: readonly AmaEntry[], entry: AmaEntry): AmaEntry[] {
@@ -49,7 +49,7 @@ export function createAmaConversation() {
     })
 
     const busy = createMemo(() => entries().some((amaEntry) => amaEntry.status === "loading"))
-    const prefersReducedMotion = createMediaQuery("(prefers-reduced-motion: reduce)")
+    const prefersReducedMotion = createPrefersReducedMotion()
     const scroller = createAmaEntryScroller(prefersReducedMotion)
     const inputHistory = createInputHistory({
         entries: () => entries().map((entry) => entry.question),

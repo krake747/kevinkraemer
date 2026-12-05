@@ -18,6 +18,7 @@ import { noTransitionAll } from "./rules/no-transition-all.js"
 import { preferSolidControlFlow } from "./rules/prefer-solid-control-flow.js"
 import { routeSeoPath } from "./rules/route-seo-path.js"
 import { routeShape } from "./rules/route-shape.js"
+import { singleSourceLiteral } from "./rules/single-source-literal.js"
 import { strictTypes } from "./rules/strict-types.js"
 
 export default definePlugin({
@@ -41,6 +42,7 @@ export default definePlugin({
         "no-transition-all": noTransitionAll,
         "route-seo-path": routeSeoPath,
         "route-shape": routeShape,
+        "single-source-literal": singleSourceLiteral,
         "strict-types": strictTypes,
     },
 })

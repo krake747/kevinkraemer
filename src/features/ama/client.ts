@@ -15,6 +15,8 @@ export type AmaFailure = {
     hint?: string
 }
 
+export const ANSWER_DID_NOT_ARRIVE: AmaFailure = { detail: "The answer did not arrive. Try again." }
+
 export class AmaError extends Error {
     failure: AmaFailure
 
@@ -30,7 +32,7 @@ function readFailure(body: unknown): AmaFailure {
         return { detail: parsed.output.detail, hint: parsed.output.hint }
     }
 
-    return { detail: "The answer did not arrive. Try again." }
+    return ANSWER_DID_NOT_ARRIVE
 }
 
 export async function askSite(question: string, signal?: AbortSignal): Promise<AmaAnswer> {
@@ -45,7 +47,7 @@ export async function askSite(question: string, signal?: AbortSignal): Promise<A
         if (signal?.aborted === true) {
             throw error
         }
-        throw new AmaError({ detail: "The answer did not arrive. Try again." })
+        throw new AmaError(ANSWER_DID_NOT_ARRIVE)
     }
     const body: unknown = await response.json().catch(() => undefined)
     if (!response.ok) {
