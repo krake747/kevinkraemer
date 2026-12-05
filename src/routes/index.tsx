@@ -12,6 +12,7 @@ import { HomeAbout } from "@features/home/about"
 import { HomeContact } from "@features/home/contact"
 import { HomeHero } from "@features/home/hero"
 import { HomeLogs } from "@features/home/logs"
+import { HomeScrollRail } from "@features/home/scroll-rail"
 import { LogSubscribe } from "@features/log/subscribe"
 import { PageColumn } from "@pattern/page"
 import { Seo } from "@pattern/seo"
@@ -55,6 +56,7 @@ export default function HomeRoute() {
             <For each={homepageSchemas}>
                 {(schema) => <Script type="application/ld+json">{JSON.stringify(toJsonLd(schema))}</Script>}
             </For>
+            <HomeScrollRail />
             <PageColumn class="hero-intro">
                 <HomeHero />
             </PageColumn>

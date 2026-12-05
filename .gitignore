@@ -48,3 +48,6 @@ src/generated/
 
 # Lighthouse CI
 .lighthouseci/
+
+# local scratch notes
+.scratch/

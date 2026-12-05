@@ -507,6 +507,25 @@
     }
 }
 
+@utility read-progress-y {
+    @supports (animation-timeline: scroll()) {
+        animation-name: kk-read-progress-y;
+        animation-duration: 1ms;
+        animation-timing-function: linear;
+        animation-fill-mode: both;
+        animation-timeline: scroll(root);
+    }
+}
+
+@keyframes kk-read-progress-y {
+    from {
+        transform: scaleY(0);
+    }
+    to {
+        transform: scaleY(1);
+    }
+}
+
 @utility accordion {
     interpolate-size: allow-keywords;
 
