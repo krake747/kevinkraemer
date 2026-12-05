@@ -19,10 +19,10 @@ export type PixelMood = "idle" | "wink" | "sleepy" | "talk" | "scan"
 type Tone = "dark" | "mid" | "lid" | "open" | "off"
 type Face = readonly (readonly Tone[])[]
 
-const BLINK_MS = 150
-const BLINK_MIN_DELAY = 2000
+export const BLINK_MS = 150
+export const BLINK_MIN_DELAY = 2000
 const BLINK_JITTER = 4000
-const GLANCE_MIN_DELAY = 2400
+export const GLANCE_MIN_DELAY = 2400
 const GLANCE_JITTER = 2600
 const GREET_OPEN_DELAY = 800
 const GREET_SHUT_DELAY = 2430
