@@ -1,6 +1,7 @@
 import { siteContent } from "@core/content/site-content"
 import { isLogsPath } from "@core/site/navigation"
 import { FooterPixelAvatar, type PixelMood } from "@features/footer/pixel-avatar"
+import { createTimer } from "@solid-primitives/timer"
 import { useLocation } from "@solidjs/router"
 import { bindAvoidKeyboard } from "@ui-sdk/core"
 import { Anchor } from "@ui/anchor"
@@ -29,15 +30,16 @@ export function Footer() {
 
     onSettled(() => {
         setNight(isNightNow())
-        const timer = setInterval(() => {
-            setNight(isNightNow())
-        }, 60_000)
+        createTimer(
+            () => {
+                setNight(isNightNow())
+            },
+            60_000,
+            setInterval,
+        )
         const cleanupKeyboard = bindAvoidKeyboard(footerElement)
 
-        return () => {
-            clearInterval(timer)
-            cleanupKeyboard()
-        }
+        return cleanupKeyboard
     })
 
     return (

@@ -207,6 +207,9 @@ importers:
       '@modelcontextprotocol/server':
         specifier: ^2.4.0
         version: 2.4.0
+      '@solid-primitives/clipboard':
+        specifier: ^2.1.0
+        version: 2.1.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
       '@solid-primitives/event-listener':
         specifier: ^3.0.0
         version: 3.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
@@ -219,6 +222,9 @@ importers:
       '@solid-primitives/scheduled':
         specifier: ^2.1.0
         version: 2.1.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
+      '@solid-primitives/timer':
+        specifier: ^2.0.0
+        version: 2.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
       '@solidjs/meta':
         specifier: ^2.0.0
         version: 2.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
@@ -2442,6 +2448,12 @@ packages:
   '@so-ric/colorspace@1.1.6':
     resolution: {integrity: sha512-/KiKkpHNOBgkFJwu9sh48LkHSMYGyuTcSFK/qMBdnOAlrRJzRSXAOFB5qwzaVQuDl8wAvHVMkaASQDReTahxuw==}
 
+  '@solid-primitives/clipboard@2.1.0':
+    resolution: {integrity: sha512-7+M0HHwY+5XfGh4v9h50+uPcoW4IVD+8DH3PWB1a5ox4ddsh4JtVxbsOqNhe+lMub1y6fpM16K4DHHX4tMhC/g==}
+    peerDependencies:
+      '@solidjs/web': ^2.0.0
+      solid-js: ^2.0.0
+
   '@solid-primitives/event-listener@3.0.0':
     resolution: {integrity: sha512-dRluvmXarq/aVYl01UPgljuyU8ROYO0aYKQNJRmmAO1KzS2nmwMVCRUqmx3uayKu88vFEKSTqqr5dxIxI7A+bA==}
     peerDependencies:
@@ -2474,6 +2486,12 @@ packages:
 
   '@solid-primitives/static-store@1.0.0':
     resolution: {integrity: sha512-mvVXrvXpPzNMMuiWF1c8eMvUJrpCyouOlNMAYmwx/7yRW2+Rhmcvnu/gBb3M/4PRdRm/Ncux2v7oUfAp+tuuGA==}
+    peerDependencies:
+      '@solidjs/web': ^2.0.0
+      solid-js: ^2.0.0
+
+  '@solid-primitives/timer@2.0.0':
+    resolution: {integrity: sha512-Xxaq3s4qrBpnTJ5WiAyT76kPvT+jjHA8WP+4JytfS4SA5PrgZV85nEtsuYOE43wEtwSC9drG4KbO+1xWmuwGzg==}
     peerDependencies:
       '@solidjs/web': ^2.0.0
       solid-js: ^2.0.0
@@ -9159,6 +9177,12 @@ snapshots:
       color: 5.0.3
       text-hex: 1.0.0
 
+  '@solid-primitives/clipboard@2.1.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)':
+    dependencies:
+      '@solid-primitives/utils': 7.0.1(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
+      '@solidjs/web': 2.0.4(solid-js@2.0.4)
+      solid-js: 2.0.4
+
   '@solid-primitives/event-listener@3.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)':
     dependencies:
       '@solid-primitives/utils': 7.0.1(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
@@ -9194,6 +9218,11 @@ snapshots:
   '@solid-primitives/static-store@1.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)':
     dependencies:
       '@solid-primitives/utils': 7.0.1(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)
+      '@solidjs/web': 2.0.4(solid-js@2.0.4)
+      solid-js: 2.0.4
+
+  '@solid-primitives/timer@2.0.0(@solidjs/web@2.0.4(solid-js@2.0.4))(solid-js@2.0.4)':
+    dependencies:
       '@solidjs/web': 2.0.4(solid-js@2.0.4)
       solid-js: 2.0.4
 
