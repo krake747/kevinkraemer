@@ -1,5 +1,5 @@
 import type { AskError } from "@core/ask/errors"
-import { ASK_QUESTION_MAX_CHARS } from "@core/ask/request"
+import { ASK_QUESTION_MAX_CHARS } from "@core/ask/errors"
 import type { Problem } from "@core/site/problem"
 import { matchError } from "better-result"
 

@@ -1,5 +1,6 @@
 import type { AskAnswer } from "@core/ask/ask"
-import { ASK_QUESTION_MAX_CHARS, askRequestSchema } from "@core/ask/request"
+import { ASK_QUESTION_MAX_CHARS } from "@core/ask/errors"
+import { askRequestSchema } from "@core/ask/request"
 import type { TapePrint } from "@core/ask/tape"
 import type { AgentView, FileDescriptor, PageDescriptor } from "@core/site/descriptors"
 import type { SchemaRefOrObject } from "@core/site/openapi-types"

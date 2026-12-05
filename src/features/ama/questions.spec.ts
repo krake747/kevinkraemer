@@ -1,4 +1,4 @@
-import { ASK_QUESTION_MAX_CHARS } from "@core/ask/request"
+import { ASK_QUESTION_MAX_CHARS } from "@core/ask/errors"
 import { buildTape } from "@core/ask/tape"
 import { siteContent } from "@core/content/site-content"
 import { catalogEntries } from "@core/site/catalog"

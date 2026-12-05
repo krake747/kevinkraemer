@@ -1,4 +1,4 @@
-import { ASK_QUESTION_MAX_CHARS } from "@core/ask/request"
+import { ASK_QUESTION_MAX_CHARS } from "@core/ask/errors"
 import { askSite, AmaError, type AmaFailure } from "@features/ama/client"
 import { AMA_QUESTIONS } from "@features/ama/questions"
 import { AmaTopics } from "@features/ama/topics"

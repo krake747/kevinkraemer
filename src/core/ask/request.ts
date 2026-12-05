@@ -1,10 +1,7 @@
-import { AskInvalidRequest, AskTapeBroken } from "@core/ask/errors"
+import { ASK_QUESTION_MAX_CHARS, ASK_QUESTION_MIN_CHARS, AskInvalidRequest, AskTapeBroken } from "@core/ask/errors"
 import { TAPE_VERSION, TapeFileSchema, type TapeFile } from "@core/ask/tape"
 import { Result } from "better-result"
 import * as v from "valibot"
-
-export const ASK_QUESTION_MIN_CHARS = 1
-export const ASK_QUESTION_MAX_CHARS = 500
 
 export const askRequestSchema = v.object({
     question: v.pipe(

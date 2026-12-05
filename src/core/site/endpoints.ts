@@ -1,4 +1,4 @@
-import { ASK_QUESTION_MAX_CHARS, ASK_QUESTION_MIN_CHARS } from "@core/ask/request"
+import { ASK_QUESTION_MAX_CHARS, ASK_QUESTION_MIN_CHARS } from "@core/ask/errors"
 import {
     methodNotAllowedInline,
     negotiatedPageGet,

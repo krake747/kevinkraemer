@@ -1,4 +1,4 @@
-import { ASK_QUESTION_MAX_CHARS } from "@core/ask/request"
+import { ASK_QUESTION_MAX_CHARS } from "@core/ask/errors"
 import { apiVersion } from "@core/site/api-version"
 import type {
     HeaderParameterObject,
