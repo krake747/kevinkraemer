@@ -3,6 +3,7 @@ import { definePlugin } from "vite-plus/lint/plugins"
 import { aliasImports } from "./rules/alias-imports.js"
 import { blankAroundEffects } from "./rules/blank-around-effects.js"
 import { blankBeforeReturn } from "./rules/blank-before-return.js"
+import { cleanupOwnedResources } from "./rules/cleanup-owned-resources.js"
 import { componentPropsOmit } from "./rules/component-props-omit.js"
 import { cvaClassProp } from "./rules/cva-class-prop.js"
 import { featureNames } from "./rules/feature-names.js"
@@ -26,6 +27,7 @@ export default definePlugin({
         "alias-imports": aliasImports,
         "blank-around-effects": blankAroundEffects,
         "blank-before-return": blankBeforeReturn,
+        "cleanup-owned-resources": cleanupOwnedResources,
         "component-props-omit": componentPropsOmit,
         "no-content-element-props": noContentElementProps,
         "no-host-props-omit": noHostPropsOmit,
