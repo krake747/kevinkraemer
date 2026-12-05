@@ -28,47 +28,54 @@ export function SearchInterface() {
     return (
         <div class="flex flex-col gap-6">
             <search aria-label="Site search" class="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
-                <Input
-                    ref={input}
-                    type="search"
-                    value={latest(urlQuery.input)}
-                    onInput={(event) => {
-                        if (isComposing(event)) {
-                            return
-                        }
-                        urlQuery.update(event.currentTarget.value)
+                <form
+                    class="contents"
+                    onSubmit={(event) => {
+                        event.preventDefault()
                     }}
-                    onCompositionEnd={(event) => {
-                        urlQuery.update(event.currentTarget.value)
-                    }}
-                    placeholder={SEARCH_PLACEHOLDER}
-                    aria-label="Search site"
-                    autocomplete={searchHints.autoComplete}
-                    autocapitalize={searchHints.autoCapitalize}
-                    spellcheck={searchHints.spellCheck !== "false"}
-                    enterkeyhint={searchHints.enterKeyHint}
-                    inputmode={searchHints.inputMode}
-                    autofocus={!isCoarsePointer()}
                 >
-                    <InputPrompt />
-                </Input>
-                <div class="flex items-center justify-end gap-3 sm:contents">
-                    <Loading fallback={null}>
-                        <Show when={total() !== null}>
-                            <span
-                                aria-live="polite"
-                                class="min-w-14 shrink-0 text-right font-mono text-xs whitespace-nowrap text-stone-600 tabular-nums dark:text-stone-400"
-                            >
-                                {total()} {total() === 1 ? "hit" : "hits"}
-                            </span>
+                    <Input
+                        ref={input}
+                        type="search"
+                        value={latest(urlQuery.input)}
+                        onInput={(event) => {
+                            if (isComposing(event)) {
+                                return
+                            }
+                            urlQuery.update(event.currentTarget.value)
+                        }}
+                        onCompositionEnd={(event) => {
+                            urlQuery.update(event.currentTarget.value)
+                        }}
+                        placeholder={SEARCH_PLACEHOLDER}
+                        aria-label="Search site"
+                        autocomplete={searchHints.autoComplete}
+                        autocapitalize={searchHints.autoCapitalize}
+                        spellcheck={searchHints.spellCheck !== "false"}
+                        enterkeyhint={searchHints.enterKeyHint}
+                        inputmode={searchHints.inputMode}
+                        autofocus={!isCoarsePointer()}
+                    >
+                        <InputPrompt />
+                    </Input>
+                    <div class="flex items-center justify-end gap-3 sm:contents">
+                        <Loading fallback={null}>
+                            <Show when={total() !== null}>
+                                <output
+                                    aria-live="polite"
+                                    class="min-w-14 shrink-0 text-right font-mono text-xs whitespace-nowrap text-stone-600 tabular-nums dark:text-stone-400"
+                                >
+                                    {total()} {total() === 1 ? "hit" : "hits"}
+                                </output>
+                            </Show>
+                        </Loading>
+                        <Show when={latest(urlQuery.input).length > 0}>
+                            <Button class="shrink-0" onClick={resetQuery}>
+                                clear
+                            </Button>
                         </Show>
-                    </Loading>
-                    <Show when={latest(urlQuery.input).length > 0}>
-                        <Button class="shrink-0" onClick={resetQuery}>
-                            clear
-                        </Button>
-                    </Show>
-                </div>
+                    </div>
+                </form>
             </search>
             <Show when={committedQuery().length >= MIN_QUERY_LENGTH} fallback={<SearchIntro />}>
                 <Errored

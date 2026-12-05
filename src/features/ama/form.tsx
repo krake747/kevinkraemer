@@ -52,8 +52,8 @@ export function AmaForm(
                     <Show
                         when={!props.busy}
                         fallback={
-                            <span class="hit-area-x-2 hit-area-y-3.5 shrink-0 font-mono text-xs text-stone-500 dark:text-stone-400">
-                                asking...
+                            <span class="hit-area-x-2 hit-area-y-3.5 shrink-0 font-mono text-xs text-stone-600 dark:text-stone-400">
+                                <span aria-live="polite">asking...</span>
                             </span>
                         }
                     >
