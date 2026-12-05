@@ -110,7 +110,7 @@ export default defineConfig({
             "solid/no-invalid-server-capture": "error",
             "solid/no-browser-globals-in-server-function": "error",
             "solid/components-return-once": "warn",
-            "solid/reactivity": ["warn", { customReactiveFunctions: ["makeEventListener"] }],
+            "solid/reactivity": "warn",
             "solid/imports": "warn",
             "solid/style-prop": "warn",
             "solid/self-closing-comp": "warn",
