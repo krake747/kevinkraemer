@@ -3,7 +3,7 @@
 Source of truth: `@theme inline` (easing curves, `--animate-fade-up`, `--animate-rise`,
 `--animate-confirm-in`), `@utility kk-cascade`, `@utility filter-enter`, `@utility accordion`,
 `scroll-fade-y`, `.reveal-item` in `src/app.css`, `src/pattern/create-scroll-reveal.ts`,
-`src/features/theme/toggle.tsx`.
+`src/pattern/create-page-transition.ts`, `src/core/theme.ts`.
 
 Motion is the terminal's cursor, not an entrance effect. The page arrives once, then reacts to
 pointing and pressing. If a new animation makes the reader wait or look at it, delete it.
