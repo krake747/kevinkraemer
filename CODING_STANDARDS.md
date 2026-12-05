@@ -42,6 +42,13 @@ Enforced at diff time by `docs/agents/review.md`. Mechanical parts enforced by `
    through `src/core`; `derive`, never sync. Build-time data from the route bundle; runtime fetch in
    the rendering feature. Detail lives in `docs/agents/architecture.md`.
 
+9. **Vertical rhythm.** Blank lines mark logical groups, never edges. Why: scan by shape. Solve: one
+   blank between groups in factories (hooks and signals, effects, derived, composed, actions,
+   return). No blank at start or end of a block. No blank inside a `const` group or between tight
+   action steps. Blank before `return` except when return opens its block. See
+   `src/pattern/create-url-query.ts`. Enforced by `kk/blank-around-effects` and
+   `kk/blank-before-return`.
+
 ## Project: Solid plus Vite
 
 Barrel for project extras. Loads on demand.

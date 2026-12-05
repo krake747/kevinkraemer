@@ -65,6 +65,7 @@ export default defineConfig({
             "import/no-unassigned-import": "off",
             "vite-plus/prefer-vite-plus-imports": "error",
             "kk/cva-class-prop": "error",
+            "kk/blank-around-effects": "error",
             "kk/blank-before-return": "error",
             "kk/no-describe-function-title": "error",
             "kk/strict-types": "error",
