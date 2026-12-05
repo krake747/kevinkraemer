@@ -1,6 +1,6 @@
 import type { Project } from "@core/content/model"
 import { ProjectMetadata } from "@features/project/metadata"
-import { PanelLabel } from "@pattern/section"
+import { PanelLabel } from "@pattern/panel"
 import { Anchor } from "@ui/anchor"
 import { For, type VoidProps } from "solid-js"
 

@@ -1,6 +1,6 @@
 import { DisclosureRow, DisclosureRowBody, DisclosureRowSummary } from "@pattern/disclosure-row"
+import { PanelLabel } from "@pattern/panel"
 import { RecordRow, RecordRowLabel } from "@pattern/record"
-import { PanelLabel } from "@pattern/section"
 import { Stack } from "@pattern/stack"
 import { For } from "solid-js"
 

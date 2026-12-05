@@ -1,7 +1,7 @@
 import type { LogTocEntry } from "@core/content/model"
 import { initialActiveHeadingId } from "@core/content/toc"
 import { DisclosureRow, DisclosureRowBody, DisclosureRowSummary } from "@pattern/disclosure-row"
-import { PanelLabel } from "@pattern/section"
+import { PanelLabel } from "@pattern/panel"
 import { cva } from "@ui/cva.config"
 import { For, Show, createSignal, onSettled, type VoidProps } from "solid-js"
 
