@@ -4,12 +4,13 @@ import { CommandPaletteProvider, useCommandPalette } from "@features/command-pal
 import { CommandPaletteRowItem } from "@features/command-palette/row-item"
 import { useIsCoarsePointer } from "@pattern/pointer-kind"
 import { RegisterFailed } from "@pattern/register"
+import { createEventListener } from "@solid-primitives/event-listener"
 import { usePreloadRoute } from "@solidjs/router"
 import { isServer } from "@solidjs/web"
 import { inputHints } from "@ui-sdk/core"
 import { Command, CommandEmpty, CommandGroup, CommandGroupLabel, CommandInput, CommandList } from "@ui/command"
 import { Dialog, DialogBackdrop, DialogContent, DialogTitle } from "@ui/dialog"
-import { Errored, For, createEffect, latest, onCleanup, type VoidProps } from "solid-js"
+import { Errored, For, createEffect, latest, type VoidProps } from "solid-js"
 
 export function CommandPaletteDialog(props: VoidProps<{ open: boolean; onOpenChange: (next: boolean) => void }>) {
     return (
@@ -48,9 +49,7 @@ function CommandPaletteDialogBody(props: VoidProps<{ open: boolean; onOpenChange
     }
 
     if (!isServer) {
-        document.addEventListener("keydown", closeOnEscape, true)
-
-        onCleanup(() => document.removeEventListener("keydown", closeOnEscape, true))
+        createEventListener(document, "keydown", closeOnEscape, true)
     }
 
     createEffect(
