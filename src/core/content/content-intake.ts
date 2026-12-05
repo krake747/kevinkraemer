@@ -50,6 +50,11 @@ export const UsesSchema = v.object({
     ),
 })
 
+const ProjectDecisionSchema = v.object({
+    title: v.pipe(v.string(), v.minLength(1)),
+    reason: v.pipe(v.string(), v.minLength(1)),
+})
+
 export const ProjectSchema = v.object({
     name: v.pipe(v.string(), v.minLength(1), v.maxLength(100)),
     tagline: v.pipe(v.string(), v.minLength(1), v.maxLength(300)),
@@ -76,20 +81,7 @@ export const ProjectSchema = v.object({
     ),
     order: v.pipe(v.number(), v.integer()),
     problem: v.pipe(v.string(), v.minLength(1)),
-    decisions: v.array(
-        v.object({
-            title: v.pipe(v.string(), v.minLength(1)),
-            reason: v.pipe(v.string(), v.minLength(1)),
-        }),
-    ),
+    decisions: v.array(ProjectDecisionSchema),
     implementation: v.optional(v.array(v.pipe(v.string(), v.minLength(1)))),
-    tradeoffs: v.optional(
-        v.array(
-            v.object({
-                title: v.pipe(v.string(), v.minLength(1)),
-                reason: v.pipe(v.string(), v.minLength(1)),
-            }),
-        ),
-        [],
-    ),
+    tradeoffs: v.optional(v.array(ProjectDecisionSchema), []),
 })
