@@ -80,6 +80,7 @@ export default defineConfig({
             "kk/alias-imports": "error",
             "kk/no-transition-all": "error",
             "kk/single-source-literal": "error",
+            "kk/cleanup-owned-resources": "error",
             "kk/no-raw-color": "error",
             "kk/no-separate-leading": "error",
             "kk/prefer-solid-control-flow": "error",
