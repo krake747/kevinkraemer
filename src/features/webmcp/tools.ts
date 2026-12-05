@@ -116,13 +116,13 @@ export function logIdFromPath(pathname: string): string | undefined {
     return id !== undefined && slugPattern.test(id) ? id : undefined
 }
 
-function logEntryPath(rawInput: unknown): string {
-    const parsed = v.safeParse(v.object({ id: v.pipe(v.string(), v.regex(slugPattern)) }), rawInput)
+function logEntryPath(id: unknown): string {
+    const parsed = v.safeParse(v.pipe(v.string(), v.regex(slugPattern)), id)
     if (!parsed.success) {
         throw new Error('The "log" page needs the id of a log entry.')
     }
 
-    return `/logs/${parsed.output.id}`
+    return `/logs/${parsed.output}`
 }
 
 function staticPagePath(page: string | undefined): string {
@@ -144,7 +144,7 @@ export function logPagePath(rawInput: unknown): string {
         throw new Error(`The page must be one of ${pageNames.map((name) => `"${name}"`).join(", ")}.`)
     }
     if (parsed.output.page === "log") {
-        return logEntryPath(rawInput)
+        return logEntryPath(parsed.output.id)
     }
 
     return staticPagePath(parsed.output.page)
