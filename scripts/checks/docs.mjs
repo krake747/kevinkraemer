@@ -9,6 +9,8 @@ const IGNORED_PREFIXES = [".agents/", ".opencode/"]
 const IGNORED_PATHS = ["src/generated"]
 const PATH_PATTERN = /`((?:src|docs|scripts|netlify|e2e)\/[A-Za-z0-9_./-]+?)`/g
 const LINK_PATTERN = /\]\(([^)\s]+)\)/g
+const LINE_POINTER_PATTERN =
+    /[A-Za-z0-9_./[\]-]+\.(?:tsx?|mts|mjs|cjs|js|css|md|json|toml|ya?ml):(\d+)(?:-\d+)?(?![\w:])/g
 
 const failures = []
 
@@ -107,6 +109,25 @@ export function findEmDashes(text) {
     return hits
 }
 
+export function findLinePointers(text) {
+    const hits = []
+    const lines = text.split("\n")
+    for (let i = 0; i < lines.length; i++) {
+        for (const match of lines[i].matchAll(LINE_POINTER_PATTERN)) {
+            hits.push({ line: i + 1, pointer: match[0] })
+        }
+    }
+    return hits
+}
+
+function checkLinePointers(file, text) {
+    for (const hit of findLinePointers(text)) {
+        failures.push(
+            `line pointer rots on the next edit: ${hit.pointer} (in ${file}:${hit.line}); name the file or its exported symbol instead`,
+        )
+    }
+}
+
 function checkEmDashes(file, text) {
     for (const hit of findEmDashes(text)) {
         failures.push(`${file}:${hit.line}:${hit.column}`)
@@ -121,6 +142,7 @@ if (invokedDirectly) {
         const text = blankFences(raw)
         checkProjectPaths(file, text)
         checkRelativeLinks(file, text)
+        checkLinePointers(file, text)
         checkAdrShape(file, text)
         checkSourceOfTruth(file, text)
         checkEmDashes(file, raw)
