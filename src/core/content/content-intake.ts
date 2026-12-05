@@ -2,7 +2,16 @@ import * as v from "valibot"
 
 import { PROJECT_CATEGORIES } from "./project-category.ts"
 
-export const CONTENT_BUNDLE_VERSION = 1
+export const CONTENT_BUNDLE_VERSION = 2
+
+export const BackgroundNoteSchema = v.object({
+    title: v.pipe(v.string(), v.minLength(1), v.maxLength(100)),
+    description: v.pipe(v.string(), v.minLength(10), v.maxLength(200)),
+    visibility: v.picklist(["about", "ama"]),
+    order: v.optional(v.pipe(v.number(), v.integer()), 0),
+    tags: v.optional(v.array(v.string()), []),
+    links: v.optional(v.array(v.string()), []),
+})
 
 export const LogEntrySchema = v.object({
     title: v.pipe(v.string(), v.minLength(1), v.maxLength(100)),
