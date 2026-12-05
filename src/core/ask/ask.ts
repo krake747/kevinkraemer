@@ -13,8 +13,7 @@ export type AskAnswer = {
     summary?: string
 }
 
-const relevanceFloor = 0.85
-const answerabilityFloor = 0.85
+const askSupportFloor = 0.85
 
 export const askSourceExclusions = ["/"]
 
@@ -27,7 +26,7 @@ const notExcluded =
     }
 
 const isRelevant = ({ probability }: AskPageJudgment["pageRelevance"][number]): boolean => {
-    return probability > relevanceFloor
+    return probability > askSupportFloor
 }
 
 const byScoreDesc = (
@@ -46,7 +45,7 @@ export function rankSources(
 ): RankedSelection {
     const ranked = judgment.pageRelevance.filter(notExcluded(excludedPaths)).filter(isRelevant).toSorted(byScoreDesc)
     const sources = ranked.map(selectPage)
-    if (!isNonEmpty(sources) || (shouldSummarize && judgment.answerability <= answerabilityFloor)) {
+    if (!isNonEmpty(sources) || (shouldSummarize && judgment.answerability <= askSupportFloor)) {
         return { kind: "unsupported" }
     }
 
