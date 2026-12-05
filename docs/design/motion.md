@@ -113,8 +113,8 @@ thumb.
 
 Navigation is a hard cut. The router swaps the page in place and the arriving page plays its own
 entrance once: no transition bridges the two documents, and hard loads do not opt into the
-cross-document one. A terminal repaints, it does not dissolve. See
-`docs/adr/0011-page-transitions.md` for the crossfade this replaced.
+cross-document one. A terminal repaints, it does not dissolve. A 150ms crossfade was tried and
+removed because it competed with the page composition.
 
 ## Reduced motion
 

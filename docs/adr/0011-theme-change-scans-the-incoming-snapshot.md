@@ -1,4 +1,4 @@
-# ADR-0012: The theme change scans the incoming snapshot
+# ADR-0011: The theme change scans the incoming snapshot
 
 Date: 2026-12-05
 
