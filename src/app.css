@@ -513,7 +513,8 @@
 @utility accordion {
     interpolate-size: allow-keywords;
 
-    &::details-content {
+    & [data-slot="collapsible-panel"] {
+        display: grid;
         block-size: 0;
         overflow: clip;
         transition:
@@ -521,13 +522,13 @@
             content-visibility 150ms allow-discrete;
     }
 
-    &[open]::details-content {
+    &[data-open] [data-slot="collapsible-panel"] {
         block-size: auto;
         transition-duration: 200ms;
     }
 
     @media (prefers-reduced-motion: reduce) {
-        &::details-content {
+        & [data-slot="collapsible-panel"] {
             transition: none;
         }
     }

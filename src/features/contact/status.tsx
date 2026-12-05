@@ -31,8 +31,8 @@ export function ContactStatusDisclosure() {
     return (
         <DisclosureRow>
             <DisclosureRowSummary>
-                <span class="group-open:hidden">+ status</span>
-                <span class="hidden group-open:inline">− status</span>
+                <span class="group-data-open:hidden">+ status</span>
+                <span class="hidden group-data-open:inline">− status</span>
             </DisclosureRowSummary>
             <DisclosureRowBody>
                 <ContactStatusRows />

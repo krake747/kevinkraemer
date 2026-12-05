@@ -23,8 +23,8 @@ export function LogTocDisclosure(props: VoidProps<{ entries: LogTocEntry[] }>) {
         <Show when={props.entries.length > 1}>
             <DisclosureRow class="mb-8">
                 <DisclosureRowSummary>
-                    <span class="group-open:hidden">+ on this page</span>
-                    <span class="hidden group-open:inline">− on this page</span>
+                    <span class="group-data-open:hidden">+ on this page</span>
+                    <span class="hidden group-data-open:inline">− on this page</span>
                     <span class="text-stone-600 tabular-nums dark:text-stone-400"> · {props.entries.length}</span>
                 </DisclosureRowSummary>
                 <DisclosureRowBody>

@@ -9,8 +9,8 @@ export function LogFilterDisclosure(props: ParentProps) {
         <Show when={state.tags().length > 0}>
             <DisclosureRow>
                 <DisclosureRowSummary>
-                    <span class="group-open:hidden">+ filter by tag</span>
-                    <span class="hidden group-open:inline">− filter by tag</span>
+                    <span class="group-data-open:hidden">+ filter by tag</span>
+                    <span class="hidden group-data-open:inline">− filter by tag</span>
                     <span class="text-stone-600 tabular-nums dark:text-stone-400">
                         {" "}
                         · {state.counts().shown}/{state.counts().total}

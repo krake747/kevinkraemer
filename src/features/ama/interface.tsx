@@ -35,8 +35,8 @@ export function AmaInterface() {
                     <div class="lg:hidden">
                         <DisclosureRow>
                             <DisclosureRowSummary>
-                                <span class="group-open:hidden">+ questions</span>
-                                <span class="hidden group-open:inline">− questions</span>
+                                <span class="group-data-open:hidden">+ questions</span>
+                                <span class="hidden group-data-open:inline">− questions</span>
                             </DisclosureRowSummary>
                             <DisclosureRowBody>
                                 <AmaTopics busy={state.busy()} onSelect={actions.selectTopic} />

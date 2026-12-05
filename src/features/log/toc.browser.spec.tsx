@@ -22,6 +22,6 @@ describe("the log table of contents", () => {
         const disclosure = renderToContainer(() => <LogTocDisclosure entries={[]} />)
 
         expect(rail.querySelector("nav")).toBeNull()
-        expect(disclosure.querySelector("details")).toBeNull()
+        expect(disclosure.querySelector("button")).toBeNull()
     })
 })
