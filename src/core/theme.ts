@@ -1,6 +1,6 @@
 import { createColorScheme, createLocalStorage } from "@ui-sdk/core"
 
-const THEME_KEY = "kk-color-scheme"
+export const THEME_KEY = "kk-color-scheme"
 
 export function applyWithoutTransitions(updateTheme: () => void) {
     const root = document.documentElement

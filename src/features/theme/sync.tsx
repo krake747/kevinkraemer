@@ -1,4 +1,4 @@
-import { colorScheme } from "@core/theme"
+import { colorScheme, applyWithoutTransitions } from "@core/theme"
 import { themeColorDark, themeColorLight } from "@pattern/seo"
 import { usePreference } from "@ui-sdk/solid/preferences"
 import { createEffect } from "solid-js"
@@ -31,8 +31,10 @@ export function ThemeSync() {
         () => scheme().resolved,
         (resolved) => {
             const dark = resolved === "dark"
-            syncThemeColor(dark)
-            syncFavicons(dark)
+            applyWithoutTransitions(() => {
+                syncThemeColor(dark)
+                syncFavicons(dark)
+            })
         },
     )
 

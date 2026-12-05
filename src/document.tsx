@@ -1,11 +1,15 @@
+import { THEME_KEY } from "@core/theme"
 import { HydrationScript } from "@solidjs/web"
 import type { ParentProps } from "solid-js"
+
+const colorSchemeScript = `try{var v=localStorage.getItem(${JSON.stringify(THEME_KEY)});if(v==="light"||v==="dark")document.documentElement.setAttribute("data-color-scheme",v)}catch(e){}`
 
 export default function Document(props: ParentProps) {
     return (
         <html lang="en" class="kk-scrollbar" data-color-scheme="system">
             <head>
                 <script innerHTML={'document.documentElement.classList.add("js")'} />
+                <script innerHTML={colorSchemeScript} />
                 <meta charset="UTF-8" />
                 <meta
                     name="viewport"
