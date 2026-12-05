@@ -7,6 +7,7 @@ import { Result } from "better-result"
 import { describe, expect, it } from "vite-plus/test"
 
 const page: TapePrint = {
+    kind: "page",
     path: "/cv",
     title: "CV",
     description: "Career facts",
@@ -62,7 +63,7 @@ describe("the ask tool", () => {
         const result = await tool({ question: "What did Kevin build at Dennemeyer?" }, AbortSignal.timeout(1000))
         expect(result.isError).toBeUndefined()
         expect(JSON.parse(result.content[0]?.text ?? "")).toEqual({
-            sources: [page],
+            sources: [{ kind: "page", path: "/cv", title: "CV", description: "Career facts" }],
             summary: "Kevin built a risk engine.",
         })
     })
@@ -73,8 +74,59 @@ describe("the ask tool", () => {
             { question: "What did Kevin build at Dennemeyer?", summarize: false },
             AbortSignal.timeout(1000),
         )
-        expect(JSON.parse(result.content[0]?.text ?? "")).toEqual({ sources: [page] })
+        expect(JSON.parse(result.content[0]?.text ?? "")).toEqual({
+            sources: [{ kind: "page", path: "/cv", title: "CV", description: "Career facts" }],
+        })
         expect(calls.answer).toBe(0)
+    })
+
+    it("returns a note source with no path and no body text", async () => {
+        const tool = createMcpAskTool(
+            createAsk({
+                tape: Result.ok({
+                    version: TAPE_VERSION,
+                    sourceHash: "test",
+                    prints: [
+                        {
+                            kind: "note",
+                            id: "risk",
+                            title: "Risk habits",
+                            description: "Risk notes.",
+                            content: "Risk body.",
+                        },
+                    ],
+                }),
+                environment: keys,
+                makeDependencies: () => {
+                    return {
+                        judge: () => {
+                            const judgment: AskPageJudgment = {
+                                answerability: 0.95,
+                                pageRelevance: [
+                                    {
+                                        page: {
+                                            kind: "note",
+                                            id: "risk",
+                                            title: "Risk habits",
+                                            description: "Risk notes.",
+                                            content: "Risk body.",
+                                        },
+                                        probability: 0.99,
+                                    },
+                                ],
+                            }
+                            return Promise.resolve(Result.ok(judgment))
+                        },
+                        answer: () => Promise.resolve(Result.ok("Taste notes.")),
+                    }
+                },
+            }),
+        )
+        const result = await tool({ question: "What shapes your taste?" }, AbortSignal.timeout(1000))
+        expect(JSON.parse(result.content[0]?.text ?? "")).toEqual({
+            sources: [{ kind: "note", title: "Risk habits" }],
+            summary: "Taste notes.",
+        })
     })
 
     it("reports a deploy without ask keys", async () => {

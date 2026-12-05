@@ -4,8 +4,8 @@ import { mkdir, writeFile } from "node:fs/promises"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
 
-import { buildTape, TAPE_VERSION, type TapePrint } from "@core/ask/tape"
-import { siteContent } from "@core/content/site-content"
+import { buildAboutContent, buildNotePrints, buildTape, TAPE_VERSION, type TapePrint } from "@core/ask/tape"
+import { noteStore, siteContent } from "@core/content/site-content"
 import { catalogEntries } from "@core/site/catalog"
 import { site } from "@core/site/site-meta"
 
@@ -14,6 +14,7 @@ const outputPath = join(root, "src/generated/tape.ts")
 
 const sourceRoots = [
     "content",
+    "src/core/content/about-page.ts",
     "src/core/site/catalog.ts",
     "src/core/site/endpoints.ts",
     "src/core/site/site-meta.ts",
@@ -93,9 +94,7 @@ function loadContentForPath(path: string): string {
         )
     }
     if (path === "/about") {
-        return joinMarkdown(
-            ["intro.md", "current-role.md", "philosophy.md", "elsewhere.md"].map((name) => `content/about/${name}`),
-        )
+        return buildAboutContent(noteStore.aboutNotes())
     }
     if (path === "/cv") {
         return joinData(
@@ -121,11 +120,13 @@ function loadContentForPath(path: string): string {
 const tapePrints: TapePrint[] = [
     ...buildTape(loadContentForPath)(catalogEntries),
     ...siteContent.logs.map((logEntry) => ({
+        kind: "page" as const,
         path: `/logs/${logEntry.id}`,
         title: logEntry.title,
         description: logEntry.description,
         content: logEntry.body === "" ? logEntry.description : logEntry.body,
     })),
+    ...buildNotePrints(noteStore.askNotes()),
 ]
 
 await mkdir(fileURLToPath(new URL("../src/generated/", import.meta.url)), { recursive: true })

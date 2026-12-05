@@ -1,7 +1,6 @@
 import type { AskAnswer } from "@core/ask/ask"
 import { ASK_QUESTION_MAX_CHARS } from "@core/ask/errors"
 import { askRequestSchema } from "@core/ask/request"
-import type { TapePrint } from "@core/ask/tape"
 import type { AgentView, FileDescriptor, PageDescriptor } from "@core/site/descriptors"
 import type { SchemaRefOrObject } from "@core/site/openapi-types"
 import { PROBLEM_CODES, type ProblemDocument } from "@core/site/problem"
@@ -165,23 +164,44 @@ export const askRequestDocumentSchema: SchemaRefOrObject = {
     additionalProperties: false,
 }
 
-const askSourceFields: Record<keyof Pick<TapePrint, "path" | "title" | "description">, SchemaRefOrObject> = {
-    path: {
-        type: "string",
-        format: "uri-reference",
-        description: "Site path of the cited page.",
-        example: "/cv",
-    },
-    title: { type: "string", description: "Title of the cited page." },
-    description: { type: "string", description: "Description of the cited page." },
-}
-
 export const askSourceSchema: SchemaRefOrObject = {
-    type: "object",
-    description: "One cited source: the tape print whose content supports the answer.",
-    properties: askSourceFields,
-    required: Object.keys(askSourceFields),
-    additionalProperties: false,
+    description: "One cited source: a page print with its path, or a background note with only its title.",
+    oneOf: [
+        {
+            type: "object",
+            description: "A cited page: the tape print whose content supports the answer.",
+            properties: {
+                kind: {
+                    type: "string",
+                    enum: ["page"],
+                    description: "Marks this source as a site page.",
+                },
+                path: {
+                    type: "string",
+                    format: "uri-reference",
+                    description: "Site path of the cited page.",
+                },
+                title: { type: "string", description: "Title of the cited page." },
+                description: { type: "string", description: "Description of the cited page." },
+            },
+            required: ["kind", "path", "title", "description"],
+            additionalProperties: false,
+        },
+        {
+            type: "object",
+            description: "A cited background note: published from notes, with no page of its own.",
+            properties: {
+                kind: {
+                    type: "string",
+                    enum: ["note"],
+                    description: "Marks this source as a background note.",
+                },
+                title: { type: "string", description: "Title of the cited note." },
+            },
+            required: ["kind", "title"],
+            additionalProperties: false,
+        },
+    ],
 }
 
 const askResponseFields: Record<keyof AskAnswer, SchemaRefOrObject> = {

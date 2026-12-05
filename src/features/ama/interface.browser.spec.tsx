@@ -4,7 +4,7 @@ import { renderToContainer } from "@testing/render"
 import { describe, expect, it, vi } from "vite-plus/test"
 
 const answer = {
-    sources: [{ path: "/about", title: "About", description: "The story so far." }],
+    sources: [{ kind: "page" as const, path: "/about", title: "About", description: "The story so far." }],
     summary: "Kevin automates the boring parts first.",
 }
 
