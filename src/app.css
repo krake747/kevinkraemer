@@ -647,8 +647,10 @@
         background: white !important;
     }
 
-    .js .reveal-item {
+    .js .reveal-item,
+    :is(.animate-fade-up, .animate-rise) {
         opacity: 1 !important;
+        transform: none !important;
         animation: none !important;
     }
 
