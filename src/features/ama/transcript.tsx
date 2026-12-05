@@ -86,7 +86,7 @@ export function AmaTranscript(
                                         <>
                                             <Show when={ready().answer.summary}>
                                                 {(summary) => (
-                                                    <p class="mt-3 max-w-prose text-base/[1.8] wrap-break-word text-stone-600 dark:text-stone-400">
+                                                    <p class="mt-3 max-w-prose font-sans text-base/[1.8] wrap-break-word text-stone-600 dark:text-stone-400">
                                                         {summary()}
                                                     </p>
                                                 )}

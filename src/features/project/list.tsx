@@ -39,7 +39,9 @@ function FeaturedProject(props: VoidProps<{ project: Project }>) {
                 </Show>
             </div>
             <div class="flex flex-col gap-4 md:min-w-0 md:flex-1">
-                <p class="max-w-prose text-base/relaxed text-stone-700 dark:text-stone-300">{props.project.tagline}</p>
+                <p class="max-w-prose font-sans text-base/relaxed text-stone-700 dark:text-stone-300">
+                    {props.project.tagline}
+                </p>
                 <p class="font-mono text-xs/relaxed text-stone-600 dark:text-stone-400">{props.project.role}</p>
                 <ul aria-label="Stack" class="m-0 flex list-none flex-wrap gap-1.5 p-0">
                     <For each={props.project.stack}>

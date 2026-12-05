@@ -16,7 +16,7 @@ function ProjectDecisionList(props: VoidProps<{ decisions: ProjectDecision[] }>)
                         <h3 class="font-semibold tracking-tight text-stone-900 dark:text-stone-100">
                             {decision.title}
                         </h3>
-                        <p class="mt-2 font-mono text-sm/[1.8] text-stone-600 dark:text-stone-400">{decision.reason}</p>
+                        <p class="mt-2 font-sans text-sm/[1.8] text-stone-600 dark:text-stone-400">{decision.reason}</p>
                     </StackRow>
                 )}
             </For>
