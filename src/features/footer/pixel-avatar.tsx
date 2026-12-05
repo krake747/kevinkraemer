@@ -1,7 +1,19 @@
 import { createPrefersReducedMotion } from "@pattern/create-prefers-reduced-motion"
+import { createTimeoutLoop, makePausableTimer } from "@solid-primitives/timer"
 import type { ComponentProps } from "@solidjs/web"
 import { cx } from "@ui/cva.config"
-import { For, Show, createEffect, createMemo, createSignal, merge, omit, type Accessor, type VoidProps } from "solid-js"
+import {
+    For,
+    Show,
+    createEffect,
+    createMemo,
+    createSignal,
+    merge,
+    omit,
+    onCleanup,
+    type Accessor,
+    type VoidProps,
+} from "solid-js"
 
 export type PixelMood = "idle" | "wink" | "sleepy" | "talk" | "scan"
 type Tone = "dark" | "mid" | "lid" | "open" | "off"
@@ -68,40 +80,27 @@ function scanRows(left: boolean): readonly [readonly Tone[], readonly Tone[]] {
 
 function createBlink(active: () => boolean): Accessor<boolean> {
     const [blinking, setBlinking] = createSignal(false)
+    const close = makePausableTimer(() => setBlinking(false), BLINK_MS)
+
+    createTimeoutLoop(
+        () => {
+            setBlinking(true)
+            close.start()
+        },
+        () => (active() ? BLINK_MIN_DELAY + Math.random() * BLINK_JITTER : false),
+    )
 
     createEffect(
         () => active(),
         (on) => {
             if (!on) {
                 setBlinking(false)
-
-                return () => {}
-            }
-            let open: ReturnType<typeof setTimeout> | undefined
-            let close: ReturnType<typeof setTimeout> | undefined
-            const blink = () => {
-                setBlinking(true)
-                close = setTimeout(() => {
-                    setBlinking(false)
-                }, BLINK_MS)
-            }
-            const schedule = () => {
-                open = setTimeout(
-                    () => {
-                        blink()
-                        schedule()
-                    },
-                    BLINK_MIN_DELAY + Math.random() * BLINK_JITTER,
-                )
-            }
-            schedule()
-
-            return () => {
-                clearTimeout(open)
-                clearTimeout(close)
+                close.stop()
             }
         },
     )
+
+    onCleanup(close.stop)
 
     return blinking
 }
@@ -109,28 +108,16 @@ function createBlink(active: () => boolean): Accessor<boolean> {
 function createGlance(active: () => boolean): Accessor<boolean> {
     const [left, setLeft] = createSignal(false)
 
+    createTimeoutLoop(
+        () => setLeft((wasLeft) => !wasLeft),
+        () => (active() ? GLANCE_MIN_DELAY + Math.random() * GLANCE_JITTER : false),
+    )
+
     createEffect(
         () => active(),
         (on) => {
             if (!on) {
                 setLeft(false)
-
-                return () => {}
-            }
-            let timer: ReturnType<typeof setTimeout> | undefined
-            const step = () => {
-                timer = setTimeout(
-                    () => {
-                        setLeft((wasLeft) => !wasLeft)
-                        step()
-                    },
-                    GLANCE_MIN_DELAY + Math.random() * GLANCE_JITTER,
-                )
-            }
-            step()
-
-            return () => {
-                clearTimeout(timer)
             }
         },
     )
