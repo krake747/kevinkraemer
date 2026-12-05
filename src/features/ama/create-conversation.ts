@@ -1,5 +1,6 @@
 import { ASK_QUESTION_MAX_CHARS } from "@core/ask/errors"
 import { askSite, AmaError, type AmaFailure } from "@features/ama/client"
+import { createAmaEntryScroller } from "@features/ama/create-entry-scroller"
 import type { AmaEntry } from "@features/ama/transcript"
 import { createMediaQuery } from "@solid-primitives/media"
 import { useSearchParams } from "@solidjs/router"
@@ -23,15 +24,6 @@ function replaceEntry(current: readonly AmaEntry[], entry: AmaEntry): AmaEntry[]
     return current.map((candidate) => (candidate.id === entry.id ? entry : candidate))
 }
 
-function focusEntry(id: number): void {
-    requestAnimationFrame(() => {
-        const target = document.querySelector(`[data-ama-entry="${id}"]`)
-        if (target instanceof HTMLElement) {
-            target.focus({ preventScroll: true })
-        }
-    })
-}
-
 function initialQuestion(params: { q?: string | string[] }): string | undefined {
     const rawQuestion = Array.isArray(params.q) ? params.q[0] : params.q
     if (rawQuestion === undefined || rawQuestion.trim().length === 0) {
@@ -50,6 +42,7 @@ export function createAmaConversation() {
     let nextId = 1
     const busy = createMemo(() => entries().some((amaEntry) => amaEntry.status === "loading"))
     const prefersReducedMotion = createMediaQuery("(prefers-reduced-motion: reduce)")
+    const scroller = createAmaEntryScroller(prefersReducedMotion)
     const inputHistory = createInputHistory({
         entries: () => entries().map((entry) => entry.question),
         read: input,
@@ -61,21 +54,6 @@ export function createAmaConversation() {
 
     const submitTopic = (question: string) => {
         void submit(question)
-    }
-
-    const revealEntry = (id: number) => {
-        requestAnimationFrame(() => {
-            const target = document.querySelector(`[data-ama-entry="${id}"]`)
-            if (!(target instanceof HTMLElement)) {
-                return
-            }
-            target.focus({ preventScroll: true })
-            const rect = target.getBoundingClientRect()
-            if (rect.top >= 0 && rect.bottom <= window.innerHeight) {
-                return
-            }
-            target.scrollIntoView({ behavior: prefersReducedMotion() ? "auto" : "smooth", block: "nearest" })
-        })
     }
 
     const runAsk = async (id: number, question: string, scroll: boolean) => {
@@ -97,7 +75,7 @@ export function createAmaConversation() {
         } finally {
             controllers.delete(id)
             if (!controller.signal.aborted && scroll) {
-                revealEntry(id)
+                scroller.revealEntry(id)
             }
         }
     }
@@ -172,7 +150,7 @@ export function createAmaConversation() {
 
                 return
             }
-            focusEntry(neighbor.id)
+            scroller.focusEntry(neighbor.id)
         })
     }
 
