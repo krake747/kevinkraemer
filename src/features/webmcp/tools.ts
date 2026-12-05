@@ -79,32 +79,20 @@ const searchInputJsonSchema = toJsonSchema(searchInputSchema)
 const readLogInputJsonSchema = toJsonSchema(readLogInputSchema)
 const openPageInputJsonSchema = toJsonSchema(openPageInputSchema)
 
-function textField(rawInput: unknown, fieldName: string): string | undefined {
-    const fieldValue = fieldOf(rawInput)(fieldName)
-    return typeof fieldValue === "string" ? fieldValue : undefined
-}
-
-function fieldOf(rawInput: unknown): (fieldName: string) => unknown {
-    return (fieldName) => (hasField(rawInput, fieldName) ? rawInput[fieldName] : undefined)
-}
-
-function clampedLimit(rawLimit: unknown): unknown {
-    if (typeof rawLimit !== "number" || !Number.isFinite(rawLimit)) {
+function clampLimit(rawLimit: unknown): unknown {
+    const parsed = v.safeParse(v.number(), rawLimit)
+    if (!parsed.success || !Number.isFinite(parsed.output)) {
         return rawLimit
     }
 
-    return clamp(Math.trunc(rawLimit), 1, maxLimit)
+    return clamp(Math.trunc(parsed.output), 1, maxLimit)
 }
 
 export function parseSearchInput(rawInput: unknown): LogSearchInput {
-    const field = fieldOf(rawInput)
-    const candidate = isObject(rawInput)
-        ? {
-              query: field("query"),
-              tags: field("tags"),
-              limit: clampedLimit(field("limit")),
-          }
-        : rawInput
+    const candidate =
+        typeof rawInput === "object" && rawInput !== null && "limit" in rawInput
+            ? { ...rawInput, limit: clampLimit(rawInput.limit) }
+            : rawInput
     const parsed = v.safeParse(v.optional(searchInputSchema, emptySearchInput), candidate)
     return parsed.success ? { ...parsed.output, query: parsed.output.query.trim() } : emptySearchInput
 }
@@ -131,12 +119,12 @@ export function logIdFromPath(pathname: string): string | undefined {
 }
 
 function logEntryPath(rawInput: unknown): string {
-    const id = textField(rawInput, "id")
-    if (id === undefined || !slugPattern.test(id)) {
+    const parsed = v.safeParse(v.object({ id: v.pipe(v.string(), v.regex(slugPattern)) }), rawInput)
+    if (!parsed.success) {
         throw new Error('The "log" page needs the id of a log entry.')
     }
 
-    return `/logs/${id}`
+    return `/logs/${parsed.output.id}`
 }
 
 function staticPagePath(page: string | undefined): string {
@@ -149,12 +137,19 @@ function staticPagePath(page: string | undefined): string {
 }
 
 export function logPagePath(rawInput: unknown): string {
-    const page = textField(rawInput, "page")
-    if (page === "log") {
+    const parsed = v.safeParse(openPageInputSchema, rawInput)
+    if (!parsed.success) {
+        const page = v.safeParse(v.object({ page: v.string() }), rawInput)
+        if (page.success && page.output.page === "log") {
+            throw new Error('The "log" page needs the id of a log entry.')
+        }
+        throw new Error(`The page must be one of ${pageNames.map((name) => `"${name}"`).join(", ")}.`)
+    }
+    if (parsed.output.page === "log") {
         return logEntryPath(rawInput)
     }
 
-    return staticPagePath(page)
+    return staticPagePath(parsed.output.page)
 }
 
 export function webMcpTools(entries: readonly LogEntry[], navigate: Navigate): WebMcpTool[] {
@@ -258,14 +253,4 @@ function toSearchResult(logEntry: LogEntry): LogSearchResult {
         url: canonicalUrlFor(`/logs/${logEntry.id}`),
         markdownUrl: `/logs/${logEntry.id}.md`,
     }
-}
-
-function isObject(candidate: unknown): candidate is object {
-    return typeof candidate === "object" && candidate !== null
-}
-
-type FieldMap<K extends string> = { [P in K]: unknown }
-
-function hasField<K extends string>(candidate: unknown, fieldName: K): candidate is FieldMap<K> {
-    return isObject(candidate) && fieldName in candidate
 }
