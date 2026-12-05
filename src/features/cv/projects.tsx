@@ -51,7 +51,7 @@ export function CvProjects(props: VoidProps<{ id: string }>) {
                                             <Anchor
                                                 href={url()}
                                                 variant="mono"
-                                                target={{ kind: "external" }}
+                                                external
                                                 aria-label={`${project.name} (opens in new tab)`}
                                                 class="inline-flex"
                                             >

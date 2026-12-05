@@ -43,7 +43,7 @@ export function CvHeader() {
                     <Anchor
                         href={`https://github.com/${CV_CONTACT.github}`}
                         variant="muted"
-                        target={{ kind: "external" }}
+                        external
                         class="hit-area-y-3"
                     >
                         github.com/{CV_CONTACT.github}

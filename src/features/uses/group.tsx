@@ -19,7 +19,7 @@ function UsesToolName(props: VoidProps<{ usesItem: UsesItem; variant: "channel" 
                     <Anchor
                         href={usesItem().href}
                         variant={props.variant}
-                        target={{ kind: "external" }}
+                        external
                         aria-label={usesItem().ariaLabel}
                         class="hit-area-y-2"
                     >

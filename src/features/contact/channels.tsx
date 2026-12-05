@@ -1,6 +1,6 @@
 import { site } from "@core/site/site-meta"
 import { DocumentSection, SectionHeading } from "@pattern/section"
-import { Anchor, type AnchorTarget } from "@ui/anchor"
+import { Anchor } from "@ui/anchor"
 import { cva } from "@ui/cva.config"
 import { ArrowUpRightIcon } from "@ui/icon"
 import { For, Show } from "solid-js"
@@ -109,11 +109,6 @@ const CHANNELS: Channel[] = [
     },
 ]
 
-const CHANNEL_TARGETS: Record<Channel["kind"], AnchorTarget> = {
-    email: { kind: "internal" },
-    external: { kind: "external" },
-}
-
 export function ContactChannels() {
     return (
         <DocumentSection aria-labelledby="contact-channels-heading">
@@ -125,7 +120,7 @@ export function ContactChannels() {
                             <li class="border-t border-stone-200/80 first:border-t-0 md:border-t-0 md:border-l md:first:border-l-0 dark:border-stone-700">
                                 <Anchor
                                     href={channel.href}
-                                    target={CHANNEL_TARGETS[channel.kind]}
+                                    external={channel.kind === "external"}
                                     rel={channel.rel}
                                     class={contactCell({ primary: channel.primary })}
                                 >

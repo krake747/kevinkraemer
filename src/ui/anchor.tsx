@@ -21,33 +21,22 @@ export const anchor = cva({
     },
 })
 
-export type AnchorTarget = { kind: "internal" } | { kind: "external" }
+function targetAttrs(external: boolean, rel: string | undefined): { target?: "_blank"; rel?: string } {
+    if (!external) {
+        return { rel }
+    }
 
-function targetAttrs(target: AnchorTarget, rel: string | undefined): { target?: "_blank"; rel?: string } {
-    switch (target.kind) {
-        case "internal": {
-            return { rel }
-        }
-        case "external": {
-            return {
-                target: "_blank",
-                rel: rel === undefined ? "noopener noreferrer" : `noopener noreferrer ${rel}`,
-            }
-        }
-        default: {
-            const exhaustive: never = target
-            return exhaustive
-        }
+    return {
+        target: "_blank",
+        rel: rel === undefined ? "noopener noreferrer" : `noopener noreferrer ${rel}`,
     }
 }
 
-export function Anchor(
-    props: Omit<ComponentProps<"a">, "target"> & VariantProps<typeof anchor> & { target?: AnchorTarget },
-) {
-    const target = () => props.target ?? { kind: "internal" }
+export function Anchor(props: ComponentProps<"a"> & VariantProps<typeof anchor> & { external?: boolean }) {
+    const external = () => props.external ?? false
     const rel = () => (typeof props.rel === "string" ? props.rel : undefined)
-    const targetAttributes = () => targetAttrs(target(), rel())
-    const rest = omit(props, "variant", "class", "children", "target", "rel")
+    const targetAttributes = () => targetAttrs(external(), rel())
+    const rest = omit(props, "variant", "class", "children", "external", "rel")
 
     return (
         <a
@@ -57,7 +46,7 @@ export function Anchor(
             class={cx(anchor({ variant: props.variant, class: props.class }))}
         >
             {props.children}
-            <Show when={target().kind === "external"}>
+            <Show when={external()}>
                 <span class="sr-only"> (opens in a new tab)</span>
             </Show>
         </a>
