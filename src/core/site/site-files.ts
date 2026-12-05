@@ -1,3 +1,4 @@
+import { PUBLIC_DAY_CACHE, PUBLIC_IMMUTABLE_CACHE } from "@core/site/cache-control"
 import type { CatalogEntry } from "@core/site/catalog"
 import type { Endpoint } from "@core/site/endpoints"
 import { CV_PDF_PATH, slugPattern } from "@core/site/urls"
@@ -216,11 +217,11 @@ function headerBlock(endpoint: Endpoint, apiVersion: string): string {
 }
 
 const cacheBlocks = [
-    ["/social-preview.png", "public, max-age=86400"],
-    [CV_PDF_PATH, "public, max-age=86400"],
-    ["/.well-known/*", "public, max-age=86400"],
-    ["/fonts/*", "public, max-age=31536000, immutable"],
-    ["/assets/*", "public, max-age=31536000, immutable"],
+    ["/social-preview.png", PUBLIC_DAY_CACHE],
+    [CV_PDF_PATH, PUBLIC_DAY_CACHE],
+    ["/.well-known/*", PUBLIC_DAY_CACHE],
+    ["/fonts/*", PUBLIC_IMMUTABLE_CACHE],
+    ["/assets/*", PUBLIC_IMMUTABLE_CACHE],
 ] as const
 
 export function buildHeaders(endpoints: Endpoint[], apiVersion: string): string {

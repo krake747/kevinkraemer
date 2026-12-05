@@ -1,10 +1,10 @@
+import { createPrefersReducedMotion } from "@pattern/create-prefers-reduced-motion"
 import { makeIntersectionObserver } from "@solid-primitives/intersection-observer"
-import { createMediaQuery } from "@solid-primitives/media"
 import { clamp } from "@ui-sdk/core/number"
 import { onCleanup } from "solid-js"
 
 export function createScrollReveal() {
-    const prefersReducedMotion = createMediaQuery("(prefers-reduced-motion: reduce)")
+    const prefersReducedMotion = createPrefersReducedMotion()
     const revealItems = (sectionElement: Element, shouldStagger: boolean) => {
         sectionElement.querySelectorAll(".reveal-item").forEach((revealItem, itemIndex) => {
             if (shouldStagger && !prefersReducedMotion() && revealItem instanceof HTMLElement) {

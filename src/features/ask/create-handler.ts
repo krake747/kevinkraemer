@@ -10,6 +10,7 @@ import {
 } from "@core/ask/problem"
 import { apiVersion } from "@core/site/api-version"
 import { problemResponse } from "@core/site/problem"
+import { JSON_CONTENT_TYPE } from "@core/site/respond"
 import { origin } from "@core/site/urls"
 import { Panic } from "better-result"
 
@@ -24,7 +25,7 @@ const corsHeaders = {
 }
 
 const jsonHeaders = {
-    "Content-Type": "application/json; charset=utf-8",
+    "Content-Type": JSON_CONTENT_TYPE,
     ...corsHeaders,
 }
 
