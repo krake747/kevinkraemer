@@ -369,7 +369,7 @@
 
 @layer utilities {
     @media (prefers-reduced-motion: no-preference) {
-        .disable-transitions .theme-toggle-icon {
+        .disable-transitions:not([data-theme-sweep]) .theme-toggle-icon {
             transition-property: opacity, scale, rotate !important;
             transition-timing-function: var(--ease-out-quart) !important;
             transition-duration: 150ms !important;
@@ -655,6 +655,36 @@
 @media (prefers-reduced-motion: reduce) {
     ::view-transition-old(root),
     ::view-transition-new(root) {
+        animation: none;
+    }
+}
+
+@keyframes theme-sweep {
+    from {
+        clip-path: inset(0 100% 0 0);
+    }
+    to {
+        clip-path: inset(0 0 0 0);
+    }
+}
+
+html[data-theme-sweep]::view-transition-old(root),
+html[data-theme-sweep]::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+
+html[data-theme-sweep]::view-transition-old(root) {
+    z-index: 1;
+}
+
+html[data-theme-sweep]::view-transition-new(root) {
+    z-index: 2;
+    animation: theme-sweep 150ms var(--ease-in-out-quart) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html[data-theme-sweep]::view-transition-new(root) {
         animation: none;
     }
 }

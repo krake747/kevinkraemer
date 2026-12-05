@@ -59,6 +59,7 @@ them via `docs/agents/domain.md`.
 | 0009 | Agent discovery without a robots directive         | Accepted | 2026-11-22 |
 | 0010 | Build-time script hashes for a strict CSP          | Accepted | 2026-11-30 |
 | 0011 | Page transitions between routes                    | Proposed | 2026-12-05 |
+| 0012 | The theme change wipes the incoming snapshot       | Proposed | 2026-12-05 |
 
 ## Review
 

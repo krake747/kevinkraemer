@@ -23,6 +23,8 @@ hurts most. Color is different: a row's ground and border may transition with `t
 - Accordion open/close is the one layout exception. `.accordion` transitions `::details-content`
   `block-size`, because a collapsible has to change how much page it occupies and no transform
   produces that. It stays scoped to that one utility.
+- The theme sweep animates `clip-path` on a view-transition snapshot, not on the live page, so it
+  repaints nothing and reflows nothing. It is the second exception, scoped to `[data-theme-sweep]`.
 - Never `transition-all`. It silently animates layout properties the day someone adds one.
 - Hover that **moves or appears** is gated with `hover:pointer-fine:*`: an arrow that slides. A
   color hover on a link is not gated: the tap navigates away, so nothing sticks. Write the variant
@@ -135,9 +137,13 @@ movement (`transform`, `scale`, `block-size`) snaps while state and color feedba
 
 ## Theme swap
 
-`applyWithoutTransitions` in `src/core/theme.ts` adds `disable-transitions` to `<html>` for two
-frames, then removes it, so the light/dark swap does not fade every color on the page. Do not
-animate the page swap. The toggle's Sun/Moon state icon is the one exception: a scoped rule keeps
-its crossfade running during the two-frame window, so the control confirms the change while the rest
-of the page snaps. Under `prefers-reduced-motion: reduce`, the page still snaps and the icons keep
-only their reduced-motion opacity/color transition; the scale and rotation snap.
+`applyThemeChange` in `src/core/theme.ts` runs the swap inside a same-document view transition, and
+`src/app.css` replaces the default crossfade with a 150ms `clip-path` wipe from the left,
+`ease-in-out-quart`, scoped to `[data-theme-sweep]`. The page is rasterised for that beat, so the
+swap never fades every colour individually. Without the API, or under reduced motion, the update
+goes through `applyWithoutTransitions`: `disable-transitions` on `<html>` for two frames, no wipe.
+
+The Sun/Moon icons sit inside the snapshot, so they snap to the incoming state and the wipe reveals
+them. The scoped icon exception runs only on the fallback path, where it keeps the crossfade alive
+during the two-frame window. Under `prefers-reduced-motion: reduce` the icons keep only their
+reduced-motion opacity/colour transition; the scale and rotation snap.

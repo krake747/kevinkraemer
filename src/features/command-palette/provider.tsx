@@ -1,8 +1,9 @@
-import { applyWithoutTransitions, colorScheme } from "@core/theme"
+import { applyThemeChange, colorScheme } from "@core/theme"
 import { runCommandPaletteAction } from "@features/command-palette/actions"
 import type { CommandPaletteActionId } from "@features/command-palette/commands"
 import { createCommandPalette, type CommandPaletteGroup } from "@features/command-palette/create-palette"
 import { CONFIRM_RESET_MS } from "@pattern/create-copy-feedback"
+import { prefersReducedMotionNow } from "@pattern/create-prefers-reduced-motion"
 import { useNavigate } from "@solidjs/router"
 import { createContext, createSignal, onSettled, useContext, type Accessor, type ParentProps } from "solid-js"
 
@@ -45,7 +46,7 @@ export function CommandPaletteProvider(props: ParentProps<{ close: () => void }>
             runCommandPaletteAction(id, {
                 scheme: colorScheme.get().resolved === "dark" ? "dark" : "light",
                 setScheme: (scheme: "light" | "dark" | "system") =>
-                    applyWithoutTransitions(() => colorScheme.set(scheme)),
+                    applyThemeChange(() => colorScheme.set(scheme), !prefersReducedMotionNow()),
                 flash,
                 close,
             }),

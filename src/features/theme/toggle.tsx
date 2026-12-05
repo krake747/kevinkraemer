@@ -1,4 +1,5 @@
-import { applyWithoutTransitions, colorScheme } from "@core/theme"
+import { applyThemeChange, colorScheme } from "@core/theme"
+import { prefersReducedMotionNow } from "@pattern/create-prefers-reduced-motion"
 import { announce } from "@ui-sdk/core"
 import { usePreference } from "@ui-sdk/solid/preferences"
 import { Toggle } from "@ui-sdk/solid/toggle"
@@ -14,10 +15,10 @@ export function ThemeToggle() {
             aria-label={`Switch to ${isDark() ? "light" : "dark"} theme`}
             pressed={isDark()}
             onPressedChange={(pressed) =>
-                applyWithoutTransitions(() => {
+                applyThemeChange(() => {
                     colorScheme.set(pressed ? "dark" : "light")
                     announce(`Switched to ${pressed ? "dark" : "light"} theme`)
-                })
+                }, !prefersReducedMotionNow())
             }
             class={cx(
                 "hit-area-x-3 hit-area-y-3 flex size-5 items-center justify-center",
