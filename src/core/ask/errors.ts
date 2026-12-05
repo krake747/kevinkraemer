@@ -34,3 +34,5 @@ export type AskError =
     | AskUnsupported
     | AskMalformedResponse
     | AskUpstream
+
+export const ASK_UPSTREAM_RETRY = { times: 1, delayMs: 1000, backoff: "constant" } as const
