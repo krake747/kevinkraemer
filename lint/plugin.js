@@ -1,6 +1,7 @@
 import { definePlugin } from "vite-plus/lint/plugins"
 
 import { aliasImports } from "./rules/alias-imports.js"
+import { blankBeforeReturn } from "./rules/blank-before-return.js"
 import { componentPropsOmit } from "./rules/component-props-omit.js"
 import { cvaClassProp } from "./rules/cva-class-prop.js"
 import { featureNames } from "./rules/feature-names.js"
@@ -21,6 +22,7 @@ export default definePlugin({
     meta: { name: "kk" },
     rules: {
         "alias-imports": aliasImports,
+        "blank-before-return": blankBeforeReturn,
         "component-props-omit": componentPropsOmit,
         "no-content-element-props": noContentElementProps,
         "cva-class-prop": cvaClassProp,
