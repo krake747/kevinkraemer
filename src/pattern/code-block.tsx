@@ -1,48 +1,103 @@
 import { createCopyFeedback } from "@pattern/create-copy-feedback"
 import type { ComponentProps } from "@solidjs/web"
+import { Toggle } from "@ui-sdk/solid/toggle"
 import { cx } from "@ui/cva.config"
-import { Show, createSignal, omit, onSettled } from "solid-js"
+import { For, Show, createSignal, omit, onSettled } from "solid-js"
 
-export function CodeBlock(props: ComponentProps<"pre">) {
-    const rest = omit(props, "class", "children")
+type CodeBlockProps = Omit<ComponentProps<"div">, "children"> & {
+    title?: string
+    lineNumbers?: boolean
+    defaultWrap?: boolean
+    contentClass?: string
+    children: string
+}
+
+export function CodeBlock(props: CodeBlockProps) {
+    const rest = omit(props, "title", "lineNumbers", "defaultWrap", "contentClass", "class", "children")
     const { copyLabel, copy } = createCopyFeedback()
     const [isCopySupported, setIsCopySupported] = createSignal(true)
+    const [wrap, setWrap] = createSignal(props.defaultWrap ?? false)
 
     onSettled(() => {
         setIsCopySupported(navigator.clipboard !== undefined && "writeText" in navigator.clipboard)
     })
 
-    let codeElement!: HTMLElement
+    const lines = () => props.children.replace(/\n$/, "").split("\n")
 
     const copyCodeToClipboard = () => {
-        const textToCopy = codeElement.textContent ?? ""
-        void copy(textToCopy)
+        void copy(props.children)
     }
 
-    return (
-        <pre
-            {...rest}
-            data-codeblock
-            class={cx("kk-scrollbar relative border border-kk-line bg-stone-900 p-4 dark:bg-kk-ground", props.class)}
-        >
-            <Show when={isCopySupported()}>
+    const actions = (floating: boolean) => (
+        <Show when={isCopySupported()}>
+            <div class={cx("flex items-center gap-1", floating && "absolute top-2 right-2")}>
+                <Toggle
+                    pressed={wrap()}
+                    onPressedChange={setWrap}
+                    aria-label="Wrap lines"
+                    class={cx(
+                        "border border-kk-line bg-kk-tint px-2 py-1 text-center font-mono text-xs text-stone-600 transition-[opacity,scale] duration-150 ease-out-quart active:scale-97 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100",
+                    )}
+                >
+                    wrap
+                </Toggle>
                 <button
                     type="button"
                     data-copy-code
                     aria-label="Copy code snippet"
-                    class="absolute top-2 right-2 min-w-16 border border-stone-700 bg-stone-800 px-2 py-1 text-center font-mono text-xs text-stone-300 transition-[opacity,scale] duration-150 ease-out-quart after:absolute after:-inset-3 after:content-[''] active:scale-97 hover:pointer-fine:text-emerald-300"
+                    class={cx(
+                        "min-w-16 border border-kk-line bg-kk-tint px-2 py-1 text-center font-mono text-xs text-stone-600 transition-[opacity,scale] duration-150 ease-out-quart active:scale-97 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100",
+                    )}
                     onClick={copyCodeToClipboard}
                 >
-                    <span data-copy-label>
-                        <Show when={copyLabel() !== "copy"} fallback={copyLabel()}>
-                            <span class="animate-confirm-in">{copyLabel()}</span>
-                        </Show>
-                    </span>
+                    <Show when={copyLabel() !== "copy"} fallback={copyLabel()}>
+                        <span class="animate-confirm-in">{copyLabel()}</span>
+                    </Show>
                 </button>
+            </div>
+        </Show>
+    )
+
+    return (
+        <div {...rest} data-codeblock class={cx("relative border border-kk-line bg-kk-panel", props.class)}>
+            <Show when={props.title} fallback={actions(true)}>
+                <div class="flex items-center justify-between gap-4 border-b border-kk-line px-4 py-2">
+                    <span class="min-w-0 flex-1 truncate font-mono text-xs text-stone-600 dark:text-stone-400">
+                        {props.title}
+                    </span>
+                    {actions(false)}
+                </div>
             </Show>
-            <code ref={codeElement} class="block pr-20 font-mono text-sm break-all whitespace-pre-wrap text-stone-200">
-                {props.children}
-            </code>
-        </pre>
+            {/* oxlint-disable jsx-a11y/no-noninteractive-tabindex */}
+            <pre
+                dir="ltr"
+                tabindex={0}
+                class={cx(
+                    "kk-scrollbar p-4 font-mono text-sm text-stone-900 dark:text-stone-200",
+                    wrap() ? "whitespace-pre-wrap wrap-break-word" : "overflow-x-auto whitespace-pre",
+                    !props.title && "pr-32",
+                    props.contentClass,
+                )}
+            >
+                <code class="block">
+                    <Show when={props.lineNumbers} fallback={props.children}>
+                        <For each={lines()}>
+                            {(line, index) => (
+                                <span class="flex">
+                                    <span
+                                        aria-hidden="true"
+                                        class="min-w-8 shrink-0 pr-4 text-right text-stone-400 select-none dark:text-stone-500"
+                                    >
+                                        {index() + 1}
+                                    </span>
+                                    <span class="min-w-0 flex-1">{line.length > 0 ? line : " "}</span>
+                                </span>
+                            )}
+                        </For>
+                    </Show>
+                </code>
+            </pre>
+            {/* oxlint-enable jsx-a11y/no-noninteractive-tabindex */}
+        </div>
     )
 }

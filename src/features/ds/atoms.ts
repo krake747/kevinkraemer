@@ -2,6 +2,7 @@ import { DsAnchorBody } from "@features/ds/anchor-body"
 import { DsBadgeBody } from "@features/ds/badge-body"
 import { DsButtonBody } from "@features/ds/button-body"
 import { DsChipBody } from "@features/ds/chip-body"
+import { DsCodeBlockBody } from "@features/ds/code-block-body"
 import { DsCodeBody } from "@features/ds/code-body"
 import { DsInputBody } from "@features/ds/input-body"
 import { ANCHOR_VARIANTS, BADGE_TONES, BUTTON_INTENTS } from "@features/ds/variants"
@@ -57,6 +58,13 @@ export const DS_ATOMS: DsAtom[] = [
         file: "src/ui/inline-code.tsx",
         blurb: "inline code + kbd · the palette hint",
         Body: DsCodeBody,
+    },
+    {
+        id: "code-block",
+        title: "Code Block",
+        file: "src/pattern/code-block.tsx",
+        blurb: "titled panels · line numbers, wrap, copy",
+        Body: DsCodeBlockBody,
     },
 ]
 
