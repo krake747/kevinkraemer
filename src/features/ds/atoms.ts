@@ -6,7 +6,7 @@ import { DsChipBody } from "@features/ds/chip-body"
 import { DsCodeBlockBody } from "@features/ds/code-block-body"
 import { DsCodeBody } from "@features/ds/code-body"
 import { DsInputBody } from "@features/ds/input-body"
-import { ANCHOR_VARIANTS, BADGE_TONES, BUTTON_INTENTS } from "@features/ds/variants"
+import { ANCHOR_VARIANTS, BADGE_TONES, BUTTON_VARIANTS } from "@features/ds/variants"
 import type { Component } from "solid-js"
 
 export type DsAtom = {
@@ -30,7 +30,7 @@ export const DS_ATOMS: DsAtom[] = [
         id: "button",
         title: "Button",
         file: "src/ui/button.tsx",
-        blurb: `${BUTTON_INTENTS.length} intents · actions, never navigation`,
+        blurb: `${BUTTON_VARIANTS.length} variants · actions, never navigation`,
         Body: DsButtonBody,
         docs: DS_BUTTON_DOCS,
     },

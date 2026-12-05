@@ -26,9 +26,7 @@ export function LogFilterEmptyView(props: VoidProps<{ dirty: boolean; onClear: (
             </Show>
             <Show when={props.dirty}>
                 <EmptyRegisterAction>
-                    <Button intent="link" onClick={props.onClear}>
-                        clear filters
-                    </Button>
+                    <Button onClick={props.onClear}>clear filters</Button>
                 </EmptyRegisterAction>
             </Show>
         </EmptyRegister>

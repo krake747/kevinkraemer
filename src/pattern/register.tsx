@@ -188,9 +188,7 @@ export function RegisterFailed(props: VoidProps<{ title: string; message: string
             <EmptyRegisterTitle>{props.title}</EmptyRegisterTitle>
             <EmptyRegisterNote>{props.message}</EmptyRegisterNote>
             <EmptyRegisterAction>
-                <Button intent="link" onClick={() => props.onRetry()}>
-                    retry
-                </Button>
+                <Button onClick={() => props.onRetry()}>retry</Button>
             </EmptyRegisterAction>
         </EmptyRegister>
     )

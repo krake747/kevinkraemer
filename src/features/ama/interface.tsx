@@ -26,7 +26,7 @@ export function AmaInterface() {
                             </SectionHeading>
                             <Show when={state.entries().length > 0}>
                                 <Button class="shrink-0" onClick={actions.clear}>
-                                    clear
+                                    clear all
                                 </Button>
                             </Show>
                         </div>

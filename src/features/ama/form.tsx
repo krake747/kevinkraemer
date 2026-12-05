@@ -1,6 +1,7 @@
 import { ASK_QUESTION_MAX_CHARS } from "@core/ask/errors"
 import { AMA_QUESTIONS } from "@features/ama/questions"
 import { inputHints } from "@ui-sdk/core"
+import { Button } from "@ui/button"
 import { Input, InputPrompt } from "@ui/input"
 import { Show, type VoidProps } from "solid-js"
 
@@ -17,7 +18,7 @@ export function AmaForm(
     const messageHints = inputHints("message", { enter: "send" })
 
     return (
-        <search aria-label="Ask the site" class="flex flex-col gap-2 sm:flex-row sm:items-center sm:gap-3">
+        <search aria-label="Ask the site" class="flex flex-col gap-2 sm:flex-row sm:items-stretch sm:gap-3">
             <form
                 class="contents"
                 onSubmit={(event) => {
@@ -47,7 +48,7 @@ export function AmaForm(
                 >
                     <InputPrompt />
                 </Input>
-                <div class="flex items-center justify-end gap-1 sm:shrink-0">
+                <div class="flex items-stretch justify-end gap-1 sm:shrink-0">
                     <Show
                         when={!props.busy}
                         fallback={
@@ -56,12 +57,9 @@ export function AmaForm(
                             </span>
                         }
                     >
-                        <button
-                            type="submit"
-                            class="hit-area-x-2 hit-area-y-3.5 shrink-0 font-mono text-xs text-emerald-800 transition-[color,background-color,border-color,scale] duration-150 ease-out-quart hover:text-emerald-700 active:scale-97 dark:text-emerald-400 dark:hover:text-emerald-300"
-                        >
+                        <Button variant="primary" type="submit">
                             ask
-                        </button>
+                        </Button>
                     </Show>
                 </div>
             </form>

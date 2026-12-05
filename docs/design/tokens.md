@@ -48,9 +48,9 @@ the documented exception. Board cells are columns of one panel, not list rows.
 
 URL change goes to `Anchor`; filter toggle to `Chip`; action to `Button`; label to `Badge`. `Anchor`
 variants: `prose` default, `channel`, `muted`, `title`, `nav`, `subtle`, `mono`: seven only, no
-call-site restyle. `Button` intents `quiet` / `muted` / `link`; never navigates, never disabled:
-omit instead. `Chip` is `aria-pressed` filter state only. `Badge` tones `neutral` / `emerald`, size
-`sm`; `interactive` only when `Badge` is rendered as an `a`. Off-site links take
+call-site restyle. `Button` variants `primary` / `secondary` / `ghost`; never navigates, never
+disabled: omit instead. `Chip` is `aria-pressed` filter state only. `Badge` tones `neutral` /
+`emerald`, size `sm`; `interactive` only when `Badge` is rendered as an `a`. Off-site links take
 `target={{ kind: "external" }}` on `Anchor` (and on a `Badge` rendered as an `a`): new tab plus the
 `sr-only` note, no call-site attrs. Same-site documents (feeds, text files, the PDF) keep
 `rel="external"`: the value is the router's opt-out from client-side navigation, not a new tab.

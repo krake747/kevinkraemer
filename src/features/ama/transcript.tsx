@@ -22,7 +22,7 @@ function AmaCopyButton(props: VoidProps<{ answer: AmaAnswer }>) {
     const { copyLabel, copy } = createCopyFeedback()
     return (
         <Button
-            intent="muted"
+            variant="secondary"
             aria-label="Copy answer"
             onClick={() => {
                 void copy(copyText(props.answer))
@@ -66,7 +66,6 @@ export function AmaTranscript(
                                 </p>
                                 <div class={cx("shrink-0", amaEntry.status === "loading" && "invisible")}>
                                     <Button
-                                        intent="muted"
                                         aria-label="Dismiss answer"
                                         onClick={() => {
                                             props.onDismiss(amaEntry.id)
@@ -129,7 +128,7 @@ export function AmaTranscript(
                                 <div class="mt-4 flex items-center justify-end gap-4">
                                     <Show when={!busy()}>
                                         <Button
-                                            intent="muted"
+                                            variant="secondary"
                                             onClick={() => {
                                                 props.onRetry(amaEntry.id)
                                             }}

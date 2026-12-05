@@ -9,7 +9,7 @@ export function LogFilterSearch() {
     const searchHints = inputHints("search")
 
     return (
-        <div class="flex items-center gap-3">
+        <div class="flex items-stretch gap-3">
             <Input
                 type="search"
                 placeholder="Search logs…"
@@ -33,7 +33,7 @@ export function LogFilterSearch() {
                 <InputPrompt />
             </Input>
             <Show when={state.hasActiveFilters()}>
-                <Button class="shrink-0" onClick={actions.clear}>
+                <Button variant="secondary" class="shrink-0" onClick={actions.clear}>
                     clear
                 </Button>
             </Show>

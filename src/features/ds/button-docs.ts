@@ -26,9 +26,9 @@ export const DS_BUTTON_DOCS: DsAtomDocs = {
             description: "Required. The visible text describing the action. It doubles as the accessible name.",
         },
         {
-            element: "Intent",
+            element: "Variant",
             description:
-                "quiet for standalone commands, muted for utility actions that must not compete with the content, link for actions inside prose or empty states.",
+                "ghost for standalone commands and empty-state actions, secondary for the command that carries the view, primary reserved for the single action that matters most.",
         },
     ],
     practices: [
@@ -42,15 +42,19 @@ export const DS_BUTTON_DOCS: DsAtomDocs = {
         },
         {
             kind: "do",
-            text: "Use the link intent for actions inside prose or empty states, where a framed button would break the reading line.",
+            text: "Use the secondary variant when the action is the reason the view exists: submit, retry, confirm.",
         },
         {
             kind: "dont",
             text: "Use a button for navigation. If it only takes the visitor to another page, use an Anchor instead.",
         },
         {
+            kind: "do",
+            text: "Reserve primary for the single most important action in a view. If everything is primary, nothing is.",
+        },
+        {
             kind: "dont",
-            text: "Use the muted intent for the main command in a view. Muted is for utility actions that must not compete.",
+            text: "Use the secondary variant for the main command in a view. Secondary is for utility actions that must not compete.",
         },
     ],
 }

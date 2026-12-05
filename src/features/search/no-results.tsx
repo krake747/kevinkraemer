@@ -17,9 +17,7 @@ export function SearchNoResults(props: VoidProps<{ query: string; onClear: () =>
                 .
             </EmptyRegisterNote>
             <EmptyRegisterAction>
-                <Button intent="link" onClick={() => props.onClear()}>
-                    clear query
-                </Button>
+                <Button onClick={() => props.onClear()}>clear query</Button>
             </EmptyRegisterAction>
         </EmptyRegister>
     )
