@@ -37,14 +37,6 @@ function CommandPaletteDialogBody(props: VoidProps<{ open: boolean; onOpenChange
         }
     }
 
-    const closeOnEscape = (event: KeyboardEvent) => {
-        if (event.key === "Escape") {
-            event.preventDefault()
-            event.stopPropagation()
-            props.onOpenChange(false)
-        }
-    }
-
     createEffect(
         () => props.open,
         (isOpen) => {
@@ -57,11 +49,7 @@ function CommandPaletteDialogBody(props: VoidProps<{ open: boolean; onOpenChange
     return (
         <Dialog open={props.open} onOpenChange={props.onOpenChange}>
             <DialogBackdrop />
-            <DialogContent
-                align="top"
-                initialFocus={isCoarsePointer() ? "content" : "#command-palette-input"}
-                onKeyDown={closeOnEscape}
-            >
+            <DialogContent align="top" initialFocus={isCoarsePointer() ? "content" : "#command-palette-input"}>
                 <DialogTitle class="sr-only">Command palette</DialogTitle>
                 <Command
                     query={latest(state.input)}
