@@ -43,7 +43,7 @@ export function CvProjects(props: VoidProps<{ id: string }>) {
                         <StackRow class="group">
                             <div class="flex flex-col gap-1 sm:flex-row sm:items-baseline sm:justify-between">
                                 <div class="flex items-center gap-2">
-                                    <span class="text-base font-semibold text-stone-900 dark:text-stone-100">
+                                    <span class="font-mono text-base font-semibold text-stone-900 dark:text-stone-100">
                                         {project.name}
                                     </span>
                                     <Show when={project.url}>

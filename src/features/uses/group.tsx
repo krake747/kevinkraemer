@@ -83,7 +83,7 @@ function UsesHardware(props: VoidProps<{ usesItems: UsesItem[] }>) {
                     {(usesItem) => (
                         <div class="flex flex-col gap-1">
                             <dt class="font-mono text-sm text-stone-900 dark:text-stone-100">{usesItem.name}</dt>
-                            <dd class="m-0 font-mono text-xs/relaxed text-stone-600 dark:text-stone-400">
+                            <dd class="m-0 font-sans text-sm/relaxed text-stone-600 dark:text-stone-400">
                                 {usesItem.note}
                             </dd>
                         </div>

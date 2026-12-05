@@ -22,7 +22,7 @@ export function HomeHero() {
             <section aria-labelledby="hero-about-heading" class="mt-16">
                 <h2
                     id="hero-about-heading"
-                    class="text-lg font-semibold tracking-tight text-stone-900 dark:text-stone-100"
+                    class="font-mono text-lg font-semibold tracking-tight text-stone-900 dark:text-stone-100"
                 >
                     About
                 </h2>
