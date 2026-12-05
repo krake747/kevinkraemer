@@ -18,12 +18,13 @@ type CommandPaletteCommandBase = {
 
 export type CommandPaletteCommand =
     | (CommandPaletteCommandBase & { kind: "route"; href: string })
+    | (CommandPaletteCommandBase & { kind: "document"; href: string })
     | (CommandPaletteCommandBase & { kind: "external"; href: string })
     | (CommandPaletteCommandBase & { kind: "action"; id: CommandPaletteActionId; flashLabel?: string })
 
 const PAGE_COMMANDS: CommandPaletteCommand[] = NAV_ENTRIES.map((navEntry) => {
     return {
-        kind: "route",
+        kind: navEntry.document === true ? "document" : "route",
         group: "pages",
         label: navEntry.label,
         href: navEntry.href,

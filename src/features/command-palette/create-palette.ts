@@ -13,6 +13,7 @@ type CommandPaletteRowFlash = { kind: "flash"; id: CommandPaletteActionId; label
 
 type CommandPaletteRowAction =
     | { kind: "navigate"; href: string }
+    | { kind: "document"; href: string }
     | { kind: "external"; href: string }
     | { kind: "runAction"; id: CommandPaletteActionId }
 
@@ -34,6 +35,7 @@ export type CommandPaletteGroup = {
 type CommandPaletteDependencies = {
     close: () => void
     navigate: (href: string) => void
+    openDocument: (href: string) => void
     openExternal: (href: string) => void
     runAction: (id: CommandPaletteActionId) => void
 }
@@ -52,6 +54,12 @@ function executeRowAction(action: CommandPaletteRowAction, paletteDeps: CommandP
         case "navigate": {
             paletteDeps.close()
             paletteDeps.navigate(action.href)
+
+            return
+        }
+        case "document": {
+            paletteDeps.close()
+            paletteDeps.openDocument(action.href)
 
             return
         }
@@ -77,6 +85,9 @@ function rowAction(command: CommandPaletteCommand): CommandPaletteRowAction {
     switch (command.kind) {
         case "route": {
             return { kind: "navigate", href: command.href }
+        }
+        case "document": {
+            return { kind: "document", href: command.href }
         }
         case "external": {
             return { kind: "external", href: command.href }

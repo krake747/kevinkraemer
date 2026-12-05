@@ -104,6 +104,19 @@ test("command palette opens from the keyboard and searches the site", async ({ p
     await expect(dialog).toBeHidden()
 })
 
+test("command palette opens the API reference as a document", async ({ page }) => {
+    await page.goto("/")
+    await waitForHydration(page)
+    await page.keyboard.press("Control+k")
+    const dialog = page.getByRole("dialog")
+    await dialog.getByRole("combobox").fill("scalar")
+    await dialog.getByRole("option", { name: "~/scalar" }).click()
+    await expect(page).toHaveURL(/\/scalar$/)
+    await expect(page).toHaveTitle("API Reference · Kevin Kraemer")
+    await expect(page.locator(HYDRATED)).toHaveCount(0)
+    await expect(page.getByText("ERR_FILE_NOT_FOUND")).toHaveCount(0)
+})
+
 test("trust pages are indexable with cross-links", async ({ page }) => {
     for (const path of ["/about", "/contact", "/privacy"]) {
         const response = await page.request.get(path)

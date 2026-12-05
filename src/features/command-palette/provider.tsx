@@ -39,6 +39,7 @@ export function CommandPaletteProvider(props: ParentProps<{ close: () => void }>
     const palette = createCommandPalette({
         close,
         navigate: (href) => navigate(href),
+        openDocument: (href) => window.location.assign(href),
         openExternal: (href) => window.open(href, "_blank", "noopener,noreferrer"),
         runAction: (id) =>
             runCommandPaletteAction(id, {

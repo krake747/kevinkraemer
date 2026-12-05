@@ -5,9 +5,10 @@ import { describe, expect, it } from "vite-plus/test"
 
 function makePaletteDeps() {
     const navigated: string[] = []
+    const documents: string[] = []
     const external: string[] = []
     const actions: CommandPaletteActionId[] = []
-    const calls = { closed: 0, navigated, external, actions }
+    const calls = { closed: 0, navigated, documents, external, actions }
     return {
         calls,
         paletteDeps: {
@@ -16,6 +17,9 @@ function makePaletteDeps() {
             },
             navigate: (href: string) => {
                 calls.navigated.push(href)
+            },
+            openDocument: (href: string) => {
+                calls.documents.push(href)
             },
             openExternal: (href: string) => {
                 calls.external.push(href)
@@ -46,6 +50,14 @@ describe("palette rows", () => {
         const { row, calls } = findRow("github")
         row?.run()
         expect(calls.external).toEqual(["https://github.com/krake747"])
+        expect(calls.closed).toBe(1)
+    })
+
+    it("loads a document and closes without a client route", () => {
+        const { row, calls } = findRow("~/scalar")
+        row?.run()
+        expect(calls.documents).toEqual(["/scalar"])
+        expect(calls.navigated).toEqual([])
         expect(calls.closed).toBe(1)
     })
 
@@ -87,6 +99,7 @@ describe("palette rows", () => {
         ).flatMap((group) => group.rows)
         expect(rows.find((row) => row.label === "~/cv")?.href).toBe("/cv")
         expect(rows.find((row) => row.label === "Log entry")?.href).toBe("/logs/log-entry")
+        expect(rows.find((row) => row.label === "~/scalar")?.href).toBeUndefined()
         expect(rows.find((row) => row.label === "copy email")?.href).toBeUndefined()
         expect(rows.find((row) => row.label === "github")?.href).toBeUndefined()
     })

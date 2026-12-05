@@ -57,6 +57,11 @@ describe("command palette", () => {
         expect(matchCommandPaletteCommands("agents", commands)[0]?.label).toBe("~/developers")
     })
 
+    it("loads the scalar reference as a document", () => {
+        const matches = matchCommandPaletteCommands("scalar", getCommandPaletteCommands())
+        expect(matches[0]).toMatchObject({ kind: "document", href: "/scalar" })
+    })
+
     it("trims surrounding whitespace from the query", () => {
         const commands = getCommandPaletteCommands()
         expect(matchCommandPaletteCommands("  PORTFOLIO  ", commands)[0]?.label).toBe("~/portfolio")

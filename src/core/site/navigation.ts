@@ -31,6 +31,7 @@ type NavEntry = {
     href: string
     keywords: string[]
     topNav?: boolean
+    document?: boolean
     active?: "home" | "cv" | "logs" | "uses" | "exact"
 }
 
@@ -63,7 +64,13 @@ export const NAV_ENTRIES: NavEntry[] = [
         keywords: ["ds", "design", "system", "atoms", "tokens", "components"],
         active: "exact",
     },
-    { label: "~/scalar", href: "/scalar", keywords: ["scalar", "api", "reference", "docs"], active: "exact" },
+    {
+        label: "~/scalar",
+        href: "/scalar",
+        keywords: ["scalar", "api", "reference", "docs"],
+        document: true,
+        active: "exact",
+    },
 ]
 
 export const TOP_NAV: NavEntry[] = NAV_ENTRIES.filter((entry) => entry.topNav)
