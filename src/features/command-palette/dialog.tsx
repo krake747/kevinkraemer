@@ -1,9 +1,9 @@
 import { SEARCH_PLACEHOLDER } from "@core/search/pagefind"
-import { CommandPaletteFailed } from "@features/command-palette/failed"
 import { CommandPaletteHints } from "@features/command-palette/hints"
 import { CommandPaletteProvider, useCommandPalette } from "@features/command-palette/provider"
 import { CommandPaletteRowItem } from "@features/command-palette/row-item"
 import { useIsCoarsePointer } from "@pattern/pointer-kind"
+import { RegisterFailed } from "@pattern/register"
 import { usePreloadRoute } from "@solidjs/router"
 import { inputHints } from "@ui-sdk/core"
 import { Command, CommandEmpty, CommandGroup, CommandGroupLabel, CommandInput, CommandList } from "@ui/command"
@@ -89,7 +89,9 @@ function CommandPaletteDialogBody(props: VoidProps<{ open: boolean; onOpenChange
                         />
                     </div>
                     <Errored
-                        fallback={(error, retry) => <CommandPaletteFailed message={String(error())} onRetry={retry} />}
+                        fallback={(error, retry) => (
+                            <RegisterFailed title="$ grep: search failed" message={String(error())} onRetry={retry} />
+                        )}
                     >
                         <CommandEmpty>
                             <div class="px-4 py-6 text-center">

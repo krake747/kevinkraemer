@@ -1,11 +1,11 @@
 import { MIN_QUERY_LENGTH, PAGEFIND_DEBOUNCE_MS, SEARCH_PLACEHOLDER } from "@core/search/pagefind"
-import { SearchFailed } from "@features/search/failed"
 import { SearchIntro } from "@features/search/intro"
 import { SearchOutcomeView } from "@features/search/outcome-view"
 import { SearchSkeleton } from "@features/search/skeleton"
 import { createPagefindSearch } from "@pattern/create-pagefind-search"
 import { createUrlQuery } from "@pattern/create-url-query"
 import { useIsCoarsePointer } from "@pattern/pointer-kind"
+import { RegisterFailed } from "@pattern/register"
 import { inputHints, isComposing } from "@ui-sdk/core"
 import { Button } from "@ui/button"
 import { cx } from "@ui/cva.config"
@@ -71,7 +71,11 @@ export function SearchInterface() {
                 </div>
             </search>
             <Show when={committedQuery().length >= MIN_QUERY_LENGTH} fallback={<SearchIntro />}>
-                <Errored fallback={(error, retry) => <SearchFailed message={String(error())} onRetry={retry} />}>
+                <Errored
+                    fallback={(error, retry) => (
+                        <RegisterFailed title="Search failed." message={String(error())} onRetry={retry} />
+                    )}
+                >
                     <Loading fallback={<SearchSkeleton />}>
                         <div
                             aria-busy={isStale() ? "true" : "false"}

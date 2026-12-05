@@ -1,10 +1,11 @@
 import { StackRow, type stackRow } from "@pattern/stack"
 import type { ComponentProps } from "@solidjs/web"
 import { Anchor } from "@ui/anchor"
+import { Button } from "@ui/button"
 import { cva, cx, type VariantProps } from "@ui/cva.config"
 import { ArrowRightIcon, ChevronLeftIcon } from "@ui/icon"
 import { renderElement, type WithRender } from "@ui/render"
-import { createContext, merge, omit, useContext, type ParentProps } from "solid-js"
+import { createContext, merge, omit, useContext, type ParentProps, type VoidProps } from "solid-js"
 
 export function RegisterRow(props: ParentProps<{ href: string; class?: string } & WithRender>) {
     return (
@@ -178,6 +179,20 @@ export function EmptyRegisterAction(props: ComponentProps<"div">) {
         <div {...rest} class={cx("mt-4", props.class)}>
             {props.children}
         </div>
+    )
+}
+
+export function RegisterFailed(props: VoidProps<{ title: string; message: string; onRetry: () => void }>) {
+    return (
+        <EmptyRegister size="relaxed" announce="assertive">
+            <EmptyRegisterTitle>{props.title}</EmptyRegisterTitle>
+            <EmptyRegisterNote>{props.message}</EmptyRegisterNote>
+            <EmptyRegisterAction>
+                <Button intent="link" onClick={() => props.onRetry()}>
+                    retry
+                </Button>
+            </EmptyRegisterAction>
+        </EmptyRegister>
     )
 }
 
