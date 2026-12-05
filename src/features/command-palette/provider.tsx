@@ -4,8 +4,9 @@ import type { CommandPaletteActionId } from "@features/command-palette/commands"
 import { createCommandPalette, type CommandPaletteGroup } from "@features/command-palette/create-palette"
 import { CONFIRM_RESET_MS } from "@pattern/create-copy-feedback"
 import { prefersReducedMotionNow } from "@pattern/create-prefers-reduced-motion"
+import { makePausableTimer } from "@solid-primitives/timer"
 import { useNavigate } from "@solidjs/router"
-import { createContext, createSignal, onSettled, useContext, type Accessor, type ParentProps } from "solid-js"
+import { createContext, createSignal, onCleanup, useContext, type Accessor, type ParentProps } from "solid-js"
 
 type CommandPaletteValue = {
     state: {
@@ -27,14 +28,13 @@ export function CommandPaletteProvider(props: ParentProps<{ close: () => void }>
     const navigate = useNavigate()
     const close = () => props.close()
     const [flashedAction, setFlashedAction] = createSignal<CommandPaletteActionId | null>(null)
-    let flashTimer: ReturnType<typeof setTimeout> | undefined
+    const flashTimer = makePausableTimer(() => setFlashedAction(null), CONFIRM_RESET_MS)
 
-    onSettled(() => () => clearTimeout(flashTimer))
+    onCleanup(flashTimer.stop)
 
     const flash = (id: CommandPaletteActionId) => {
         setFlashedAction(id)
-        clearTimeout(flashTimer)
-        flashTimer = setTimeout(() => setFlashedAction(null), CONFIRM_RESET_MS)
+        flashTimer.start()
     }
 
     const palette = createCommandPalette({

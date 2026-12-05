@@ -1,6 +1,7 @@
 import { site } from "@core/site/site-meta"
 import { CV_PDF_PATH } from "@core/site/urls"
 import type { CommandPaletteActionId } from "@features/command-palette/commands"
+import { writeClipboard } from "@solid-primitives/clipboard"
 import { announce } from "@ui-sdk/core"
 
 type CommandPaletteActionDependencies = {
@@ -18,8 +19,7 @@ function triggerDownload(href: string, filename: string): void {
 }
 
 function copyEmail(actionDeps: CommandPaletteActionDependencies): void {
-    navigator.clipboard
-        .writeText(site.email)
+    writeClipboard(site.email)
         .then(() => {
             actionDeps.flash("copy-email")
             announce("Email copied to clipboard")

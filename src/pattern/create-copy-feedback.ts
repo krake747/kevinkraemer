@@ -1,11 +1,10 @@
+import { createCopyToClipboard } from "@solid-primitives/clipboard"
 import { announce } from "@ui-sdk/core"
-import { createSignal, onCleanup, type Accessor } from "solid-js"
+import type { Accessor } from "solid-js"
 
 export const CONFIRM_RESET_MS = 1500
 
 type CopyOutcome = { kind: "copied" } | { kind: "failed" }
-
-type CopyStatus = "idle" | CopyOutcome["kind"]
 
 type CopyFeedback = {
     copyLabel: Accessor<string>
@@ -15,47 +14,21 @@ type CopyFeedback = {
 const COPY_LABEL_BY_STATUS = {
     idle: "copy",
     copied: "copied",
-    failed: "failed",
-} satisfies Record<CopyStatus, string>
-
-const COPY_ANNOUNCEMENT_BY_OUTCOME = {
-    copied: "Copied",
-    failed: "Copy failed",
-} satisfies Record<CopyOutcome["kind"], string>
+    error: "failed",
+} satisfies Record<"idle" | "copied" | "error", string>
 
 export function createCopyFeedback(): CopyFeedback {
-    const [status, setStatus] = createSignal<CopyStatus>("idle")
-    let resetTimer: ReturnType<typeof setTimeout> | undefined
-    let latestRequestId = 0
+    const clipboard = createCopyToClipboard({
+        resetAfter: CONFIRM_RESET_MS,
+        onCopied: () => announce("Copied"),
+        onError: () => announce("Copy failed"),
+    })
+    const copyLabel = () => COPY_LABEL_BY_STATUS[clipboard.status()]
 
-    onCleanup(() => clearTimeout(resetTimer))
+    const copy = async (textToCopy: string): Promise<CopyOutcome> => {
+        const copied = await clipboard.copy(textToCopy)
 
-    const copyLabel = () => COPY_LABEL_BY_STATUS[status()]
-
-    const isLatestRequest = (requestId: number) => {
-        return requestId === latestRequestId
-    }
-
-    const resolveCopyRequest = (requestId: number, outcome: CopyOutcome) => {
-        if (!isLatestRequest(requestId)) {
-            return outcome
-        }
-        setStatus(outcome.kind)
-        announce(COPY_ANNOUNCEMENT_BY_OUTCOME[outcome.kind])
-        clearTimeout(resetTimer)
-        resetTimer = setTimeout(() => setStatus("idle"), CONFIRM_RESET_MS)
-
-        return outcome
-    }
-
-    const copy = (textToCopy: string) => {
-        const requestId = ++latestRequestId
-        return Promise.resolve()
-            .then(() => navigator.clipboard.writeText(textToCopy))
-            .then(
-                () => resolveCopyRequest(requestId, { kind: "copied" }),
-                () => resolveCopyRequest(requestId, { kind: "failed" }),
-            )
+        return { kind: copied ? "copied" : "failed" }
     }
 
     return { copyLabel, copy }

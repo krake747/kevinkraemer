@@ -2,6 +2,7 @@ import type { LogTocEntry } from "@core/content/model"
 import { initialActiveHeadingId } from "@core/content/toc"
 import { DisclosureRow, DisclosureRowBody, DisclosureRowSummary } from "@pattern/disclosure-row"
 import { PanelLabel } from "@pattern/panel"
+import { makeIntersectionObserver } from "@solid-primitives/intersection-observer"
 import { cva } from "@ui/cva.config"
 import { For, Show, createSignal, onSettled, type VoidProps } from "solid-js"
 
@@ -55,33 +56,28 @@ export function LogToc(props: VoidProps<{ entries: LogTocEntry[] }>) {
 
     onSettled(() => {
         const headings = [...document.querySelectorAll(".log-entry h2[id]")]
-        if (headings.length > 0) {
-            setActive(
-                initialActiveHeadingId(
-                    window.location.hash.slice(1),
-                    headings.flatMap((heading) => (heading instanceof HTMLElement ? [heading.id] : [])),
-                ),
-            )
-            const observer = new IntersectionObserver(
-                (observed) => {
-                    for (const one of observed) {
-                        if (one.isIntersecting && one.target instanceof HTMLElement) {
-                            setActive(one.target.id)
-                        }
-                    }
-                },
-                { rootMargin: "-96px 0px -70% 0px" },
-            )
-            for (const heading of headings) {
-                observer.observe(heading)
-            }
-
-            return () => {
-                observer.disconnect()
-            }
+        if (headings.length === 0) {
+            return () => {}
         }
+        setActive(
+            initialActiveHeadingId(
+                window.location.hash.slice(1),
+                headings.flatMap((heading) => (heading instanceof HTMLElement ? [heading.id] : [])),
+            ),
+        )
+        const { stop } = makeIntersectionObserver(
+            headings,
+            (observed) => {
+                for (const one of observed) {
+                    if (one.isIntersecting && one.target instanceof HTMLElement) {
+                        setActive(one.target.id)
+                    }
+                }
+            },
+            { rootMargin: "-96px 0px -70% 0px" },
+        )
 
-        return () => {}
+        return stop
     })
 
     return (
