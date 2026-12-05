@@ -16,7 +16,10 @@ export function PageHeaderTitle(props: ComponentProps<"h1">) {
     return (
         <h1
             {...rest}
-            class={cx("text-2xl font-semibold tracking-tight text-stone-900 dark:text-stone-100", props.class)}
+            class={cx(
+                "font-mono text-2xl font-semibold tracking-tight text-stone-900 dark:text-stone-100",
+                props.class,
+            )}
         >
             {props.children}
         </h1>

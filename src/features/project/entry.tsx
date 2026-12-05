@@ -13,7 +13,7 @@ function ProjectDecisionList(props: VoidProps<{ decisions: ProjectDecision[] }>)
             <For each={props.decisions}>
                 {(decision) => (
                     <StackRow>
-                        <h3 class="font-semibold tracking-tight text-stone-900 dark:text-stone-100">
+                        <h3 class="font-mono font-semibold tracking-tight text-stone-900 dark:text-stone-100">
                             {decision.title}
                         </h3>
                         <p class="mt-2 font-sans text-sm/[1.8] text-stone-600 dark:text-stone-400">{decision.reason}</p>

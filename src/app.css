@@ -95,7 +95,6 @@
 }
 
 @theme inline {
-    --font-display: "OpenMono", "OpenMono Fallback", ui-monospace, "SF Mono", monospace;
     --font-mono: "OpenMono", "OpenMono Fallback", ui-monospace, "SF Mono", monospace;
     --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
 
@@ -199,7 +198,7 @@
 
 @layer base {
     html {
-        font-family: var(--font-display);
+        font-family: var(--font-sans);
         font-synthesis: none;
         color-scheme: light;
         @apply bg-stone-50 antialiased;

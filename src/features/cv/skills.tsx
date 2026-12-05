@@ -42,7 +42,9 @@ export function CvSkills(props: VoidProps<{ id: string }>) {
                                                 <span class="font-mono text-xs text-emerald-600 dark:text-emerald-400">
                                                     #
                                                 </span>
-                                                <span class="text-sm text-stone-700 dark:text-stone-300">{skill}</span>
+                                                <span class="font-mono text-sm text-stone-700 dark:text-stone-300">
+                                                    {skill}
+                                                </span>
                                             </div>
                                         )}
                                     </For>

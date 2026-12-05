@@ -19,7 +19,7 @@ const contactCell = cva({
 })
 
 const contactTitle = cva({
-    base: "block text-3xl font-semibold tracking-tight transition-colors duration-150 ease-out-quart lg:text-4xl",
+    base: "block font-mono text-3xl font-semibold tracking-tight transition-colors duration-150 ease-out-quart lg:text-4xl",
     variants: {
         primary: {
             true: "text-stone-50 group-hover:text-emerald-300",

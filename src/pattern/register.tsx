@@ -28,7 +28,7 @@ export function RegisterRowTitle(props: ComponentProps<"span"> & WithRender) {
     const resolved = merge(rest, {
         get class() {
             return cx(
-                "block truncate font-semibold text-stone-900 transition-colors group-hover:text-emerald-800 dark:text-stone-100 dark:group-hover:text-emerald-400",
+                "block truncate font-mono font-semibold text-stone-900 transition-colors group-hover:text-emerald-800 dark:text-stone-100 dark:group-hover:text-emerald-400",
                 props.class,
             )
         },

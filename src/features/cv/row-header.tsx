@@ -5,7 +5,7 @@ export function CvRowHeader(props: ParentProps) {
 }
 
 export function CvRowHeaderTitle(props: ParentProps) {
-    return <h3 class="text-base font-semibold text-stone-900 dark:text-stone-100">{props.children}</h3>
+    return <h3 class="font-mono text-base font-semibold text-stone-900 dark:text-stone-100">{props.children}</h3>
 }
 
 export function CvRowHeaderMeta(props: ParentProps) {
