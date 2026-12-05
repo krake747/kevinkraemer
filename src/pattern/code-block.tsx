@@ -4,7 +4,7 @@ import { Toggle } from "@ui-sdk/solid/toggle"
 import { cx } from "@ui/cva.config"
 import { For, Show, createSignal, omit, onSettled } from "solid-js"
 
-type CodeBlockProps = Omit<ComponentProps<"div">, "children"> & {
+type CodeBlockProps = ComponentProps<"div"> & {
     title?: string
     lineNumbers?: boolean
     defaultWrap?: boolean

@@ -18,7 +18,7 @@ export function TerminalCommandHeader(props: VoidProps<ComponentProps<"p"> & { c
     )
 }
 
-type TerminalSectionProps = Omit<ComponentProps<"section">, "id"> & { id: string }
+type TerminalSectionProps = ComponentProps<"section"> & { id: string }
 
 export function TerminalSection(props: TerminalSectionProps) {
     const commandId = () => `${props.id}-command`

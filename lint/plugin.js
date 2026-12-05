@@ -9,6 +9,7 @@ import { featureNames } from "./rules/feature-names.js"
 import { noClassStringConst } from "./rules/no-class-string-const.js"
 import { noContentElementProps } from "./rules/no-content-element-props.js"
 import { noDescribeFunctionTitle } from "./rules/no-describe-function-title.js"
+import { noHostPropsOmit } from "./rules/no-host-props-omit.js"
 import { noProseComments } from "./rules/no-prose-comments.js"
 import { noRawColor } from "./rules/no-raw-color.js"
 import { noSeparateLeading } from "./rules/no-separate-leading.js"
@@ -27,6 +28,7 @@ export default definePlugin({
         "blank-before-return": blankBeforeReturn,
         "component-props-omit": componentPropsOmit,
         "no-content-element-props": noContentElementProps,
+        "no-host-props-omit": noHostPropsOmit,
         "cva-class-prop": cvaClassProp,
         "feature-names": featureNames,
         "no-class-string-const": noClassStringConst,
