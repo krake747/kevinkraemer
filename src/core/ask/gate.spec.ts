@@ -4,8 +4,8 @@ import type { TapePrint } from "@core/ask/tape"
 import { describe, expect, it } from "vite-plus/test"
 
 const tapePrints: TapePrint[] = [
-    { path: "/cv", title: "CV", description: "Career facts", content: "Career facts content" },
-    { path: "/logs", title: "Logs", description: "Writing index", content: "Writing index content" },
+    { kind: "page", path: "/cv", title: "CV", description: "Career facts", content: "Career facts content" },
+    { kind: "page", path: "/logs", title: "Logs", description: "Writing index", content: "Writing index content" },
 ]
 
 function answers(answerability: number, ...probabilities: number[]) {
@@ -61,7 +61,9 @@ describe("the gate prompt", () => {
     })
 
     it("caps content so one long page cannot crowd out the rest", () => {
-        const longPrints = [{ path: "/logs", title: "Logs", description: "Writing", content: "x".repeat(9000) }]
+        const longPrints = [
+            { kind: "page" as const, path: "/logs", title: "Logs", description: "Writing", content: "x".repeat(9000) },
+        ]
         const [page] = buildGateState("anything", longPrints).pages
         expect(page?.content.length).toBe(6000)
     })

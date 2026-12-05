@@ -42,7 +42,9 @@ describe("an ask request", () => {
 
 describe("a tape file", () => {
     it("accepts the generated tape shape", () => {
-        const prints = [{ path: "/cv", title: "CV", description: "Career facts", content: "Career facts content" }]
+        const prints = [
+            { kind: "page", path: "/cv", title: "CV", description: "Career facts", content: "Career facts content" },
+        ]
         const tape = { version: TAPE_VERSION, sourceHash: "abc", prints }
         const result = parseTapeFile(tape)
         expect(result.match({ ok: (parsed) => parsed, err: () => null })).toEqual(tape)
@@ -52,8 +54,12 @@ describe("a tape file", () => {
         for (const input of [
             null,
             { version: TAPE_VERSION, sourceHash: "abc" },
-            { version: TAPE_VERSION, sourceHash: "abc", prints: [{ path: "/cv" }] },
-            { version: TAPE_VERSION, sourceHash: "abc", prints: [{ path: "/cv", title: "CV", description: "d" }] },
+            { version: TAPE_VERSION, sourceHash: "abc", prints: [{ kind: "page", path: "/cv" }] },
+            {
+                version: TAPE_VERSION,
+                sourceHash: "abc",
+                prints: [{ kind: "page", path: "/cv", title: "CV", description: "d" }],
+            },
         ]) {
             const result = parseTapeFile(input)
             expect(result.match({ ok: () => false, err: (error) => AskTapeBroken.is(error) })).toBe(true)

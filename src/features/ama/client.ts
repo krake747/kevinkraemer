@@ -1,14 +1,15 @@
-import { TapePrintSchema } from "@core/ask/tape"
+import { AskSourceSchema, type AskSource } from "@core/ask/tape"
 import * as v from "valibot"
 
-const amaSourceSchema = v.pick(TapePrintSchema, ["path", "title", "description"])
-
 const amaAnswerSchema = v.object({
-    sources: v.array(amaSourceSchema),
+    sources: v.array(AskSourceSchema),
     summary: v.optional(v.string()),
 })
 
-export type AmaAnswer = v.InferOutput<typeof amaAnswerSchema>
+export type AmaAnswer = {
+    sources: AskSource[]
+    summary?: string
+}
 
 export type AmaFailure = {
     detail: string

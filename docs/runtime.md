@@ -20,6 +20,10 @@ in its inline `config`. The MCP server card is a static file; the edge layer sta
 exercising negotiation; e2e runs against it. Keep `netlify/edge-functions/` to production
 entrypoints plus `lib/`; no top-level specs there.
 
+Background notes under `content/background/` feed `/ask` without adding pages. Visibility `about`
+renders on `/about`; visibility `ama` becomes a tape print with no page. Answer sources are either a
+page or a note, and `content/background/` ships empty until reviewed.
+
 Response headers come from `buildHeaders()` in `src/core/site/site-files.ts`, which `pnpm generate`
 writes to `public/_headers` on every build, so edit the builder, never the file. After prerender,
 `scripts/csp-hashes.ts` swaps the inline script allowance for hashes.

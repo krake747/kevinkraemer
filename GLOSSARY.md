@@ -41,6 +41,13 @@ without restating it. _Avoid_: blog roll, news, journal
 **Log Entry**: One written piece under `/logs`, addressed to the Passer-by and reachable at
 `/logs/{id}`. _Avoid_: post, blog post, article
 
+**Background Note**: A Markdown note under `content/background/` with front matter. Visibility
+`about` renders on `/about`; visibility `ama` has no page and becomes a tape print for `/ask`.
+_Avoid_: note file, draft
+
+**Note Source**: A cited answer source drawn from a background note. The AMA UI lists it only as the
+plain label `from my notes`, with no link. _Avoid_: citation, note link
+
 **Passer-by**: The assumed Log reader: anyone arriving at an entry directly from a search result or
 shared link, with zero prior context about Kevin or the site. _Avoid_: audience, visitor, reader
 

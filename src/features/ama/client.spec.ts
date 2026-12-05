@@ -2,7 +2,7 @@ import { AmaError, askSite } from "@features/ama/client"
 import { describe, expect, it, vi } from "vite-plus/test"
 
 const answer = {
-    sources: [{ path: "/about", title: "About", description: "The story so far." }],
+    sources: [{ kind: "page" as const, path: "/about", title: "About", description: "The story so far." }],
     summary: "Kevin automates the boring parts first.",
 }
 
@@ -19,7 +19,7 @@ describe("asking the site", () => {
         try {
             const result = await askSite("What stack powers this site?")
             expect(result.summary).toBe("Kevin automates the boring parts first.")
-            expect(result.sources.map((source) => source.path)).toEqual(["/about"])
+            expect(result.sources.map((source) => (source.kind === "page" ? source.path : null))).toEqual(["/about"])
         } finally {
             vi.unstubAllGlobals()
         }

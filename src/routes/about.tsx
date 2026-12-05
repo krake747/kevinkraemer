@@ -1,5 +1,6 @@
 import { AboutBackground } from "@features/about/background"
 import { AboutElsewhere } from "@features/about/elsewhere"
+import { AboutNotes } from "@features/about/notes"
 import { AboutOutside } from "@features/about/outside"
 import { AboutWork } from "@features/about/work"
 import { DocumentPage, PageHeaderTitle } from "@pattern/page"
@@ -21,6 +22,7 @@ export default function AboutRoute() {
             <AboutBackground />
             <AboutWork />
             <AboutOutside />
+            <AboutNotes />
             <AboutElsewhere />
         </DocumentPage>
     )
