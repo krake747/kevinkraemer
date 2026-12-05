@@ -105,20 +105,26 @@ function makeQuestionChainFinder({ minRun = 2 } = {}) {
 
 const ANAPHORA_SKIP =
     /^(?:i|it|the|a|an|this|that|we|you|they|he|she|there|but|and|so|in|as|if|my|his|her|their|its|these|those|for|at|on|of|to|is|was)$/i
-function makeAnaphoraFinder({ minRun = 3 } = {}) {
+
+function splitSentences(text) {
     const SENT = /[^.!?\n]+[.!?]/g
-    return function (text) {
-        const sentences = []
-        for (const match of text.matchAll(SENT)) {
-            const word = match[0].match(/[A-Za-z'’-]+/)
-            if (word) {
-                sentences.push({
-                    start: match.index + match[0].indexOf(word[0]),
-                    end: match.index + match[0].length,
-                    head: word[0].toLowerCase(),
-                })
-            }
+    const sentences = []
+    for (const match of text.matchAll(SENT)) {
+        const word = match[0].match(/[A-Za-z'’-]+/)
+        if (word) {
+            sentences.push({
+                start: match.index + match[0].indexOf(word[0]),
+                end: match.index + match[0].length,
+                head: word[0].toLowerCase(),
+            })
         }
+    }
+    return sentences
+}
+
+function makeAnaphoraFinder({ minRun = 3 } = {}) {
+    return function (text) {
+        const sentences = splitSentences(text)
         const matches = []
         let i = 0
         while (i < sentences.length) {
@@ -146,19 +152,8 @@ function makeAnaphoraFinder({ minRun = 3 } = {}) {
 }
 
 function makeIOpenerFinder({ minRun = 3 } = {}) {
-    const SENT = /[^.!?\n]+[.!?]/g
     return function (text) {
-        const sentences = []
-        for (const match of text.matchAll(SENT)) {
-            const word = match[0].match(/[A-Za-z'’-]+/)
-            if (word) {
-                sentences.push({
-                    start: match.index + match[0].indexOf(word[0]),
-                    end: match.index + match[0].length,
-                    head: word[0].toLowerCase(),
-                })
-            }
-        }
+        const sentences = splitSentences(text)
         const matches = []
         let i = 0
         while (i < sentences.length) {
