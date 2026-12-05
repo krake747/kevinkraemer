@@ -6,7 +6,7 @@ import { createMediaQuery } from "@solid-primitives/media"
 import { useSearchParams } from "@solidjs/router"
 import { announce, createInputHistory } from "@ui-sdk/core"
 import { clamp } from "@ui-sdk/core/number"
-import { createEffect, createMemo, createSignal } from "solid-js"
+import { createEffect, createMemo, createSignal, onCleanup } from "solid-js"
 
 function canAsk(question: string, busy: boolean): boolean {
     return !busy && question.length > 0 && question.length <= ASK_QUESTION_MAX_CHARS
@@ -40,6 +40,14 @@ export function createAmaConversation() {
     const [askedFromUrl, setAskedFromUrl] = createSignal<string | undefined>(undefined)
     const controllers = new Map<number, AbortController>()
     let nextId = 1
+
+    onCleanup(() => {
+        for (const controller of controllers.values()) {
+            controller.abort()
+        }
+        controllers.clear()
+    })
+
     const busy = createMemo(() => entries().some((amaEntry) => amaEntry.status === "loading"))
     const prefersReducedMotion = createMediaQuery("(prefers-reduced-motion: reduce)")
     const scroller = createAmaEntryScroller(prefersReducedMotion)
