@@ -5,10 +5,11 @@ import { CommandPaletteRowItem } from "@features/command-palette/row-item"
 import { useIsCoarsePointer } from "@pattern/pointer-kind"
 import { RegisterFailed } from "@pattern/register"
 import { usePreloadRoute } from "@solidjs/router"
+import { isServer } from "@solidjs/web"
 import { inputHints } from "@ui-sdk/core"
 import { Command, CommandEmpty, CommandGroup, CommandGroupLabel, CommandInput, CommandList } from "@ui/command"
 import { Dialog, DialogBackdrop, DialogContent, DialogTitle } from "@ui/dialog"
-import { Errored, For, createEffect, latest, type VoidProps } from "solid-js"
+import { Errored, For, createEffect, latest, onCleanup, type VoidProps } from "solid-js"
 
 export function CommandPaletteDialog(props: VoidProps<{ open: boolean; onOpenChange: (next: boolean) => void }>) {
     return (
@@ -35,6 +36,21 @@ function CommandPaletteDialogBody(props: VoidProps<{ open: boolean; onOpenChange
         if (row?.href !== undefined) {
             preload(row.href)
         }
+    }
+
+    const closeOnEscape = (event: KeyboardEvent) => {
+        if (event.key !== "Escape" || !props.open) {
+            return
+        }
+        event.preventDefault()
+        event.stopPropagation()
+        props.onOpenChange(false)
+    }
+
+    if (!isServer) {
+        document.addEventListener("keydown", closeOnEscape, true)
+
+        onCleanup(() => document.removeEventListener("keydown", closeOnEscape, true))
     }
 
     createEffect(
