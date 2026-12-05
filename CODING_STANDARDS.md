@@ -25,10 +25,11 @@ Enforced at diff time by `docs/agents/review.md`. Mechanical parts enforced by `
    `Pick`, `Omit`, `Parameters`, `ReturnType`, `typeof`, or `v.InferOutput`. Parse at the `intake`
    with a valibot schema, then trust the type below it. Annotate top-level functions, signals, and
    contracts; omit nested return annotations when inference proves identical (same `tsc`, same
-   emitted `.d.ts`). Keep the annotation when it names a contract (`Result`, `JsonLd`,
-   `OperationObject`), preserves a literal or union member, or gives a callback its parameter types.
-   Absence is `?`; `null` only for serialization and DOM boundaries; never `""`. Exception:
-   `declare module` uses `interface` (`src/core/site/navigation.ts`).
+   emitted `.d.ts`). Locals are arrow consts; hoisted `function` stays at module scope only. Keep
+   the annotation when it names a contract (`Result`, `JsonLd`, `OperationObject`), preserves a
+   literal or union member, or gives a callback its parameter types. Absence is `?`; `null` only for
+   serialization and DOM boundaries; never `""`. Exception: `declare module` uses `interface`
+   (`src/core/site/navigation.ts`).
 
 6. **Explicit machines.** Agreeing flags are a discriminated union, not booleans. Why: flags admit
    impossible states. Solve: one `kind` field, transitions in one place, an exhaustive `switch`
