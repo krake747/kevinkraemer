@@ -36,7 +36,7 @@ export function CodeBlock(props: CodeBlockProps) {
                     onPressedChange={setWrap}
                     aria-label="Wrap lines"
                     class={cx(
-                        "border border-kk-line bg-kk-tint px-2 py-1 text-center font-mono text-xs text-stone-600 transition-[opacity,scale] duration-150 ease-out-quart active:scale-97 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100",
+                        "hit-area-x-2 hit-area-y-2 border border-kk-line bg-kk-tint px-2 py-1 text-center font-mono text-xs text-stone-600 transition-[opacity,scale] duration-150 ease-out-quart active:scale-97 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100",
                     )}
                 >
                     wrap
@@ -46,7 +46,7 @@ export function CodeBlock(props: CodeBlockProps) {
                     data-copy-code
                     aria-label="Copy code snippet"
                     class={cx(
-                        "min-w-16 border border-kk-line bg-kk-tint px-2 py-1 text-center font-mono text-xs text-stone-600 transition-[opacity,scale] duration-150 ease-out-quart active:scale-97 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100",
+                        "hit-area-x-2 hit-area-y-2 min-w-16 border border-kk-line bg-kk-tint px-2 py-1 text-center font-mono text-xs text-stone-600 transition-[opacity,scale] duration-150 ease-out-quart active:scale-97 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100",
                     )}
                     onClick={copyCodeToClipboard}
                 >

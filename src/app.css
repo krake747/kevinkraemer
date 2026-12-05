@@ -319,6 +319,14 @@
         }
     }
 
+    @media print {
+        .js .reveal-item,
+        .js .reveal-item.is-visible {
+            opacity: 1 !important;
+            animation: none !important;
+        }
+    }
+
     .hero-char {
         display: inline-block;
         animation: charType 0.2s var(--ease-out-quint) both;
@@ -507,13 +515,16 @@
         display: grid;
         block-size: 0;
         overflow: clip;
+        visibility: hidden;
         transition:
             block-size 150ms var(--ease-out-quart),
-            content-visibility 150ms allow-discrete;
+            content-visibility 150ms allow-discrete,
+            visibility 150ms allow-discrete;
     }
 
     &[data-open] [data-slot="collapsible-panel"] {
         block-size: auto;
+        visibility: visible;
         transition-duration: 200ms;
     }
 
@@ -616,6 +627,11 @@
     html,
     body {
         background: white !important;
+    }
+
+    .js .reveal-item {
+        opacity: 1 !important;
+        animation: none !important;
     }
 
     *,

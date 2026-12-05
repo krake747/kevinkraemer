@@ -85,7 +85,7 @@ export function LogGraphFlow(props: VoidProps<{ spec: GraphFlowSpec }>) {
                                                     </span>
                                                     <Show when={step.sub}>
                                                         {(sub) => (
-                                                            <span class="mt-1 text-xs text-stone-500 dark:text-stone-400">
+                                                            <span class="mt-1 text-xs text-stone-600 dark:text-stone-400">
                                                                 {sub()}
                                                             </span>
                                                         )}

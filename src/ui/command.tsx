@@ -20,7 +20,7 @@ export function CommandInput(props: ComponentProps<typeof BaseCommandInput>) {
         <BaseCommandInput
             {...rest}
             class={cx(
-                "h-12 w-full bg-transparent font-mono text-base outline-none placeholder:text-stone-500 dark:placeholder:text-stone-400",
+                "h-12 w-full bg-transparent font-mono text-base outline-none placeholder:text-stone-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 dark:placeholder:text-stone-400",
                 props.class,
             )}
         >
