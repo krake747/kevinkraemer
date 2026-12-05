@@ -53,7 +53,6 @@ Never:
   look, the variant is missing: add it to the component's inline CVA, do not override `class`.
   Custom values live in exactly one place: `@theme` `--color-kk-*` tokens in `src/app.css`, prefixed
   `kk` so no reviewer mistakes them for Tailwind defaults.
-- A second gradient. The one sanctioned gradient is `body::before`, dark mode only.
 
 ## Module shape
 

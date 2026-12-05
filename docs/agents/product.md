@@ -26,8 +26,7 @@ dark-mode-native restraint that respects developers.
 ## Anti-references: not `Generic`
 
 Why `Generic` reads as generated. Solve avoid gradient hero cards, big-number metrics, icon grids,
-scroll-jacking, CRT filters, fake typing, glassmorphism, numbered eyebrows; `docs/design/tokens.md`
-allows the one sanctioned gradient (`body::before` in `src/app.css`).
+scroll-jacking, CRT filters, fake typing, glassmorphism, numbered eyebrows.
 
 ## Principles: `Terminal-native`
 

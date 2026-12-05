@@ -292,32 +292,7 @@
             --graph-frame: var(--color-stone-700);
             --graph-muted: var(--color-stone-500);
             --graph-faint: var(--color-stone-800);
-            --kk-page-glow-content: "";
-            --kk-page-glow-position: fixed;
-            --kk-page-glow-top: 0;
-            --kk-page-glow-right: 0;
-            --kk-page-glow-z-index: 0;
-            --kk-page-glow-pointer-events: none;
-            --kk-page-glow-width: 50vw;
-            --kk-page-glow-height: 50vh;
-            --kk-page-glow-background-image: radial-gradient(
-                ellipse at top right,
-                color-mix(in oklab, var(--color-emerald-500) 3%, transparent) 0%,
-                transparent 70%
-            );
         }
-    }
-
-    body::before {
-        content: var(--kk-page-glow-content, none);
-        position: var(--kk-page-glow-position, static);
-        top: var(--kk-page-glow-top, auto);
-        right: var(--kk-page-glow-right, auto);
-        z-index: var(--kk-page-glow-z-index, auto);
-        pointer-events: var(--kk-page-glow-pointer-events, auto);
-        width: var(--kk-page-glow-width, auto);
-        height: var(--kk-page-glow-height, auto);
-        background-image: var(--kk-page-glow-background-image, none);
     }
 
     .js .reveal-item {

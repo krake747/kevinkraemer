@@ -20,8 +20,7 @@ Tailwind defaults. No other color.
 | Selected chip | `bg-emerald-500/10`                  | unchanged                   | `dark:bg-emerald-500/20`    |
 
 Text stays on the stone scale; never emerald body text. Hairlines are `border-kk-line`, active
-`border-emerald-500/30`. Dark mode gets one wash only. Theme follows system until chosen, persisted
-in `src/core/theme.ts`.
+`border-emerald-500/30`. Theme follows system until chosen, persisted in `src/core/theme.ts`.
 
 ## Type: `Mono Chrome, Geist Body`
 
