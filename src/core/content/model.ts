@@ -166,6 +166,14 @@ export function filterLogEntries<T extends FilterableLogEntry>(
     return entries.filter((entry) => matchesTags(entry, selectedTags) && matchesQuery(entry, normalizedQuery))
 }
 
+export function filterNewestFirst<T extends FilterableLogEntry & { date: string }>(
+    entries: readonly T[],
+    selectedTags: string[],
+    rawQuery: string,
+): T[] {
+    return sortByDateDesc(filterLogEntries(entries, selectedTags, rawQuery))
+}
+
 export function sortByOrder<T extends { order: number }>(entries: readonly T[]): T[] {
     return entries.toSorted((entryA, entryB) => entryA.order - entryB.order)
 }

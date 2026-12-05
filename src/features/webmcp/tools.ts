@@ -1,6 +1,6 @@
-import { filterLogEntries, findById, getAllTags, type LogEntry } from "@core/content/model"
+import { filterNewestFirst, findById, getAllTags, type LogEntry } from "@core/content/model"
 import { canonicalUrlFor } from "@core/site/urls"
-import { compareDatesDesc, toDateOnly } from "@core/time/date"
+import { toDateOnly } from "@core/time/date"
 import { clamp } from "@ui-sdk/core/number"
 import { toJsonSchema, type JsonSchema } from "@valibot/to-json-schema"
 import * as v from "valibot"
@@ -105,9 +105,7 @@ export function searchLogEntries(
     results: LogSearchResult[]
 } {
     const searchInput = parseSearchInput(rawInput)
-    const matches = filterLogEntries(entries, searchInput.tags, searchInput.query).toSorted((entryA, entryB) =>
-        compareDatesDesc(entryA.date, entryB.date),
-    )
+    const matches = filterNewestFirst(entries, searchInput.tags, searchInput.query)
     return {
         total: matches.length,
         results: matches.slice(0, searchInput.limit).map(toSearchResult),

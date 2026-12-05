@@ -1,4 +1,4 @@
-import { filterLogEntries, getAllTags, sortByDateDesc, type LogEntry } from "@core/content/model"
+import { filterNewestFirst, getAllTags, type LogEntry } from "@core/content/model"
 import { toLogSummaries } from "@features/log/summaries"
 import { createUrlQuery } from "@pattern/create-url-query"
 import { useSearchParams } from "@solidjs/router"
@@ -44,9 +44,7 @@ export function createLogFilter(entries: () => LogEntry[]) {
 
     const hasActiveFilters = createMemo(() => selectedTags().length > 0 || (urlQuery.query() ?? "").length > 0)
 
-    const visibleEntries = createMemo(() =>
-        sortByDateDesc(filterLogEntries(summaries(), selectedTags(), urlQuery.query() ?? "")),
-    )
+    const visibleEntries = createMemo(() => filterNewestFirst(summaries(), selectedTags(), urlQuery.query() ?? ""))
 
     const counts = createMemo<LogFilterCounts>(() => ({
         shown: visibleEntries().length,
