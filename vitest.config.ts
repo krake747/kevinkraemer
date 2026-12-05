@@ -5,6 +5,9 @@ import { playwright } from "vite-plus/test/browser-playwright"
 export default defineConfig({
     plugins: [solid()],
     resolve: { tsconfigPaths: true },
+    optimizeDeps: {
+        include: ["@solid-primitives/timer"],
+    },
     test: {
         exclude: ["node_modules", "dist"],
         pool: "vmThreads",
