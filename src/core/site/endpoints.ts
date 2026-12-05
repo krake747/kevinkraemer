@@ -524,7 +524,7 @@ export const endpoints: Endpoint[] = [
                     "400": {
                         summary: "Invalid question",
                         description: `The question failed validation (missing, blank, or over ${ASK_QUESTION_MAX_CHARS} characters); JSON variant carries code INVALID_QUESTION.`,
-                        content: { ...problemContent("UpstreamProblem") },
+                        content: { ...problemContent("InvalidRequestProblem") },
                     },
                     ...notFoundInline(
                         "Markdown notice titled '# Not Found' linking llms.txt and the sitemap; JSON variant carries code NOT_FOUND when no page answers the question.",
