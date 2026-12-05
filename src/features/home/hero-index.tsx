@@ -32,7 +32,6 @@ export function HomeHeroIndex() {
                 </dl>
             </nav>
             <div class="mt-8">
-                <PanelLabel>status</PanelLabel>
                 <p class="flex items-center gap-2 font-mono text-xs text-stone-700 dark:text-stone-300">
                     <span aria-hidden="true" class="size-1.5 rounded-full bg-emerald-500" />
                     open, replies in 2d
