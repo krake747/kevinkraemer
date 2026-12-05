@@ -79,12 +79,11 @@ const readLogInputJsonSchema = toJsonSchema(readLogInputSchema)
 const openPageInputJsonSchema = toJsonSchema(openPageInputSchema)
 
 function clampLimit(rawLimit: unknown): unknown {
-    const parsed = v.safeParse(v.number(), rawLimit)
-    if (!parsed.success || !Number.isFinite(parsed.output)) {
+    if (typeof rawLimit !== "number" || !Number.isFinite(rawLimit)) {
         return rawLimit
     }
 
-    return clamp(Math.trunc(parsed.output), 1, maxLimit)
+    return clamp(Math.trunc(rawLimit), 1, maxLimit)
 }
 
 export function parseSearchInput(rawInput: unknown): LogSearchInput {
