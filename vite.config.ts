@@ -79,6 +79,8 @@ export default defineConfig({
             "kk/no-styles-import": "error",
             "kk/alias-imports": "error",
             "kk/no-transition-all": "error",
+            "kk/single-source-literal": "error",
+            "kk/cleanup-owned-resources": "error",
             "kk/suppression-needs-reason": "error",
             "kk/no-raw-color": "error",
             "kk/no-separate-leading": "error",

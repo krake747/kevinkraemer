@@ -1,4 +1,4 @@
-import { createMediaQuery } from "@solid-primitives/media"
+import { createPrefersReducedMotion } from "@pattern/create-prefers-reduced-motion"
 import type { ComponentProps } from "@solidjs/web"
 import { cx } from "@ui/cva.config"
 import { For, Show, createEffect, createMemo, createSignal, merge, omit, type Accessor, type VoidProps } from "solid-js"
@@ -200,7 +200,7 @@ function TalkHi() {
 export function FooterPixelAvatar(footerPixelAvatarProps: VoidProps<ComponentProps<"div"> & { mood?: PixelMood }>) {
     const props = merge({ mood: "idle" } as const, footerPixelAvatarProps)
     const mood = () => props.mood
-    const prefersReducedMotion = createMediaQuery("(prefers-reduced-motion: reduce)")
+    const prefersReducedMotion = createPrefersReducedMotion()
     const blinking = createBlink(() => {
         if (prefersReducedMotion()) {
             return false
