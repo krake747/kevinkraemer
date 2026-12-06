@@ -45,7 +45,7 @@ const contactNote = cva({
 })
 
 const contactAction = cva({
-    base: "flex items-center justify-between gap-4 font-mono text-xs tracking-widest uppercase",
+    base: "flex items-center justify-between gap-4 font-mono text-xs",
     variants: {
         primary: {
             true: "text-stone-400",

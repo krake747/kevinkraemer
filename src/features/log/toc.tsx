@@ -87,7 +87,7 @@ export function LogToc(props: VoidProps<{ entries: LogTocEntry[] }>) {
                     aria-label="On this page"
                     class="sticky top-[calc(var(--header-h)+1.5rem)] kk-scrollbar max-h-[calc(100dvh-var(--header-h)-3rem)] overflow-y-auto overscroll-contain"
                 >
-                    <PanelLabel>On this page</PanelLabel>
+                    <PanelLabel>on this page</PanelLabel>
                     <ul class="border-l border-kk-line py-1">
                         <For each={props.entries}>
                             {(tocEntry) => (

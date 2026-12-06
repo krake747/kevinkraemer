@@ -4,16 +4,16 @@ import { StackRow } from "@pattern/stack"
 import { For } from "solid-js"
 
 const CV_FACTS = [
-    { label: "Focus", value: "Full-stack · Software Engineering" },
-    { label: "Status", value: "Currently @ Dennemeyer" },
-    { label: "Domain", value: "Finance" },
-    { label: "Stack", value: "TypeScript · C# · Go · React" },
-    { label: "Exploring", value: "Rust · SolidJS" },
-    { label: "Background", value: "Financial Risk Analysis" },
-    { label: "Location", value: "Luxembourg" },
-    { label: "Languages", value: "EN · LU · DE · FR" },
-    { label: "Education", value: "Banking & Finance" },
-    { label: "Interests", value: "Cyclist · Coding · Learner · Dining" },
+    { label: "focus", value: "Full-stack · Software Engineering" },
+    { label: "status", value: "Currently @ Dennemeyer" },
+    { label: "domain", value: "Finance" },
+    { label: "stack", value: "TypeScript · C# · Go · React" },
+    { label: "exploring", value: "Rust · SolidJS" },
+    { label: "background", value: "Financial Risk Analysis" },
+    { label: "location", value: "Luxembourg" },
+    { label: "languages", value: "EN · LU · DE · FR" },
+    { label: "education", value: "Banking & Finance" },
+    { label: "interests", value: "Cyclist · Coding · Learner · Dining" },
 ]
 
 export function CvSummary() {

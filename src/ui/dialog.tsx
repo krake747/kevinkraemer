@@ -101,7 +101,7 @@ export function DialogClose(props: ComponentProps<typeof BaseDialogClose>) {
         <BaseDialogClose
             {...rest}
             class={cx(
-                "hit-area-x-2 hit-area-y-3 font-mono text-xs uppercase tracking-widest text-stone-500 transition-colors hover:text-emerald-700 active:scale-97 dark:text-stone-400 dark:hover:text-emerald-400",
+                "hit-area-x-2 hit-area-y-3 font-mono text-xs text-stone-500 transition-colors hover:text-emerald-700 active:scale-97 dark:text-stone-400 dark:hover:text-emerald-400",
                 props.class,
             )}
         >

@@ -127,7 +127,7 @@ function DsTypeSection() {
                         <p class="font-mono text-sm text-stone-600 tabular-nums dark:text-stone-400">
                             0123456789 set tabular, so counts and dates align.
                         </p>
-                        <p class="font-mono text-xs tracking-widest text-stone-600 uppercase dark:text-stone-400">
+                        <p class="font-mono text-xs text-stone-600 dark:text-stone-400">
                             Eyebrow labels look like this
                         </p>
                         <p class="max-w-prose font-sans text-base/[1.8] text-stone-600 dark:text-stone-400">

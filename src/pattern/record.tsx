@@ -31,10 +31,7 @@ export function RecordRow(props: ComponentProps<"div"> & VariantProps<typeof rec
 export function RecordRowLabel(props: ComponentProps<"dt">) {
     const rest = omit(props, "class", "children")
     return (
-        <dt
-            {...rest}
-            class={cx("font-mono text-xs tracking-widest text-stone-600 uppercase dark:text-stone-400", props.class)}
-        >
+        <dt {...rest} class={cx("font-mono text-xs text-stone-600 dark:text-stone-400", props.class)}>
             {props.children}
         </dt>
     )

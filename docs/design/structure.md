@@ -25,8 +25,7 @@ Does this section need a name?
   no second command. The command is the label.
 - `SectionHeading` renders `h2` with the emerald `#` and mono `text-xs`. It takes `id`, and that id
   is what the parent section's `aria-labelledby` points at.
-- `PanelLabel` is uppercase mono `text-xs` with loosened tracking. Panel headers and rail labels
-  only, never a heading.
+- `PanelLabel` is lowercase mono `text-xs`. Panel headers and rail labels only, never a heading.
 
 ## Command grammar
 
@@ -168,7 +167,6 @@ Elements mean what the spec says, so the tag must match the content, not the sty
 
 ## Panel headers
 
-A panel header is `PanelLabel`, not a heading: uppercase, mono, loosened tracking, stone-600
-(`dark:stone-400`). It names a panel or a rail group and does not enter the heading outline. If the
-content needs to be found by a screen reader's heading list, it is a `SectionHeading` and the panel
-is a section.
+A panel header is `PanelLabel`, not a heading: lowercase, mono, stone-600 (`dark:stone-400`). It
+names a panel or a rail group and does not enter the heading outline. If the content needs to be
+found by a screen reader's heading list, it is a `SectionHeading` and the panel is a section.

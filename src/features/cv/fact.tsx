@@ -5,11 +5,7 @@ export function CvFact(props: ParentProps) {
 }
 
 export function CvFactLabel(props: ParentProps) {
-    return (
-        <span class="font-mono text-xs/5 tracking-widest text-stone-600 uppercase dark:text-stone-400">
-            {props.children}
-        </span>
-    )
+    return <span class="font-mono text-xs/5 text-stone-600 dark:text-stone-400">{props.children}</span>
 }
 
 export function CvFactValue(props: ParentProps) {

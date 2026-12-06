@@ -8,17 +8,17 @@ export function ProjectMetadata(props: VoidProps<{ project: Project }>) {
     return (
         <Stack render={(renderProps) => <dl {...renderProps} />} aria-label="Project metadata" class="mb-12">
             <RecordRow width="xs">
-                <RecordRowLabel>Role</RecordRowLabel>
+                <RecordRowLabel>role</RecordRowLabel>
                 <dd class="font-mono text-sm/[1.8] text-stone-600 dark:text-stone-400">{props.project.role}</dd>
             </RecordRow>
             <RecordRow width="xs">
-                <RecordRowLabel>Stack</RecordRowLabel>
+                <RecordRowLabel>stack</RecordRowLabel>
                 <dd class="font-mono text-sm text-stone-600 tabular-nums dark:text-stone-400">
                     {props.project.stack.join(" · ")}
                 </dd>
             </RecordRow>
             <RecordRow width="xs">
-                <RecordRowLabel>Status</RecordRowLabel>
+                <RecordRowLabel>status</RecordRowLabel>
                 <dd class="font-mono text-sm text-stone-600 tabular-nums dark:text-stone-400">
                     <span>{props.project.status}</span>
                     <Show when={props.project.year}>
@@ -34,7 +34,7 @@ export function ProjectMetadata(props: VoidProps<{ project: Project }>) {
             <Show when={props.project.liveUrl}>
                 {(liveUrl) => (
                     <RecordRow width="xs">
-                        <RecordRowLabel>Live</RecordRowLabel>
+                        <RecordRowLabel>live</RecordRowLabel>
                         <dd>
                             <Anchor href={liveUrl()} variant="channel" external class="hit-area-y-2">
                                 {liveUrl().replace(/^https?:\/\//, "")}
@@ -46,7 +46,7 @@ export function ProjectMetadata(props: VoidProps<{ project: Project }>) {
             <Show when={props.project.repoUrl}>
                 {(repoUrl) => (
                     <RecordRow width="xs">
-                        <RecordRowLabel>Repo</RecordRowLabel>
+                        <RecordRowLabel>repo</RecordRowLabel>
                         <dd>
                             <Anchor href={repoUrl()} variant="muted" external class="hit-area-y-2">
                                 {repoUrl().replace(/^https?:\/\//, "")}

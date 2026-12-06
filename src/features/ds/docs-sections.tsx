@@ -24,7 +24,7 @@ function DsPropsSection(props: { docs: DsAtomDocs }) {
                 <For each={props.docs.props}>
                     {(row: DsPropRow) => (
                         <RecordRow class="sm:grid-cols-[minmax(0,7rem)_1fr]">
-                            <RecordRowLabel class="normal-case">{row.element}</RecordRowLabel>
+                            <RecordRowLabel>{row.element}</RecordRowLabel>
                             <dd class="font-sans text-sm/[1.8] text-stone-600 dark:text-stone-400">
                                 {row.description}
                                 <Show when={row.points}>

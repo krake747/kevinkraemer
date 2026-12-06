@@ -8,7 +8,7 @@ export function PanelLabel(props: ComponentProps<"div">) {
         <div
             {...rest}
             class={cx(
-                "mb-3 flex items-center gap-1.5 font-mono text-xs tracking-widest text-stone-600 uppercase dark:text-stone-400",
+                "mb-3 flex items-center gap-1.5 font-mono text-xs text-stone-600 dark:text-stone-400",
                 props.class,
             )}
         >
