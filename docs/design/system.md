@@ -68,6 +68,9 @@ Never:
   belongs to that feature, not to `src/ui`.
 - Variants are CVA, not caller overrides: a padding, tone, size, or alignment difference is a
   variant prop, never `class="py-12"` at the call site.
+- A caller that narrows or forwards a variant derives the type from the recipe, never a re-typed
+  string union. Export a named alias when the type crosses a module boundary (`AnchorVariant`,
+  `StackRowSize`).
 - A component that owns a cva variant function takes the caller class into that function, still
   wrapped in `cx` so Tailwind conflicts merge:
   `class={cx(anchor({ variant: props.variant, class: props.class }))}`.

@@ -29,6 +29,8 @@ export const anchor = cva({
     },
 })
 
+export type AnchorVariant = NonNullable<VariantProps<typeof anchor>["variant"]>
+
 function targetAttrs(external: boolean, rel: string | undefined): { target?: "_blank"; rel?: string } {
     if (!external) {
         return { rel }

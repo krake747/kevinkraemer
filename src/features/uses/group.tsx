@@ -1,10 +1,10 @@
 import type { UsesGroup as UsesGroupData, UsesItem } from "@core/content/model"
 import { PanelLabel } from "@pattern/panel"
 import { Stack, StackRow } from "@pattern/stack"
-import { Anchor } from "@ui/anchor"
+import { Anchor, type AnchorVariant } from "@ui/anchor"
 import { For, Match, Show, Switch, type VoidProps } from "solid-js"
 
-function UsesToolName(props: VoidProps<{ usesItem: UsesItem; variant: "mono" | "muted" }>) {
+function UsesToolName(props: VoidProps<{ usesItem: UsesItem; variant: Extract<AnchorVariant, "mono" | "muted"> }>) {
     const text = () => (props.usesItem.kind === "text" ? props.usesItem : undefined)
     const link = () => (props.usesItem.kind === "link" ? props.usesItem : undefined)
     return (

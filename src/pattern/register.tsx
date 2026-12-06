@@ -1,4 +1,4 @@
-import { StackRow, type stackRow } from "@pattern/stack"
+import { StackRow, type StackRowSize } from "@pattern/stack"
 import type { ComponentProps } from "@solidjs/web"
 import { Anchor } from "@ui/anchor"
 import { Button } from "@ui/button"
@@ -137,7 +137,7 @@ export function RegisterWithRailRail(props: ParentProps<{ labelledby: string; cl
 }
 
 type EmptyRegisterProps = ParentProps<{
-    size?: Extract<VariantProps<typeof stackRow>["size"], "relaxed" | "spacious">
+    size?: Extract<StackRowSize, "relaxed" | "spacious">
     class?: string
     announce?: "polite" | "assertive"
 }>

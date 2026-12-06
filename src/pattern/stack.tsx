@@ -39,6 +39,8 @@ export const stackRow = cva({
     },
 })
 
+export type StackRowSize = NonNullable<VariantProps<typeof stackRow>["size"]>
+
 export function StackRow(props: ComponentProps<"div"> & VariantProps<typeof stackRow> & WithRender): JSX.Element {
     const rest = omit(props, "size", "interactive", "class", "children", "render")
     const merged = merge(rest, {
