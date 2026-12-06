@@ -24,6 +24,16 @@ Response headers come from `buildHeaders()` in `src/core/site/site-files.ts`, wh
 writes to `public/_headers` on every build, so edit the builder, never the file. After prerender,
 `scripts/csp-hashes.ts` swaps the inline script allowance for hashes.
 
+## Link preloading
+
+The router combines `intentPreload()` with `viewportPreload()` in `src/app.tsx`. Intent covers hover
+after 20ms, focus, and touchstart. Viewport warming applies only to links marked
+`preload="viewport"`, which preload once after 100ms in view when idle. Intent warms route code and
+data, viewport warms route code only. Both skip Save-Data, and viewport also skips 2g.
+
+Content links carry `preload="viewport"`: register rows, project rows, and the home index. Header
+and footer links stay intent-only because they are always in view and would fetch on every page.
+
 ## In-browser tools
 
 Where a browser exposes `document.modelContext` or `navigator.modelContext`, the app registers three
