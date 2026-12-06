@@ -121,7 +121,7 @@ Disclosure pattern for the no-role confirmation.
 | SectionHeading        | `h2` + hash + text                                                                                                | `heading`, level 2                                                                     | Fits, under heading discipline: page `h1` comes only from PageHeaderTitle; sections `h2`; never skip to `h3`+ without an intervening level (§4.3.11).                                                                                                                                                                                                                                                                                                                   |
 | TerminalCommandHeader | `p` + chevron + command                                                                                           | `paragraph`                                                                            | Fits: a one-line shell prompt is a structural paragraph (§4.4.1).                                                                                                                                                                                                                                                                                                                                                                                                       |
 | PanelLabel            | uppercase mono `div`                                                                                              | `generic`                                                                              | Fits as text. In a register rail it names the `aside` through `RegisterWithRailRail` `labelledby` pointing at the `PanelLabel` `id`; the log TOC `aside` has no name of its own (its inner `nav` carries `aria-label`).                                                                                                                                                                                                                                                 |
-| DisclosureRow         | `details` + `summary` + body `div`                                                                                | `group` + no-role summary                                                              | Fits: textbook disclosure widget (§4.11.1); mobile-only duplicates (`LogFilterDisclosure`, `ContactStatus` rendered as `details`) are display-gated, so no double exposure.                                                                                                                                                                                                                                                                                             |
+| DisclosureRow         | ui-sdk `Collapsible`: root `div` + trigger `button` (`aria-expanded`) + panel `div`                               | `generic` + `button`                                                                   | Fits: APG disclosure (`button` + `aria-expanded`); mobile-only duplicates (`LogFilterDisclosure`, `ContactStatusDisclosure`) are display-gated, so no double exposure.                                                                                                                                                                                                                                                                                                  |
 
 ## 4. Convention implications (each tied to a cited rule)
 
@@ -130,9 +130,9 @@ Disclosure pattern for the no-role confirmation.
    optionally wrapped in `div`; `details` accepts exactly one leading `summary` (§4.4.6, §4.4.8,
    §4.4.9, §4.11.1). So `Stack`/`StackRow`, `RegisterRow`, `RecordRow` may switch tags only within
    list-family (`ul`+`li`), description-family (`dl`+`div`+`dt`/`dd`), generic-family (`div`), or
-   disclosure-family (`details`+`summary`): never across. Concretely: `RecordRow` is `div`-only
-   (`li` would violate §4.4.8); a `StackRow` rendered as `details` requires a `Stack` rendered as
-   `div` (or no Stack).
+   disclosure-family (`details`+`summary`): never across. Concretely: `RecordRow` defaults to `div`
+   and its `render` stays in the description or generic family (`li` would violate §4.4.8); a
+   `StackRow` rendered as `details` requires a `Stack` rendered as `div` (or no Stack).
 2. **Every `section` ships with a heading or an accessible name, no exceptions in our code.**
    `section` without either is exposed as `generic` while wearing sectioning clothes (`#el-section`)
    and violates "not a generic container" (§4.3.3). `DocumentSection` is the reference shape
@@ -158,10 +158,11 @@ Disclosure pattern for the no-role confirmation.
    `div` when one of the three fits (`div` is last resort, §4.4.16).
 7. **Disclosure means `details`/`summary` or APG-button, never a hybrid.** No ARIA `disclosure` role
    exists (verified against ARIA 1.2 role list); APG defines disclosure as `button` +
-   `aria-expanded` (+ optional `aria-controls`). Our `DisclosureRow` takes the native path, so do
-   not add `role="button"`/`aria-expanded` to `summary` (HTML-ARIA `#el-summary` forbids a role on a
-   true summary). For exclusive accordions use the `name` attribute and keep the group inside one
-   container with a heading (§4.11.1): do not hand-roll mutual exclusion in script.
+   `aria-expanded` (+ optional `aria-controls`). Our `DisclosureRow` takes the APG path through
+   ui-sdk `Collapsible` (a native `button` trigger); where a `summary` is used, do not add
+   `role="button"`/`aria-expanded` to it (HTML-ARIA `#el-summary` forbids a role on a true summary).
+   For exclusive accordions use the `name` attribute and keep the group inside one container with a
+   heading (§4.11.1): do not hand-roll mutual exclusion in script.
 8. **Name every landmark the site exposes.** `region` and `form` MUST have accessible names (ARIA
    `#region`, `#form`); prefer visible text via `aria-labelledby` (the `DocumentSection` pattern).
    Apply the same to the rail `aside`: point `aria-labelledby` at the `PanelLabel` (which needs an

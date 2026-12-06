@@ -40,6 +40,7 @@ The command is the honest label, so it follows the page's job:
 | `cat credits.md`                                                     | A named file                      | `/credits`                                                   |
 | `cd ~/cv`, `cd ~/logs`                                               | A register you browse             | `/cv`, `/logs`                                               |
 | `ls ~/projects`                                                      | A directory of case files         | `/projects`                                                  |
+| `ls ~/ds`, `cat {atom}.tsx`                                          | The design system and one atom    | `/ds`, `/ds/{atom}`                                          |
 | `tail -f ~/logs`                                                     | A stream of recent entries        | `/` logs section                                             |
 | `grep -r`                                                            | A query                           | `/search`                                                    |
 | `say hello`                                                          | A greeting you answer             | `/contact`, `/` `#contact`                                   |
@@ -160,7 +161,8 @@ Elements mean what the spec says, so the tag must match the content, not the sty
 - One `h1` per page from `PageHeaderTitle`, then step by one. No heading inside `li`.
 - `RecordRow` labels stay plain text; values live in `dd`. Order decides the list: unordered entries
   `ul`, meaningful order `ol`, name-value `dl`.
-- Disclosure is native `details`/`summary` only: never bolt button semantics onto a summary.
+- Disclosure is native `details`/`summary` or the APG button that `DisclosureRow` gets from ui-sdk
+  `Collapsible`: never bolt button semantics onto a summary.
 - Name every exposed landmark: rail `aside`s point `aria-labelledby` at their rail label, and search
   operations sit in `search`.
 
