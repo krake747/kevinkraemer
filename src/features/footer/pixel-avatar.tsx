@@ -1,5 +1,5 @@
 import { createPrefersReducedMotion } from "@pattern/create-prefers-reduced-motion"
-import { createTimeoutLoop, makePausableTimer } from "@solid-primitives/timer"
+import { makePausableTimer } from "@solid-primitives/timer"
 import type { ComponentProps } from "@solidjs/web"
 import { cx } from "@ui/cva.config"
 import {
@@ -82,12 +82,32 @@ function createBlink(active: () => boolean): Accessor<boolean> {
     const [blinking, setBlinking] = createSignal(false)
     const close = makePausableTimer(() => setBlinking(false), BLINK_MS)
 
-    createTimeoutLoop(
-        () => {
-            setBlinking(true)
-            close.start()
+    createEffect(
+        () => active(),
+        (on) => {
+            if (!on) {
+                setBlinking(false)
+                close.stop()
+
+                return () => {}
+            }
+            let open: ReturnType<typeof setTimeout> | undefined
+            const schedule = () => {
+                open = setTimeout(
+                    () => {
+                        setBlinking(true)
+                        close.start()
+                        schedule()
+                    },
+                    BLINK_MIN_DELAY + Math.random() * BLINK_JITTER,
+                )
+            }
+            schedule()
+
+            return () => {
+                clearTimeout(open)
+            }
         },
-        () => (active() ? BLINK_MIN_DELAY + Math.random() * BLINK_JITTER : false),
     )
 
     onCleanup(close.stop)
@@ -98,9 +118,28 @@ function createBlink(active: () => boolean): Accessor<boolean> {
 function createGlance(active: () => boolean): Accessor<boolean> {
     const [left, setLeft] = createSignal(false)
 
-    createTimeoutLoop(
-        () => setLeft((wasLeft) => !wasLeft),
-        () => (active() ? GLANCE_MIN_DELAY + Math.random() * GLANCE_JITTER : false),
+    createEffect(
+        () => active(),
+        (on) => {
+            if (!on) {
+                setLeft(false)
+
+                return () => {}
+            }
+            let timer: ReturnType<typeof setTimeout> | undefined
+            const step = () => {
+                timer = setTimeout(
+                    () => {
+                        setLeft((wasLeft) => !wasLeft)
+                        step()
+                    },
+                    GLANCE_MIN_DELAY + Math.random() * GLANCE_JITTER,
+                )
+            }
+            step()
+
+            return () => clearTimeout(timer)
+        },
     )
 
     return () => active() && left()

@@ -1,7 +1,6 @@
 import { siteContent } from "@core/content/site-content"
 import { isLogsPath } from "@core/site/navigation"
 import { FooterPixelAvatar, type PixelMood } from "@features/footer/pixel-avatar"
-import { createTimer } from "@solid-primitives/timer"
 import { useLocation } from "@solidjs/router"
 import { bindAvoidKeyboard } from "@ui-sdk/core"
 import { Anchor } from "@ui/anchor"
@@ -30,16 +29,15 @@ export function Footer() {
 
     onSettled(() => {
         setNight(isNightNow())
-        createTimer(
-            () => {
-                setNight(isNightNow())
-            },
-            60_000,
-            setInterval,
-        )
+        const nightInterval = setInterval(() => {
+            setNight(isNightNow())
+        }, 60_000)
         const cleanupKeyboard = bindAvoidKeyboard(footerElement)
 
-        return cleanupKeyboard
+        return () => {
+            clearInterval(nightInterval)
+            cleanupKeyboard()
+        }
     })
 
     return (
@@ -54,9 +52,9 @@ export function Footer() {
                     <DecorMark position="top-right" arm="short" class="rotate-180" />
                 </div>
                 <div class="relative hidden flex-1 items-center justify-center gap-4 border-r border-kk-line px-4 font-mono text-stone-600 sm:flex dark:border-kk-line dark:text-stone-300">
-                    <span class="flex items-center gap-1.5">
+                    <div class="flex items-center gap-1.5">
                         Built with intent <ZapIcon class="inline size-4" />
-                    </span>
+                    </div>
                     <DecorMark position="top-right" arm="short" class="rotate-180" />
                 </div>
                 <div class="flex items-center gap-2 px-2 sm:gap-3 sm:px-4">
