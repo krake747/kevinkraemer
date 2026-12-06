@@ -1,4 +1,4 @@
-import { CodeBlock } from "@pattern/code-block"
+import { CodeBlock, CodeBlockContent, CodeBlockTitle } from "@pattern/code-block"
 import type { JSX } from "@solidjs/web"
 import { renderToContainer } from "@testing/render"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test"
@@ -34,7 +34,11 @@ function renderAttached(renderView: () => JSX.Element) {
 
 describe("the code block", () => {
     it("renders the snippet without chrome beyond the copy action", async () => {
-        const view = renderAttached(() => <CodeBlock>{"curl https://kevinkraemer/llms.txt"}</CodeBlock>)
+        const view = renderAttached(() => (
+            <CodeBlock>
+                <CodeBlockContent>{"curl https://kevinkraemer/llms.txt"}</CodeBlockContent>
+            </CodeBlock>
+        ))
         await tick()
 
         expect(view.querySelector("pre")).not.toBeNull()
@@ -44,7 +48,12 @@ describe("the code block", () => {
     })
 
     it("renders a header naming the block when given a title", async () => {
-        const view = renderAttached(() => <CodeBlock title="terminal">{"pnpm verify"}</CodeBlock>)
+        const view = renderAttached(() => (
+            <CodeBlock>
+                <CodeBlockTitle>terminal</CodeBlockTitle>
+                <CodeBlockContent>{"pnpm verify"}</CodeBlockContent>
+            </CodeBlock>
+        ))
         await tick()
 
         expect(view.textContent).toContain("terminal")
@@ -54,8 +63,9 @@ describe("the code block", () => {
 
     it("numbers each line while copying the raw text", async () => {
         const view = renderAttached(() => (
-            <CodeBlock title="terminal" lineNumbers>
-                {"pnpm fmt\npnpm lint"}
+            <CodeBlock>
+                <CodeBlockTitle>terminal</CodeBlockTitle>
+                <CodeBlockContent lineNumbers>{"pnpm fmt\npnpm lint"}</CodeBlockContent>
             </CodeBlock>
         ))
         await tick()
@@ -73,7 +83,11 @@ describe("the code block", () => {
     })
 
     it("marks the copy action copied after copying", async () => {
-        const view = renderAttached(() => <CodeBlock>{"pnpm verify"}</CodeBlock>)
+        const view = renderAttached(() => (
+            <CodeBlock>
+                <CodeBlockContent>{"pnpm verify"}</CodeBlockContent>
+            </CodeBlock>
+        ))
         await tick()
 
         const copy = view.querySelector('[aria-label="Copy code snippet"]')
@@ -87,7 +101,12 @@ describe("the code block", () => {
     })
 
     it("toggles wrapping from its wrap control", async () => {
-        const view = renderAttached(() => <CodeBlock title="terminal">{"pnpm verify"}</CodeBlock>)
+        const view = renderAttached(() => (
+            <CodeBlock>
+                <CodeBlockTitle>terminal</CodeBlockTitle>
+                <CodeBlockContent>{"pnpm verify"}</CodeBlockContent>
+            </CodeBlock>
+        ))
         await tick()
 
         const wrap = view.querySelector('[aria-label="Wrap lines"]')

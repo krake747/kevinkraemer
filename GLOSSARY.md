@@ -83,6 +83,10 @@ child, not a slot. _Avoid_: page hero, title block
 children of `DocumentSection`. Change `DocumentSectionBody`'s element with `render` (`div` by
 default, or a `p` for a single paragraph). _Avoid_: section wrapper, content block
 
+**CodeBlock**: A code snippet: the caller composes `CodeBlockTitle` and `CodeBlockContent` as
+children of `CodeBlock`. `CodeBlockContent` carries the text and takes `lineNumbers` and
+`defaultWrap`; copy takes the whole block, not one line. _Avoid_: code box, snippet box
+
 ## External names
 
 Words owned by a protocol, framework, or the platform keep their spelling even when they collide

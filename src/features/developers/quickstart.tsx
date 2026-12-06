@@ -2,7 +2,7 @@ import { origin } from "@core/site/urls"
 import { DevelopersLead } from "@features/developers/lead"
 import { DevelopersNumeral } from "@features/developers/numeral"
 import { DevelopersProse } from "@features/developers/prose"
-import { CodeBlock } from "@pattern/code-block"
+import { CodeBlock, CodeBlockContent } from "@pattern/code-block"
 import { DocumentSection, SectionHeading } from "@pattern/section"
 import { InlineCode } from "@ui/inline-code"
 import { For } from "solid-js"
@@ -59,7 +59,9 @@ export function DevelopersQuickstart() {
                                 <DevelopersLead>{step.title}</DevelopersLead>
                                 <span class="text-stone-500 dark:text-stone-400"> {step.hint}</span>
                             </DevelopersProse>
-                            <CodeBlock>{step.snippet}</CodeBlock>
+                            <CodeBlock>
+                                <CodeBlockContent>{step.snippet}</CodeBlockContent>
+                            </CodeBlock>
                         </li>
                     )}
                 </For>
