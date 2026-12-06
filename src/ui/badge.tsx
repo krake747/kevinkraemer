@@ -1,7 +1,7 @@
 import { type ComponentProps, type JSX } from "@solidjs/web"
 import { cva, cx, type VariantProps } from "@ui/cva.config"
-import { renderElement, type RenderProps, type WithRender } from "@ui/render"
-import { Show, createMemo, merge, omit } from "solid-js"
+import { renderElement, type WithRender } from "@ui/render"
+import { merge, omit } from "solid-js"
 
 export const badge = cva({
     base: "inline-flex items-center border px-2 py-0.5 font-mono text-xs transition-colors [a]:hit-area-x-1 [a]:hit-area-y-3",
@@ -18,55 +18,18 @@ export const badge = cva({
     },
 })
 
-type BadgeTarget = { kind: "internal" } | { kind: "external" }
-
-function badgeTargetAttrs(target: BadgeTarget): { target?: "_blank"; rel?: string } {
-    switch (target.kind) {
-        case "internal": {
-            return {}
-        }
-        case "external": {
-            return { target: "_blank", rel: "noopener noreferrer" }
-        }
-        default: {
-            const exhaustive: never = target
-            return exhaustive
-        }
-    }
-}
-
 type BadgeVariants = VariantProps<typeof badge>
 
-type BadgeProps = BadgeVariants &
-    ComponentProps<"span"> &
-    WithRender<RenderProps & { target?: "_blank"; rel?: string }> & {
-        target?: BadgeTarget
-    }
+type BadgeProps = BadgeVariants & ComponentProps<"span"> & WithRender
 
 export function Badge(props: BadgeProps): JSX.Element {
-    const rest = omit(props, "variant", "class", "children", "render", "target")
-    const target = () => props.target ?? { kind: "internal" }
-    const targetAttributes = createMemo(() => badgeTargetAttrs(target()))
-    const isExternal = () => target().kind === "external"
+    const rest = omit(props, "variant", "class", "children", "render")
     const merged = merge(rest, {
-        get target() {
-            return targetAttributes().target
-        },
-        get rel() {
-            return targetAttributes().rel
-        },
         get class() {
             return cx(badge({ variant: props.variant, class: props.class }))
         },
         get children() {
-            return (
-                <>
-                    {props.children}
-                    <Show when={isExternal()}>
-                        <span class="sr-only"> (opens in a new tab)</span>
-                    </Show>
-                </>
-            )
+            return props.children
         },
     })
     return renderElement({ defaultTag: "span", render: () => props.render, props: () => merged })

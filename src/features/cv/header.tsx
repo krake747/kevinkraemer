@@ -22,14 +22,19 @@ export function CvHeader() {
                     <Badge
                         variant="emerald"
                         class="w-fit"
-                        target={{ kind: "external" }}
                         render={(renderProps) => (
-                            <a {...renderProps} href="https://www.simpleip.com">
+                            <a
+                                {...renderProps}
+                                href="https://www.simpleip.com"
+                                target="_blank"
+                                rel="noopener noreferrer"
+                            >
                                 {renderProps.children}
                             </a>
                         )}
                     >
                         Building @ Simple IP
+                        <span class="sr-only"> (opens in a new tab)</span>
                     </Badge>
                 </div>
                 <p class="font-mono text-sm text-stone-600 dark:text-stone-400">Full-Stack Developer</p>
