@@ -142,3 +142,16 @@ override sees the shared `RenderProps` subset (`ref` and `on*` handlers stay on 
 the props spread across element families); extend it where a host forwards more, as `Badge` does
 with `target`/`rel`. The tag still has to stay inside one semantic family
 (`docs/agents/html-semantics.md`).
+
+## Owned resources: release in the same owner
+
+Why a timer, observer, listener or abort controller that outlives its component keeps running after
+the node is gone, and why `createTimer`, `createPausableTimer` and `makePausableTimer` inside
+`onSettled` or `createTrackedEffect` throw and halt reactivity: those primitives register
+`onCleanup`, which Solid forbids in those scopes. Solve release `setTimeout`, `setInterval`,
+`debounce`, `throttle`, `makeEventListener`, `makeIntersectionObserver`, and `new AbortController`,
+`IntersectionObserver`, `MutationObserver` or `ResizeObserver` in the same component or `create-*`
+function, with `onCleanup(...)` or a cleanup function returned from `onSettled` or `createEffect`.
+Call the timer primitives at component top level; inside a forbidden scope, use a raw timer and
+return the cleanup instead. Enforced by `pnpm lint` (`kk/cleanup-owned-resources` in `lint/`). A
+`setInterval` with no owner cleanup, or `createTimer` inside `onSettled`, is the smell.
