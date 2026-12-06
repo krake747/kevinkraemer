@@ -33,12 +33,35 @@ tester.run("kk/single-source-literal", singleSourceLiteral, {
             code: `expect(header).toBe("application/json; charset=utf-8")`,
         },
         {
-            name: "outside src ignored",
-            filename: "netlify/edge-functions/lib/descriptor.ts",
+            name: "outside src and edge ignored",
+            filename: "scripts/probe.mts",
             code: `const type = "application/json; charset=utf-8"`,
+        },
+        {
+            name: "edge specs may spell literals",
+            filename: "netlify/edge-functions/lib/descriptor.spec.ts",
+            code: `expect(headers.get("Vary")).toBe("Accept, Accept-Encoding")`,
         },
     ],
     invalid: [
+        {
+            name: "edge descriptor retypes the JSON content type (4 copies)",
+            filename: "netlify/edge-functions/lib/descriptor.ts",
+            code: `const headers = { "Content-Type": "application/json; charset=utf-8" }`,
+            errors: [{ messageId: "retyped" }],
+        },
+        {
+            name: "edge markdown retypes the negotiated Vary (e0a02af, 0e2ce82)",
+            filename: "netlify/edge-functions/markdown.ts",
+            code: `const headers = { Vary: "Accept, Accept-Encoding" }`,
+            errors: [{ messageId: "retyped" }],
+        },
+        {
+            name: "developers page retypes the negotiated Vary",
+            filename: "src/features/developers/responses.tsx",
+            code: `const row = { title: "Accept, Accept-Encoding" }`,
+            errors: [{ messageId: "retyped" }],
+        },
         {
             name: "reduced motion query retyped (ama, footer, scroll reveal)",
             filename: "src/features/footer/pixel-avatar.tsx",

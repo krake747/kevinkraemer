@@ -1,5 +1,5 @@
 import { problemResponse } from "../../../src/core/site/problem.ts"
-import { mergeVary } from "../../../src/core/site/vary.ts"
+import { NEGOTIATED_VARY_TOKENS, mergeVary } from "../../../src/core/site/vary.ts"
 
 const NEGOTIABLE_EXTENSIONS = new Set(["html", "md"])
 const NON_NEGOTIABLE_PREFIXES = ["/.well-known/", "/assets/", "/pagefind/", "/mcp/"]
@@ -113,7 +113,7 @@ export function withVary(response: Response, ...tokens: string[]): Response {
 }
 
 export function withNegotiatedVary(response: Response): Response {
-    return withVary(response, "Accept", "Accept-Encoding")
+    return withVary(response, ...NEGOTIATED_VARY_TOKENS)
 }
 
 export function pageNotFoundResponse(pathname: string): Response {

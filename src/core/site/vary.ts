@@ -1,3 +1,7 @@
+export const NEGOTIATED_VARY_TOKENS = ["Accept", "Accept-Encoding"] as const
+
+export const NEGOTIATED_VARY = NEGOTIATED_VARY_TOKENS.join(", ")
+
 export function mergeVary(existingVary: string | null, ...tokens: string[]): string {
     const merged: string[] = []
     const seen = new Set<string>()
