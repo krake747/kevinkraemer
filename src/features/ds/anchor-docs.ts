@@ -13,7 +13,7 @@ export const DS_ANCHOR_DOCS: DsAtomDocs = {
             points: [
                 "Prose is the default: green, softly underlined, sized to sit inside a paragraph without shouting.",
                 "Channel and mono carry links inside cards and panels, where the surrounding type is already mono. Channel keeps the underline; mono drops it.",
-                "Title is the big one, for a case-file name. Nav and subtle belong in chrome. Muted is the quiet second link on a page.",
+                "Title is the big one, for a case-file name. Subtle belongs in chrome. Muted is the quiet second link on a page.",
             ],
         },
         {
@@ -37,7 +37,7 @@ export const DS_ANCHOR_DOCS: DsAtomDocs = {
         },
         {
             kind: "dont",
-            text: "Do not add an eighth variant for one page. If none of the seven fits, the design is missing a job, and that is a design conversation.",
+            text: "Do not add a seventh variant for one page. If none of the six fits, the design is missing a job, and that is a design conversation.",
         },
         {
             kind: "dont",
