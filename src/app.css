@@ -375,7 +375,7 @@
 
 @layer utilities {
     @media (prefers-reduced-motion: no-preference) {
-        .disable-transitions:not([data-theme-scan]) .theme-toggle-icon {
+        .disable-transitions:not([data-theme-reveal]) .theme-toggle-icon {
             transition-property: opacity, scale, rotate !important;
             transition-timing-function: var(--ease-out-quart) !important;
             transition-duration: 150ms !important;
@@ -657,32 +657,32 @@
         1px 100%;
 }
 
-@keyframes theme-scan {
+@keyframes theme-reveal {
     from {
-        clip-path: inset(0 0 100% 0);
+        clip-path: circle(0px at var(--theme-reveal-x) var(--theme-reveal-y));
     }
     to {
-        clip-path: inset(0 0 0 0);
+        clip-path: circle(var(--theme-reveal-radius) at var(--theme-reveal-x) var(--theme-reveal-y));
     }
 }
 
-html[data-theme-scan]::view-transition-old(root),
-html[data-theme-scan]::view-transition-new(root) {
+html[data-theme-reveal]::view-transition-old(root),
+html[data-theme-reveal]::view-transition-new(root) {
     animation: none;
     mix-blend-mode: normal;
 }
 
-html[data-theme-scan]::view-transition-old(root) {
+html[data-theme-reveal]::view-transition-old(root) {
     z-index: 1;
 }
 
-html[data-theme-scan]::view-transition-new(root) {
+html[data-theme-reveal]::view-transition-new(root) {
     z-index: 2;
-    animation: theme-scan 100ms steps(6, end) both;
+    animation: theme-reveal 100ms steps(6, end) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
-    html[data-theme-scan]::view-transition-new(root) {
+    html[data-theme-reveal]::view-transition-new(root) {
         animation: none;
     }
 }
