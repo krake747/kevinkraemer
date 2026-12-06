@@ -53,6 +53,16 @@ tester.run("kk/cleanup-owned-resources", cleanupOwnedResources, {
             code: `export function Provider() {\n    const timer = makePausableTimer(reset, 10)\n\n    onCleanup(timer.stop)\n}`,
         },
         {
+            name: "createEventListener inside onSettled is allowed because it uses tryOnCleanup",
+            filename: "src/features/command-palette/dialog.tsx",
+            code: `export function Dialog() {\n    onSettled(() => {\n        createEventListener(document, "keydown", close)\n    })\n}`,
+        },
+        {
+            name: "createTimeoutLoop inside onSettled is allowed because it registers no cleanup",
+            filename: "src/features/footer/pixel-avatar.tsx",
+            code: `export function Avatar() {\n    onSettled(() => {\n        createTimeoutLoop(blink, 3000)\n    })\n}`,
+        },
+        {
             name: "module-level helper has no owner to release into",
             filename: "src/core/theme.ts",
             code: `const timer = setTimeout(go, 10)`,

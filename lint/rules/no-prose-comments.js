@@ -27,7 +27,7 @@ export const noProseComments = defineRule({
         },
     },
     create(context) {
-        if (!/\.[cm]?tsx?$/.test(context.filename)) {
+        if (!/\.[cm]?[jt]sx?$/.test(context.filename)) {
             return {}
         }
         return {
@@ -38,7 +38,7 @@ export const noProseComments = defineRule({
                     if (before.trim() !== "") {
                         continue
                     }
-                    if (allowed(comment.value)) {
+                    if (comment.type === "Shebang" || allowed(comment.value)) {
                         continue
                     }
                     context.report({ node: comment, messageId: "prose" })

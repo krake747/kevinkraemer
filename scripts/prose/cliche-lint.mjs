@@ -80,8 +80,11 @@ function expandGlobs(globPatterns) {
 
         try {
             const st = statSync(pattern)
-            if (st.isFile()) matchedFiles.push(pattern)
-            else if (st.isDirectory()) matchedFiles.push(pattern)
+            if (st.isFile()) {
+                matchedFiles.push(pattern)
+            } else if (st.isDirectory()) {
+                matchedFiles.push(pattern)
+            }
         } catch {
             if (pattern.includes("**")) {
                 walk("content/logs", matchedFiles)
@@ -102,8 +105,11 @@ function walk(directory, outputFiles) {
     }
     for (const entry of entries) {
         const childPath = `${directory}/${entry.name}`
-        if (entry.isDirectory()) walk(childPath, outputFiles)
-        else if (entry.isFile() && childPath.endsWith(".md")) outputFiles.push(childPath)
+        if (entry.isDirectory()) {
+            walk(childPath, outputFiles)
+        } else if (entry.isFile() && childPath.endsWith(".md")) {
+            outputFiles.push(childPath)
+        }
     }
 }
 
@@ -116,7 +122,7 @@ function main() {
     const { files, disables, enables, json } = parseArgs(process.argv)
     const inputFiles = files.length ? expandGlobs(files) : expandGlobs([DEFAULT_GLOB])
 
-    const uniq = [...new Set(inputFiles)].sort((fileA, fileB) => fileA.localeCompare(fileB))
+    const uniq = [...new Set(inputFiles)].toSorted(new Intl.Collator("en").compare)
 
     let enabled = new Set(patterns.map((pattern) => pattern.id))
     if (enables.size) {
@@ -139,8 +145,11 @@ function main() {
     }
 
     if (!uniq.length) {
-        if (json) console.log(JSON.stringify({ files: [] }, null, 2))
-        else console.log("No files matched. Checked 0 files.")
+        if (json) {
+            console.log(JSON.stringify({ files: [] }, null, 2))
+        } else {
+            console.log("No files matched. Checked 0 files.")
+        }
         process.exit(0)
     }
 
@@ -158,7 +167,9 @@ function main() {
 
         if (text.startsWith("---")) {
             const end = text.indexOf("\n---", 3)
-            if (end !== -1) text = text.slice(end + 4)
+            if (end !== -1) {
+                text = text.slice(end + 4)
+            }
         }
 
         text = text.replace(/```[\s\S]*?```/g, (match) => " ".repeat(match.length))
@@ -172,16 +183,17 @@ function main() {
         const { matches } = collectMatches(text, enabled)
         totalMatches += matches.length
         const countsByPatternId = new Map()
-        for (const match of matches)
+        for (const match of matches) {
             countsByPatternId.set(match.patternId, (countsByPatternId.get(match.patternId) || 0) + 1)
+        }
 
         results.push({
             file,
             matches: matches.map((match) => {
-                const pattern = patterns.find((pattern) => pattern.id === match.patternId)
+                const matchedPattern = patterns.find((pattern) => pattern.id === match.patternId)
                 return {
                     patternId: match.patternId,
-                    name: pattern.name,
+                    name: matchedPattern.name,
                     start: match.start,
                     end: match.end,
                     snippet: snippet(text, match.start, match.end),
@@ -197,7 +209,9 @@ function main() {
         console.log(JSON.stringify({ files: results, totalMatches, enabled: [...enabled] }, null, 2))
     } else {
         for (const result of results) {
-            if (!result.matches.length) continue
+            if (!result.matches.length) {
+                continue
+            }
             console.log(`\n${result.file} — ${result.matches.length} match${result.matches.length === 1 ? "" : "es"}`)
             for (const match of result.matches) {
                 const badge = match.badge ? ` [${match.badge}${match.badgeTitle ? ` ${match.badgeTitle}` : ""}]` : ""

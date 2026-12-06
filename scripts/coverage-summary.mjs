@@ -16,7 +16,7 @@ const summary = JSON.parse(readFileSync(SUMMARY_PATH, "utf8"))
 const files = Object.entries(summary)
     .filter(([file]) => file !== "total")
     .map(([file, metrics]) => ({ file: relative(process.cwd(), file), metrics }))
-    .sort((a, b) => a.metrics.lines.pct - b.metrics.lines.pct)
+    .toSorted((a, b) => a.metrics.lines.pct - b.metrics.lines.pct)
 const lowestCoveredFiles = files.slice(0, LOWEST_LIMIT)
 
 function percent(pct) {
