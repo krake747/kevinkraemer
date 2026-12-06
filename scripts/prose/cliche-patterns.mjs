@@ -9,7 +9,9 @@ function makeChainFinder(head, headTest, itemLabel) {
         const matches = []
         for (const match of text.matchAll(chain)) {
             let end = match.index + match[0].length
-            while (end > match.index && /\s/.test(text[end - 1])) end -= 1
+            while (end > match.index && /\s/.test(text[end - 1])) {
+                end -= 1
+            }
             const count = match[0].split(CHAIN_SPLIT).filter((part) => headTest.test(part.trim())).length
             matches.push({
                 start: match.index,
@@ -33,14 +35,17 @@ function makeRegexFinder(regex) {
     }
 }
 
+function grams(sentence, size) {
+    const words = sentence.toLowerCase().match(/[a-z0-9'’-]+/g) || []
+    const ngrams = new Set()
+    for (let i = 0; i + size <= words.length; i++) {
+        ngrams.add(words.slice(i, i + size).join(" "))
+    }
+    return ngrams
+}
+
 function makeEchoFinder({ minGram = 3, minRun = 2 } = {}) {
     const SENT = /[^.!?\n]+[.!?]?/g
-    const grams = (sentence, size) => {
-        const words = sentence.toLowerCase().match(/[a-z0-9'’-]+/g) || []
-        const ngrams = new Set()
-        for (let i = 0; i + size <= words.length; i++) ngrams.add(words.slice(i, i + size).join(" "))
-        return ngrams
-    }
     return function (text) {
         const sentences = []
         for (const match of text.matchAll(SENT)) {
@@ -54,18 +59,24 @@ function makeEchoFinder({ minGram = 3, minRun = 2 } = {}) {
             let j = i
             let shared = null
             while (j + 1 < sentences.length) {
-                if (sentences[j + 1].start - sentences[j].end > 3) break
+                if (sentences[j + 1].start - sentences[j].end > 3) {
+                    break
+                }
                 const currentGrams = grams(sentences[j].text, minGram)
                 const nextGrams = grams(sentences[j + 1].text, minGram)
                 const common = [...currentGrams].filter((gram) => nextGrams.has(gram))
-                if (!common.length) break
-                shared = common.sort((gramA, gramB) => gramB.length - gramA.length)[0]
+                if (!common.length) {
+                    break
+                }
+                shared = common.toSorted((gramA, gramB) => gramB.length - gramA.length)[0]
                 j += 1
             }
             const run = j - i + 1
             if (run >= minRun && shared) {
                 let end = sentences[j].end
-                while (end > sentences[i].start && /\s/.test(text[end - 1])) end -= 1
+                while (end > sentences[i].start && /\s/.test(text[end - 1])) {
+                    end -= 1
+                }
                 matches.push({
                     start: sentences[i].start,
                     end,
@@ -88,9 +99,13 @@ function makeQuestionChainFinder({ minRun = 2 } = {}) {
         const matches = []
         for (const match of text.matchAll(chain)) {
             const count = (match[0].match(/\?/g) || []).length
-            if (count < minRun) continue
+            if (count < minRun) {
+                continue
+            }
             let start = match.index
-            while (start < match.index + match[0].length && /\s/.test(text[start])) start += 1
+            while (start < match.index + match[0].length && /\s/.test(text[start])) {
+                start += 1
+            }
             matches.push({
                 start,
                 end: match.index + match[0].length,
@@ -133,8 +148,9 @@ function makeAnaphoraFinder({ minRun = 3 } = {}) {
                 j + 1 < sentences.length &&
                 sentences[j + 1].head === sentences[i].head &&
                 sentences[j + 1].start - sentences[j].end < 4
-            )
+            ) {
                 j += 1
+            }
             const run = j - i + 1
             if (run >= minRun && !ANAPHORA_SKIP.test(sentences[i].head)) {
                 matches.push({
@@ -145,7 +161,9 @@ function makeAnaphoraFinder({ minRun = 3 } = {}) {
                     badgeTitle: run + " sentences opening “" + sentences[i].head + "”",
                 })
                 i = j + 1
-            } else i += 1
+            } else {
+                i += 1
+            }
         }
         return matches
     }
@@ -529,7 +547,9 @@ function collectMatches(text, enabled) {
     const raw = []
     for (const pattern of patterns) {
         perPattern[pattern.id] = 0
-        if (!enabled.has(pattern.id)) continue
+        if (!enabled.has(pattern.id)) {
+            continue
+        }
         for (const match of pattern.find(text)) {
             match.patternId = pattern.id
             raw.push(match)
@@ -539,7 +559,9 @@ function collectMatches(text, enabled) {
     const matches = []
     for (const match of raw) {
         const last = matches[matches.length - 1]
-        if (last && match.start < last.end) continue
+        if (last && match.start < last.end) {
+            continue
+        }
         match.id = matches.length
         matches.push(match)
         perPattern[match.patternId] += 1
