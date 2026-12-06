@@ -1,4 +1,3 @@
-import { PanelLabel } from "@pattern/panel"
 import { RecordRowLabel } from "@pattern/record"
 import { StackRow } from "@pattern/stack"
 import { Anchor } from "@ui/anchor"
@@ -14,8 +13,7 @@ const HERO_INDEX = [
 export function HomeHeroIndex() {
     return (
         <StackRow size="roomy">
-            <nav aria-labelledby="hero-index-label">
-                <PanelLabel id="hero-index-label">index</PanelLabel>
+            <nav aria-label="Site index">
                 <dl class="flex flex-col gap-3 font-mono text-sm">
                     <For each={HERO_INDEX}>
                         {(heroLink) => (
