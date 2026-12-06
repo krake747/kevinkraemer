@@ -39,7 +39,9 @@ Vite with prerendered pages and Netlify functions.
 
 - Short declarative sentences. Lead with what changes.
 - Every claim carries evidence or a label: measured, inferred, or guess.
-- Run the check here and paste the result. Push back when the evidence points the other way.
+- Run the check here and paste the result. When running format, lint, and types together, use
+  `vp check --fix --continue-on-error` so all enabled checks run and every remaining error is
+  listed. Push back when the evidence points the other way.
 - Human friendly tone, no em dashes. Recast with a comma, colon, or full stop.
 
 ## Autonomy
