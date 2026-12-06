@@ -2,6 +2,10 @@ export function isUnderSrc(filename) {
     return /(^|\/)src\//.test(filename)
 }
 
+export function isUnderEdge(filename) {
+    return /(^|\/)netlify\/edge-functions\//.test(filename)
+}
+
 export function isUiOrPatternTsx(filename) {
     if (typeof filename !== "string") {
         return false

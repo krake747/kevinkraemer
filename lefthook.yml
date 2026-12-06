@@ -3,12 +3,6 @@ pre-commit:
   commands:
     lint:
       glob: "*.{ts,tsx,js,mjs,cjs,mts}"
-      exclude:
-        - "scripts/**"
-      run: pnpm lint {staged_files}
-      stage_fixed: true
-    lint-scripts-specs:
-      glob: "scripts/**/*.spec.{ts,tsx}"
       run: pnpm lint {staged_files}
       stage_fixed: true
     fmt:

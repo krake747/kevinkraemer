@@ -12,10 +12,7 @@ const OPENER_CALLS = new Set([
 ])
 const OPENER_CONSTRUCTORS = new Set(["AbortController", "IntersectionObserver", "MutationObserver", "ResizeObserver"])
 const EFFECT_CALLS = new Set(["createEffect", "createRenderEffect", "createTrackedEffect", "onMount", "onSettled"])
-// Primitives that register onCleanup internally (verified in their dist output), so calling them
-// where onCleanup is forbidden throws and halts reactivity. createTimeoutLoop and
-// createEventListener are absent: the first registers no cleanup, the second uses tryOnCleanup.
-const FORBIDDEN_SCOPE_CALLS = new Set(["createTimer", "createPausableTimer", "makePausableTimer"])
+const CLEANUP_REGISTERING_PRIMITIVES = new Set(["createTimer", "createPausableTimer", "makePausableTimer"])
 const FORBIDDEN_SCOPE_EFFECTS = new Set(["createTrackedEffect", "onSettled"])
 const FUNCTION_TYPES = new Set(["ArrowFunctionExpression", "FunctionDeclaration", "FunctionExpression"])
 
@@ -110,7 +107,7 @@ export const cleanupOwnedResources = defineRule({
                     if (owner !== undefined) {
                         releasedOwners.add(owner)
                     }
-                } else if (name !== undefined && FORBIDDEN_SCOPE_CALLS.has(name)) {
+                } else if (name !== undefined && CLEANUP_REGISTERING_PRIMITIVES.has(name)) {
                     const scope = effectStack.findLast((effect) => FORBIDDEN_SCOPE_EFFECTS.has(effect.name))
                     if (scope !== undefined) {
                         context.report({

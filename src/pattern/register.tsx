@@ -10,7 +10,7 @@ import { createContext, merge, omit, useContext, type ParentProps, type VoidProp
 export function RegisterRow(props: ParentProps<{ href: string; class?: string } & WithRender>) {
     return (
         <StackRow render={props.render} interactive class={cx("flex items-center justify-between", props.class)}>
-            <a href={props.href} class="flex min-w-0 flex-1 items-center justify-between gap-4">
+            <a href={props.href} preload="viewport" class="flex min-w-0 flex-1 items-center justify-between gap-4">
                 <span class="min-w-0 flex-1">{props.children}</span>
                 <span
                     aria-hidden="true"

@@ -151,6 +151,7 @@ export default defineConfig({
             },
             {
                 files: [
+                    "scripts/**",
                     "**/*.spec.ts",
                     "**/*.spec.tsx",
                     "e2e/prerendered-routes.ts",
@@ -175,7 +176,7 @@ export default defineConfig({
                 },
             },
         ],
-        ignorePatterns: ["dist", "scripts/**", "!scripts/**/*.spec.ts", ".agents/**"],
+        ignorePatterns: ["dist", "scripts/prerender.ts", ".agents/**"],
         jsPlugins: [
             {
                 name: "kk",

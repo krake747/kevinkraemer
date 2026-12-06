@@ -5,7 +5,7 @@ import { fileURLToPath } from "node:url"
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..", "..")
 
-const BLOCK_OPEN = "/" + "*"
+const BLOCK_OPEN = "/*"
 const STAR = "*"
 
 const ALLOW_TOKENS = [

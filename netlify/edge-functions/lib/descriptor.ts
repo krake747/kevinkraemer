@@ -9,6 +9,8 @@ import type {
     PageDescriptor,
 } from "../../../src/core/site/descriptors.ts"
 import { originFor } from "../../../src/core/site/origin.ts"
+import { JSON_CONTENT_TYPE } from "../../../src/core/site/respond.ts"
+import { NEGOTIATED_VARY } from "../../../src/core/site/vary.ts"
 
 const TITLE_PATTERN = /<title[^>]*>([\s\S]*?)<\/title>/i
 const META_TAG_PATTERN = /<meta\s[^>]*>/gi
@@ -54,9 +56,9 @@ export function fileDescriptorResponse({ url, contentType, content }: FileDescri
     return new Response(JSON.stringify(descriptor), {
         status: 200,
         headers: {
-            "Content-Type": "application/json; charset=utf-8",
+            "Content-Type": JSON_CONTENT_TYPE,
             "API-Version": apiVersion,
-            Vary: "Accept, Accept-Encoding",
+            Vary: NEGOTIATED_VARY,
         },
     })
 }
@@ -150,7 +152,7 @@ export function agentViewResponse(origin: string, doc: unknown): Response {
     return new Response(JSON.stringify(buildAgentView(origin, doc)), {
         status: 200,
         headers: {
-            "Content-Type": "application/json; charset=utf-8",
+            "Content-Type": JSON_CONTENT_TYPE,
             "API-Version": apiVersion,
         },
     })
@@ -170,9 +172,9 @@ export function pageDescriptorResponse({ url, html }: PageDescriptorOptions): Re
     return new Response(JSON.stringify(descriptor), {
         status: 200,
         headers: {
-            "Content-Type": "application/json; charset=utf-8",
+            "Content-Type": JSON_CONTENT_TYPE,
             "API-Version": apiVersion,
-            Vary: "Accept, Accept-Encoding",
+            Vary: NEGOTIATED_VARY,
         },
     })
 }

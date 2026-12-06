@@ -6,7 +6,7 @@ import { Header } from "@features/header/header"
 import { ThemeSync } from "@features/theme/sync"
 import { ThemeToggle } from "@features/theme/toggle"
 import { registerWebMcpTools } from "@features/webmcp/register"
-import { createRouter, intentPreload, useNavigate } from "@solidjs/router"
+import { createRouter, intentPreload, useNavigate, viewportPreload } from "@solidjs/router"
 import { fileRoutes } from "@solidjs/router/fs"
 import { isServer } from "@solidjs/web"
 import { bindViewport, prepareAnnouncements } from "@ui-sdk/core"
@@ -16,7 +16,7 @@ import { pageRoutes } from "virtual:file-routes"
 
 import "./app.css"
 
-const Router = createRouter({ routes: fileRoutes(pageRoutes), preloadLinks: intentPreload() })
+const Router = createRouter({ routes: fileRoutes(pageRoutes), preloadLinks: [intentPreload(), viewportPreload()] })
 
 function Layout(props: ParentProps) {
     const navigate = useNavigate()

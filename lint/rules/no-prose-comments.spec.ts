@@ -13,6 +13,11 @@ const tester = new RuleTester({
 tester.run("kk/no-prose-comments", noProseComments, {
     valid: [
         {
+            name: "shebang line is not prose",
+            filename: "scripts/example.mjs",
+            code: `#!/usr/bin/env node\nconst run = 1\nvoid run`,
+        },
+        {
             name: "tooling directives stay allowed",
             code: `// oxlint-disable-next-line no-unused-vars\nconst used = 1\nvoid used`,
         },
@@ -26,6 +31,18 @@ tester.run("kk/no-prose-comments", noProseComments, {
         },
     ],
     invalid: [
+        {
+            name: "full-line prose comment in a JS lint rule",
+            filename: "lint/rules/example.js",
+            code: `// Primitives that register onCleanup internally.\nconst forbidden = new Set()\nvoid forbidden`,
+            errors: [{ messageId: "prose" }],
+        },
+        {
+            name: "full-line prose comment in an mjs script",
+            filename: "scripts/example.mjs",
+            code: `// Retry when cold.\nconst retry = 3\nvoid retry`,
+            errors: [{ messageId: "prose" }],
+        },
         {
             name: "full-line prose comment",
             code: `// Retry the fetch when the edge function is cold.\nconst retry = 3\nvoid retry`,

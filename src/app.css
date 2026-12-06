@@ -98,7 +98,7 @@
     --font-mono: "OpenMono", "OpenMono Fallback", ui-monospace, "SF Mono", monospace;
     --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
 
-    --header-h: 2.5625rem;
+    --header-h: 2.5rem;
     --spacing-page-top: 8.5rem;
     --kk-stagger: 60ms;
 
@@ -381,6 +381,10 @@
             transition-duration: 150ms !important;
         }
     }
+}
+
+@utility kk-footer-h {
+    height: calc(var(--header-h) + env(safe-area-inset-bottom));
 }
 
 @utility kk-cascade {
