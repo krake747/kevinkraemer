@@ -7,7 +7,7 @@ import { merge, omit } from "solid-js"
 export function DocumentSection(props: ComponentProps<"section">) {
     const rest = omit(props, "class", "children")
     return (
-        <section {...rest} class={cx("animate-fade-up", props.class)}>
+        <section {...rest} class={cx("animate-rise", props.class)}>
             {props.children}
         </section>
     )

@@ -77,14 +77,15 @@ A staggered reveal is a property of the **container**, not of each child:
 - The hero is the exception: its command block uses an explicit `[animation-delay:*]` literal and
   `HomeHeroName` sets a per-character delay, because character timing cannot come from a child
   index.
-- The `DocumentPage`, `/ama`, CV, and case-page headers use `animate-rise`, not `animate-fade-up`. A
-  fade starts at `opacity: 0`, and the browser does not count an invisible element as painted, so
-  the entrance would push LCP to the end of the animation. Rise animates `transform` only: the text
-  is painted on the first frame and still settles into place. Use `animate-rise` for any entrance
-  that carries the page's largest text block, never a fade. On `/` the hero lede and About block
-  carry no entrance, and the hero name keeps its character slide, also transform only.
+- The page headers, `DocumentSection`, the log list and the project lists all use `animate-rise`,
+  not `animate-fade-up`. A fade starts at `opacity: 0`, and the browser does not count an invisible
+  element as painted, so the entrance would push LCP to the end of the animation. Rise animates
+  `transform` only: the text is painted on the first frame and still settles into place. Use
+  `animate-rise` for any container that carries the largest text (list, section, header), never a
+  fade. On `/` the hero lede and About block carry no entrance, and the hero name keeps its
+  character slide, also transform only.
 
-A filterable list splits the two jobs. The container keeps the arrival (`animate-fade-up`) and never
+A filterable list splits the two jobs. The container keeps the arrival (`animate-rise`) and never
 replays it; only rows that a filter inserts get `filter-enter`, an opacity transition from
 `@starting-style`, so surviving rows do not blink. The `[data-settled]` gate is what keeps the rows
 from fading a second time underneath the container's arrival: it is set once after mount, and
