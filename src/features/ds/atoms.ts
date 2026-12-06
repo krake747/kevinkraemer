@@ -4,6 +4,7 @@ import { DS_BADGE_DOCS } from "@features/ds/badge-docs"
 import { DsButtonBody } from "@features/ds/button-body"
 import { DS_BUTTON_DOCS, type DsAtomDocs } from "@features/ds/button-docs"
 import { DsCodeBlockBody } from "@features/ds/code-block-body"
+import { DS_CODE_BLOCK_DOCS } from "@features/ds/code-block-docs"
 import { DsCodeBody } from "@features/ds/code-body"
 import { DS_CODE_DOCS } from "@features/ds/code-docs"
 import { DsInputBody } from "@features/ds/input-body"
@@ -76,6 +77,7 @@ export const DS_ATOMS: DsAtom[] = [
         title: "Code block",
         file: "src/pattern/code-block.tsx",
         Body: DsCodeBlockBody,
+        docs: DS_CODE_BLOCK_DOCS,
     },
 ]
 
