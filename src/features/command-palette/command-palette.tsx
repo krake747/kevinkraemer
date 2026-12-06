@@ -45,7 +45,10 @@ export function CommandPalette() {
                     ensureMounted()
                     setOpen(true)
                 }}
-                class={cx("hit-area-x-3 hit-area-y-3 flex items-center gap-1.5", anchor({ variant: "subtle" }))}
+                class={cx(
+                    "hit-area-x-3 hit-area-y-3 flex items-center gap-1.5",
+                    anchor({ variant: "muted", size: "xs", underline: false }),
+                )}
             >
                 <SearchIcon class="size-4 opacity-70" />
                 <Kbd>{shortcutHint.text()}</Kbd>

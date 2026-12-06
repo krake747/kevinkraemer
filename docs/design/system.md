@@ -62,7 +62,8 @@ Never:
 - Keep a part in the root's file while it only makes sense with the root; promote it to its own
   module once it is used alone (`SectionHeading`, `StackRow`).
 - Every leaf imports the same variants module, so HTML written by a component and HTML written
-  inline share one class vocabulary: `class={cx("hit-area-x-1", anchor({ variant: "subtle" }))}`.
+  inline share one class vocabulary:
+  `class={cx("hit-area-x-1", anchor({ variant: "muted", size: "xs", underline: false }))}`.
 - Imports run `features → pattern, ui` only. A variants module that a single feature consumes
   belongs to that feature, not to `src/ui`.
 - Variants are CVA, not caller overrides: a padding, tone, size, or alignment difference is a

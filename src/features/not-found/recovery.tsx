@@ -6,16 +6,16 @@ export function NotFoundRecovery() {
             aria-label="Recovery"
             class="mb-8 flex animate-fade-up flex-wrap items-center justify-center gap-x-5 gap-y-2"
         >
-            <Anchor href="/llms.txt" variant="subtle" rel="external" class="underline">
+            <Anchor href="/llms.txt" variant="muted" size="xs" rel="external">
                 llms.txt
             </Anchor>
-            <Anchor href="/developers" variant="subtle" class="underline">
+            <Anchor href="/developers" variant="muted" size="xs">
                 developers
             </Anchor>
-            <Anchor href="/sitemap-index.xml" variant="subtle" rel="external" class="underline">
+            <Anchor href="/sitemap-index.xml" variant="muted" size="xs" rel="external">
                 sitemap
             </Anchor>
-            <Anchor href="/logs" variant="subtle" class="underline">
+            <Anchor href="/logs" variant="muted" size="xs">
                 logs
             </Anchor>
         </nav>

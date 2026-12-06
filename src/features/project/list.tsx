@@ -18,7 +18,8 @@ function FeaturedProject(props: VoidProps<{ project: Project }>) {
                     <span class="inline-block transition-transform duration-150 ease-out-quart group-hover:pointer-fine:translate-x-0.5">
                         <Anchor
                             href={`/projects/${props.project.id}`}
-                            variant="title"
+                            variant="muted"
+                            size="2xl"
                             class="hit-area-y-1.5 group-hover:pointer-fine:text-emerald-800 dark:group-hover:pointer-fine:text-emerald-400"
                         >
                             {props.project.name}

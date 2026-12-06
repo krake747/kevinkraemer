@@ -16,6 +16,7 @@ export function HomeContact(props: VoidProps<{ id: string }>) {
                 <Anchor
                     href={`mailto:${site.email}`}
                     variant="mono"
+                    underline={false}
                     class="reveal-item hit-area-y-2 inline-flex items-center gap-2 text-base wrap-break-word text-stone-900 hover:text-emerald-800 sm:text-lg dark:text-stone-200 dark:hover:text-emerald-400"
                 >
                     {site.email}

@@ -20,7 +20,7 @@ export function HomeHeroIndex() {
                             <div class="flex items-baseline gap-3">
                                 <RecordRowLabel class="w-20 shrink-0">{heroLink.label}</RecordRowLabel>
                                 <dd class="min-w-0 flex-1">
-                                    <Anchor href={heroLink.href} variant="channel" class="hit-area-y-2">
+                                    <Anchor href={heroLink.href} variant="mono" size="sm" class="hit-area-y-2">
                                         {heroLink.display}
                                     </Anchor>
                                 </dd>

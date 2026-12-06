@@ -96,7 +96,7 @@ export function AmaTranscript(
                                                     <For each={ready().answer.sources}>
                                                         {(source) => (
                                                             <li class="min-w-0">
-                                                                <Anchor href={source.path} variant="muted">
+                                                                <Anchor href={source.path} variant="muted" size="sm">
                                                                     {source.title}
                                                                 </Anchor>
                                                             </li>

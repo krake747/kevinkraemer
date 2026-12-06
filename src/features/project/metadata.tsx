@@ -36,7 +36,7 @@ export function ProjectMetadata(props: VoidProps<{ project: Project }>) {
                     <RecordRow width="xs">
                         <RecordRowLabel>live</RecordRowLabel>
                         <dd>
-                            <Anchor href={liveUrl()} variant="channel" external class="hit-area-y-2">
+                            <Anchor href={liveUrl()} variant="mono" size="sm" external class="hit-area-y-2">
                                 {liveUrl().replace(/^https?:\/\//, "")}
                             </Anchor>
                         </dd>
@@ -48,7 +48,7 @@ export function ProjectMetadata(props: VoidProps<{ project: Project }>) {
                     <RecordRow width="xs">
                         <RecordRowLabel>repo</RecordRowLabel>
                         <dd>
-                            <Anchor href={repoUrl()} variant="muted" external class="hit-area-y-2">
+                            <Anchor href={repoUrl()} variant="muted" size="sm" external class="hit-area-y-2">
                                 {repoUrl().replace(/^https?:\/\//, "")}
                             </Anchor>
                         </dd>

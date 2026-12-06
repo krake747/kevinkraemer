@@ -199,6 +199,7 @@ export function ReturnToRegister(props: ParentProps<{ href: string; class?: stri
         <Anchor
             href={props.href}
             variant="muted"
+            size="sm"
             class={cx("hit-area-y-2 inline-flex items-center gap-1.5", props.class)}
         >
             <ChevronLeftIcon class="size-3.5 shrink-0" />

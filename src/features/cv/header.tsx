@@ -35,13 +35,20 @@ export function CvHeader() {
                 <p class="font-mono text-sm text-stone-600 dark:text-stone-400">Full-Stack Developer</p>
                 <p class="font-mono text-xs text-stone-600 dark:text-stone-400">Former Risk Analyst</p>
                 <div class="flex flex-col gap-2 pt-2 font-mono text-sm sm:flex-row sm:items-center sm:gap-3 sm:pt-0">
-                    <Anchor href={`mailto:${CV_CONTACT.email}`} variant="mono" class="hit-area-y-3">
+                    <Anchor
+                        href={`mailto:${CV_CONTACT.email}`}
+                        variant="mono"
+                        size="sm"
+                        underline={false}
+                        class="hit-area-y-3"
+                    >
                         {CV_CONTACT.email}
                     </Anchor>
                     <span class="hidden text-stone-300 sm:inline dark:text-stone-600">·</span>
                     <Anchor
                         href={`https://github.com/${CV_CONTACT.github}`}
                         variant="muted"
+                        size="sm"
                         external
                         class="hit-area-y-3"
                     >
@@ -51,6 +58,7 @@ export function CvHeader() {
                     <Anchor
                         href={CV_PDF_PATH}
                         variant="muted"
+                        size="sm"
                         download
                         rel="external"
                         aria-label="Download CV as PDF"

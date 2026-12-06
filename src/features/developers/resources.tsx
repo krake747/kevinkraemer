@@ -19,7 +19,13 @@ export function DevelopersResources() {
                 <For each={RESOURCE_ENTRIES}>
                     {(catalogResource) => (
                         <StackRow render={(renderProps) => <li {...renderProps} />} class="grid gap-1.5">
-                            <Anchor href={catalogResource.path} variant="channel" rel="external" class="hit-area-y-2">
+                            <Anchor
+                                href={catalogResource.path}
+                                variant="mono"
+                                size="sm"
+                                rel="external"
+                                class="hit-area-y-2"
+                            >
                                 {catalogResource.path}
                             </Anchor>
                             <DevelopersProse class="text-stone-600 dark:text-stone-400">

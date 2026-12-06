@@ -33,7 +33,7 @@ export function CvProjects(props: VoidProps<{ id: string }>) {
     return (
         <CvSection id={props.id}>
             <CvSectionHeading>
-                <Anchor href="/projects" variant="muted" class="text-xs">
+                <Anchor href="/projects" variant="muted" size="xs">
                     Projects
                 </Anchor>
             </CvSectionHeading>
@@ -51,6 +51,8 @@ export function CvProjects(props: VoidProps<{ id: string }>) {
                                             <Anchor
                                                 href={url()}
                                                 variant="mono"
+                                                size="sm"
+                                                underline={false}
                                                 external
                                                 aria-label={`${project.name} (opens in new tab)`}
                                                 class="inline-flex"

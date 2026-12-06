@@ -41,7 +41,7 @@ export function Header(props: ParentProps) {
                                         aria-current={active() ? "page" : undefined}
                                         class={cx(
                                             "hit-area-x-1 hit-area-y-3",
-                                            anchor({ variant: "subtle" }),
+                                            anchor({ variant: "muted", size: "xs", underline: false }),
                                             active() && "text-emerald-800 dark:text-emerald-400",
                                         )}
                                     >
@@ -60,7 +60,10 @@ export function Header(props: ParentProps) {
                                 {(section) => (
                                     <a
                                         href={section.href}
-                                        class={cx("hit-area-x-1 hit-area-y-3", anchor({ variant: "subtle" }))}
+                                        class={cx(
+                                            "hit-area-x-1 hit-area-y-3",
+                                            anchor({ variant: "muted", size: "xs", underline: false }),
+                                        )}
                                     >
                                         {section.label}
                                     </a>

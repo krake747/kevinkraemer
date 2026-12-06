@@ -4,7 +4,7 @@ import { Stack, StackRow } from "@pattern/stack"
 import { Anchor } from "@ui/anchor"
 import { For, Match, Show, Switch, type VoidProps } from "solid-js"
 
-function UsesToolName(props: VoidProps<{ usesItem: UsesItem; variant: "channel" | "muted" }>) {
+function UsesToolName(props: VoidProps<{ usesItem: UsesItem; variant: "mono" | "muted" }>) {
     const text = () => (props.usesItem.kind === "text" ? props.usesItem : undefined)
     const link = () => (props.usesItem.kind === "link" ? props.usesItem : undefined)
     return (
@@ -19,6 +19,7 @@ function UsesToolName(props: VoidProps<{ usesItem: UsesItem; variant: "channel" 
                     <Anchor
                         href={usesItem().href}
                         variant={props.variant}
+                        size="sm"
                         external
                         aria-label={usesItem().ariaLabel}
                         class="hit-area-y-2"
@@ -63,7 +64,7 @@ function UsesDailyPanel(props: VoidProps<{ usesItems: UsesItem[] }>) {
                 <For each={props.usesItems}>
                     {(usesItem) => (
                         <li class="flex flex-col gap-1">
-                            <UsesToolName usesItem={usesItem} variant="channel" />
+                            <UsesToolName usesItem={usesItem} variant="mono" />
                             <span class="font-sans text-sm/relaxed text-stone-600 dark:text-stone-400">
                                 {usesItem.note}
                             </span>

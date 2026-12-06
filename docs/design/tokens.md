@@ -47,11 +47,11 @@ the documented exception. Board cells are columns of one panel, not list rows.
 ## Controls: which component
 
 URL change goes to `Anchor`; filter toggle to `Toggle`; action to `Button`; label to `Badge`.
-`Anchor` variants: `prose` default, `channel`, `muted`, `title`, `subtle`, `mono`: six only, no
-call-site restyle. `Button` variants `primary` / `secondary` / `ghost`; never navigates, never
-disabled: omit instead. `Toggle` is `aria-pressed` filter state only. `Badge` variants `neutral` /
-`emerald`, one fixed size, static by default; link styling applies only when the badge renders as an
-`a` through `render`. Off-site links take `external` on `Anchor` (and
+`Anchor` variants: `prose` default, `mono`, `muted`; `size` is `xs`, `sm`, `base`, `2xl`; underline
+is on by default. No call-site restyle. `Button` variants `primary` / `secondary` / `ghost`; never
+navigates, never disabled: omit instead. `Toggle` is `aria-pressed` filter state only. `Badge`
+variants `neutral` / `emerald`, one fixed size, static by default; link styling applies only when
+the badge renders as an `a` through `render`. Off-site links take `external` on `Anchor` (and
 `target={{ kind: "external" }}` on a `Badge` rendered as an `a`): new tab plus the `sr-only` note,
 no call-site attrs. Same-site documents (feeds, text files, the PDF) keep `rel="external"`: the
 value is the router's opt-out from client-side navigation, not a new tab.

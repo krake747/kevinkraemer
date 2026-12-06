@@ -60,11 +60,17 @@ export function Footer() {
                 <div class="flex items-center gap-2 px-2 sm:gap-3 sm:px-4">
                     <span class="hidden font-mono text-stone-600 dark:text-stone-300">Solid</span>
                     <span class="hidden text-stone-300 dark:text-stone-700">|</span>
-                    <Anchor href="/ds" variant="subtle" class="hit-area-x-2 hit-area-y-3">
+                    <Anchor href="/ds" variant="muted" size="xs" underline={false} class="hit-area-x-2 hit-area-y-3">
                         ~/ds
                     </Anchor>
                     <span class="text-stone-300 dark:text-stone-700">|</span>
-                    <Anchor href="/developers" variant="subtle" class="hit-area-x-2 hit-area-y-3">
+                    <Anchor
+                        href="/developers"
+                        variant="muted"
+                        size="xs"
+                        underline={false}
+                        class="hit-area-x-2 hit-area-y-3"
+                    >
                         ~/developers
                     </Anchor>
                     <span class="text-stone-300 dark:text-stone-700">|</span>

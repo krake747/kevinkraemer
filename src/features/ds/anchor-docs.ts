@@ -11,10 +11,20 @@ export const DS_ANCHOR_DOCS: DsAtomDocs = {
         {
             element: "Looks",
             points: [
-                "Prose is the default: green, softly underlined, sized to sit inside a paragraph without shouting.",
-                "Channel and mono carry links inside cards and panels, where the surrounding type is already mono. Channel keeps the underline; mono drops it.",
-                "Title is the big one, for a case-file name. Subtle belongs in chrome. Muted is the quiet second link on a page.",
+                "Prose is the default: green and underlined, inheriting the type around it.",
+                "Mono is the green link for cards and panels, where it sets the mono face itself.",
+                "Muted is the stone link for secondary destinations. Chrome and email addresses turn the underline off.",
             ],
+        },
+        {
+            element: "Size",
+            description:
+                "Four steps. Use xs for chrome, sm for rows and panels, base for body copy, and 2xl for a case-file name.",
+        },
+        {
+            element: "Underline",
+            description:
+                "On by default, because most links sit inside a sentence or a row. Turn it off where the link is chrome or the underline would land under an icon.",
         },
         {
             element: "New tab",
@@ -37,11 +47,11 @@ export const DS_ANCHOR_DOCS: DsAtomDocs = {
         },
         {
             kind: "dont",
-            text: "Do not add a seventh variant for one page. If none of the six fits, the design is missing a job, and that is a design conversation.",
+            text: "Do not add a fourth variant for one page. If prose, mono, and muted do not fit, the design is missing a job, and that is a design conversation.",
         },
         {
             kind: "dont",
-            text: "Do not restyle a link at the call site. The variant owns size, weight, underline, and hover. A class on top creates a second variant nobody documented.",
+            text: "Do not restyle a link at the call site. Variant, size, and underline set family, scale, decoration, and hover. A class on top creates a second recipe nobody documented.",
         },
     ],
 }

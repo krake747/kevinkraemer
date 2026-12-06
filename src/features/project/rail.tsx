@@ -24,7 +24,7 @@ export function ProjectRail(props: VoidProps<{ project: Project }>) {
                     <For each={RAIL_TOC}>
                         {(railLink) => (
                             <li>
-                                <Anchor href={railLink.href} variant="subtle" class="text-sm">
+                                <Anchor href={railLink.href} variant="muted" size="sm" underline={false}>
                                     {railLink.label}
                                 </Anchor>
                             </li>

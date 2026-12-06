@@ -19,7 +19,7 @@ export function DevelopersOnThisPage() {
                     {(pageSection, index) => (
                         <li class="flex items-center gap-2">
                             <DevelopersNumeral index={index()} />{" "}
-                            <Anchor href={pageSection.href} variant="channel" class="hit-area-y-2">
+                            <Anchor href={pageSection.href} variant="mono" size="sm" class="hit-area-y-2">
                                 {pageSection.label}
                             </Anchor>
                         </li>
