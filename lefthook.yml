@@ -16,7 +16,9 @@ pre-commit:
       run: pnpm exec vp fmt {staged_files}
       stage_fixed: true
     prose-cliches:
-      glob: "content/logs/*.md"
+      glob:
+        - "content/logs/*.md"
+        - "src/features/ds/*-docs.ts"
       run: node scripts/prose/cliche-lint.mjs {staged_files}
     docs:
       run: pnpm check:docs
