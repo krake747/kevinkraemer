@@ -1,7 +1,7 @@
 import type { ComponentProps, JSX } from "@solidjs/web"
 import { createMemo } from "solid-js"
 
-export type RenderProps = Pick<
+type RenderProps = Pick<
     ComponentProps<"div">,
     | "class"
     | "children"

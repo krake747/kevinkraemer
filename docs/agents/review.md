@@ -139,9 +139,9 @@ Why two override APIs in one tree doubles the review surface. Solve every host, 
 ui-sdk, changes its element with `render`, never an `as` prop. A function passed to `render` must
 forward the supplied props, as in `node_modules/@ui-sdk/solid/docs/parts-and-composition.md`. The
 override sees the shared `RenderProps` subset (`ref` and `on*` handlers stay on the default tag so
-the props spread across element families); extend it where a host forwards more, as `Badge` does
-with `target`/`rel`. The tag still has to stay inside one semantic family
-(`docs/agents/html-semantics.md`).
+the props spread across element families). Attributes that belong to the rendered tag, such as
+`href`, `target` and `rel` on an `a`, stay on that tag in the caller's `render`. The tag still has
+to stay inside one semantic family (`docs/agents/html-semantics.md`).
 
 ## Owned resources: release in the same owner
 
