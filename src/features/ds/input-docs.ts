@@ -1,11 +1,11 @@
 import type { DsAtomDocs } from "@features/ds/button-docs"
 
 export const DS_INPUT_DOCS: DsAtomDocs = {
-    usage: "Input takes your words. You type here and the page answers underneath. Same box for search and ask, because I did not want two boxes to maintain. The dollar sign says terminal; the frame says type here.",
+    usage: "Input takes your words. You type here and the page answers underneath. Same box for search and ask, because I did not want two boxes to maintain. The dollar sign says terminal. The frame says type here.",
     props: [
         {
             element: "Label",
-            description: "The $ shows where to start. The grey hint suggests what to try.",
+            description: "The dollar sign marks the start. The grey hint suggests what to try.",
         },
         {
             element: "Typing",
@@ -19,7 +19,7 @@ export const DS_INPUT_DOCS: DsAtomDocs = {
     practices: [
         {
             kind: "do",
-            text: "Inputs only ever take words. Links move you. Toggles filter.",
+            text: "Inputs only take words. If the job is to move or filter, it belongs to a link or a toggle.",
         },
         {
             kind: "do",
@@ -27,11 +27,11 @@ export const DS_INPUT_DOCS: DsAtomDocs = {
         },
         {
             kind: "dont",
-            text: "To filter the logs you press a tag instead of typing one. Fixed options are toggles.",
+            text: "To filter the logs you press a tag instead of typing one. Typing is for questions, not for picking from a list.",
         },
         {
             kind: "dont",
-            text: "If you cannot type it, it is not on this site. That means no checkboxes, radios, or dropdowns.",
+            text: "If you cannot type it, it is not on this site. Anything fixed lives in the open as a link or a toggle, not in a menu.",
         },
     ],
 }

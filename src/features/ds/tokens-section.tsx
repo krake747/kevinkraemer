@@ -5,7 +5,7 @@ import { For, Show } from "solid-js"
 const GROUNDS = [
     { name: "kk-ground", note: "Page", swatch: "bg-kk-ground" },
     { name: "kk-panel", note: "Panel, input", swatch: "bg-kk-panel" },
-    { name: "kk-tint", note: "Code, tinted fill", swatch: "bg-kk-tint" },
+    { name: "kk-tint", note: "Code fill", swatch: "bg-kk-tint" },
     { name: "kk-line", note: "Hairlines", swatch: "bg-kk-line" },
 ] as const
 
@@ -144,16 +144,6 @@ function DsSurfacesSection() {
         <DocumentSection>
             <StackRow>
                 <TokenSwatches tokens={GROUNDS} columns="four" />
-            </StackRow>
-            <StackRow>
-                <div class="border border-kk-line bg-kk-panel">
-                    <p class="border-b border-kk-line px-4 py-2 font-mono text-xs text-stone-600 dark:text-stone-400">
-                        A panel, titled
-                    </p>
-                    <p class="px-4 py-3 font-mono text-sm text-stone-700 dark:text-stone-300">
-                        Panel, hairline, and <span class="rounded-xs bg-kk-tint px-1.5 py-0.5">tint</span> in one place.
-                    </p>
-                </div>
             </StackRow>
         </DocumentSection>
     )

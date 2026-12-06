@@ -1,14 +1,14 @@
 import type { DsAtomDocs } from "@features/ds/button-docs"
 
 export const DS_ICON_DOCS: DsAtomDocs = {
-    usage: "Icon draws the small pictures: an arrow that moves, a mark that feeds. Every icon shares one grid, one stroke, and the current text color.",
+    usage: "Icon draws the small marks around a label: the arrow that moves on, the rss mark that subscribes.",
     props: [
         {
             element: "Grid",
-            description: "One 24-pixel grid. Same stroke, inherited color.",
+            description: "One 24-pixel grid, so the set reads as one family. Same stroke, inherited color.",
         },
         {
-            element: "Silence",
+            element: "Screen readers",
             description: "Hidden from screen readers by default. The words beside an icon do the talking.",
         },
     ],
@@ -19,7 +19,7 @@ export const DS_ICON_DOCS: DsAtomDocs = {
         },
         {
             kind: "do",
-            text: "Icons take size and color from context. Set both where they sit.",
+            text: "Icons take their size from where they sit, so the same glyph works in a hint or a heading.",
         },
         {
             kind: "dont",

@@ -19,7 +19,7 @@ function DsUsageSection(props: { docs: DsAtomDocs }) {
 function DsPropsSection(props: { docs: DsAtomDocs }) {
     return (
         <DocumentSection>
-            <SectionHeading>How to read it</SectionHeading>
+            <SectionHeading>The parts</SectionHeading>
             <Stack render={(renderProps) => <dl {...renderProps} />} class="flex flex-col gap-2">
                 <For each={props.docs.props}>
                     {(row: DsPropRow) => (

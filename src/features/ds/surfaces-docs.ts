@@ -1,11 +1,12 @@
 import type { DsAtomDocs } from "@features/ds/button-docs"
 
 export const DS_SURFACES_DOCS: DsAtomDocs = {
-    usage: "Four grounds carry every surface. Open text or one framed panel. Never a shadow.",
+    usage: "Every surface is open text or one framed panel. A shadow would repeat what the frame already says.",
     props: [
         {
             element: "Hairlines",
-            description: "One-pixel rules divide; panels contain. Both use kk-line.",
+            description:
+                "Hairlines divide one thing from the next. Panels contain a group, and both draw with kk-line at one pixel.",
         },
         {
             element: "Tint",
@@ -15,7 +16,7 @@ export const DS_SURFACES_DOCS: DsAtomDocs = {
     practices: [
         {
             kind: "do",
-            text: "Frame once, or leave it open.",
+            text: "Frame once, or leave it open. Two frames split what one should hold.",
         },
         {
             kind: "do",

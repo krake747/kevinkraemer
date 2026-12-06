@@ -1,17 +1,17 @@
 import type { DsAtomDocs } from "@features/ds/button-docs"
 
 export const DS_TOGGLE_DOCS: DsAtomDocs = {
-    usage: "Toggle filters a list. On the logs page every tag is a toggle. Press one and the list narrows. Press again and it widens back out. The words never change; the green frame is what tells you it is on.",
+    usage: "Toggle filters a list. On the logs page every tag is a toggle. Press one and the list narrows. Press again and it widens back out. The words never change. The green frame tells you it is on.",
     props: [
         {
             element: "Label",
-            description: "The tag name. It stays the same whether on or off.",
+            description: "The tag name. It stays the same whether on or off, because the frame carries the state.",
         },
         {
             element: "On and off",
             points: [
-                "Off is an empty frame with a hover hint.",
-                "On is the green frame. It means the filter is applied to the list in front of you.",
+                "Off is a grey frame. Hovering tints it, but nothing claims to be on.",
+                "On is the same frame in emerald. It means the filter is applied to the list in front of you.",
             ],
         },
     ],

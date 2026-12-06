@@ -1,16 +1,16 @@
 import type { DsAtomDocs } from "@features/ds/button-docs"
 
 export const DS_CODE_BLOCK_DOCS: DsAtomDocs = {
-    usage: "Code Block shows text you run or read back: a setup command, an error shape. A title names the context when one helps. The copy button takes the whole thing.",
+    usage: "Code Block holds text you run or read back, like a setup command or an error message. A title can name the context. Copy takes the whole block.",
     props: [
         {
             element: "Title",
-            description: "Optional. The specimen calls its context terminal.",
+            description: "Optional. Ours says terminal.",
         },
         {
             element: "Lines",
             points: [
-                "Line numbers count the lines for reference.",
+                "Line numbers are optional. They count from one.",
                 "Long lines scroll sideways unless wrapping is switched on.",
             ],
         },
@@ -19,18 +19,18 @@ export const DS_CODE_BLOCK_DOCS: DsAtomDocs = {
             points: [
                 "Copy takes the whole block.",
                 "Wrap folds long lines instead of scrolling them.",
-                "Both appear only where the browser allows copying.",
+                "Both hide when the browser cannot reach the clipboard.",
             ],
         },
     ],
     practices: [
         {
             kind: "do",
-            text: "Code blocks hold runnable or reference text: commands and error shapes.",
+            text: "Keep every snippet runnable as shown. A snippet that does not run wastes the trip.",
         },
         {
             kind: "do",
-            text: "Keep every snippet runnable as shown.",
+            text: "Keep lines short enough to read without scrolling.",
         },
         {
             kind: "dont",

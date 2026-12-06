@@ -1,12 +1,12 @@
 import type { DsAtomDocs } from "@features/ds/button-docs"
 
 export const DS_COLOR_DOCS: DsAtomDocs = {
-    usage: "Stone carries every word. Emerald interrupts, and only where it counts. Amber waits for a warning that has not happened yet.",
+    usage: "Stone carries every word. Emerald is the interruption, saved for the places that need it. Amber is waiting for a warning that has not happened yet.",
     props: [
         {
             element: "Emerald cap",
             description:
-                "One screen holds a tenth of emerald at most, spent on toggles, badges, and focus. Past that the signal is noise.",
+                "Keep emerald to about a tenth of the screen. It goes on toggles, badges, and focus rings. Past that the signal turns into noise.",
         },
         {
             element: "Dark mode",
@@ -20,11 +20,11 @@ export const DS_COLOR_DOCS: DsAtomDocs = {
         },
         {
             kind: "do",
-            text: "Text stays on the stone scale, never emerald body copy.",
+            text: "Text stays on the stone scale, never emerald body copy. Emerald everywhere means signal nowhere.",
         },
         {
             kind: "do",
-            text: "Take steps from the ramp. Nothing lives between 600 and 700.",
+            text: "Take steps from the ramp. Do not invent a shade between 600 and 700.",
         },
         {
             kind: "dont",
@@ -32,7 +32,7 @@ export const DS_COLOR_DOCS: DsAtomDocs = {
         },
         {
             kind: "dont",
-            text: "Never ship a second signal hue. One signal is the system.",
+            text: "Never add a second signal hue. One signal is the system.",
         },
     ],
 }

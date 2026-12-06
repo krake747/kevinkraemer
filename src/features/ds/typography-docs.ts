@@ -1,7 +1,7 @@
 import type { DsAtomDocs } from "@features/ds/button-docs"
 
 export const DS_TYPOGRAPHY_DOCS: DsAtomDocs = {
-    usage: "Geist reads the body. OpenMono works the chrome: labels and code. Three sizes, one measure.",
+    usage: "Body copy is Geist. Labels, inputs, and code are set in OpenMono, so the interface keeps the terminal voice. Three sizes cover the page.",
     props: [
         {
             element: "Measure",
@@ -19,7 +19,7 @@ export const DS_TYPOGRAPHY_DOCS: DsAtomDocs = {
         },
         {
             kind: "do",
-            text: "Keep one measure for all prose.",
+            text: "Keep one measure for all prose, so every page reads at the same pace.",
         },
         {
             kind: "dont",
@@ -27,7 +27,7 @@ export const DS_TYPOGRAPHY_DOCS: DsAtomDocs = {
         },
         {
             kind: "dont",
-            text: "Never set body copy in mono. Mono is the chrome voice.",
+            text: "Body copy is never set in mono. Mono is the terminal voice.",
         },
     ],
 }
