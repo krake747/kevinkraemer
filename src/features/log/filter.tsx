@@ -21,7 +21,7 @@ function LogFilterList() {
             }}
             aria-live="polite"
             aria-label="Log entries"
-            class="animate-fade-up"
+            class="animate-rise"
         >
             <For each={state.visibleEntries()} keyed={(logEntry) => logEntry.id}>
                 {(logEntry) => (

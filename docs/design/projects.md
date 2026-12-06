@@ -88,12 +88,12 @@ name, status line, one Headline Figure in the identity rail, tagline on the meas
 
 ## Motion
 
-Staggered `animate-rise` on the index header, `animate-fade-up` on the featured and compact
-sections. The featured status line carries a static cursor block with no ambient animation, and a
-featured row's name shifts on pointer hover (transform only). The case header rises on entry
-(`animate-rise`, transform-only, so the page's largest text paints on the first frame); each case
-section arrives with `animate-fade-up` from `DocumentSection`, and is otherwise static besides
-standard link hover. No scroll reveal. Collapse under `prefers-reduced-motion`.
+Staggered `animate-rise` on the index header and on the featured and compact sections. The featured
+status line carries a static cursor block with no ambient animation, and a featured row's name
+shifts on pointer hover (transform only). The case header rises on entry (`animate-rise`,
+transform-only, so the page's largest text paints on the first frame); each case section arrives
+with `animate-rise` from `DocumentSection`, and is otherwise static besides standard link hover. No
+scroll reveal. Collapse under `prefers-reduced-motion`.
 
 ## Do / Don't
 

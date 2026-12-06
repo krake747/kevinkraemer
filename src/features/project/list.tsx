@@ -94,14 +94,14 @@ export function ProjectList(props: VoidProps<{ projects: Project[] }>) {
                 }
             >
                 <Show when={featured().length > 0}>
-                    <section aria-label="Featured case files" class="animate-fade-up">
+                    <section aria-label="Featured case files" class="animate-rise">
                         <ul class="m-0 flex list-none flex-col p-0">
                             <For each={featured()}>{(project) => <FeaturedProject project={project} />}</For>
                         </ul>
                     </section>
                 </Show>
                 <Show when={rest().length > 0}>
-                    <section aria-label="All case files" class="animate-fade-up">
+                    <section aria-label="All case files" class="animate-rise">
                         <ul class="m-0 flex list-none flex-col p-0">
                             <For each={rest()}>{(project) => <CompactProjectRow project={project} />}</For>
                         </ul>
