@@ -128,7 +128,8 @@ movement (`transform`, `scale`, `block-size`) snaps while state and color feedba
 
 - A new animation gets no exemption. The global block covers elements; a rule on a pseudo-element is
   outside its universal selector and carries its own. `.accordion` also carries its own, on the
-  `Collapsible` panel.
+  `Collapsible` panel. So do `.scroll-fade-y`, `.read-progress`, and `.read-progress-y`, which drop
+  their mask and scroll-timeline animation, because the global block does not clear `mask-image`.
 - Never hide content behind an animation that reduced-motion cancels. If an element starts at
   `opacity: 0` via a class, it needs the reduced-motion rule that restores it. `.reveal-item` is the
   pattern.
