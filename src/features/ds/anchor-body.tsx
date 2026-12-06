@@ -8,7 +8,7 @@ export function DsAnchorBody() {
         <DsRow>
             <For each={ANCHOR_VARIANTS}>
                 {(variant) => (
-                    <Anchor variant={variant} href="#tokens">
+                    <Anchor variant={variant} href="/ds/color">
                         {variant}
                     </Anchor>
                 )}

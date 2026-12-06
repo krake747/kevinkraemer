@@ -7,6 +7,8 @@ import { DsCodeBlockBody } from "@features/ds/code-block-body"
 import { DS_CODE_BLOCK_DOCS } from "@features/ds/code-block-docs"
 import { DsCodeBody } from "@features/ds/code-body"
 import { DS_CODE_DOCS } from "@features/ds/code-docs"
+import { DsIconBody } from "@features/ds/icon-body"
+import { DS_ICON_DOCS } from "@features/ds/icon-docs"
 import { DsInputBody } from "@features/ds/input-body"
 import { DS_INPUT_DOCS } from "@features/ds/input-docs"
 import { DsKbdBody } from "@features/ds/kbd-body"
@@ -25,10 +27,11 @@ export type DsAtom = {
 
 export const DS_ATOMS: DsAtom[] = [
     {
-        id: "anchor",
-        title: "Link",
-        file: "src/ui/anchor.tsx",
-        Body: DsAnchorBody,
+        id: "badge",
+        title: "Badge",
+        file: "src/ui/badge.tsx",
+        Body: DsBadgeBody,
+        docs: DS_BADGE_DOCS,
     },
     {
         id: "button",
@@ -38,32 +41,25 @@ export const DS_ATOMS: DsAtom[] = [
         docs: DS_BUTTON_DOCS,
     },
     {
-        id: "badge",
-        title: "Badge",
-        file: "src/ui/badge.tsx",
-        Body: DsBadgeBody,
-        docs: DS_BADGE_DOCS,
-    },
-    {
-        id: "toggle",
-        title: "Toggle",
-        file: "src/ui/toggle.tsx",
-        Body: DsToggleBody,
-        docs: DS_TOGGLE_DOCS,
-    },
-    {
-        id: "input",
-        title: "Text field",
-        file: "src/ui/input.tsx",
-        Body: DsInputBody,
-        docs: DS_INPUT_DOCS,
-    },
-    {
         id: "code",
         title: "Code",
         file: "src/ui/inline-code.tsx",
         Body: DsCodeBody,
         docs: DS_CODE_DOCS,
+    },
+    {
+        id: "code-block",
+        title: "Code block",
+        file: "src/pattern/code-block.tsx",
+        Body: DsCodeBlockBody,
+        docs: DS_CODE_BLOCK_DOCS,
+    },
+    {
+        id: "icon",
+        title: "Icon",
+        file: "src/ui/icon.tsx",
+        Body: DsIconBody,
+        docs: DS_ICON_DOCS,
     },
     {
         id: "kbd",
@@ -73,11 +69,24 @@ export const DS_ATOMS: DsAtom[] = [
         docs: DS_KBD_DOCS,
     },
     {
-        id: "code-block",
-        title: "Code block",
-        file: "src/pattern/code-block.tsx",
-        Body: DsCodeBlockBody,
-        docs: DS_CODE_BLOCK_DOCS,
+        id: "anchor",
+        title: "Link",
+        file: "src/ui/anchor.tsx",
+        Body: DsAnchorBody,
+    },
+    {
+        id: "input",
+        title: "Text field",
+        file: "src/ui/input.tsx",
+        Body: DsInputBody,
+        docs: DS_INPUT_DOCS,
+    },
+    {
+        id: "toggle",
+        title: "Toggle",
+        file: "src/ui/toggle.tsx",
+        Body: DsToggleBody,
+        docs: DS_TOGGLE_DOCS,
     },
 ]
 
