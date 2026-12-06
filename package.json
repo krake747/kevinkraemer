@@ -15,6 +15,7 @@
         "check:agents": "node scripts/checks/agent-reachability.mjs",
         "check:prose": "vp fmt --check \"content/logs/**/*.md\" && node scripts/prose/cliche-lint.mjs",
         "dev": "pnpm generate && vp dev",
+        "dev:console": "node scripts/dev-console.mts",
         "dev:search": "pnpm build && vp dev",
         "fmt": "vp fmt",
         "fmt:ci": "vp fmt --check",
