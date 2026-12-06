@@ -1,4 +1,4 @@
-import { DisclosureRow, DisclosureRowBody, DisclosureRowSummary } from "@pattern/disclosure-row"
+import { DisclosureRow, DisclosureRowBody, DisclosureRowTrigger } from "@pattern/disclosure-row"
 import { PanelLabel } from "@pattern/panel"
 import { RecordRow, RecordRowLabel } from "@pattern/record"
 import { Stack } from "@pattern/stack"
@@ -30,10 +30,10 @@ function ContactStatusRows() {
 export function ContactStatusDisclosure() {
     return (
         <DisclosureRow>
-            <DisclosureRowSummary>
+            <DisclosureRowTrigger>
                 <span class="group-data-open:hidden">+ status</span>
                 <span class="hidden group-data-open:inline">− status</span>
-            </DisclosureRowSummary>
+            </DisclosureRowTrigger>
             <DisclosureRowBody>
                 <ContactStatusRows />
             </DisclosureRowBody>

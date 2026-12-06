@@ -20,7 +20,7 @@ export function DisclosureRow(props: ParentProps<{ class?: string }>) {
     )
 }
 
-export function DisclosureRowSummary(props: ComponentProps<typeof CollapsibleTrigger>) {
+export function DisclosureRowTrigger(props: ComponentProps<typeof CollapsibleTrigger>) {
     const rest = omit(props, "class", "children")
     return (
         <CollapsibleTrigger

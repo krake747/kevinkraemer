@@ -3,7 +3,7 @@ import { AmaForm } from "@features/ama/form"
 import { AmaRail } from "@features/ama/rail"
 import { AmaTopics } from "@features/ama/topics"
 import { AmaTranscript } from "@features/ama/transcript"
-import { DisclosureRow, DisclosureRowBody, DisclosureRowSummary } from "@pattern/disclosure-row"
+import { DisclosureRow, DisclosureRowBody, DisclosureRowTrigger } from "@pattern/disclosure-row"
 import { RegisterWithRail, RegisterWithRailMain, RegisterWithRailRail } from "@pattern/register"
 import { DocumentSection, SectionHeading } from "@pattern/section"
 import { Button } from "@ui/button"
@@ -34,10 +34,10 @@ export function AmaInterface() {
                     </DocumentSection>
                     <div class="lg:hidden">
                         <DisclosureRow>
-                            <DisclosureRowSummary>
+                            <DisclosureRowTrigger>
                                 <span class="group-data-open:hidden">+ questions</span>
                                 <span class="hidden group-data-open:inline">− questions</span>
-                            </DisclosureRowSummary>
+                            </DisclosureRowTrigger>
                             <DisclosureRowBody>
                                 <AmaTopics busy={state.busy()} onSelect={actions.selectTopic} />
                             </DisclosureRowBody>
