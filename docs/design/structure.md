@@ -39,7 +39,7 @@ The command is the honest label, so it follows the page's job:
 | `cat credits.md`                                                     | A named file                      | `/credits`                                                   |
 | `cd ~/cv`, `cd ~/logs`                                               | A register you browse             | `/cv`, `/logs`                                               |
 | `ls ~/projects`                                                      | A directory of case files         | `/projects`                                                  |
-| `ls ~/ds`, `cat {atom}.tsx`                                          | The design system and one atom    | `/ds`, `/ds/{atom}`                                          |
+| `ls ~/ds`, `cat {name}.tsx`                                          | The design system and one part    | `/ds`, `/ds/{name}`                                          |
 | `tail -f ~/logs`                                                     | A stream of recent entries        | `/` logs section                                             |
 | `grep -r`                                                            | A query                           | `/search`                                                    |
 | `say hello`                                                          | A greeting you answer             | `/contact`, `/` `#contact`                                   |

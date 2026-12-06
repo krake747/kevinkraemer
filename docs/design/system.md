@@ -39,8 +39,8 @@ Allowed, in this order of preference:
 2. **Tailwind scale classes**: `stone-*` for light grounds, text, and all borders and text in both
    schemes; `emerald-*` for signal; `amber-*` for warning. Exact values and mix percentages:
    `src/app.css` and the `src/ui` variants. Dark surfaces are the exception: they read the `kk-*`
-   tokens (`bg-kk-ground`, `bg-kk-panel`, `bg-kk-tint`, `border-kk-line`), defined in `@theme` with
-   measured values, because no Tailwind default matches the target.
+   tokens (`bg-kk-ground`, `bg-kk-panel`, `bg-kk-tint`, `bg-kk-stage`, `border-kk-line`), defined in
+   `@theme` with measured values, because no Tailwind default matches the target.
 3. **`@theme` tokens**: `--ease-out-quart` and the other easing curves, `--graph-accent`,
    `--graph-frame`, `--graph-muted`, `--graph-faint` for the graph utilities.
 
