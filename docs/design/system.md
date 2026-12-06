@@ -87,9 +87,10 @@ Never:
 
 ## Shared chrome
 
-Fixed header and footer, each `h-10`, `border-kk-line` hairline plus `backdrop-blur-sm` on
-`bg-kk-ground/95` (`header.tsx`, `footer.tsx`). These two `border-b`/`border-t` are the sanctioned
-exceptions to the no-hairline rule in `tokens.md`.
+Fixed header and footer, each `--header-h` (`2.5rem`, the `h-10` token), with the `border-kk-line`
+hairline drawn inside that height, plus `backdrop-blur-sm` on `bg-kk-ground/95` (`header.tsx`,
+`footer.tsx`). These two `border-b`/`border-t` are the sanctioned exceptions to the no-hairline rule
+in `tokens.md`.
 
 - Header: `KK` home mark, page routes, in-page section links on `/` and `/cv`, command palette,
   theme toggle. The palette is also mobile navigation (there is no hamburger).

@@ -44,9 +44,9 @@ export function Footer() {
         <footer
             ref={footerElement}
             data-pagefind-ignore
-            class="fixed right-0 bottom-0 left-0 z-40 border-t border-kk-line bg-kk-ground/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-sm print:hidden"
+            class="fixed right-0 bottom-0 left-0 z-40 kk-footer-h border-t border-kk-line bg-kk-ground/95 pb-[env(safe-area-inset-bottom)] backdrop-blur-sm print:hidden"
         >
-            <div class="flex h-10 max-w-full items-stretch text-xs">
+            <div class="flex h-full max-w-full items-stretch text-xs">
                 <div class="relative flex shrink-0 items-center gap-2 border-r border-kk-line px-3 sm:px-4">
                     <FooterPixelAvatar mood={moodForPathname(location.pathname, night())} />
                     <DecorMark position="top-right" arm="short" class="rotate-180" />
