@@ -1,4 +1,5 @@
 import { apiVersion } from "../../src/core/site/api-version.ts"
+import { NEGOTIATED_VARY } from "../../src/core/site/vary.ts"
 import { agentViewResponse, fileDescriptorResponse, pageDescriptorResponse } from "./lib/descriptor.ts"
 import { htmlToMarkdown } from "./lib/markdown.ts"
 import {
@@ -225,7 +226,7 @@ async function serveMarkdown(url: URL): Promise<Response> {
             status: 404,
             headers: {
                 "Content-Type": "text/markdown; charset=utf-8",
-                Vary: "Accept, Accept-Encoding",
+                Vary: NEGOTIATED_VARY,
                 "API-Version": apiVersion,
             },
         })
@@ -255,7 +256,7 @@ function markdownResponse(markdown: string): Response {
         status: 200,
         headers: {
             "Content-Type": "text/markdown; charset=utf-8",
-            Vary: "Accept, Accept-Encoding",
+            Vary: NEGOTIATED_VARY,
             "API-Version": apiVersion,
             "x-markdown-tokens": String(tokenCount),
         },

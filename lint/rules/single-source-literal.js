@@ -1,31 +1,35 @@
 import { defineRule } from "vite-plus/lint/plugins"
 
-import { isUnderSrc } from "./shared.js"
+import { isUnderEdge, isUnderSrc } from "./shared.js"
 
 const OWNED_LITERALS = {
     "(prefers-reduced-motion: reduce)": {
         home: "src/pattern/create-prefers-reduced-motion.ts",
-        use: "createPrefersReducedMotion() from @pattern/create-prefers-reduced-motion",
+        use: "createPrefersReducedMotion() from src/pattern/create-prefers-reduced-motion.ts",
     },
     "The answer did not arrive. Try again.": {
         home: "src/features/ama/client.ts",
-        use: "ANSWER_DID_NOT_ARRIVE from @features/ama/client",
+        use: "ANSWER_DID_NOT_ARRIVE from src/features/ama/client.ts",
     },
     "application/json; charset=utf-8": {
         home: "src/core/site/respond.ts",
-        use: "JSON_CONTENT_TYPE or jsonResponse() from @core/site/respond",
+        use: "JSON_CONTENT_TYPE or jsonResponse() from src/core/site/respond.ts",
+    },
+    "Accept, Accept-Encoding": {
+        home: "src/core/site/vary.ts",
+        use: "NEGOTIATED_VARY or NEGOTIATED_VARY_TOKENS from src/core/site/vary.ts",
     },
     "public, max-age=3600": {
         home: "src/core/site/cache-control.ts",
-        use: "PUBLIC_HOUR_CACHE from @core/site/cache-control",
+        use: "PUBLIC_HOUR_CACHE from src/core/site/cache-control.ts",
     },
     "public, max-age=86400": {
         home: "src/core/site/cache-control.ts",
-        use: "PUBLIC_DAY_CACHE from @core/site/cache-control",
+        use: "PUBLIC_DAY_CACHE from src/core/site/cache-control.ts",
     },
     "public, max-age=31536000, immutable": {
         home: "src/core/site/cache-control.ts",
-        use: "PUBLIC_IMMUTABLE_CACHE from @core/site/cache-control",
+        use: "PUBLIC_IMMUTABLE_CACHE from src/core/site/cache-control.ts",
     },
 }
 
@@ -40,7 +44,10 @@ export const singleSourceLiteral = defineRule({
         },
     },
     create(context) {
-        if (!isUnderSrc(context.filename) || /\.spec\.tsx?$/.test(context.filename)) {
+        if (
+            !(isUnderSrc(context.filename) || isUnderEdge(context.filename)) ||
+            /\.spec\.tsx?$/.test(context.filename)
+        ) {
             return {}
         }
 

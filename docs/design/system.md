@@ -33,14 +33,15 @@ Allowed, in this order of preference:
 
 1. **A `src/ui` or `src/pattern` component with a variant prop.** First choice, always. `Anchor`,
    `Button`, `Badge`, `Toggle`, `Input`, `InlineCode`, `Kbd`, `DecorMark` live in `src/ui`; `Stack`,
-   `StackRow`, `TerminalCommandHeader`, `SectionHeading`, `PanelLabel` live in `src/pattern`
-   (`stack.tsx`, `terminal.tsx`, `section.tsx`, `panel.tsx`). The variant union is the source of
-   truth for what exists.
+   `StackRow`, `TerminalCommandHeader`, `SectionHeading`, `PanelLabel`, `CodeBlock`,
+   `CodeBlockTitle`, `CodeBlockContent` live in `src/pattern` (`stack.tsx`, `terminal.tsx`,
+   `section.tsx`, `panel.tsx`, `code-block.tsx`). The variant union is the source of truth for what
+   exists.
 2. **Tailwind scale classes**: `stone-*` for light grounds, text, and all borders and text in both
    schemes; `emerald-*` for signal; `amber-*` for warning. Exact values and mix percentages:
    `src/app.css` and the `src/ui` variants. Dark surfaces are the exception: they read the `kk-*`
-   tokens (`bg-kk-ground`, `bg-kk-panel`, `bg-kk-tint`, `border-kk-line`), defined in `@theme` with
-   measured values, because no Tailwind default matches the target.
+   tokens (`bg-kk-ground`, `bg-kk-panel`, `bg-kk-tint`, `bg-kk-stage`, `border-kk-line`), defined in
+   `@theme` with measured values, because no Tailwind default matches the target.
 3. **`@theme` tokens**: `--ease-out-quart` and the other easing curves, `--graph-accent`,
    `--graph-frame`, `--graph-muted`, `--graph-faint` for the graph utilities.
 
@@ -87,9 +88,10 @@ Never:
 
 ## Shared chrome
 
-Fixed header and footer, each `h-10`, `border-kk-line` hairline plus `backdrop-blur-sm` on
-`bg-kk-ground/95` (`header.tsx`, `footer.tsx`). These two `border-b`/`border-t` are the sanctioned
-exceptions to the no-hairline rule in `tokens.md`.
+Fixed header and footer, each `--header-h` (`2.5rem`, the `h-10` token), with the `border-kk-line`
+hairline drawn inside that height, plus `backdrop-blur-sm` on `bg-kk-ground/95` (`header.tsx`,
+`footer.tsx`). These two `border-b`/`border-t` are the sanctioned exceptions to the no-hairline rule
+in `tokens.md`.
 
 - Header: `KK` home mark, page routes, in-page section links on `/` and `/cv`, command palette,
   theme toggle. The palette is also mobile navigation (there is no hamburger).

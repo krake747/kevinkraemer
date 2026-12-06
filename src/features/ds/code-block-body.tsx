@@ -1,9 +1,10 @@
-import { CodeBlock } from "@pattern/code-block"
+import { CodeBlock, CodeBlockContent, CodeBlockTitle } from "@pattern/code-block"
 
 export function DsCodeBlockBody() {
     return (
-        <CodeBlock title="terminal" lineNumbers>
-            {"pnpm fmt\npnpm lint\npnpm verify"}
+        <CodeBlock>
+            <CodeBlockTitle>terminal</CodeBlockTitle>
+            <CodeBlockContent lineNumbers>{"pnpm fmt\npnpm lint\npnpm verify"}</CodeBlockContent>
         </CodeBlock>
     )
 }

@@ -47,7 +47,9 @@ if (invokedDirectly) {
                     failed = true
                 }
             } catch (error) {
-                console.log(`${agent}: probe failed at ${targetUrl}: ${error instanceof Error ? error.message : error}`)
+                console.log(
+                    `${agent}: probe failed at ${targetUrl}: ${error instanceof Error ? error.message : String(error)}`,
+                )
                 failed = true
             }
         }
