@@ -33,9 +33,10 @@ Allowed, in this order of preference:
 
 1. **A `src/ui` or `src/pattern` component with a variant prop.** First choice, always. `Anchor`,
    `Button`, `Badge`, `Toggle`, `Input`, `InlineCode`, `Kbd`, `DecorMark` live in `src/ui`; `Stack`,
-   `StackRow`, `TerminalCommandHeader`, `SectionHeading`, `PanelLabel` live in `src/pattern`
-   (`stack.tsx`, `terminal.tsx`, `section.tsx`, `panel.tsx`). The variant union is the source of
-   truth for what exists.
+   `StackRow`, `TerminalCommandHeader`, `SectionHeading`, `PanelLabel`, `CodeBlock`,
+   `CodeBlockTitle`, `CodeBlockContent` live in `src/pattern` (`stack.tsx`, `terminal.tsx`,
+   `section.tsx`, `panel.tsx`, `code-block.tsx`). The variant union is the source of truth for what
+   exists.
 2. **Tailwind scale classes**: `stone-*` for light grounds, text, and all borders and text in both
    schemes; `emerald-*` for signal; `amber-*` for warning. Exact values and mix percentages:
    `src/app.css` and the `src/ui` variants. Dark surfaces are the exception: they read the `kk-*`
