@@ -1,3 +1,4 @@
+import { NEGOTIATED_VARY } from "@core/site/vary"
 import { DevelopersLead } from "@features/developers/lead"
 import { DevelopersProse } from "@features/developers/prose"
 import { DevelopersRow } from "@features/developers/row"
@@ -24,7 +25,7 @@ const RESPONSE_ROWS: ResponseRow[] = [
     },
     {
         code: "Vary",
-        title: "Accept, Accept-Encoding",
+        title: NEGOTIATED_VARY,
         body: "Negotiated responses are cached per representation. Never reuse a cached HTML body for a markdown request.",
     },
 ]
