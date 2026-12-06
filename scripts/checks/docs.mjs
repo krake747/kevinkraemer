@@ -75,15 +75,30 @@ function checkAdrShape(file, text) {
     if (!/^docs\/adr\/[0-9]/.test(file)) {
         return
     }
-    const lines = readFileText(file).split("\n").length
-    if (lines > 40) {
-        failures.push(`adr over 40 lines: ${lines} (in ${file})`)
+    const lines = text.split("\n")
+    if (lines.length > 40) {
+        failures.push(`adr over 40 lines: ${lines.length} (in ${file})`)
     }
-    if (!/^Date: /m.test(text)) {
-        failures.push(`adr missing Date: (in ${file})`)
+    if (!/^# .+/.test(lines[0] ?? "")) {
+        failures.push(`adr missing title (in ${file})`)
     }
-    if (!/^## Status/m.test(text)) {
-        failures.push(`adr missing Status: (in ${file})`)
+    if (/^Date: /m.test(text) || /^## Status/m.test(text)) {
+        failures.push(`adr uses retired shape with Date/Status (in ${file})`)
+    }
+    const body = lines
+        .slice(1)
+        .join("\n")
+        .split(/\n\s*\n/)[0]
+        .replaceAll(/[`*_]/g, "")
+        .trim()
+    const sentences = body.split(/[.!?]+/).filter((part) => /[a-zA-Z0-9]/.test(part))
+    if (sentences.length < 1 || sentences.length > 3) {
+        failures.push(`adr needs 1 to 3 sentences, found ${sentences.length} (in ${file})`)
+    }
+    for (const match of text.matchAll(/^-\s+\*\*(.+?)\*\*/gm)) {
+        if (match[1] !== "Considered Options" && match[1] !== "Consequences") {
+            failures.push(`adr unexpected section "${match[1]}" (in ${file})`)
+        }
     }
 }
 
