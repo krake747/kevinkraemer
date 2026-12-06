@@ -202,7 +202,7 @@
         font-family: var(--font-sans);
         font-synthesis: none;
         color-scheme: light;
-        @apply bg-stone-50 antialiased;
+        @apply bg-kk-ground antialiased;
 
         @media (prefers-reduced-motion: no-preference) {
             scroll-behavior: smooth;
@@ -257,6 +257,12 @@
 
     :focus-visible {
         @apply rounded-none outline-2 outline-offset-2 outline-emerald-500;
+    }
+
+    @media (forced-colors: active) {
+        :focus-visible {
+            outline: 2px solid CanvasText;
+        }
     }
 
     @media (prefers-reduced-motion: reduce) {
@@ -524,6 +530,15 @@
     }
     to {
         transform: scaleY(1);
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    .scroll-fade-y,
+    .read-progress,
+    .read-progress-y {
+        animation: none !important;
+        mask-image: none !important;
     }
 }
 
