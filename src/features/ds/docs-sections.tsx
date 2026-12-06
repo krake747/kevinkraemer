@@ -63,7 +63,7 @@ function DsPracticesSection(props: { docs: DsAtomDocs }) {
                     {(practice: DsPractice) => (
                         <RecordRow class="sm:grid-cols-[minmax(0,7rem)_1fr] sm:items-center">
                             <dt>
-                                <Badge tone={practice.kind === "do" ? "emerald" : "neutral"}>
+                                <Badge variant={practice.kind === "do" ? "emerald" : "neutral"}>
                                     {practice.kind === "do" ? "Do" : "Don't"}
                                 </Badge>
                             </dt>

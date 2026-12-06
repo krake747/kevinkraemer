@@ -20,8 +20,7 @@ export function CvHeader() {
                 <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <PageHeaderTitle>{CV_NAME}</PageHeaderTitle>
                     <Badge
-                        tone="emerald"
-                        interactive
+                        variant="emerald"
                         class="w-fit"
                         target={{ kind: "external" }}
                         render={(renderProps) => (

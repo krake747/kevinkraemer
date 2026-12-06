@@ -45,7 +45,6 @@ export function LogEntry(props: VoidProps<{ detail: LogDetail }>) {
                                         {(tag) => (
                                             <>
                                                 <Badge
-                                                    interactive
                                                     render={(renderProps) => (
                                                         <a
                                                             {...renderProps}

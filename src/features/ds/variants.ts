@@ -8,6 +8,6 @@ export const ANCHOR_VARIANTS = getSchema(anchor).variant.values
 
 export const BUTTON_VARIANTS = getSchema(button).variant.values
 
-export const BADGE_TONES = getSchema(badge).tone.values
+export const BADGE_VARIANTS = getSchema(badge).variant.values
 
 export const CHIP_SELECTED = getSchema(chip).selected.values

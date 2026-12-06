@@ -1,12 +1,13 @@
 import { DsAnchorBody } from "@features/ds/anchor-body"
 import { DsBadgeBody } from "@features/ds/badge-body"
+import { DS_BADGE_DOCS } from "@features/ds/badge-docs"
 import { DsButtonBody } from "@features/ds/button-body"
 import { DS_BUTTON_DOCS, type DsAtomDocs } from "@features/ds/button-docs"
 import { DsChipBody } from "@features/ds/chip-body"
 import { DsCodeBlockBody } from "@features/ds/code-block-body"
 import { DsCodeBody } from "@features/ds/code-body"
 import { DsInputBody } from "@features/ds/input-body"
-import { ANCHOR_VARIANTS, BADGE_TONES, BUTTON_VARIANTS } from "@features/ds/variants"
+import { ANCHOR_VARIANTS, BADGE_VARIANTS, BUTTON_VARIANTS } from "@features/ds/variants"
 import type { Component } from "solid-js"
 
 export type DsAtom = {
@@ -38,8 +39,9 @@ export const DS_ATOMS: DsAtom[] = [
         id: "badge",
         title: "Badge",
         file: "src/ui/badge.tsx",
-        blurb: `${BADGE_TONES.length} tones + interactive`,
+        blurb: `${BADGE_VARIANTS.length} variants + links`,
         Body: DsBadgeBody,
+        docs: DS_BADGE_DOCS,
     },
     {
         id: "chip",
