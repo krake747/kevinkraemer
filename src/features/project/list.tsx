@@ -18,6 +18,7 @@ function FeaturedProject(props: VoidProps<{ project: Project }>) {
                     <span class="inline-block transition-transform duration-150 ease-out-quart group-hover:pointer-fine:translate-x-0.5">
                         <Anchor
                             href={`/projects/${props.project.id}`}
+                            preload="viewport"
                             variant="muted"
                             size="2xl"
                             class="hit-area-y-1.5 group-hover:pointer-fine:text-emerald-800 dark:group-hover:pointer-fine:text-emerald-400"
@@ -64,6 +65,7 @@ function CompactProjectRow(props: VoidProps<{ project: Project }>) {
         <li class="border-t border-kk-line/80">
             <a
                 href={`/projects/${props.project.id}`}
+                preload="viewport"
                 aria-labelledby={titleId()}
                 class="group flex min-w-0 flex-1 py-5"
             >
