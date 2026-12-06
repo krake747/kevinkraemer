@@ -1,6 +1,6 @@
 import type { LogTocEntry } from "@core/content/model"
 import { initialActiveHeadingId } from "@core/content/toc"
-import { DisclosureRow, DisclosureRowBody, DisclosureRowSummary } from "@pattern/disclosure-row"
+import { DisclosureRow, DisclosureRowBody, DisclosureRowTrigger } from "@pattern/disclosure-row"
 import { PanelLabel } from "@pattern/panel"
 import { makeIntersectionObserver } from "@solid-primitives/intersection-observer"
 import { cva } from "@ui/cva.config"
@@ -23,11 +23,11 @@ export function LogTocDisclosure(props: VoidProps<{ entries: LogTocEntry[] }>) {
     return (
         <Show when={props.entries.length > 1}>
             <DisclosureRow class="mb-8">
-                <DisclosureRowSummary>
+                <DisclosureRowTrigger>
                     <span class="group-data-open:hidden">+ on this page</span>
                     <span class="hidden group-data-open:inline">− on this page</span>
                     <span class="text-stone-600 tabular-nums dark:text-stone-400"> · {props.entries.length}</span>
-                </DisclosureRowSummary>
+                </DisclosureRowTrigger>
                 <DisclosureRowBody>
                     <nav aria-label="On this page">
                         <ul class="flex flex-col gap-1">
