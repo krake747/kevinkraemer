@@ -5,8 +5,7 @@ export const DS_TOGGLE_DOCS: DsAtomDocs = {
     props: [
         {
             element: "Label",
-            description:
-                "The tag name. Identical on and off, so the state can be announced without the words shifting.",
+            description: "The tag name. It stays the same whether on or off.",
         },
         {
             element: "On and off",
@@ -31,7 +30,7 @@ export const DS_TOGGLE_DOCS: DsAtomDocs = {
         },
         {
             kind: "dont",
-            text: "A toggle never acts. Anything that does something without an on-off state is a button.",
+            text: "A toggle never acts. Anything that acts once, with no on-off state, is a button.",
         },
     ],
 }

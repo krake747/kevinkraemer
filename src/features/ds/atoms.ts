@@ -6,6 +6,7 @@ import { DS_BUTTON_DOCS, type DsAtomDocs } from "@features/ds/button-docs"
 import { DsCodeBlockBody } from "@features/ds/code-block-body"
 import { DsCodeBody } from "@features/ds/code-body"
 import { DsInputBody } from "@features/ds/input-body"
+import { DS_INPUT_DOCS } from "@features/ds/input-docs"
 import { DsToggleBody } from "@features/ds/toggle-body"
 import { DS_TOGGLE_DOCS } from "@features/ds/toggle-docs"
 import { ANCHOR_VARIANTS, BADGE_VARIANTS, BUTTON_VARIANTS } from "@features/ds/variants"
@@ -58,6 +59,7 @@ export const DS_ATOMS: DsAtom[] = [
         file: "src/ui/input.tsx",
         blurb: "text field",
         Body: DsInputBody,
+        docs: DS_INPUT_DOCS,
     },
     {
         id: "code",

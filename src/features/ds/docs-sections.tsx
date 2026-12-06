@@ -8,7 +8,7 @@ import { For, Show } from "solid-js"
 function DsUsageSection(props: { docs: DsAtomDocs }) {
     return (
         <DocumentSection>
-            <SectionHeading>Usage</SectionHeading>
+            <SectionHeading>What it does</SectionHeading>
             <DocumentSectionBody render={(renderProps) => <p {...renderProps} />}>
                 {props.docs.usage}
             </DocumentSectionBody>

@@ -20,25 +20,25 @@ export const DS_BUTTON_DOCS: DsAtomDocs = {
     props: [
         {
             element: "Label",
-            description: "A verb describing the action. The words say what happens before anything is pressed.",
+            description: "A verb describing the action. The words say what happens before you press it.",
         },
         {
             element: "Looks",
             points: [
-                "Primary is a solid fill, the loudest thing on screen, kept for the single action that matters most.",
-                "Secondary has a quiet frame for utility work like copying and dismissing.",
-                "Ghost is text only, the default when no surface is needed.",
+                "Primary is a solid fill, the loudest thing on screen. It marks the single action that matters most.",
+                "Secondary has a quiet frame. It handles utility work like copying and dismissing.",
+                "Ghost is text only, for buttons that sit straight on the page.",
             ],
         },
     ],
     practices: [
         {
             kind: "do",
-            text: "Buttons change something where you stand.",
+            text: "A button changes this page.",
         },
         {
             kind: "do",
-            text: "The solid fill marks the single most important action in a view.",
+            text: "The solid fill marks the single most important action on the page.",
         },
         {
             kind: "dont",
@@ -46,7 +46,7 @@ export const DS_BUTTON_DOCS: DsAtomDocs = {
         },
         {
             kind: "dont",
-            text: "Nothing here is ever greyed out. An unavailable action is absent instead of disabled.",
+            text: "Nothing here is ever greyed out. If you cannot use it right now, you will not see it.",
         },
     ],
 }
