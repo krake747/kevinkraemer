@@ -47,7 +47,10 @@ paste the passing run. The PR Evidence section carries both.
   (`outcome-view.browser.spec.tsx`), which renders into a detached container and disposes it after
   each test, then assert on text and structure (`querySelector`, `querySelectorAll`); every
   `*.browser.spec.*` file lives in the `browser` project. Name a spec `*.browser.spec.*` when it
-  needs a real DOM; everything else runs on `node` in the `unit` project.
+  needs a real DOM; everything else runs on `node` in the `unit` project. Probe framework reactivity
+  only in the `browser` project: `node` runs the server build, where effects never run, so a node
+  probe of timers or effects proves nothing. Throwaway probe specs use the `*.probe.*` name and
+  never run; the `test.exclude` in `vitest.config.ts` keeps them out of both projects.
 - **E2E `e2e/**`** Why smoke proves wiring across pages, hydration, and the edge function. Solve
   `playwright.config.ts` `webServer: pnpm preview` (the Netlify CLI builds and serves the production
   stack), wait on `html[data-hydrated]` (set by `onHydrationEnd` in `src/app.tsx`) before

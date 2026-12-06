@@ -12,6 +12,11 @@ const OPENER_CALLS = new Set([
 ])
 const OPENER_CONSTRUCTORS = new Set(["AbortController", "IntersectionObserver", "MutationObserver", "ResizeObserver"])
 const EFFECT_CALLS = new Set(["createEffect", "createRenderEffect", "createTrackedEffect", "onMount", "onSettled"])
+// Primitives that register onCleanup internally (verified in their dist output), so calling them
+// where onCleanup is forbidden throws and halts reactivity. createTimeoutLoop and
+// createEventListener are absent: the first registers no cleanup, the second uses tryOnCleanup.
+const FORBIDDEN_SCOPE_CALLS = new Set(["createTimer", "createPausableTimer", "makePausableTimer"])
+const FORBIDDEN_SCOPE_EFFECTS = new Set(["createTrackedEffect", "onSettled"])
 const FUNCTION_TYPES = new Set(["ArrowFunctionExpression", "FunctionDeclaration", "FunctionExpression"])
 
 function calleeName(node) {
@@ -35,6 +40,8 @@ export const cleanupOwnedResources = defineRule({
         messages: {
             missingCleanup:
                 "{{ name }} is never released. Register onCleanup(...) in this component or create-* function, or return a cleanup function from its onSettled/createEffect.",
+            cleanupInForbiddenScope:
+                "{{ name }} registers onCleanup, which Solid forbids inside {{ scope }}. Use a raw timer and return the cleanup instead.",
         },
     },
     create(context) {
@@ -76,7 +83,7 @@ export const cleanupOwnedResources = defineRule({
                     parent.arguments.includes(node) &&
                     EFFECT_CALLS.has(calleeName(parent) ?? "")
                 ) {
-                    effectStack.push(node)
+                    effectStack.push({ node, name: calleeName(parent) ?? "" })
                     if (FUNCTION_TYPES.has(node.body.type)) {
                         releasedOwners.add(ownerOfCurrentScope())
                     }
@@ -84,7 +91,7 @@ export const cleanupOwnedResources = defineRule({
             },
             "ArrowFunctionExpression:exit"(node) {
                 exitFunction()
-                if (effectStack.at(-1) === node) {
+                if (effectStack.at(-1)?.node === node) {
                     effectStack.pop()
                 }
             },
@@ -92,7 +99,7 @@ export const cleanupOwnedResources = defineRule({
             "FunctionExpression:exit": exitFunction,
             ReturnStatement(node) {
                 const effect = effectStack.at(-1)
-                if (effect !== undefined && functionStack.at(-1) === effect && isFunctionValue(node.argument)) {
+                if (effect !== undefined && functionStack.at(-1) === effect.node && isFunctionValue(node.argument)) {
                     releasedOwners.add(ownerOfCurrentScope())
                 }
             },
@@ -103,7 +110,17 @@ export const cleanupOwnedResources = defineRule({
                     if (owner !== undefined) {
                         releasedOwners.add(owner)
                     }
-                } else if (name !== undefined && OPENER_CALLS.has(name)) {
+                } else if (name !== undefined && FORBIDDEN_SCOPE_CALLS.has(name)) {
+                    const scope = effectStack.findLast((effect) => FORBIDDEN_SCOPE_EFFECTS.has(effect.name))
+                    if (scope !== undefined) {
+                        context.report({
+                            node,
+                            messageId: "cleanupInForbiddenScope",
+                            data: { name, scope: scope.name },
+                        })
+                    }
+                }
+                if (name !== undefined && OPENER_CALLS.has(name)) {
                     recordOpener(node, name)
                 }
             },

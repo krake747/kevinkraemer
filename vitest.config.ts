@@ -9,7 +9,7 @@ export default defineConfig({
         include: ["@solid-primitives/timer"],
     },
     test: {
-        exclude: ["node_modules", "dist"],
+        exclude: ["node_modules", "dist", "**/*.probe.*"],
         pool: "vmThreads",
         projects: [
             {

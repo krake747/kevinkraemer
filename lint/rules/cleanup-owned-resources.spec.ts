@@ -43,6 +43,16 @@ tester.run("kk/cleanup-owned-resources", cleanupOwnedResources, {
             code: `function createBlink(active) {\n    createEffect(\n        () => active(),\n        () => {\n            const open = setTimeout(blink, 10)\n\n            return () => {\n                clearTimeout(open)\n            }\n        },\n    )\n}`,
         },
         {
+            name: "createTimer at component top level owns its cleanup",
+            filename: "src/features/footer/footer.tsx",
+            code: `export function Footer() {\n    createTimer(tick, 60000, setInterval)\n}`,
+        },
+        {
+            name: "pausable timer owned at component top level",
+            filename: "src/features/command-palette/provider.tsx",
+            code: `export function Provider() {\n    const timer = makePausableTimer(reset, 10)\n\n    onCleanup(timer.stop)\n}`,
+        },
+        {
             name: "module-level helper has no owner to release into",
             filename: "src/core/theme.ts",
             code: `const timer = setTimeout(go, 10)`,
@@ -88,6 +98,26 @@ tester.run("kk/cleanup-owned-resources", cleanupOwnedResources, {
             filename: "src/features/log/toc.tsx",
             code: `export function Toc() {\n    createEffect(\n        () => 1,\n        (value) => {\n            const observer = new IntersectionObserver(() => {})\n\n            return value.length\n        },\n    )\n}`,
             errors: [{ messageId: "missingCleanup", data: { name: "new IntersectionObserver" } }],
+        },
+        {
+            name: "timer primitive inside onSettled halts reactivity (36d300b)",
+            filename: "src/features/footer/footer.tsx",
+            code: `export function Footer() {\n    onSettled(() => {\n        createTimer(() => setNight(true), 60000, setInterval)\n    })\n}`,
+            errors: [{ messageId: "cleanupInForbiddenScope", data: { name: "createTimer", scope: "onSettled" } }],
+        },
+        {
+            name: "pausable timer inside onSettled halts reactivity",
+            filename: "src/features/footer/footer.tsx",
+            code: `export function Footer() {\n    onSettled(() => {\n        const timer = makePausableTimer(tick, 150)\n        timer.start()\n    })\n}`,
+            errors: [{ messageId: "cleanupInForbiddenScope", data: { name: "makePausableTimer", scope: "onSettled" } }],
+        },
+        {
+            name: "timer primitive inside createTrackedEffect halts reactivity",
+            filename: "src/features/footer/footer.tsx",
+            code: `export function Footer() {\n    createTrackedEffect(() => {\n        createTimer(tick, 150, setInterval)\n    })\n}`,
+            errors: [
+                { messageId: "cleanupInForbiddenScope", data: { name: "createTimer", scope: "createTrackedEffect" } },
+            ],
         },
     ],
 })
