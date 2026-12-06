@@ -25,7 +25,7 @@ export const DS_BADGE_DOCS: DsAtomDocs = {
     practices: [
         {
             kind: "do",
-            text: "A badge names something and then shuts up, which is why I like it.",
+            text: "A badge only names something. If you can press it, it is something else.",
         },
         {
             kind: "do",

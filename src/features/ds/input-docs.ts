@@ -11,7 +11,7 @@ export const DS_INPUT_DOCS: DsAtomDocs = {
             element: "Typing",
             points: [
                 "Text stays large enough that phones never zoom in to read it.",
-                "Focus is a green frame and ring, never an invisible outline.",
+                "Tab into the box and a green ring marks where typing lands.",
                 "The keyboard adapts to the job. Searching gets a search key. Asking gets a send key.",
             ],
         },

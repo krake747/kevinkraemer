@@ -15,7 +15,7 @@ export default function DsIndexRoute() {
             </header>
             <Seo
                 title="How this site is built"
-                description="The small parts this site is built from, shown as they look on the page."
+                description="The small pieces behind this site, shown as they look on the page."
                 path="/ds"
             />
             <div class="mt-8 flex flex-col gap-12">

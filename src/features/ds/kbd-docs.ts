@@ -1,7 +1,7 @@
 import type { DsAtomDocs } from "@features/ds/button-docs"
 
 export const DS_KBD_DOCS: DsAtomDocs = {
-    usage: "Kbd names a key on your keyboard. You meet it in hints: the arrows that move through the palette, the key that opens it.",
+    usage: "You meet this one in hints, where a framed key tells you what to press next.",
     props: [
         {
             element: "Label",

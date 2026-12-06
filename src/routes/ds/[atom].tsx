@@ -19,14 +19,14 @@ function DsAtomNotFoundPage() {
 
     return (
         <PageColumn>
-            <Seo title="That part is missing" description="There is no site part by that name." />
+            <Seo title="That piece is missing" description="Nothing on this site uses that name." />
             <Meta name="robots" content="noindex, nofollow" />
             <header>
                 <TerminalCommandHeader command="cat missing.tsx" class="mb-4" />
-                <PageHeaderTitle>That part is missing</PageHeaderTitle>
+                <PageHeaderTitle>That piece is missing</PageHeaderTitle>
             </header>
             <ReturnToRegister href="/ds" class="mt-6">
-                Back to all parts
+                Back to all pieces
             </ReturnToRegister>
         </PageColumn>
     )
@@ -44,9 +44,7 @@ export default function DsAtomRoute(props: RouteProps<typeof route>) {
                         <Seo
                             title={`${dsAtom.title} · Site parts`}
                             description={
-                                dsAtom.docs
-                                    ? dsAtom.docs.usage
-                                    : `${dsAtom.title}, one of the small parts this site is built from.`
+                                dsAtom.docs ? dsAtom.docs.usage : `${dsAtom.title}, one of the pieces behind this site.`
                             }
                             path={`/ds/${dsAtom.id}`}
                         />
@@ -69,7 +67,7 @@ export default function DsAtomRoute(props: RouteProps<typeof route>) {
                             )}
                         </Show>
                         <ReturnToRegister href="/ds" class="mt-6">
-                            Back to all parts
+                            Back to all pieces
                         </ReturnToRegister>
                     </PageColumn>
                 )
