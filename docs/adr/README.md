@@ -52,7 +52,7 @@ them via `docs/agents/domain.md`.
 | 0008 | Typed boundaries and behavioral tests              |
 | 0009 | Agent discovery without a robots directive         |
 | 0010 | Build-time script hashes for a strict CSP          |
-| 0011 | The theme change scans the incoming snapshot       |
+| 0012 | The theme change reveals from the toggle           |
 
 ## Review
 

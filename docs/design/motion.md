@@ -23,8 +23,8 @@ hurts most. Color is different: a row's ground and border may transition with `t
 - Accordion open/close is the one layout exception. `.accordion` transitions the `Collapsible`
   panel's `block-size`, because a collapsible has to change how much page it occupies and no
   transform produces that. It stays scoped to that one utility.
-- The theme scan animates `clip-path` on a view-transition snapshot, not on the live page, so it
-  repaints nothing and reflows nothing. It is the second exception, scoped to `[data-theme-scan]`.
+- The theme reveal animates `clip-path` on a view-transition snapshot, not on the live page, so it
+  repaints nothing and reflows nothing. It is the second exception, scoped to `[data-theme-reveal]`.
 - Never `transition-all`. It silently animates layout properties the day someone adds one.
 - Hover that **moves or appears** is gated with `hover:pointer-fine:*`: an arrow that slides. A
   color hover on a link is not gated: the tap navigates away, so nothing sticks. Write the variant
@@ -136,12 +136,15 @@ movement (`transform`, `scale`, `block-size`) snaps while state and color feedba
 ## Theme swap
 
 `applyThemeChange` in `src/core/theme.ts` runs the swap inside a same-document view transition, and
-`src/app.css` replaces the default crossfade with a 100ms `clip-path` scan from the top in six hard
-steps, scoped to `[data-theme-scan]`. The page is rasterised for that beat, so the swap never fades
-every colour individually. Without the API, or under reduced motion, the update goes through
-`applyWithoutTransitions`: `disable-transitions` on `<html>` for two frames, no scan.
+`src/app.css` replaces the default crossfade with a 280ms circular `clip-path` reveal from the
+toggle's center, eased with `--ease-out-quart` and scoped to `[data-theme-reveal]`. The reveal
+radius covers the farthest viewport corner from the toggle, so no sliver is left. The palette
+command passes no origin and reveals from the viewport center. The page is rasterised for that beat,
+so the swap never fades every colour individually. Without the API, or under reduced motion, the
+update goes through `applyWithoutTransitions`: `disable-transitions` on `<html>` for two frames, no
+reveal.
 
-The Sun/Moon icons sit inside the snapshot, so they snap to the incoming state and the scan reveals
-them. The scoped icon exception runs only on the fallback path, where it keeps the crossfade alive
-during the two-frame window. Under `prefers-reduced-motion: reduce` the icons keep only their
-reduced-motion opacity/colour transition; the scale and rotation snap.
+The Sun/Moon icons sit inside the snapshot, so they snap to the incoming state and the reveal
+uncovers them. The scoped icon exception runs only on the fallback path, where it keeps the
+crossfade alive during the two-frame window. Under `prefers-reduced-motion: reduce` the icons keep
+only their reduced-motion opacity/colour transition; the scale and rotation snap.

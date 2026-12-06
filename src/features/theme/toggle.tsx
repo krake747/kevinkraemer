@@ -1,4 +1,4 @@
-import { applyThemeChange, colorScheme } from "@core/theme"
+import { applyThemeChange, colorScheme, type ThemeOrigin } from "@core/theme"
 import { prefersReducedMotionNow } from "@pattern/create-prefers-reduced-motion"
 import { announce } from "@ui-sdk/core"
 import { usePreference } from "@ui-sdk/solid/preferences"
@@ -9,16 +9,32 @@ import { MoonIcon, SunIcon } from "@ui/icon"
 export function ThemeToggle() {
     const scheme = usePreference(colorScheme)
     const isDark = () => scheme().resolved === "dark"
+    let button: HTMLButtonElement | undefined
+    const origin = (): ThemeOrigin | undefined => {
+        if (button === undefined) {
+            return undefined
+        }
+        const rect = button.getBoundingClientRect()
+
+        return { x: rect.left + rect.width / 2, y: rect.top + rect.height / 2 }
+    }
 
     return (
         <Toggle
+            ref={(element: HTMLButtonElement) => {
+                button = element
+            }}
             aria-label={`Switch to ${isDark() ? "light" : "dark"} theme`}
             pressed={isDark()}
             onPressedChange={(pressed) =>
-                applyThemeChange(() => {
-                    colorScheme.set(pressed ? "dark" : "light")
-                    announce(`Switched to ${pressed ? "dark" : "light"} theme`)
-                }, !prefersReducedMotionNow())
+                applyThemeChange(
+                    () => {
+                        colorScheme.set(pressed ? "dark" : "light")
+                        announce(`Switched to ${pressed ? "dark" : "light"} theme`)
+                    },
+                    !prefersReducedMotionNow(),
+                    origin(),
+                )
             }
             class={cx(
                 "hit-area-x-3 hit-area-y-3 flex size-5 items-center justify-center",
