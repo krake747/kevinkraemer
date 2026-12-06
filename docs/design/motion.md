@@ -136,12 +136,13 @@ movement (`transform`, `scale`, `block-size`) snaps while state and color feedba
 ## Theme swap
 
 `applyThemeChange` in `src/core/theme.ts` runs the swap inside a same-document view transition, and
-`src/app.css` replaces the default crossfade with a 100ms circular `clip-path` reveal from the
-toggle's center in six hard steps, scoped to `[data-theme-reveal]`. The reveal radius covers the
-farthest viewport corner from the toggle, so no sliver is left. The palette command passes no origin
-and reveals from the viewport center. The page is rasterised for that beat, so the swap never fades
-every colour individually. Without the API, or under reduced motion, the update goes through
-`applyWithoutTransitions`: `disable-transitions` on `<html>` for two frames, no reveal.
+`src/app.css` replaces the default crossfade with a 280ms circular `clip-path` reveal from the
+toggle's center, eased with `--ease-out-quart` and scoped to `[data-theme-reveal]`. The reveal
+radius covers the farthest viewport corner from the toggle, so no sliver is left. The palette
+command passes no origin and reveals from the viewport center. The page is rasterised for that beat,
+so the swap never fades every colour individually. Without the API, or under reduced motion, the
+update goes through `applyWithoutTransitions`: `disable-transitions` on `<html>` for two frames, no
+reveal.
 
 The Sun/Moon icons sit inside the snapshot, so they snap to the incoming state and the reveal
 uncovers them. The scoped icon exception runs only on the fallback path, where it keeps the

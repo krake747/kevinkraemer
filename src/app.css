@@ -678,7 +678,7 @@ html[data-theme-reveal]::view-transition-old(root) {
 
 html[data-theme-reveal]::view-transition-new(root) {
     z-index: 2;
-    animation: theme-reveal 100ms steps(6, end) both;
+    animation: theme-reveal 280ms var(--ease-out-quart) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
