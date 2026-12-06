@@ -52,10 +52,10 @@ URL change goes to `Anchor`; filter toggle to `Toggle`; action to `Button`; labe
 only, no call-site restyle. `Button` variants `primary` / `secondary` / `ghost`; never navigates,
 never disabled: omit instead. `Toggle` is `aria-pressed` filter state only. `Badge` variants
 `neutral` / `emerald`, one fixed size, static by default; link styling applies only when the badge
-renders as an `a` through `render`. Off-site links take `target={{ kind: "external" }}` on `Anchor`
-(and on a `Badge` rendered as an `a`): new tab plus the `sr-only` note, no call-site attrs.
-Same-site documents (feeds, text files, the PDF) keep `rel="external"`: the value is the router's
-opt-out from client-side navigation, not a new tab.
+renders as an `a` through `render`. Off-site links take `external` on `Anchor` (and
+`target={{ kind: "external" }}` on a `Badge` rendered as an `a`): new tab plus the `sr-only` note,
+no call-site attrs. Same-site documents (feeds, text files, the PDF) keep `rel="external"`: the
+value is the router's opt-out from client-side navigation, not a new tab.
 
 ## Forms: `Input`, focus, hit areas
 
@@ -63,7 +63,7 @@ opt-out from client-side navigation, not a new tab.
 `outline-none`. `text-base` with `pointer-fine:text-sm` stops iOS zoom without punishing wide touch
 screens; never gate it on a width breakpoint. Focus is `focus-within:border-emerald-500` plus
 `ring-emerald-500/20`; the global default is `:focus-visible outline-emerald-500`. Never ship
-`outline-none` alone. Small targets grow via `hit-area-*`; `Button` and `Toggle` already carry
-theirs. Scroll containers use `kk-scrollbar` plus `scroll-fade-y`. No checkbox, radio, switch,
+`outline-none` alone. Small targets grow via `hit-area-*`; the `ghost` `Button` and `Toggle` already
+carry theirs. Scroll containers use `kk-scrollbar` plus `scroll-fade-y`. No checkbox, radio, switch,
 select, or textarea ships; a needed toggle is a feature-owned `StackRow compact` `role="switch"` row
 promoted to `src/ui` only on second use.

@@ -20,9 +20,9 @@ Why: those force layout or paint every frame, and the page is mostly text, the o
 hurts most. Color is different: a row's ground and border may transition with `transition-colors`
 (`duration-150` on a control, the default duration on a framed row), because color does not reflow.
 
-- Accordion open/close is the one layout exception. `.accordion` transitions `::details-content`
-  `block-size`, because a collapsible has to change how much page it occupies and no transform
-  produces that. It stays scoped to that one utility.
+- Accordion open/close is the one layout exception. `.accordion` transitions the `Collapsible`
+  panel's `block-size`, because a collapsible has to change how much page it occupies and no
+  transform produces that. It stays scoped to that one utility.
 - The theme scan animates `clip-path` on a view-transition snapshot, not on the live page, so it
   repaints nothing and reflows nothing. It is the second exception, scoped to `[data-theme-scan]`.
 - Never `transition-all`. It silently animates layout properties the day someone adds one.
@@ -126,9 +126,9 @@ movement (`transform`, `scale`, `block-size`) snaps while state and color feedba
 `kk-cascade` zeroing its delays is belt and braces. `.reveal-item` is forced to `opacity: 1` and
 `.hero-char` drops its animation.
 
-- A new animation gets no exemption. The global block covers elements; a rule on a pseudo-element
-  (`::details-content`) is outside its universal selector and carries its own. `.accordion` is the
-  one that does.
+- A new animation gets no exemption. The global block covers elements; a rule on a pseudo-element is
+  outside its universal selector and carries its own. `.accordion` also carries its own, on the
+  `Collapsible` panel.
 - Never hide content behind an animation that reduced-motion cancels. If an element starts at
   `opacity: 0` via a class, it needs the reduced-motion rule that restores it. `.reveal-item` is the
   pattern.

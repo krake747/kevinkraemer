@@ -34,11 +34,13 @@ files is the smell.
 Why a second literal copy compiles when the owner grows a field, so the copy keeps claiming the old
 surface. Solve declare each shape where it is owned, then narrow at the use site with `Pick`,
 `Omit`, `Parameters`, `ReturnType`, or `typeof`, and with `v.InferOutput` where a valibot schema
-owns it. Check via `git diff main -- src | grep "^+type .* = {"`: a new literal whose fields already
-sit on a type the file imports is the smell. Renders children take `ParentProps` (or
-`ComponentProps`, which carries them); data-only components take `VoidProps`
-(`kk/component-props-omit`, `kk/no-content-element-props`). A new component whose body never reads
-`props.children` but whose props lack `VoidProps` is the smell.
+owns it. Host props in `src/ui` and `src/pattern` are the exception: take `ComponentProps<"tag">`
+plain, never `Omit` on it, and drop keys at runtime with `omit` (`kk/no-host-props-omit`). Check via
+`git diff main -- src | grep "^+type .* = {"`: a new literal whose fields already sit on a type the
+file imports is the smell. Renders children take `ParentProps` (or `ComponentProps`, which carries
+them); data-only components take `VoidProps` (`kk/component-props-omit`,
+`kk/no-content-element-props`). A new component whose body never reads `props.children` but whose
+props lack `VoidProps` is the smell.
 
 ## File naming: kebab-case, the folder names the part (Standards 2, 4)
 

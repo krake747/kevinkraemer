@@ -49,8 +49,8 @@ Enforced at diff time by `docs/agents/review.md`. Mechanical parts enforced by `
 9. **Vertical rhythm.** Blank lines mark logical groups, never edges. Why: scan by shape. Solve: one
    blank between groups in factories (hooks and signals, effects, derived, composed, actions,
    return). No blank at start or end of a block. No blank inside a `const` group or between tight
-   action steps. Blank before `return` except when return opens its block. See
-   `src/pattern/create-url-query.ts`. Enforced by `kk/blank-around-effects` and
+   action steps. Blank before `return` except when return opens its block or follows only
+   declarations. See `src/pattern/create-url-query.ts`. Enforced by `kk/blank-around-effects` and
    `kk/blank-before-return`.
 
 ## Project: Solid plus Vite

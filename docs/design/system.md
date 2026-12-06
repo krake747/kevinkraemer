@@ -34,8 +34,8 @@ Allowed, in this order of preference:
 1. **A `src/ui` or `src/pattern` component with a variant prop.** First choice, always. `Anchor`,
    `Button`, `Badge`, `Toggle`, `Input`, `InlineCode`, `Kbd`, `DecorMark` live in `src/ui`; `Stack`,
    `StackRow`, `TerminalCommandHeader`, `SectionHeading`, `PanelLabel` live in `src/pattern`
-   (`stack.tsx`, `terminal.tsx`, `section.tsx`). The variant union is the source of truth for what
-   exists.
+   (`stack.tsx`, `terminal.tsx`, `section.tsx`, `panel.tsx`). The variant union is the source of
+   truth for what exists.
 2. **Tailwind scale classes**: `stone-*` for light grounds, text, and all borders and text in both
    schemes; `emerald-*` for signal; `amber-*` for warning. Exact values and mix percentages:
    `src/app.css` and the `src/ui` variants. Dark surfaces are the exception: they read the `kk-*`
@@ -83,18 +83,18 @@ Never:
 
 ## Shared chrome
 
-Fixed header and footer, each `h-10`, stone hairline plus `backdrop-blur-sm` on `bg-stone-50/95` /
-`dark:bg-stone-950/95` (`header.tsx`, `footer.tsx`). These two `border-b`/`border-t` are the
-sanctioned exceptions to the no-hairline rule in `tokens.md`.
+Fixed header and footer, each `h-10`, `border-kk-line` hairline plus `backdrop-blur-sm` on
+`bg-kk-ground/95` (`header.tsx`, `footer.tsx`). These two `border-b`/`border-t` are the sanctioned
+exceptions to the no-hairline rule in `tokens.md`.
 
 - Header: `KK` home mark, page routes, in-page section links on `/` and `/cv`, command palette,
   theme toggle. The palette is also mobile navigation (there is no hamburger).
 - Header routes are exactly three: `/`, `/cv`, `/logs` (`topNav: true` in
   `src/core/site/navigation.ts`). Every other route is palette-only. A new route does not earn a
   header slot by existing.
-- Footer: pixel avatar, “Built with intent”, `~/developers`, year. Status-line look. It may overlay
-  in-flow content, including the first viewport; that is not a bug to fix by un-fixing the bar or
-  padding the hero clear of it.
+- Footer: pixel avatar, “Built with intent”, `~/ds`, `~/developers`, year. Status-line look. It may
+  overlay in-flow content, including the first viewport; that is not a bug to fix by un-fixing the
+  bar or padding the hero clear of it.
 - Skip link is first in the document's tab order (`document.tsx`). Theme follows
   `prefers-color-scheme` until the visitor chooses; the choice persists through `createColorScheme`
   with `createLocalStorage("kk-color-scheme")` in `src/core/theme.ts`, wired via `<Preferences>` in
