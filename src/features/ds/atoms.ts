@@ -3,10 +3,11 @@ import { DsBadgeBody } from "@features/ds/badge-body"
 import { DS_BADGE_DOCS } from "@features/ds/badge-docs"
 import { DsButtonBody } from "@features/ds/button-body"
 import { DS_BUTTON_DOCS, type DsAtomDocs } from "@features/ds/button-docs"
-import { DsChipBody } from "@features/ds/chip-body"
 import { DsCodeBlockBody } from "@features/ds/code-block-body"
 import { DsCodeBody } from "@features/ds/code-body"
 import { DsInputBody } from "@features/ds/input-body"
+import { DsToggleBody } from "@features/ds/toggle-body"
+import { DS_TOGGLE_DOCS } from "@features/ds/toggle-docs"
 import { ANCHOR_VARIANTS, BADGE_VARIANTS, BUTTON_VARIANTS } from "@features/ds/variants"
 import type { Component } from "solid-js"
 
@@ -44,11 +45,12 @@ export const DS_ATOMS: DsAtom[] = [
         docs: DS_BADGE_DOCS,
     },
     {
-        id: "chip",
-        title: "Chip",
-        file: "src/ui/chip.tsx",
+        id: "toggle",
+        title: "Toggle",
+        file: "src/ui/toggle.tsx",
         blurb: "filter state",
-        Body: DsChipBody,
+        Body: DsToggleBody,
+        docs: DS_TOGGLE_DOCS,
     },
     {
         id: "input",

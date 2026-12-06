@@ -11,54 +11,42 @@ export type DsPractice = {
 
 export type DsAtomDocs = {
     usage: string
-    importSource: string
-    importSnippet: string
     props: readonly DsPropRow[]
     practices: readonly DsPractice[]
 }
 
 export const DS_BUTTON_DOCS: DsAtomDocs = {
-    usage: "Button triggers an action when pressed. Use it for actions that change something on this page: clearing a search, copying an answer, retrying a failed load. It never navigates. A control that only takes the visitor to another page is an Anchor.",
-    importSource: "@ui/button",
-    importSnippet: 'import { Button } from "@ui/button"',
+    usage: "Button does something to the page in front of you. It clears a search or copies an answer. It never takes you anywhere. A control that only moves you to another page is a link, not a button.",
     props: [
         {
-            element: "children",
-            description: "Required. The visible text describing the action. It doubles as the accessible name.",
+            element: "Label",
+            description: "A verb describing the action. The words say what happens before anything is pressed.",
         },
         {
-            element: "Variant",
+            element: "Looks",
             points: [
-                "primary is an inverted solid fill, the loudest element on screen.",
-                "secondary adds a hairline frame, transparent at rest with a tint wash on hover.",
-                "Default. ghost is text only, with no frame or fill.",
+                "Primary is a solid fill, the loudest thing on screen, kept for the single action that matters most.",
+                "Secondary has a quiet frame for utility work like copying and dismissing.",
+                "Ghost is text only, the default when no surface is needed.",
             ],
         },
     ],
     practices: [
         {
             kind: "do",
-            text: "Reserve Button for actions that change something on this page: submit, clear, copy, retry.",
+            text: "Buttons change something where you stand.",
         },
         {
             kind: "do",
-            text: 'Write labels that describe the action ("Clear search", "Copy answer"), not vague labels like "OK" or "Click here".',
-        },
-        {
-            kind: "do",
-            text: "Use the secondary variant for utility actions that deserve a surface: copy, dismiss, retry, clear.",
-        },
-        {
-            kind: "do",
-            text: "Reserve primary for the single most important action in a view. If everything is primary, nothing is.",
+            text: "The solid fill marks the single most important action in a view.",
         },
         {
             kind: "dont",
-            text: "Use a button for navigation. If it only takes the visitor to another page, use an Anchor instead.",
+            text: "Buttons never take you anywhere. Anything that only moves you is a link.",
         },
         {
             kind: "dont",
-            text: "Use the secondary variant for the main command in a view. Secondary is for utility actions that must not compete.",
+            text: "Nothing here is ever greyed out. An unavailable action is absent instead of disabled.",
         },
     ],
 }

@@ -15,7 +15,7 @@ export default function DsIndexRoute() {
             </header>
             <Seo
                 title="DS: the design system"
-                description="The atoms of this site: surfaces, links, buttons, badges, chips, inputs, and code, rendered with production styles."
+                description="The atoms of this site: surfaces, links, buttons, badges, toggles, inputs, and code, rendered with production styles."
                 path="/ds"
             />
             <div class="mt-8 flex flex-col gap-12">

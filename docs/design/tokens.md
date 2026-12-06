@@ -11,14 +11,14 @@ tokens**: `kk-ground` page, `kk-panel` panel and input, `kk-tint` code and tinte
 specimen canvas, `kk-line` hairlines. Values are measured from the Grok marketing page in a live
 browser session, never Tailwind defaults. No other color.
 
-| Ground        | Class               | Light                       | Dark                        |
-| ------------- | ------------------- | --------------------------- | --------------------------- |
-| Page          | `bg-kk-ground`      | `oklch(97.96% …)` `#f9f8f7` | `oklch(18.3% …)` `#131211`  |
-| Panel, input  | `bg-kk-panel`       | `oklch(99.65% …)` `#fefefc` | `oklch(20.54% …)` `#181716` |
-| Inline code   | `bg-kk-tint`        | `oklch(95.81% …)` `#f1f1f1` | `oklch(23.96% …)` `#201f1d` |
-| Specimen      | `bg-kk-stage`       | `oklch(93.3% …)` `#e9e9e7`  | `oklch(26.5% …)` `#262523`  |
-| Code block    | `bg-kk-panel`       | Grok panel                  | `dark:bg-kk-panel`          |
-| Selected chip | `bg-emerald-500/10` | unchanged                   | `dark:bg-emerald-500/20`    |
+| Ground          | Class               | Light                       | Dark                        |
+| --------------- | ------------------- | --------------------------- | --------------------------- |
+| Page            | `bg-kk-ground`      | `oklch(97.96% …)` `#f9f8f7` | `oklch(18.3% …)` `#131211`  |
+| Panel, input    | `bg-kk-panel`       | `oklch(99.65% …)` `#fefefc` | `oklch(20.54% …)` `#181716` |
+| Inline code     | `bg-kk-tint`        | `oklch(95.81% …)` `#f1f1f1` | `oklch(23.96% …)` `#201f1d` |
+| Specimen        | `bg-kk-stage`       | `oklch(93.3% …)` `#e9e9e7`  | `oklch(26.5% …)` `#262523`  |
+| Code block      | `bg-kk-panel`       | Grok panel                  | `dark:bg-kk-panel`          |
+| Selected toggle | `bg-emerald-500/10` | unchanged                   | `dark:bg-emerald-500/20`    |
 
 Text stays on the stone scale; never emerald body text. Hairlines are `border-kk-line`, active
 `border-emerald-500/30`. Theme follows system until chosen, persisted in `src/core/theme.ts`.
@@ -47,15 +47,15 @@ the documented exception. Board cells are columns of one panel, not list rows.
 
 ## Controls: which component
 
-URL change goes to `Anchor`; filter toggle to `Chip`; action to `Button`; label to `Badge`. `Anchor`
-variants: `prose` default, `channel`, `muted`, `title`, `nav`, `subtle`, `mono`: seven only, no
-call-site restyle. `Button` variants `primary` / `secondary` / `ghost`; never navigates, never
-disabled: omit instead. `Chip` is `aria-pressed` filter state only. `Badge` variants `neutral` /
-`emerald`, one fixed size, static by default; link styling applies only when the badge renders as an
-`a` through `render`. Off-site links take `target={{ kind: "external" }}` on `Anchor` (and on a
-`Badge` rendered as an `a`): new tab plus the `sr-only` note, no call-site attrs. Same-site
-documents (feeds, text files, the PDF) keep `rel="external"`: the value is the router's opt-out from
-client-side navigation, not a new tab.
+URL change goes to `Anchor`; filter toggle to `Toggle`; action to `Button`; label to `Badge`.
+`Anchor` variants: `prose` default, `channel`, `muted`, `title`, `nav`, `subtle`, `mono`: seven
+only, no call-site restyle. `Button` variants `primary` / `secondary` / `ghost`; never navigates,
+never disabled: omit instead. `Toggle` is `aria-pressed` filter state only. `Badge` variants
+`neutral` / `emerald`, one fixed size, static by default; link styling applies only when the badge
+renders as an `a` through `render`. Off-site links take `target={{ kind: "external" }}` on `Anchor`
+(and on a `Badge` rendered as an `a`): new tab plus the `sr-only` note, no call-site attrs.
+Same-site documents (feeds, text files, the PDF) keep `rel="external"`: the value is the router's
+opt-out from client-side navigation, not a new tab.
 
 ## Forms: `Input`, focus, hit areas
 
@@ -63,7 +63,7 @@ client-side navigation, not a new tab.
 `outline-none`. `text-base` with `pointer-fine:text-sm` stops iOS zoom without punishing wide touch
 screens; never gate it on a width breakpoint. Focus is `focus-within:border-emerald-500` plus
 `ring-emerald-500/20`; the global default is `:focus-visible outline-emerald-500`. Never ship
-`outline-none` alone. Small targets grow via `hit-area-*`; `Button` and `Chip` already carry theirs.
-Scroll containers use `kk-scrollbar` plus `scroll-fade-y`. No checkbox, radio, switch, select, or
-textarea ships; a needed toggle is a feature-owned `StackRow compact` `role="switch"` row promoted
-to `src/ui` only on second use.
+`outline-none` alone. Small targets grow via `hit-area-*`; `Button` and `Toggle` already carry
+theirs. Scroll containers use `kk-scrollbar` plus `scroll-fade-y`. No checkbox, radio, switch,
+select, or textarea ships; a needed toggle is a feature-owned `StackRow compact` `role="switch"` row
+promoted to `src/ui` only on second use.

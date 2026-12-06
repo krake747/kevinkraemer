@@ -18,7 +18,7 @@ const PRERENDER_STATIC_PATHS = [
     "/ds/anchor",
     "/ds/badge",
     "/ds/button",
-    "/ds/chip",
+    "/ds/toggle",
     "/ds/code",
     "/ds/code-block",
     "/ds/input",

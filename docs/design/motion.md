@@ -32,7 +32,7 @@ hurts most. Color is different: a row's ground and border may transition with `t
 - The header home mark is static. It is a navigation link used often, so its hover offers no motion:
   the hit area is the affordance. A wordmark that rotates is decoration on the one element the
   visitor needs to recognise instantly.
-- Press feedback is `active:scale-97`, on small controls only (`Button`, `Chip`). A whole row or
+- Press feedback is `active:scale-97`, on small controls only (`Button`, `Toggle`). A whole row or
   panel never scales; its feedback is the ground change.
 
 ## High-frequency surfaces
@@ -89,8 +89,8 @@ replays it; only rows that a filter inserts get `filter-enter`, an opacity trans
 `@starting-style`, so surviving rows do not blink. The `[data-settled]` gate is what keeps the rows
 from fading a second time underneath the container's arrival: it is set once after mount, and
 `@starting-style` only applies to rows inserted later. Replaying a keyed fade on the whole list
-instead makes every chip press look like a page load and restarts from `opacity: 0` when the reader
-clicks twice.
+instead makes every toggle press look like a page load and restarts from `opacity: 0` when the
+reader clicks twice.
 
 Scroll entrance uses `.reveal-item` plus the `createScrollReveal()` ref callback: the element is
 invisible until it enters, then it plays `fade-up` once. It animates transform and opacity only. A

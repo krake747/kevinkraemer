@@ -19,8 +19,8 @@ tester.run("kk/no-host-props-omit", noHostPropsOmit, {
         },
         {
             name: "Omit on a wrapped component stays allowed",
-            filename: "src/ui/chip.tsx",
-            code: `import type { ComponentProps } from "@solidjs/web"\nimport { omit } from "solid-js"\nexport function Chip(props: Omit<ComponentProps<typeof Toggle>, "pressed"> & { selected?: boolean }) {\nconst rest = omit(props, "selected", "class", "children")\nreturn <button {...rest} />\n}`,
+            filename: "src/ui/toggle.tsx",
+            code: `import type { ComponentProps } from "@solidjs/web"\nimport { omit } from "solid-js"\nexport function Toggle(props: Omit<ComponentProps<typeof TogglePrimitive>, "pressed"> & { selected?: boolean }) {\nconst rest = omit(props, "selected", "class", "children")\nreturn <button {...rest} />\n}`,
         },
         {
             name: "Omit on a non-host type stays allowed",

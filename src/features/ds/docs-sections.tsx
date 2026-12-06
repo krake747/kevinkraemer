@@ -1,5 +1,4 @@
 import type { DsAtomDocs, DsPractice, DsPropRow } from "@features/ds/button-docs"
-import { CodeBlock } from "@pattern/code-block"
 import { RecordRow, RecordRowLabel } from "@pattern/record"
 import { DocumentSection, DocumentSectionBody, SectionHeading } from "@pattern/section"
 import { Stack } from "@pattern/stack"
@@ -13,9 +12,6 @@ function DsUsageSection(props: { docs: DsAtomDocs }) {
             <DocumentSectionBody render={(renderProps) => <p {...renderProps} />}>
                 {props.docs.usage}
             </DocumentSectionBody>
-            <CodeBlock title={props.docs.importSource} class="mt-4">
-                {props.docs.importSnippet}
-            </CodeBlock>
         </DocumentSection>
     )
 }
@@ -23,7 +19,7 @@ function DsUsageSection(props: { docs: DsAtomDocs }) {
 function DsPropsSection(props: { docs: DsAtomDocs }) {
     return (
         <DocumentSection>
-            <SectionHeading>Props</SectionHeading>
+            <SectionHeading>How to read it</SectionHeading>
             <Stack render={(renderProps) => <dl {...renderProps} />} class="flex flex-col gap-2">
                 <For each={props.docs.props}>
                     {(row: DsPropRow) => (
@@ -57,7 +53,7 @@ function DsPropsSection(props: { docs: DsAtomDocs }) {
 function DsPracticesSection(props: { docs: DsAtomDocs }) {
     return (
         <DocumentSection>
-            <SectionHeading>Best practices</SectionHeading>
+            <SectionHeading>House rules</SectionHeading>
             <Stack render={(renderProps) => <dl {...renderProps} />} class="flex flex-col gap-2">
                 <For each={props.docs.practices}>
                     {(practice: DsPractice) => (

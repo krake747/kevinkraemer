@@ -32,7 +32,7 @@ time. Two classes for the same job is how the site stops reading as one system.
 Allowed, in this order of preference:
 
 1. **A `src/ui` or `src/pattern` component with a variant prop.** First choice, always. `Anchor`,
-   `Button`, `Badge`, `Chip`, `Input`, `InlineCode`, `Kbd`, `DecorMark` live in `src/ui`; `Stack`,
+   `Button`, `Badge`, `Toggle`, `Input`, `InlineCode`, `Kbd`, `DecorMark` live in `src/ui`; `Stack`,
    `StackRow`, `TerminalCommandHeader`, `SectionHeading`, `PanelLabel` live in `src/pattern`
    (`stack.tsx`, `terminal.tsx`, `section.tsx`). The variant union is the source of truth for what
    exists.
