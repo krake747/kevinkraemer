@@ -1,4 +1,5 @@
 import { DsAnchorBody } from "@features/ds/anchor-body"
+import { DS_ANCHOR_DOCS } from "@features/ds/anchor-docs"
 import { DsBadgeBody } from "@features/ds/badge-body"
 import { DS_BADGE_DOCS } from "@features/ds/badge-docs"
 import { DsButtonBody } from "@features/ds/button-body"
@@ -73,6 +74,7 @@ export const DS_ATOMS: DsAtom[] = [
         title: "Link",
         file: "src/ui/anchor.tsx",
         Body: DsAnchorBody,
+        docs: DS_ANCHOR_DOCS,
     },
     {
         id: "input",

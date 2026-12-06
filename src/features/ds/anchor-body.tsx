@@ -1,3 +1,4 @@
+import { site } from "@core/site/site-meta"
 import { DsRow } from "@features/ds/row"
 import { ANCHOR_VARIANTS } from "@features/ds/variants"
 import { Anchor } from "@ui/anchor"
@@ -13,6 +14,9 @@ export function DsAnchorBody() {
                     </Anchor>
                 )}
             </For>
+            <Anchor variant="channel" href={site.socials.github} external>
+                off-site
+            </Anchor>
         </DsRow>
     )
 }
