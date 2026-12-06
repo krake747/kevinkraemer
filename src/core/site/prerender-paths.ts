@@ -21,6 +21,7 @@ const PRERENDER_STATIC_PATHS = [
     "/ds/toggle",
     "/ds/code",
     "/ds/code-block",
+    "/ds/kbd",
     "/ds/input",
 ] as const
 

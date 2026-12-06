@@ -10,7 +10,7 @@ export const DS_TOGGLE_DOCS: DsAtomDocs = {
         {
             element: "On and off",
             points: [
-                "Off is a quiet frame with a hover hint.",
+                "Off is an empty frame with a hover hint.",
                 "On is the green frame. It means the filter is applied to the list in front of you.",
             ],
         },
@@ -26,7 +26,7 @@ export const DS_TOGGLE_DOCS: DsAtomDocs = {
         },
         {
             kind: "dont",
-            text: "A toggle never takes you anywhere. Anything that only moves you to another page is a link.",
+            text: "A toggle never takes you anywhere. If it does not narrow the logs list, it does not belong here.",
         },
         {
             kind: "dont",

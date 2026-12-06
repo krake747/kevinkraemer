@@ -1,7 +1,7 @@
 import type { DsAtomDocs } from "@features/ds/button-docs"
 
 export const DS_INPUT_DOCS: DsAtomDocs = {
-    usage: "Input takes your words. Search and ask use the same box. You type. The page answers underneath. The dollar sign says terminal; the frame says type here.",
+    usage: "Input takes your words. You type here and the page answers underneath. Same box for search and ask, because I did not want two boxes to maintain. The dollar sign says terminal; the frame says type here.",
     props: [
         {
             element: "Label",

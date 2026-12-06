@@ -11,10 +11,10 @@ export default function DsIndexRoute() {
         <PageColumn>
             <header class="animate-rise">
                 <TerminalCommandHeader command="ls ~/ds" class="mb-4" />
-                <PageHeaderTitle>Design system.</PageHeaderTitle>
+                <PageHeaderTitle>How this site is built.</PageHeaderTitle>
             </header>
             <Seo
-                title="DS: the design system"
+                title="How this site is built"
                 description="The small parts this site is built from, shown as they look on the page."
                 path="/ds"
             />

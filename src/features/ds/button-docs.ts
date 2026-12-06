@@ -26,7 +26,7 @@ export const DS_BUTTON_DOCS: DsAtomDocs = {
             element: "Looks",
             points: [
                 "Primary is a solid fill, the loudest thing on screen. It marks the single action that matters most.",
-                "Secondary has a quiet frame. It handles utility work like copying and dismissing.",
+                "Secondary has a thin frame. It handles utility work like copying and dismissing.",
                 "Ghost is text only, for buttons that sit straight on the page.",
             ],
         },
@@ -34,7 +34,7 @@ export const DS_BUTTON_DOCS: DsAtomDocs = {
     practices: [
         {
             kind: "do",
-            text: "A button changes this page.",
+            text: "A button changes this page. It does not take you to the next one.",
         },
         {
             kind: "do",

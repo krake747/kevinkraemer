@@ -19,14 +19,14 @@ function DsAtomNotFoundPage() {
 
     return (
         <PageColumn>
-            <Seo title="Atom not found" description="No atom documents itself under that name." />
+            <Seo title="That part is missing" description="There is no site part by that name." />
             <Meta name="robots" content="noindex, nofollow" />
             <header>
                 <TerminalCommandHeader command="cat missing.tsx" class="mb-4" />
-                <PageHeaderTitle>Atom not found</PageHeaderTitle>
+                <PageHeaderTitle>That part is missing</PageHeaderTitle>
             </header>
             <ReturnToRegister href="/ds" class="mt-6">
-                Back to all atoms
+                Back to all parts
             </ReturnToRegister>
         </PageColumn>
     )
@@ -42,13 +42,15 @@ export default function DsAtomRoute(props: RouteProps<typeof route>) {
                 return (
                     <PageColumn>
                         <Seo
-                            title={`${dsAtom.title} · DS`}
+                            title={`${dsAtom.title} · Site parts`}
                             description={
-                                dsAtom.docs ? dsAtom.docs.usage : `${dsAtom.title} atom of the DS design system.`
+                                dsAtom.docs
+                                    ? dsAtom.docs.usage
+                                    : `${dsAtom.title}, one of the small parts this site is built from.`
                             }
                             path={`/ds/${dsAtom.id}`}
                         />
-                        <BreadcrumbSchema trail={sectionTrail("DS", "/ds", dsAtom.title)} />
+                        <BreadcrumbSchema trail={sectionTrail("Site parts", "/ds", dsAtom.title)} />
                         <header class="animate-rise">
                             <TerminalCommandHeader command={`cat ${dsAtom.file.split("/").pop()}`} class="mb-4" />
                             <PageHeaderTitle>{dsAtom.title}</PageHeaderTitle>
@@ -67,7 +69,7 @@ export default function DsAtomRoute(props: RouteProps<typeof route>) {
                             )}
                         </Show>
                         <ReturnToRegister href="/ds" class="mt-6">
-                            Back to all atoms
+                            Back to all parts
                         </ReturnToRegister>
                     </PageColumn>
                 )

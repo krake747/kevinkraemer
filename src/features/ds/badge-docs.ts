@@ -10,7 +10,7 @@ export const DS_BADGE_DOCS: DsAtomDocs = {
         {
             element: "Looks",
             points: [
-                "Neutral is the quiet default for lists and stacks.",
+                "Neutral is grey type on no fill. It is for lists where nothing needs to shout.",
                 "Green is the single signal, kept for the one label that must catch your eye.",
             ],
         },
@@ -25,7 +25,7 @@ export const DS_BADGE_DOCS: DsAtomDocs = {
     practices: [
         {
             kind: "do",
-            text: "Badges name things. Tech, tags, and status all get badges.",
+            text: "A badge names something and then shuts up, which is why I like it.",
         },
         {
             kind: "do",
