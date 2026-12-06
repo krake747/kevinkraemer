@@ -1,12 +1,12 @@
 import type { DsAtomDocs } from "@features/ds/button-docs"
 
 export const DS_SURFACES_DOCS: DsAtomDocs = {
-    usage: "Every surface is open text or one framed panel. A shadow would repeat what the frame already says.",
+    usage: "A surface is either open text or one framed panel. Never both, and never a third thing. A shadow would only repeat what the border already said.",
     props: [
         {
             element: "Hairlines",
             description:
-                "Hairlines divide one thing from the next. Panels contain a group, and both draw with kk-line at one pixel.",
+                "Hairlines divide one thing from the next. Panels hold a group. Both draw kk-line at a single pixel.",
         },
         {
             element: "Tint",
@@ -20,15 +20,15 @@ export const DS_SURFACES_DOCS: DsAtomDocs = {
         },
         {
             kind: "do",
-            text: "Divide with hairlines, contain with panels.",
+            text: "Divide with a hairline, contain with a panel.",
         },
         {
             kind: "dont",
-            text: "The site has no shadows. Depth comes from frames, not blur.",
+            text: "No shadows. Depth comes from the frame and the ground behind it, not from blur.",
         },
         {
             kind: "dont",
-            text: "Never invent a fifth ground. Four carry the whole site.",
+            text: "Four grounds carry the whole site. A fifth is a new surface the system did not agree to.",
         },
     ],
 }

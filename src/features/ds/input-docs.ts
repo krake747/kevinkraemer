@@ -1,37 +1,37 @@
 import type { DsAtomDocs } from "@features/ds/button-docs"
 
 export const DS_INPUT_DOCS: DsAtomDocs = {
-    usage: "Input takes your words. You type here and the page answers underneath. Same box for search and ask, because I did not want two boxes to maintain. The dollar sign says terminal. The frame says type here.",
+    usage: "Input takes your words. You type, and the page answers underneath. Search and ask share the same box because I did not want two to maintain. The dollar sign says terminal; the frame says type here.",
     props: [
         {
             element: "Label",
-            description: "The dollar sign marks the start. The grey hint suggests what to try.",
+            description: "The dollar sign marks the start, and the grey hint suggests what to try.",
         },
         {
             element: "Typing",
             points: [
-                "Text stays large enough that phones never zoom in to read it.",
-                "Tab into the box and a green ring marks where typing lands.",
-                "The keyboard adapts to the job. Searching gets a search key. Asking gets a send key.",
+                "Text stays at 16 pixels, so phones do not zoom when the field takes focus.",
+                "Tab in, and a green ring marks where the caret lands.",
+                "The keyboard adapts: a search key for search, a send key for ask.",
             ],
         },
     ],
     practices: [
         {
             kind: "do",
-            text: "Inputs only take words. If the job is to move or filter, it belongs to a link or a toggle.",
+            text: "Inputs take words. Movement and filtering belong to links and toggles.",
         },
         {
             kind: "do",
-            text: "Every input has a label, so screen readers announce it before you type.",
+            text: "Every input has a label, so a screen reader announces the job before you type.",
         },
         {
             kind: "dont",
-            text: "To filter the logs you press a tag instead of typing one. Typing is for questions, not for picking from a list.",
+            text: "You do not type a tag to filter the logs. You press it. Typing is for asking, not for picking from a list.",
         },
         {
             kind: "dont",
-            text: "If you cannot type it, it is not on this site. Anything fixed lives in the open as a link or a toggle, not in a menu.",
+            text: "Nothing fixed hides in a menu. Links and toggles sit in the open, where you can see them.",
         },
     ],
 }

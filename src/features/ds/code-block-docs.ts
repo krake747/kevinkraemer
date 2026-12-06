@@ -1,24 +1,24 @@
 import type { DsAtomDocs } from "@features/ds/button-docs"
 
 export const DS_CODE_BLOCK_DOCS: DsAtomDocs = {
-    usage: "Code Block holds text you run or read back, like a setup command or an error message. A title can name the context. Copy takes the whole block.",
+    usage: "A code block is for text you run or compare letter for letter: a setup command, a stack trace. It can carry a title when the context is not obvious, and copy takes the whole block, not one line.",
     props: [
         {
             element: "Title",
-            description: "Optional. Ours says terminal.",
+            description: "Optional. Ours says terminal, because that is where these commands run.",
         },
         {
             element: "Lines",
             points: [
-                "Line numbers are optional. They count from one.",
-                "Long lines scroll sideways unless wrapping is switched on.",
+                "Line numbers are optional and count from one.",
+                "Long lines scroll sideways unless wrapping is on.",
             ],
         },
         {
             element: "Buttons",
             points: [
-                "Copy takes the whole block.",
-                "Wrap folds long lines instead of scrolling them.",
+                "Copy takes the whole block, not whatever you selected.",
+                "Wrap folds long lines instead of making you scroll.",
                 "Both hide when the browser cannot reach the clipboard.",
             ],
         },
@@ -30,15 +30,11 @@ export const DS_CODE_BLOCK_DOCS: DsAtomDocs = {
         },
         {
             kind: "do",
-            text: "Keep lines short enough to read without scrolling.",
+            text: "Keep lines short enough to read without scrolling. Wrapping is a fallback, not a layout.",
         },
         {
             kind: "dont",
-            text: "A code block never explains. The explanation lives beside it, in prose.",
-        },
-        {
-            kind: "dont",
-            text: "Never put a sentence in a code block. If it reads like prose, it is not code.",
+            text: "The explanation lives beside the block, in prose. Code that needs a paragraph inside it is the wrong shape.",
         },
     ],
 }

@@ -1,33 +1,34 @@
 import type { DsAtomDocs } from "@features/ds/button-docs"
 
 export const DS_CODE_DOCS: DsAtomDocs = {
-    usage: "Inline code marks the words you type or read back exactly: a build command, a header name. What you see is what the machine expects.",
+    usage: "Inline code is for text you copy exactly, like a command, a file name, or a header key. It should survive the trip to a terminal unchanged. If you would not paste it, it does not need the tint.",
     props: [
         {
             element: "Label",
-            description: "The exact words, letter for letter. Case and punctuation count.",
+            description: "The exact characters. Case, spacing, and punctuation are part of the meaning.",
         },
         {
             element: "Looks",
-            description: "Mono type on a tinted ground, in green.",
+            description:
+                "Mono on a tinted ground, in green, so it reads as a different kind of text rather than emphasis.",
         },
     ],
     practices: [
         {
             kind: "do",
-            text: "Inline code appears wherever the reader must reproduce the text exactly.",
+            text: "Use it wherever the reader has to reproduce the text exactly.",
         },
         {
             kind: "do",
-            text: "It covers commands you run and names you send.",
+            text: "Commands you type and names you send both belong here.",
         },
         {
             kind: "dont",
-            text: "Inline code never decorates. A tinted word with no exact meaning is plain text.",
+            text: "It is not a highlighter. A tinted word with no exact meaning pulls the eye for nothing.",
         },
         {
             kind: "dont",
-            text: "Body copy never sits on tint. If it reads like a sentence, it is not code.",
+            text: "Body copy never sits on tint. If it reads like a sentence, it is prose.",
         },
     ],
 }

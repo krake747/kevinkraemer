@@ -1,33 +1,33 @@
 import type { DsAtomDocs } from "@features/ds/button-docs"
 
 export const DS_TYPOGRAPHY_DOCS: DsAtomDocs = {
-    usage: "Body copy is Geist. Labels, inputs, and code are set in OpenMono, so the interface keeps the terminal voice. Three sizes cover the page.",
+    usage: "Geist carries the paragraphs; OpenMono carries the labels, inputs, and code. The split is deliberate: one voice for reading, one for operating. Three sizes do the rest.",
     props: [
         {
             element: "Measure",
-            description: "Prose never exceeds its measure. Wide screens get whitespace, not wider lines.",
+            description: "Prose holds one measure. Wide screens get whitespace, not longer lines.",
         },
         {
             element: "Figures",
-            description: "Counts and dates set tabular so digits align.",
+            description: "Counts and dates set tabular, so digits line up in a column.",
         },
     ],
     practices: [
         {
             kind: "do",
-            text: "Set body in Geist and chrome in OpenMono. Never the reverse.",
+            text: "Body in Geist, chrome in OpenMono. Never the reverse.",
         },
         {
             kind: "do",
-            text: "Keep one measure for all prose, so every page reads at the same pace.",
+            text: "Keep one measure across pages, so the reading pace does not change when you navigate.",
         },
         {
             kind: "dont",
-            text: "Never add a fourth size. Three cover the page.",
+            text: "No fourth size. Chrome, secondary, body; if a new size feels necessary, the hierarchy is already broken.",
         },
         {
             kind: "dont",
-            text: "Body copy is never set in mono. Mono is the terminal voice.",
+            text: "Body copy in mono turns an essay into a terminal log. Mono is for the interface.",
         },
     ],
 }
