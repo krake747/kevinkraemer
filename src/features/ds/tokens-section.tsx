@@ -1,5 +1,6 @@
 import { DocumentSection } from "@pattern/section"
 import { StackRow } from "@pattern/stack"
+import { cx } from "@ui/cva.config"
 import { For, Show } from "solid-js"
 
 const GROUNDS = [
@@ -61,7 +62,7 @@ function TokenSwatches(props: {
             <For each={props.tokens}>
                 {(token) => (
                     <div class="flex items-center gap-3">
-                        <span aria-hidden="true" class={`size-8 shrink-0 border border-kk-line ${token.swatch}`} />
+                        <span aria-hidden="true" class={cx("size-8 shrink-0 border border-kk-line", token.swatch)} />
                         <span>
                             <span class="block font-mono text-xs text-stone-900 dark:text-stone-100">{token.name}</span>
                             <span class="block font-mono text-xs text-stone-600 dark:text-stone-400">{token.note}</span>
@@ -90,7 +91,7 @@ function DsColorSection() {
                                         {(swatch) => (
                                             <span
                                                 aria-hidden="true"
-                                                class={`aspect-square w-full border border-kk-line ${swatch}`}
+                                                class={cx("aspect-square w-full border border-kk-line", swatch)}
                                             />
                                         )}
                                     </For>
