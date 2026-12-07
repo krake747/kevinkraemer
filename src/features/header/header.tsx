@@ -14,7 +14,7 @@ export function Header(props: ParentProps) {
     return (
         <header
             data-pagefind-ignore
-            class="fixed top-0 right-0 left-0 z-40 h-[calc(var(--header-h)+env(safe-area-inset-top))] border-b border-kk-line bg-kk-ground/95 pt-[env(safe-area-inset-top)] backdrop-blur-sm print:hidden"
+            class="fixed top-0 right-0 left-0 z-40 kk-header-h border-b border-kk-line bg-kk-ground/95 pt-[env(safe-area-inset-top)] backdrop-blur-sm print:hidden"
         >
             <div class="flex h-full max-w-full items-stretch text-sm">
                 <div class="relative flex shrink-0 items-center gap-2 border-r border-kk-line px-3 sm:px-4">
