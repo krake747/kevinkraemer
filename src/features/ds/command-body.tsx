@@ -37,7 +37,7 @@ export function DsCommandBody() {
             </Button>
             <Show when={open()}>
                 <CommandDialog open={open()} onOpenChange={setOpen} title="Parts palette">
-                    <Command>
+                    <Command onAction={() => setOpen(false)}>
                         <div class="flex items-center gap-2 border-b border-kk-line px-4 focus-within:border-emerald-600 dark:focus-within:border-emerald-400">
                             <span aria-hidden="true" class="font-mono text-sm text-emerald-800 dark:text-emerald-400">
                                 $
