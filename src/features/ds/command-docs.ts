@@ -16,7 +16,17 @@ export const DS_COMMAND_DOCS: DsAtomDocs = {
         },
         {
             element: "Groups",
-            description: "A labelled cluster of rows under its own heading. Pages first, entries after.",
+            description:
+                "A labelled cluster of rows under its own heading. Pages first, entries after. Groups and separators vanish when filtering empties them.",
+        },
+        {
+            element: "Separator",
+            description: "A hairline between groups. It only shows while both sides have rows.",
+        },
+        {
+            element: "Shortcut",
+            description:
+                "Platform keys for one row, set with shortcut and shown right-aligned. The keys run their row even while hidden.",
         },
         {
             element: "Empty",

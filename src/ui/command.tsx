@@ -6,9 +6,14 @@ import {
     CommandGroupLabel as BaseCommandGroupLabel,
     CommandInput as BaseCommandInput,
     CommandItem as BaseCommandItem,
+    CommandItemIcon as BaseCommandItemIcon,
+    CommandItemText as BaseCommandItemText,
     CommandList as BaseCommandList,
+    CommandSeparator as BaseCommandSeparator,
+    CommandShortcut as BaseCommandShortcut,
 } from "@ui-sdk/solid/command"
 import { cx } from "@ui/cva.config"
+import { Dialog, DialogBackdrop, DialogContent, DialogTitle } from "@ui/dialog"
 import { omit } from "solid-js"
 
 export { Command, CommandGroup }
@@ -78,5 +83,68 @@ export function CommandItem(props: ComponentProps<typeof BaseCommandItem>) {
         >
             {props.children}
         </BaseCommandItem>
+    )
+}
+
+export function CommandItemIcon(props: ComponentProps<typeof BaseCommandItemIcon>) {
+    const rest = omit(props, "class", "children")
+
+    return (
+        <BaseCommandItemIcon {...rest} class={cx("size-4 shrink-0 opacity-70", props.class)}>
+            {props.children}
+        </BaseCommandItemIcon>
+    )
+}
+
+export function CommandItemText(props: ComponentProps<typeof BaseCommandItemText>) {
+    const rest = omit(props, "class", "children")
+
+    return (
+        <BaseCommandItemText {...rest} class={cx("min-w-0 flex-1 truncate", props.class)}>
+            {props.children}
+        </BaseCommandItemText>
+    )
+}
+
+export function CommandSeparator(props: ComponentProps<typeof BaseCommandSeparator>) {
+    const rest = omit(props, "class", "children")
+
+    return (
+        <BaseCommandSeparator {...rest} class={cx("my-2 border-t border-kk-line", props.class)}>
+            {props.children}
+        </BaseCommandSeparator>
+    )
+}
+
+export function CommandShortcut(props: ComponentProps<typeof BaseCommandShortcut>) {
+    const rest = omit(props, "class", "children")
+
+    return (
+        <BaseCommandShortcut
+            {...rest}
+            class={cx("ml-auto font-mono text-xs tracking-widest text-stone-500 dark:text-stone-500", props.class)}
+        >
+            {props.children}
+        </BaseCommandShortcut>
+    )
+}
+
+type CommandDialogProps = ComponentProps<typeof Dialog> & {
+    title?: string
+    contentClass?: string
+    initialFocus?: string
+}
+
+export function CommandDialog(props: CommandDialogProps) {
+    const rest = omit(props, "title", "contentClass", "initialFocus", "children")
+
+    return (
+        <Dialog {...rest}>
+            <DialogBackdrop />
+            <DialogContent align="top" initialFocus={props.initialFocus} class={props.contentClass}>
+                <DialogTitle class="sr-only">{props.title ?? "Command palette"}</DialogTitle>
+                {props.children}
+            </DialogContent>
+        </Dialog>
     )
 }
