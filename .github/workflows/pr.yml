@@ -119,6 +119,32 @@ jobs:
       - name: Run E2E
         run: vpx playwright test
 
+  hydration:
+    name: Hydration sweep
+    needs: filter
+    if: needs.filter.outputs.code == 'true'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup Vite+ and install dependencies
+        uses: ./.github/actions/setup
+
+      - name: Cache Playwright browsers
+        uses: actions/cache@v6
+        with:
+          path: ~/.cache/ms-playwright
+          key: ${{ runner.os }}-playwright-${{ hashFiles('pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-playwright-
+
+      - name: Install Playwright browsers
+        run: vpx playwright install --with-deps chromium
+
+      - name: Sweep prerendered routes for hydration failures
+        run: node --import ./scripts/alias-loader.mjs scripts/check-hydration.mts
+
   build:
     name: Build
     needs: filter
@@ -148,7 +174,7 @@ jobs:
 
   gate:
     name: Full gate
-    needs: [filter, static, unit, e2e, build, docs]
+    needs: [filter, static, unit, e2e, hydration, build, docs]
     if: always()
     runs-on: ubuntu-latest
     steps:

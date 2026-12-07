@@ -17,6 +17,7 @@
         "dev": "pnpm generate && vp dev",
         "dev:console": "node scripts/dev-console.mts",
         "dev:search": "pnpm build && vp dev",
+        "check:hydration": "node --import ./scripts/alias-loader.mjs scripts/check-hydration.mts",
         "fmt": "vp fmt",
         "fmt:ci": "vp fmt --check",
         "generate": "node scripts/content.ts && node --import ./scripts/alias-loader.mjs scripts/tape.ts && node --import ./scripts/alias-loader.mjs scripts/site-files.ts",
