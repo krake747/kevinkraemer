@@ -1,6 +1,43 @@
 @layer ui-sdk, theme, base, components, utilities;
 @reference "../../app.css";
 
+@theme {
+    --graph-accent: oklch(0.6 0.14 160);
+    --graph-frame: var(--color-stone-300);
+    --graph-muted: var(--color-stone-400);
+    --graph-faint: var(--color-stone-200);
+}
+
+@utility graph-frame {
+    background-image:
+        repeating-linear-gradient(to right, var(--graph-frame) 0 2px, transparent 2px 7px),
+        repeating-linear-gradient(to bottom, var(--graph-frame) 0 2px, transparent 2px 7px),
+        repeating-linear-gradient(to right, var(--graph-frame) 0 2px, transparent 2px 7px),
+        repeating-linear-gradient(to bottom, var(--graph-frame) 0 2px, transparent 2px 7px);
+    background-repeat: repeat-x, repeat-y, repeat-x, repeat-y;
+    background-position:
+        0 0,
+        100% 1px,
+        0 100%,
+        0 1px;
+    background-size:
+        100% 1px,
+        1px 100%,
+        100% 1px,
+        1px 100%;
+}
+
+@layer components {
+    :root {
+        @variant dark {
+            --graph-accent: oklch(0.76 0.14 160);
+            --graph-frame: var(--color-stone-700);
+            --graph-muted: var(--color-stone-500);
+            --graph-faint: var(--color-stone-800);
+        }
+    }
+}
+
 @layer components {
     .typeset {
         --typeset-font-body: var(--font-sans);

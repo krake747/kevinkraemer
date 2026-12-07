@@ -15,11 +15,13 @@ in `tsconfig.json`.
 
 ## Single source rule
 
-`registry/kk-theme.css` owns every shared style: fonts, `kk` tokens, the `data-color-scheme` dark
-variant, focus visible, and the `kk` utilities. `src/app.css` imports it and owns only app chrome:
-document base, header and footer heights, page top spacing, hero and reveal machinery, the theme
-toggle transition, and print rules. Change a shared value in `registry/kk-theme.css`, change an app
-value in `src/app.css`. Nothing is mirrored. Component items point at `src/ui` directly, so they
+`registry/kk-theme.css` owns the shared core: fonts, `kk` color tokens, easing curves, the
+`data-color-scheme` dark variant, focus visible, and the utilities shipped atoms need (`hit-area`,
+`kk-scrollbar`, `scroll-fade-y`). `src/app.css` imports it and owns everything else: document base,
+app chrome, entrance keyframes, `kk-cascade`, `filter-enter`, `accordion`, `read-progress`, hero and
+reveal machinery, the theme toggle transition, and print rules. Log graphs live with their feature
+in `src/features/log/prose.css`. Change a shared value in `registry/kk-theme.css`, change a usage
+value where it is used. Nothing is mirrored. Component items point at `src/ui` directly, so they
 need no mirroring.
 
 ## Consumer setup

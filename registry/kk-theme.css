@@ -94,13 +94,6 @@
     --font-mono: "OpenMono", "OpenMono Fallback", ui-monospace, "SF Mono", monospace;
     --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
 
-    --kk-stagger: 60ms;
-
-    --graph-accent: oklch(0.6 0.14 160);
-    --graph-frame: var(--color-stone-300);
-    --graph-muted: var(--color-stone-400);
-    --graph-faint: var(--color-stone-200);
-
     --ease-in-quad: cubic-bezier(0.55, 0.085, 0.68, 0.53);
     --ease-in-cubic: cubic-bezier(0.55, 0.055, 0.675, 0.19);
     --ease-in-quart: cubic-bezier(0.895, 0.03, 0.685, 0.22);
@@ -119,37 +112,6 @@
     --ease-in-out-quint: cubic-bezier(0.86, 0, 0.07, 1);
     --ease-in-out-expo: cubic-bezier(1, 0, 0, 1);
     --ease-in-out-circ: cubic-bezier(0.785, 0.135, 0.15, 0.86);
-
-    --animate-fade-up: fadeUp 0.3s var(--ease-out-expo) both;
-    --animate-rise: rise 0.3s var(--ease-out-expo) both;
-    --animate-confirm-in: confirmIn 0.15s var(--ease-out-quart) both;
-
-    @keyframes fadeUp {
-        from {
-            opacity: 0;
-            transform: translateY(12px);
-        }
-        to {
-            opacity: 1;
-            transform: translateY(0);
-        }
-    }
-
-    @keyframes rise {
-        from {
-            transform: translateY(12px);
-        }
-        to {
-            transform: translateY(0);
-        }
-    }
-
-    @keyframes confirmIn {
-        from {
-            opacity: 0;
-            transform: translateY(2px);
-        }
-    }
 }
 
 @layer components {
@@ -166,10 +128,6 @@
             --color-kk-tint: oklch(23.96% 0.004 84.6);
             --color-kk-stage: oklch(26.5% 0.004 84.6);
             --color-kk-line: oklch(28.23% 0.0047 67.6);
-            --graph-accent: oklch(0.76 0.14 160);
-            --graph-frame: var(--color-stone-700);
-            --graph-muted: var(--color-stone-500);
-            --graph-faint: var(--color-stone-800);
         }
     }
 }
@@ -182,49 +140,6 @@
     @media (forced-colors: active) {
         :focus-visible {
             outline: 2px solid CanvasText;
-        }
-    }
-}
-
-@utility filter-enter {
-    transition: opacity 150ms var(--ease-out-quart);
-
-    [data-settled] & {
-        @starting-style {
-            opacity: 0;
-        }
-    }
-}
-
-@utility disable-transitions {
-    &,
-    *,
-    *::before,
-    *::after {
-        transition: none !important;
-    }
-}
-
-@utility kk-cascade {
-    & > *:nth-child(1) {
-        animation-delay: calc(var(--kk-stagger) * 0);
-    }
-    & > *:nth-child(2) {
-        animation-delay: calc(var(--kk-stagger) * 1);
-    }
-    & > *:nth-child(3) {
-        animation-delay: calc(var(--kk-stagger) * 2);
-    }
-    & > *:nth-child(4) {
-        animation-delay: calc(var(--kk-stagger) * 3);
-    }
-    & > *:nth-child(n + 5) {
-        animation-delay: calc(var(--kk-stagger) * 4);
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        & > * {
-            animation-delay: 0s;
         }
     }
 }
@@ -317,77 +232,10 @@
     }
 }
 
-@utility read-progress {
-    @supports (animation-timeline: scroll()) {
-        animation-name: kk-read-progress;
-        animation-duration: 1ms;
-        animation-timing-function: linear;
-        animation-fill-mode: both;
-        animation-timeline: scroll(root);
-    }
-}
-
-@keyframes kk-read-progress {
-    from {
-        transform: scaleX(0);
-    }
-    to {
-        transform: scaleX(1);
-    }
-}
-
-@utility read-progress-y {
-    @supports (animation-timeline: scroll()) {
-        animation-name: kk-read-progress-y;
-        animation-duration: 1ms;
-        animation-timing-function: linear;
-        animation-fill-mode: both;
-        animation-timeline: scroll(root);
-    }
-}
-
-@keyframes kk-read-progress-y {
-    from {
-        transform: scaleY(0);
-    }
-    to {
-        transform: scaleY(1);
-    }
-}
-
 @media (prefers-reduced-motion: reduce) {
-    .scroll-fade-y,
-    .read-progress,
-    .read-progress-y {
+    .scroll-fade-y {
         animation: none !important;
         mask-image: none !important;
-    }
-}
-
-@utility accordion {
-    interpolate-size: allow-keywords;
-
-    & [data-slot="collapsible-panel"] {
-        display: grid;
-        block-size: 0;
-        overflow: clip;
-        visibility: hidden;
-        transition:
-            block-size 150ms var(--ease-out-quart),
-            content-visibility 150ms allow-discrete,
-            visibility 150ms allow-discrete;
-    }
-
-    &[data-open] [data-slot="collapsible-panel"] {
-        block-size: auto;
-        visibility: visible;
-        transition-duration: 200ms;
-    }
-
-    @media (prefers-reduced-motion: reduce) {
-        & [data-slot="collapsible-panel"] {
-            transition: none;
-        }
     }
 }
 
@@ -458,23 +306,4 @@
     --hit-area-t: calc(--value([*]) * -1);
     --hit-area-b: --spacing(--value(number) * -1);
     --hit-area-b: calc(--value([*]) * -1);
-}
-
-@utility graph-frame {
-    background-image:
-        repeating-linear-gradient(to right, var(--graph-frame) 0 2px, transparent 2px 7px),
-        repeating-linear-gradient(to bottom, var(--graph-frame) 0 2px, transparent 2px 7px),
-        repeating-linear-gradient(to right, var(--graph-frame) 0 2px, transparent 2px 7px),
-        repeating-linear-gradient(to bottom, var(--graph-frame) 0 2px, transparent 2px 7px);
-    background-repeat: repeat-x, repeat-y, repeat-x, repeat-y;
-    background-position:
-        0 0,
-        100% 1px,
-        0 100%,
-        0 1px;
-    background-size:
-        100% 1px,
-        1px 100%,
-        100% 1px,
-        1px 100%;
 }
