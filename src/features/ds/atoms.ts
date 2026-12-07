@@ -8,6 +8,8 @@ import { DsCodeBlockBody } from "@features/ds/code-block-body"
 import { DS_CODE_BLOCK_DOCS } from "@features/ds/code-block-docs"
 import { DsCodeBody } from "@features/ds/code-body"
 import { DS_CODE_DOCS } from "@features/ds/code-docs"
+import { DsCommandBody } from "@features/ds/command-body"
+import { DS_COMMAND_DOCS } from "@features/ds/command-docs"
 import { DsIconBody } from "@features/ds/icon-body"
 import { DS_ICON_DOCS } from "@features/ds/icon-docs"
 import { DsInputBody } from "@features/ds/input-body"
@@ -47,6 +49,13 @@ export const DS_ATOMS: DsAtom[] = [
         file: "src/ui/inline-code.tsx",
         Body: DsCodeBody,
         docs: DS_CODE_DOCS,
+    },
+    {
+        id: "command",
+        title: "Command",
+        file: "src/ui/command.tsx",
+        Body: DsCommandBody,
+        docs: DS_COMMAND_DOCS,
     },
     {
         id: "code-block",
