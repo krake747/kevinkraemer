@@ -31,7 +31,7 @@ export function CommandPaletteHints() {
                 }
             >
                 <span aria-live="polite" class="ml-auto motion-safe:animate-pulse">
-                    searching…
+                    searching...
                 </span>
             </Show>
         </div>
