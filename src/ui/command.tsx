@@ -1,8 +1,8 @@
 import type { ComponentProps } from "@solidjs/web"
 import {
-    Command,
+    Command as BaseCommand,
     CommandEmpty as BaseCommandEmpty,
-    CommandGroup,
+    CommandGroup as BaseCommandGroup,
     CommandGroupLabel as BaseCommandGroupLabel,
     CommandInput as BaseCommandInput,
     CommandItem as BaseCommandItem,
@@ -16,7 +16,25 @@ import { cx } from "@ui/cva.config"
 import { Dialog, DialogBackdrop, DialogContent, DialogTitle } from "@ui/dialog"
 import { omit } from "solid-js"
 
-export { Command, CommandGroup }
+export function Command(props: ComponentProps<typeof BaseCommand>) {
+    const rest = omit(props, "class", "children")
+
+    return (
+        <BaseCommand {...rest} class={cx(props.class)}>
+            {props.children}
+        </BaseCommand>
+    )
+}
+
+export function CommandGroup(props: ComponentProps<typeof BaseCommandGroup>) {
+    const rest = omit(props, "class", "children")
+
+    return (
+        <BaseCommandGroup {...rest} class={cx(props.class)}>
+            {props.children}
+        </BaseCommandGroup>
+    )
+}
 
 export function CommandInput(props: ComponentProps<typeof BaseCommandInput>) {
     const rest = omit(props, "class", "children")
