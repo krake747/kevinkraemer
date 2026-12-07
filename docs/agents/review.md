@@ -133,6 +133,17 @@ run on both sides. Render content as children of a part; do not pass JSX through
 hydration mismatch warnings mean an id moved. Search parameters are absent while prerendering, so
 gate `useSearchParams` reads until after settle and filter only after that.
 
+## Render-time writes: props and classes, never structure
+
+Why a setter called during render resolves once on the server but can resolve differently during
+hydration, so a `Show` on the written value renders an element on one side only and the hydration id
+moves, as `CodeBlockTitle` registering itself while `CodeBlockContent` branched on it once did.
+Solve keep render-time writes to props and classes, which patch in place, and make a flag the
+structure branches on a plain value set during setup, as `hasTitle` is now. Check via
+`node --import ./scripts/alias-loader.mjs scripts/check-hydration.mts`: the sweep fails on
+`Hydration` console text, which is the tripwire for this class. The e2e smoke spec cannot catch it:
+it runs against the production build, where Solid strips hydration warnings.
+
 ## Polymorphism: one API: `render` (Standards 3)
 
 Why two override APIs in one tree doubles the review surface. Solve every host, first-party or
