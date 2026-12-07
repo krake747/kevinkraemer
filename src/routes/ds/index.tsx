@@ -44,10 +44,10 @@ export default function DsIndexRoute() {
                 path="/ds"
             />
             <div class="mt-8 flex flex-col gap-12">
+                <DsInstallSection />
                 <DsAtomGroup label="foundations" atoms={FOUNDATIONS} />
                 <DsAtomGroup label="src/ui" atoms={UI_ATOMS} />
                 <DsAtomGroup label="src/pattern" atoms={PATTERN_ATOMS} />
-                <DsInstallSection />
             </div>
         </PageColumn>
     )
