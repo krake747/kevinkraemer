@@ -64,7 +64,7 @@ export function LogEntry(props: VoidProps<{ detail: LogDetail }>) {
                         </div>
                     </header>
                     <LogTocDisclosure entries={logEntry().toc} />
-                    <LogBody html={logEntry().html} graphs={logEntry().graphs} class="log-entry" />
+                    <LogBody html={logEntry().html} graphs={logEntry().graphs} class="typeset typeset-log" />
                     <LogRelated entries={props.detail.related} />
                     <LogPager older={props.detail.older} newer={props.detail.newer} />
                     <ReturnToRegister href="/logs" class="mt-10">

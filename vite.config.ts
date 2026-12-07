@@ -119,7 +119,16 @@ export default defineConfig({
             "shadcn/no-unknown-classes": [
                 "warn",
                 {
-                    allow: ["log-entry", "hero-intro", "not-prose", "reveal-section"],
+                    allow: [
+                        "log-entry",
+                        "hero-intro",
+                        "not-prose",
+                        "reveal-section",
+                        "typeset",
+                        "typeset-log",
+                        "typeset-scroll",
+                        "not-typeset",
+                    ],
                 },
             ],
             "no-restricted-properties": [

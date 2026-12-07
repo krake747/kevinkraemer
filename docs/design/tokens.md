@@ -26,9 +26,9 @@ Text stays on the stone scale; never emerald body text. Hairlines are `border-kk
 ## Type: `Mono Chrome, Geist Body`
 
 **Geist** (`--font-sans`) is the base face on `html` and carries body copy: `DocumentSectionBody`,
-`RegisterRow` descriptions, `.log-entry` paragraphs, and feature prose (home hero and contact copy,
-CV text, `/uses` and contact notes), with `ss01`/`ss02`. **OpenMono** carries the chrome and is
-applied with `font-mono`, which resolves to it, in `400` and `600`. Log and section headings stay
+`RegisterRow` descriptions, `.typeset-log` paragraphs, and feature prose (home hero and contact
+copy, CV text, `/uses` and contact notes), with `ss01`/`ss02`. **OpenMono** carries the chrome and
+is applied with `font-mono`, which resolves to it, in `400` and `600`. Log and section headings stay
 mono. Hierarchy elsewhere comes from size and weight, never a second family. Sizes: `text-xs`
 chrome, `text-sm` secondary, `text-base` body and inputs, floor `text-[11px]` dense data only. One
 prose measure: `max-w-prose` at `text-*/[1.8]`; UI copy at component width. Size and leading combine
