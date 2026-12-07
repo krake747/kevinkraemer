@@ -57,7 +57,7 @@ export default function HomeRoute() {
                 {(schema) => <Script type="application/ld+json">{JSON.stringify(toJsonLd(schema))}</Script>}
             </For>
             <HomeScrollRail />
-            <PageColumn class="hero-intro">
+            <PageColumn>
                 <HomeHero />
             </PageColumn>
             <HomeAbout id="story" />

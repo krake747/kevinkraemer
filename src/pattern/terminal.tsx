@@ -30,10 +30,7 @@ export function TerminalSection(props: TerminalSectionProps) {
             id={props.id}
             aria-labelledby={commandId()}
             ref={revealRef}
-            class={cx(
-                "reveal-section border-t border-kk-line px-4 py-16 sm:px-6 sm:py-20 md:px-12 lg:px-24",
-                props.class,
-            )}
+            class={cx("border-t border-kk-line px-4 py-16 sm:px-6 sm:py-20 md:px-12 lg:px-24", props.class)}
         >
             <div class="mx-auto max-w-6xl">{props.children}</div>
         </section>
