@@ -23,7 +23,7 @@ type CodeBlockContextValue = ReturnType<typeof createCopyFeedback> & {
     code: Accessor<string>
     setCode: Setter<string>
     hasTitle: Accessor<boolean>
-    setHasTitle: Setter<boolean>
+    setHasTitle: (value: boolean) => void
 }
 
 const CodeBlockContext = createContext<CodeBlockContextValue>(undefined, { name: "CodeBlock" })
@@ -43,7 +43,7 @@ export function CodeBlock(props: ComponentProps<"div">) {
     const [isCopySupported, setIsCopySupported] = createSignal(true)
     const [wrap, setWrap] = createSignal(false, { ownedWrite: true })
     const [code, setCode] = createSignal("")
-    const [hasTitle, setHasTitle] = createSignal(false, { ownedWrite: true })
+    let titled = false
 
     onSettled(() => {
         setIsCopySupported(navigator.clipboard !== undefined && "writeText" in navigator.clipboard)
@@ -57,8 +57,10 @@ export function CodeBlock(props: ComponentProps<"div">) {
         setWrap,
         code,
         setCode,
-        hasTitle,
-        setHasTitle,
+        hasTitle: () => titled,
+        setHasTitle: (hasTitle: boolean) => {
+            titled = hasTitle
+        },
     }
 
     return (
