@@ -31,8 +31,8 @@ export function ProjectEntry(props: VoidProps<{ project: Project }>) {
             <div class="mb-12 lg:hidden">
                 <ProjectMetadata project={props.project} />
             </div>
-            <RegisterWithRail spacing="loose" width="wide">
-                <RegisterWithRailMain>
+            <RegisterWithRail width="wide">
+                <RegisterWithRailMain spacing="loose">
                     <DocumentSection aria-labelledby="problem-heading" class="mb-12">
                         <SectionHeading id="problem-heading">Problem and point of view</SectionHeading>
                         <DocumentSectionBody render={(renderProps) => <p {...renderProps} />}>

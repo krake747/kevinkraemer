@@ -35,7 +35,6 @@ export function Seo(seoProps: VoidProps<SeoProps>) {
     const props = merge({ type: "website" } as const, seoProps)
     const fullTitle = () => buildFullTitle(props.title)
     const description = () => props.description
-    const maybeLogEntry = () => (props.type === "article" ? props : undefined)
 
     return (
         <Head>
@@ -68,7 +67,7 @@ export function Seo(seoProps: VoidProps<SeoProps>) {
                     </>
                 )}
             </Show>
-            <Show when={maybeLogEntry()}>
+            <Show when={props.type === "article" ? props : undefined}>
                 {(logEntry) => (
                     <>
                         <Link rel="alternate" type="text/markdown" href={canonicalUrlFor(`${logEntry().path}.md`)} />

@@ -27,7 +27,7 @@ export function LogSubscribe() {
                 class="ml-1 min-w-16 text-center"
                 data-copy-rss={feedUrl}
                 aria-label="Copy RSS feed URL"
-                onClick={copyFeedUrlToClipboard}
+                onClick={() => void copyFeedUrlToClipboard()}
             >
                 <span data-copy-label>
                     <Show when={copyLabel() !== "copy"} fallback={copyLabel()}>

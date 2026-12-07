@@ -17,13 +17,9 @@ export function DocumentSectionBody(props: ComponentProps<"div"> & WithRender): 
     const rest = omit(props, "class", "children", "render")
     const merged = merge(rest, {
         get class() {
-            if (props.render) {
-                return cx("max-w-prose font-sans text-base/[1.8] text-stone-600 dark:text-stone-400", props.class)
-            }
-
             return cx(
                 "max-w-prose font-sans text-base/[1.8] text-stone-600 dark:text-stone-400",
-                "flex flex-col gap-4",
+                !props.render && "flex flex-col gap-4",
                 props.class,
             )
         },

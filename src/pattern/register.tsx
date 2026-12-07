@@ -5,7 +5,7 @@ import { Button } from "@ui/button"
 import { cva, cx, type VariantProps } from "@ui/cva.config"
 import { ArrowRightIcon, ChevronLeftIcon } from "@ui/icon"
 import { renderElement, type WithRender } from "@ui/render"
-import { createContext, merge, omit, useContext, type ParentProps, type VoidProps } from "solid-js"
+import { merge, omit, type ParentProps, type VoidProps } from "solid-js"
 
 export function RegisterRow(props: ParentProps<{ href: string; class?: string } & WithRender>) {
     return (
@@ -102,27 +102,21 @@ const railGrid = cva({
     },
 })
 
-type RegisterWithRailProps = ComponentProps<"div"> & VariantProps<typeof railMain> & VariantProps<typeof railGrid>
-
-const RegisterWithRailSpacing = createContext<() => VariantProps<typeof railMain>["spacing"]>(() => undefined)
+type RegisterWithRailProps = ComponentProps<"div"> & VariantProps<typeof railGrid>
 
 export function RegisterWithRail(props: RegisterWithRailProps) {
-    const rest = omit(props, "class", "children", "spacing", "width")
-    const spacing = () => props.spacing
+    const rest = omit(props, "class", "children", "width")
     return (
-        <RegisterWithRailSpacing value={spacing}>
-            <div {...rest} class={cx(railGrid({ width: props.width, class: props.class }))}>
-                {props.children}
-            </div>
-        </RegisterWithRailSpacing>
+        <div {...rest} class={cx(railGrid({ width: props.width, class: props.class }))}>
+            {props.children}
+        </div>
     )
 }
 
-export function RegisterWithRailMain(props: ComponentProps<"div">) {
-    const rest = omit(props, "class", "children")
-    const spacing = useContext(RegisterWithRailSpacing)
+export function RegisterWithRailMain(props: ComponentProps<"div"> & VariantProps<typeof railMain>) {
+    const rest = omit(props, "class", "children", "spacing")
     return (
-        <div {...rest} class={cx(railMain({ spacing: spacing(), class: props.class }))}>
+        <div {...rest} class={cx(railMain({ spacing: props.spacing, class: props.class }))}>
             {props.children}
         </div>
     )

@@ -20,8 +20,8 @@ export default function ContactRoute() {
             />
             <div class="flex flex-col gap-10">
                 <ContactChannels />
-                <RegisterWithRail spacing="loose">
-                    <RegisterWithRailMain>
+                <RegisterWithRail>
+                    <RegisterWithRailMain spacing="loose">
                         <ContactStatusDisclosure />
                         <ContactGuide />
                     </RegisterWithRailMain>
