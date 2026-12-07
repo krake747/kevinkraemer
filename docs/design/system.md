@@ -21,6 +21,7 @@ Unless a page file marks a bullet **Proposal**, it describes the site as shipped
 | [`structure.md`](./structure.md) | How a page and a section open: command headers, grammar, prose sections               |
 | [`motion.md`](./motion.md)       | Easing, reveal cadence, what may animate, reduced motion                              |
 | [`projects.md`](./projects.md)   | The /projects register and case page: the one ruled exception, kept as worked example |
+| [`registry.md`](./registry.md)   | The shadcn registry: what ships, the theme sync rule, consumer setup                  |
 
 Other routes carry no page file; they read tokens plus structure directly.
 

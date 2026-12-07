@@ -16,6 +16,7 @@ System files:
 | `structure.md` | How a page and a section open, including command headers, grammar, and prose sections.                          |
 | `motion.md`    | Easing, reveal cadence, and reduced motion.                                                                     |
 | `projects.md`  | The `/projects` register and case page, kept as the worked example of a ruled exception.                        |
+| `registry.md`  | The shadcn registry: what ships, the theme sync rule, consumer setup.                                           |
 
 When building UI, read `system.md` plus the one file the task touches. Positioning and audience:
 `docs/agents/product.md`.
