@@ -75,8 +75,9 @@ A page whose entire body is one list needs **no** section heading: the `h1` alre
 an Index route (`TerminalCommandHeader`, `h1`) and then goes straight to its list: a `Register` of
 rows, or the ruled entries of `/projects`.
 
-The fixed header's height is `--header-h` (`2.5rem`, border included). `scroll-margin-top` and the
-sticky rails derive from it; never hard-code a second clearance number.
+The fixed header element is `kk-header-h`: `--header-h` (`2.5rem`, border included) plus the top
+safe-area inset. `scroll-margin-top` and the sticky rails derive from `--header-h`; never hard-code
+a second clearance number.
 
 The index route is a plain full-width column: the hero brings its own `PageColumn`, and each landing
 section is full-bleed (`TerminalSection` carries its own page padding) so the rule spans the

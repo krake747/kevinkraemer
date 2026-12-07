@@ -70,6 +70,19 @@ export function CodeBlock(props: ComponentProps<"div">) {
     )
 }
 
+const codeBlockAction = cva({
+    base: "hit-area-x-2 hit-area-y-2 border border-kk-line bg-kk-tint px-2 py-1 text-center font-mono text-xs text-stone-600 transition-[opacity,scale] duration-150 ease-out-quart active:scale-97 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100",
+    variants: {
+        copy: {
+            true: "min-w-16",
+            false: "",
+        },
+    },
+    defaultVariants: {
+        copy: false,
+    },
+})
+
 function CodeBlockActions(props: { floating: boolean }) {
     const codeBlock = useCodeBlock()
     const copyCodeToClipboard = () => {
@@ -82,9 +95,7 @@ function CodeBlockActions(props: { floating: boolean }) {
                     pressed={codeBlock.wrap()}
                     onPressedChange={codeBlock.setWrap}
                     aria-label="Wrap lines"
-                    class={cx(
-                        "hit-area-x-2 hit-area-y-2 border border-kk-line bg-kk-tint px-2 py-1 text-center font-mono text-xs text-stone-600 transition-[opacity,scale] duration-150 ease-out-quart active:scale-97 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100",
-                    )}
+                    class={cx(codeBlockAction())}
                 >
                     wrap
                 </Toggle>
@@ -92,9 +103,7 @@ function CodeBlockActions(props: { floating: boolean }) {
                     type="button"
                     data-copy-code
                     aria-label="Copy code snippet"
-                    class={cx(
-                        "hit-area-x-2 hit-area-y-2 min-w-16 border border-kk-line bg-kk-tint px-2 py-1 text-center font-mono text-xs text-stone-600 transition-[opacity,scale] duration-150 ease-out-quart active:scale-97 hover:text-stone-900 dark:text-stone-400 dark:hover:text-stone-100",
-                    )}
+                    class={cx(codeBlockAction({ copy: true }))}
                     onClick={copyCodeToClipboard}
                 >
                     <Show when={codeBlock.copyLabel() !== "copy"} fallback={codeBlock.copyLabel()}>

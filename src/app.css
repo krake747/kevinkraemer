@@ -383,6 +383,10 @@
     }
 }
 
+@utility kk-header-h {
+    height: calc(var(--header-h) + env(safe-area-inset-top));
+}
+
 @utility kk-footer-h {
     height: calc(var(--header-h) + env(safe-area-inset-bottom));
 }
