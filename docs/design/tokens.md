@@ -1,7 +1,7 @@
 # Tokens: color, type, surfaces, controls, forms
 
-Source of truth: `src/app.css`, `src/ui/**`, `src/features/log/prose.css`. This file condenses the
-former per-token pages; `system.md` stays the index.
+Source of truth: `registry/kk-theme.css`, `src/ui/**`, `src/features/log/prose.css`. This file
+condenses the former per-token pages; `system.md` stays the index.
 
 ## Color: `Single Signal`
 

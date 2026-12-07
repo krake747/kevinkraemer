@@ -1,7 +1,7 @@
 # Design System: Kevin Kraemer · Portfolio
 
-Source of truth: `src/app.css`, `src/features/log/prose.css`, `src/ui/**`, `src/pattern/**`,
-`src/app.tsx`, `src/document.tsx`.
+Source of truth: `registry/kk-theme.css`, `src/app.css`, `src/features/log/prose.css`, `src/ui/**`,
+`src/pattern/**`, `src/app.tsx`, `src/document.tsx`.
 
 The site is a **Specimen Panel**: interface elements treated as deliberate typographic specimens,
 borrowing Bloomberg Terminal density without nostalgia. Warm charcoal grounds, dark primary, light
@@ -21,6 +21,7 @@ Unless a page file marks a bullet **Proposal**, it describes the site as shipped
 | [`structure.md`](./structure.md) | How a page and a section open: command headers, grammar, prose sections               |
 | [`motion.md`](./motion.md)       | Easing, reveal cadence, what may animate, reduced motion                              |
 | [`projects.md`](./projects.md)   | The /projects register and case page: the one ruled exception, kept as worked example |
+| [`registry.md`](./registry.md)   | The shadcn registry: what ships, the theme sync rule, consumer setup                  |
 
 Other routes carry no page file; they read tokens plus structure directly.
 
@@ -39,9 +40,9 @@ Allowed, in this order of preference:
    exists.
 2. **Tailwind scale classes**: `stone-*` for light grounds, text, and all borders and text in both
    schemes; `emerald-*` for signal; `amber-*` for warning. Exact values and mix percentages:
-   `src/app.css` and the `src/ui` variants. Dark surfaces are the exception: they read the `kk-*`
-   tokens (`bg-kk-ground`, `bg-kk-panel`, `bg-kk-tint`, `bg-kk-stage`, `border-kk-line`), defined in
-   `@theme` with measured values, because no Tailwind default matches the target.
+   `registry/kk-theme.css` and the `src/ui` variants. Dark surfaces are the exception: they read the
+   `kk-*` tokens (`bg-kk-ground`, `bg-kk-panel`, `bg-kk-tint`, `bg-kk-stage`, `border-kk-line`),
+   defined in `@theme` with measured values, because no Tailwind default matches the target.
 3. **`@theme` tokens**: `--ease-out-quart` and the other easing curves, `--graph-accent`,
    `--graph-frame`, `--graph-muted`, `--graph-faint` for the graph utilities.
 
@@ -52,8 +53,8 @@ Never:
 - A new shade of stone, emerald, or amber. Match the nearest existing usage instead.
 - A background, text, or border color invented at a call site. If no component variant gives you the
   look, the variant is missing: add it to the component's inline CVA, do not override `class`.
-  Custom values live in exactly one place: `@theme` `--color-kk-*` tokens in `src/app.css`, prefixed
-  `kk` so no reviewer mistakes them for Tailwind defaults.
+  Custom values live in exactly one place: `@theme` `--color-kk-*` tokens in
+  `registry/kk-theme.css`, prefixed `kk` so no reviewer mistakes them for Tailwind defaults.
 
 ## Module shape
 

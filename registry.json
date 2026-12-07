@@ -1,0 +1,252 @@
+{
+    "$schema": "https://ui.shadcn.com/schema/registry.json",
+    "name": "kevinkraemer",
+    "homepage": "https://kevinkraemer.com",
+    "items": [
+        {
+            "name": "kk-cva-config",
+            "type": "registry:lib",
+            "title": "CVA config",
+            "description": "Shared cva and cx wiring. Required by every kk atom. Needs Solid 2 and Tailwind CSS v4 on the consumer side.",
+            "categories": ["design-system"],
+            "dependencies": ["cva@1.0.0-beta.12", "cn@0.5.2"],
+            "files": [
+                {
+                    "path": "src/ui/cva.config.ts",
+                    "type": "registry:lib",
+                    "target": "~/src/ui/cva.config.ts"
+                }
+            ]
+        },
+        {
+            "name": "kk-render",
+            "type": "registry:lib",
+            "title": "Render helper",
+            "description": "renderElement and WithRender for polymorphic parts. Required by badge.",
+            "categories": ["design-system"],
+            "files": [
+                {
+                    "path": "src/ui/render.tsx",
+                    "type": "registry:lib",
+                    "target": "~/src/ui/render.tsx"
+                }
+            ]
+        },
+        {
+            "name": "anchor",
+            "type": "registry:ui",
+            "title": "Anchor",
+            "description": "Terminal link with prose, mono, and muted variants.",
+            "categories": ["design-system"],
+            "registryDependencies": ["krake747/kevinkraemer/kk-cva-config"],
+            "files": [
+                {
+                    "path": "src/ui/anchor.tsx",
+                    "type": "registry:ui",
+                    "target": "~/src/ui/anchor.tsx"
+                }
+            ]
+        },
+        {
+            "name": "badge",
+            "type": "registry:ui",
+            "title": "Badge",
+            "description": "Framed label with neutral and emerald variants. Renders as span by default, any element via render.",
+            "categories": ["design-system"],
+            "registryDependencies": ["krake747/kevinkraemer/kk-cva-config", "krake747/kevinkraemer/kk-render"],
+            "files": [
+                {
+                    "path": "src/ui/badge.tsx",
+                    "type": "registry:ui",
+                    "target": "~/src/ui/badge.tsx"
+                }
+            ]
+        },
+        {
+            "name": "button",
+            "type": "registry:ui",
+            "title": "Button",
+            "description": "Monospace button with primary, secondary, and ghost variants.",
+            "categories": ["design-system"],
+            "registryDependencies": ["krake747/kevinkraemer/kk-cva-config"],
+            "files": [
+                {
+                    "path": "src/ui/button.tsx",
+                    "type": "registry:ui",
+                    "target": "~/src/ui/button.tsx"
+                }
+            ]
+        },
+        {
+            "name": "command",
+            "type": "registry:ui",
+            "title": "Command",
+            "description": "Command palette primitives styled for the kk terminal look.",
+            "categories": ["design-system"],
+            "dependencies": ["@ui-sdk/solid@0.1.0-beta.24"],
+            "registryDependencies": ["krake747/kevinkraemer/kk-cva-config"],
+            "files": [
+                {
+                    "path": "src/ui/command.tsx",
+                    "type": "registry:ui",
+                    "target": "~/src/ui/command.tsx"
+                }
+            ]
+        },
+        {
+            "name": "decor-mark",
+            "type": "registry:ui",
+            "title": "Decor mark",
+            "description": "Corner plus mark for Specimen Panel framing.",
+            "categories": ["design-system"],
+            "registryDependencies": ["krake747/kevinkraemer/kk-cva-config"],
+            "files": [
+                {
+                    "path": "src/ui/decor-mark.tsx",
+                    "type": "registry:ui",
+                    "target": "~/src/ui/decor-mark.tsx"
+                }
+            ]
+        },
+        {
+            "name": "dialog",
+            "type": "registry:ui",
+            "title": "Dialog",
+            "description": "Dialog primitives with center and top alignment.",
+            "categories": ["design-system"],
+            "dependencies": ["@ui-sdk/solid@0.1.0-beta.24"],
+            "registryDependencies": ["krake747/kevinkraemer/kk-cva-config"],
+            "files": [
+                {
+                    "path": "src/ui/dialog.tsx",
+                    "type": "registry:ui",
+                    "target": "~/src/ui/dialog.tsx"
+                }
+            ]
+        },
+        {
+            "name": "icon",
+            "type": "registry:ui",
+            "title": "Icon",
+            "description": "Stroke icon set on a shared 24px svg root. No dependencies.",
+            "categories": ["design-system"],
+            "files": [
+                {
+                    "path": "src/ui/icon.tsx",
+                    "type": "registry:ui",
+                    "target": "~/src/ui/icon.tsx"
+                }
+            ]
+        },
+        {
+            "name": "inline-code",
+            "type": "registry:ui",
+            "title": "Inline code",
+            "description": "Monospace code span on the kk tint ground.",
+            "categories": ["design-system"],
+            "registryDependencies": ["krake747/kevinkraemer/kk-cva-config"],
+            "files": [
+                {
+                    "path": "src/ui/inline-code.tsx",
+                    "type": "registry:ui",
+                    "target": "~/src/ui/inline-code.tsx"
+                }
+            ]
+        },
+        {
+            "name": "input",
+            "type": "registry:ui",
+            "title": "Input",
+            "description": "Terminal text field with prompt slot.",
+            "categories": ["design-system"],
+            "registryDependencies": ["krake747/kevinkraemer/kk-cva-config"],
+            "files": [
+                {
+                    "path": "src/ui/input.tsx",
+                    "type": "registry:ui",
+                    "target": "~/src/ui/input.tsx"
+                }
+            ]
+        },
+        {
+            "name": "kbd",
+            "type": "registry:ui",
+            "title": "Kbd",
+            "description": "Keyboard key and key group.",
+            "categories": ["design-system"],
+            "registryDependencies": ["krake747/kevinkraemer/kk-cva-config"],
+            "files": [
+                {
+                    "path": "src/ui/kbd.tsx",
+                    "type": "registry:ui",
+                    "target": "~/src/ui/kbd.tsx"
+                }
+            ]
+        },
+        {
+            "name": "toggle",
+            "type": "registry:ui",
+            "title": "Toggle",
+            "description": "Pressed-state toggle built on the ui-sdk primitive.",
+            "categories": ["design-system"],
+            "dependencies": ["@ui-sdk/solid@0.1.0-beta.24"],
+            "registryDependencies": ["krake747/kevinkraemer/kk-cva-config"],
+            "files": [
+                {
+                    "path": "src/ui/toggle.tsx",
+                    "type": "registry:ui",
+                    "target": "~/src/ui/toggle.tsx"
+                }
+            ]
+        },
+        {
+            "name": "kk-theme",
+            "type": "registry:theme",
+            "title": "KK theme",
+            "description": "Portable subset of src/app.css: fonts, kk tokens, dark variant, and kk utilities. Tailwind CSS v4 required. Import after tailwindcss in consumer CSS, add the @ui tsconfig path, and install kk-fonts.",
+            "categories": ["design-system"],
+            "docs": "Consumer setup: Solid 2 plus Tailwind CSS v4. Add \"@ui/*\": [\"./src/ui/*\"] to tsconfig paths (vite needs tsconfig paths too). Import this file after `@import \"tailwindcss\"`. Install the kk-fonts item so the @font-face files resolve under /fonts.",
+            "files": [
+                {
+                    "path": "registry/kk-theme.css",
+                    "type": "registry:theme",
+                    "target": "~/src/styles/kk-theme.css"
+                }
+            ]
+        },
+        {
+            "name": "kk-fonts",
+            "type": "registry:file",
+            "title": "KK fonts",
+            "description": "Geist and OpenMono woff2 files served from /fonts. Installs alongside kk-theme.",
+            "categories": ["design-system"],
+            "files": [
+                {
+                    "path": "public/fonts/geist-variable.woff2",
+                    "type": "registry:file",
+                    "target": "~/public/fonts/geist-variable.woff2"
+                },
+                {
+                    "path": "public/fonts/openmono-latin-400-normal.woff2",
+                    "type": "registry:file",
+                    "target": "~/public/fonts/openmono-latin-400-normal.woff2"
+                },
+                {
+                    "path": "public/fonts/openmono-latin-600-normal.woff2",
+                    "type": "registry:file",
+                    "target": "~/public/fonts/openmono-latin-600-normal.woff2"
+                },
+                {
+                    "path": "public/fonts/openmono-latin-ext-400-normal.woff2",
+                    "type": "registry:file",
+                    "target": "~/public/fonts/openmono-latin-ext-400-normal.woff2"
+                },
+                {
+                    "path": "public/fonts/openmono-latin-ext-600-normal.woff2",
+                    "type": "registry:file",
+                    "target": "~/public/fonts/openmono-latin-ext-600-normal.woff2"
+                }
+            ]
+        }
+    ]
+}

@@ -1,4 +1,5 @@
 import { DS_ATOMS } from "@features/ds/atoms"
+import { DsInstallSection } from "@features/ds/install-section"
 import { PageColumn, PageHeaderTitle } from "@pattern/page"
 import { RegisterRow, RegisterRowMeta, RegisterRowTitle } from "@pattern/register"
 import { Seo } from "@pattern/seo"
@@ -43,6 +44,7 @@ export default function DsIndexRoute() {
                 path="/ds"
             />
             <div class="mt-8 flex flex-col gap-12">
+                <DsInstallSection />
                 <DsAtomGroup label="foundations" atoms={FOUNDATIONS} />
                 <DsAtomGroup label="src/ui" atoms={UI_ATOMS} />
                 <DsAtomGroup label="src/pattern" atoms={PATTERN_ATOMS} />

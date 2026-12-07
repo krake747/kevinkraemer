@@ -126,7 +126,7 @@ export default defineConfig({
             "shadcn/no-unknown-classes": [
                 "warn",
                 {
-                    allow: ["typeset", "typeset-log", "typeset-scroll", "not-typeset"],
+                    allow: ["typeset", "typeset-log", "typeset-scroll", "not-typeset", "graph-frame"],
                 },
             ],
             "no-restricted-properties": [

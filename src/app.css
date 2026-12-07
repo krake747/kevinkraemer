@@ -1,130 +1,12 @@
 /* fallow-ignore-file code-duplication -- hit-area @utility matrix repeats the bare+arbitrary --value() fallback per direction; Tailwind v4 offers no parameterized sharing for functional utilities. */
 @layer ui-sdk;
 @import "tailwindcss";
-
-@font-face {
-    font-family: "Geist";
-    src: url("/fonts/geist-variable.woff2") format("woff2");
-    font-weight: 100 900;
-    font-style: normal;
-    font-display: optional;
-}
-
-@font-face {
-    font-family: "Geist Fallback";
-    src: local("Arial"), local("Helvetica Neue"), local("Liberation Sans");
-    size-adjust: 100.34%;
-    ascent-override: 100.5%;
-    descent-override: 29.5%;
-    line-gap-override: 0%;
-}
-
-@font-face {
-    font-family: "OpenMono";
-    src: url("/fonts/openmono-latin-600-normal.woff2") format("woff2");
-    font-weight: 600;
-    font-style: normal;
-    font-display: optional;
-    unicode-range:
-        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F,
-        U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-    font-family: "OpenMono";
-    src: url("/fonts/openmono-latin-ext-600-normal.woff2") format("woff2");
-    font-weight: 600;
-    font-style: normal;
-    font-display: optional;
-    unicode-range:
-        U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
-        U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
-@font-face {
-    font-family: "OpenMono";
-    src: url("/fonts/openmono-latin-400-normal.woff2") format("woff2");
-    font-weight: 400;
-    font-style: normal;
-    font-display: optional;
-    unicode-range:
-        U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F,
-        U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
-}
-
-@font-face {
-    font-family: "OpenMono";
-    src: url("/fonts/openmono-latin-ext-400-normal.woff2") format("woff2");
-    font-weight: 400;
-    font-style: normal;
-    font-display: optional;
-    unicode-range:
-        U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF,
-        U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
-}
-
-@font-face {
-    font-family: "OpenMono Fallback";
-    src: local("Menlo"), local("Consolas"), local("Courier New"), local("Liberation Mono"), local("DejaVu Sans Mono");
-    size-adjust: 100%;
-    ascent-override: 96.5%;
-    descent-override: 28.5%;
-    line-gap-override: 0%;
-}
-
-@custom-variant dark {
-    &:where([data-color-scheme="dark"], [data-color-scheme="dark"] *) {
-        @slot;
-    }
-
-    @media (prefers-color-scheme: dark) {
-        &:where([data-color-scheme="system"], [data-color-scheme="system"] *) {
-            @slot;
-        }
-    }
-}
+@import "../registry/kk-theme.css";
 
 @theme {
-    --max-width-prose: 70ch;
-
-    --color-kk-ground: oklch(97.96% 0.0017 67.8);
-    --color-kk-panel: oklch(99.65% 0.0026 106.4);
-    --color-kk-tint: oklch(95.81% 0 89.9);
-    --color-kk-stage: oklch(93.3% 0.002 89.9);
-    --color-kk-line: oklch(92.21% 0.0029 84.6);
-}
-
-@theme inline {
-    --font-mono: "OpenMono", "OpenMono Fallback", ui-monospace, "SF Mono", monospace;
-    --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
-
     --header-h: 2.5rem;
     --spacing-page-top: 8.5rem;
     --kk-stagger: 60ms;
-
-    --graph-accent: oklch(0.6 0.14 160);
-    --graph-frame: var(--color-stone-300);
-    --graph-muted: var(--color-stone-400);
-    --graph-faint: var(--color-stone-200);
-
-    --ease-in-quad: cubic-bezier(0.55, 0.085, 0.68, 0.53);
-    --ease-in-cubic: cubic-bezier(0.55, 0.055, 0.675, 0.19);
-    --ease-in-quart: cubic-bezier(0.895, 0.03, 0.685, 0.22);
-    --ease-in-quint: cubic-bezier(0.755, 0.05, 0.855, 0.06);
-    --ease-in-expo: cubic-bezier(0.95, 0.05, 0.795, 0.035);
-    --ease-in-circ: cubic-bezier(0.6, 0.04, 0.98, 0.335);
-    --ease-out-quad: cubic-bezier(0.25, 0.46, 0.45, 0.94);
-    --ease-out-cubic: cubic-bezier(0.215, 0.61, 0.355, 1);
-    --ease-out-quart: cubic-bezier(0.165, 0.84, 0.44, 1);
-    --ease-out-quint: cubic-bezier(0.23, 1, 0.32, 1);
-    --ease-out-expo: cubic-bezier(0.19, 1, 0.22, 1);
-    --ease-out-circ: cubic-bezier(0.075, 0.82, 0.165, 1);
-    --ease-in-out-quad: cubic-bezier(0.455, 0.03, 0.515, 0.955);
-    --ease-in-out-cubic: cubic-bezier(0.645, 0.045, 0.355, 1);
-    --ease-in-out-quart: cubic-bezier(0.77, 0, 0.175, 1);
-    --ease-in-out-quint: cubic-bezier(0.86, 0, 0.07, 1);
-    --ease-in-out-expo: cubic-bezier(1, 0, 0, 1);
-    --ease-in-out-circ: cubic-bezier(0.785, 0.135, 0.15, 0.86);
 
     --animate-fade-up: fadeUp 0.3s var(--ease-out-expo) both;
     --animate-rise: rise 0.3s var(--ease-out-expo) both;
@@ -255,16 +137,6 @@
         scroll-margin-top: calc(var(--header-h) + 0.5rem);
     }
 
-    :focus-visible {
-        @apply rounded-none outline-2 outline-offset-2 outline-emerald-500;
-    }
-
-    @media (forced-colors: active) {
-        :focus-visible {
-            outline: 2px solid CanvasText;
-        }
-    }
-
     @media (prefers-reduced-motion: reduce) {
         *,
         *::before,
@@ -287,26 +159,6 @@
 }
 
 @layer components {
-    .font-sans {
-        font-feature-settings:
-            "ss01" 1,
-            "ss02" 1;
-    }
-
-    :root {
-        @variant dark {
-            --color-kk-ground: oklch(18.3% 0.0026 67.7);
-            --color-kk-panel: oklch(20.54% 0.0025 67.7);
-            --color-kk-tint: oklch(23.96% 0.004 84.6);
-            --color-kk-stage: oklch(26.5% 0.004 84.6);
-            --color-kk-line: oklch(28.23% 0.0047 67.6);
-            --graph-accent: oklch(0.76 0.14 160);
-            --graph-frame: var(--color-stone-700);
-            --graph-muted: var(--color-stone-500);
-            --graph-faint: var(--color-stone-800);
-        }
-    }
-
     .js .reveal-item {
         opacity: 0;
 
@@ -354,25 +206,6 @@
     }
 }
 
-@utility filter-enter {
-    transition: opacity 150ms var(--ease-out-quart);
-
-    [data-settled] & {
-        @starting-style {
-            opacity: 0;
-        }
-    }
-}
-
-@utility disable-transitions {
-    &,
-    *,
-    *::before,
-    *::after {
-        transition: none !important;
-    }
-}
-
 @layer utilities {
     @media (prefers-reduced-motion: no-preference) {
         .disable-transitions:not([data-theme-reveal]) .theme-toggle-icon {
@@ -415,94 +248,6 @@
     }
 }
 
-@utility kk-scrollbar {
-    scrollbar-gutter: auto;
-    scrollbar-width: auto;
-
-    @supports (-moz-appearance: none) {
-        scrollbar-width: thin;
-        scrollbar-color: var(--color-stone-400) transparent;
-    }
-
-    &::-webkit-scrollbar {
-        width: 6px;
-        height: 6px;
-    }
-
-    &::-webkit-scrollbar-track {
-        background: transparent;
-    }
-
-    &::-webkit-scrollbar-thumb {
-        background-color: var(--color-stone-300);
-        border-radius: 9999px;
-
-        [data-color-scheme="dark"] & {
-            background-color: var(--color-stone-600);
-        }
-
-        @media (prefers-color-scheme: dark) {
-            [data-color-scheme="system"] & {
-                background-color: var(--color-stone-600);
-            }
-        }
-    }
-
-    &::-webkit-scrollbar-thumb:hover {
-        background-color: var(--color-emerald-500);
-    }
-}
-
-@property --kk-fade-y-start {
-    syntax: "<length-percentage>";
-    inherits: false;
-    initial-value: 0px;
-}
-
-@property --kk-fade-y-end {
-    syntax: "<length-percentage>";
-    inherits: false;
-    initial-value: 0px;
-}
-
-@keyframes kk-fade-y-start {
-    from {
-        --kk-fade-y-start: 0px;
-    }
-    to {
-        --kk-fade-y-start: var(--kk-fade-size, calc(var(--spacing) * 6));
-    }
-}
-
-@keyframes kk-fade-y-end {
-    from {
-        --kk-fade-y-end: var(--kk-fade-size, calc(var(--spacing) * 6));
-    }
-    to {
-        --kk-fade-y-end: 0px;
-    }
-}
-
-@utility scroll-fade-y {
-    @supports (animation-timeline: scroll()) {
-        mask-image: linear-gradient(
-            to bottom,
-            transparent 0,
-            #000 var(--kk-fade-y-start),
-            #000 calc(100% - var(--kk-fade-y-end)),
-            transparent 100%
-        );
-        animation-name: kk-fade-y-start, kk-fade-y-end;
-        animation-duration: 1ms;
-        animation-timing-function: linear;
-        animation-fill-mode: both;
-        animation-timeline: scroll(self y), scroll(self y);
-        animation-range:
-            0 var(--kk-fade-reveal, calc(var(--spacing) * 24)),
-            calc(100% - var(--kk-fade-reveal, calc(var(--spacing) * 24))) 100%;
-    }
-}
-
 @utility read-progress {
     @supports (animation-timeline: scroll()) {
         animation-name: kk-read-progress;
@@ -542,11 +287,29 @@
 }
 
 @media (prefers-reduced-motion: reduce) {
-    .scroll-fade-y,
     .read-progress,
     .read-progress-y {
         animation: none !important;
         mask-image: none !important;
+    }
+}
+
+@utility filter-enter {
+    transition: opacity 150ms var(--ease-out-quart);
+
+    [data-settled] & {
+        @starting-style {
+            opacity: 0;
+        }
+    }
+}
+
+@utility disable-transitions {
+    &,
+    *,
+    *::before,
+    *::after {
+        transition: none !important;
     }
 }
 
@@ -575,94 +338,6 @@
             transition: none;
         }
     }
-}
-
-@utility tap-target-base {
-    position: relative;
-    &::before {
-        content: "";
-        position: absolute;
-        top: var(--hit-area-t, 0px);
-        right: var(--hit-area-r, 0px);
-        bottom: var(--hit-area-b, 0px);
-        left: var(--hit-area-l, 0px);
-        pointer-events: inherit;
-    }
-}
-
-@utility hit-area {
-    @apply tap-target-base;
-}
-
-@utility hit-area-* {
-    @apply tap-target-base;
-    --hit-area-t: --spacing(--value(number) * -1);
-    --hit-area-t: calc(--value([*]) * -1);
-    --hit-area-b: --spacing(--value(number) * -1);
-    --hit-area-b: calc(--value([*]) * -1);
-    --hit-area-l: --spacing(--value(number) * -1);
-    --hit-area-l: calc(--value([*]) * -1);
-    --hit-area-r: --spacing(--value(number) * -1);
-    --hit-area-r: calc(--value([*]) * -1);
-}
-
-@utility hit-area-l-* {
-    @apply tap-target-base;
-    --hit-area-l: --spacing(--value(number) * -1);
-    --hit-area-l: calc(--value([*]) * -1);
-}
-
-@utility hit-area-r-* {
-    @apply tap-target-base;
-    --hit-area-r: --spacing(--value(number) * -1);
-    --hit-area-r: calc(--value([*]) * -1);
-}
-
-@utility hit-area-t-* {
-    @apply tap-target-base;
-    --hit-area-t: --spacing(--value(number) * -1);
-    --hit-area-t: calc(--value([*]) * -1);
-}
-
-@utility hit-area-b-* {
-    @apply tap-target-base;
-    --hit-area-b: --spacing(--value(number) * -1);
-    --hit-area-b: calc(--value([*]) * -1);
-}
-
-@utility hit-area-x-* {
-    @apply tap-target-base;
-    --hit-area-l: --spacing(--value(number) * -1);
-    --hit-area-l: calc(--value([*]) * -1);
-    --hit-area-r: --spacing(--value(number) * -1);
-    --hit-area-r: calc(--value([*]) * -1);
-}
-
-@utility hit-area-y-* {
-    @apply tap-target-base;
-    --hit-area-t: --spacing(--value(number) * -1);
-    --hit-area-t: calc(--value([*]) * -1);
-    --hit-area-b: --spacing(--value(number) * -1);
-    --hit-area-b: calc(--value([*]) * -1);
-}
-
-@utility graph-frame {
-    background-image:
-        repeating-linear-gradient(to right, var(--graph-frame) 0 2px, transparent 2px 7px),
-        repeating-linear-gradient(to bottom, var(--graph-frame) 0 2px, transparent 2px 7px),
-        repeating-linear-gradient(to right, var(--graph-frame) 0 2px, transparent 2px 7px),
-        repeating-linear-gradient(to bottom, var(--graph-frame) 0 2px, transparent 2px 7px);
-    background-repeat: repeat-x, repeat-y, repeat-x, repeat-y;
-    background-position:
-        0 0,
-        100% 1px,
-        0 100%,
-        0 1px;
-    background-size:
-        100% 1px,
-        1px 100%,
-        100% 1px,
-        1px 100%;
 }
 
 @keyframes theme-reveal {

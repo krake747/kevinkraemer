@@ -1,9 +1,8 @@
 # Motion
 
-Source of truth: `@theme inline` (easing curves, `--animate-fade-up`, `--animate-rise`,
-`--animate-confirm-in`), `@utility kk-cascade`, `@utility filter-enter`, `@utility accordion`,
-`scroll-fade-y`, `.reveal-item` in `src/app.css`, `src/pattern/create-scroll-reveal.ts`,
-`src/core/theme.ts`.
+Source of truth: easing curves and `scroll-fade-y` in `registry/kk-theme.css`; entrance keyframes,
+`@utility kk-cascade`, `@utility filter-enter`, `@utility accordion`, `read-progress`, and
+`.reveal-item` in `src/app.css`; `src/pattern/create-scroll-reveal.ts`, `src/core/theme.ts`.
 
 Motion is the terminal's cursor, not an entrance effect. The page arrives once, then reacts to
 pointing and pressing. If a new animation makes the reader wait or look at it, delete it.
@@ -52,7 +51,8 @@ flashes dark between the end of the fade and the unmount.
 ## Duration and easing
 
 House curve is `ease-out-quart`: fast out, dead stop. No bounce, spring, or overshoot. Exit is
-faster than entry. Durations and tokens live in `src/app.css`.
+faster than entry. Easing curves live in `registry/kk-theme.css`; durations and keyframes live in
+`src/app.css` next to the features that use them.
 
 Three beats cover the site: a control settles in 150ms, an entrance in 300ms, and a stagger step is
 60ms. A new animation picks one of the three, or states why it needs its own. The named exceptions

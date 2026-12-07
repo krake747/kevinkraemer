@@ -1,7 +1,8 @@
 # Design
 
 Visual language lives in `docs/design/`. Tokens and components stay the source of truth in
-`src/app.css`, `src/features/log/prose.css`, `src/ui/**`, and the base layouts.
+`registry/kk-theme.css`, `src/app.css`, `src/features/log/prose.css`, `src/ui/**`, and the base
+layouts.
 
 The system file answers which component and variant to use. The page file answers what the route is
 for. Read only the first and you ship a correct component with the wrong job. Read only the second
@@ -16,6 +17,7 @@ System files:
 | `structure.md` | How a page and a section open, including command headers, grammar, and prose sections.                          |
 | `motion.md`    | Easing, reveal cadence, and reduced motion.                                                                     |
 | `projects.md`  | The `/projects` register and case page, kept as the worked example of a ruled exception.                        |
+| `registry.md`  | The shadcn registry: what ships, the theme sync rule, consumer setup.                                           |
 
 When building UI, read `system.md` plus the one file the task touches. Positioning and audience:
 `docs/agents/product.md`.
