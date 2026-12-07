@@ -32,7 +32,7 @@ export function DsCommandBody() {
 
     return (
         <DsRow>
-            <Button variant="secondary" onClick={() => setOpen(true)}>
+            <Button variant="primary" onClick={() => setOpen(true)}>
                 Open palette
             </Button>
             <Show when={open()}>
