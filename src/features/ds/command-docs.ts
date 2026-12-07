@@ -1,7 +1,7 @@
 import type { DsAtomDocs } from "@features/ds/button-docs"
 
 export const DS_COMMAND_DOCS: DsAtomDocs = {
-    usage: "Command is the palette. It opens with the pages first and the log entries behind them; type and the list narrows, Enter runs the highlighted row. The empty state says so in plain words instead of showing a dead list.",
+    usage: "Command is the palette. It opens with the pages, then the actions, then whatever the search finds. Type and the list narrows, Enter runs the highlighted row. When nothing matches it says so, instead of showing a dead list.",
     props: [
         {
             element: "Input",

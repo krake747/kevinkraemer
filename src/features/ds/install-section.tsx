@@ -20,8 +20,8 @@ export function DsInstallSection() {
                 <CodeBlockContent>{INSTALL_ATOM}</CodeBlockContent>
             </CodeBlock>
             <DocumentSectionBody render={(renderProps) => <p {...renderProps} />} class="mt-4">
-                Color, type, and the shared utilities travel as the theme item with its fonts. Import the theme file
-                after <InlineCode>tailwindcss</InlineCode>.
+                Color, type, and the shared utilities come as the theme item with its fonts. Import the theme file after{" "}
+                <InlineCode>tailwindcss</InlineCode>.
             </DocumentSectionBody>
             <CodeBlock class="mt-4">
                 <CodeBlockTitle>terminal</CodeBlockTitle>
