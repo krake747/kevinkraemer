@@ -95,8 +95,6 @@
     --font-mono: "OpenMono", "OpenMono Fallback", ui-monospace, "SF Mono", monospace;
     --font-sans: "Geist", "Geist Fallback", ui-sans-serif, system-ui, sans-serif;
 
-    --header-h: 2.5rem;
-    --spacing-page-top: 8.5rem;
     --kk-stagger: 60ms;
 
     --graph-accent: oklch(0.6 0.14 160);
@@ -173,6 +171,18 @@
             --graph-frame: var(--color-stone-700);
             --graph-muted: var(--color-stone-500);
             --graph-faint: var(--color-stone-800);
+        }
+    }
+}
+
+@layer base {
+    :focus-visible {
+        @apply rounded-none outline-2 outline-offset-2 outline-emerald-500;
+    }
+
+    @media (forced-colors: active) {
+        :focus-visible {
+            outline: 2px solid CanvasText;
         }
     }
 }
