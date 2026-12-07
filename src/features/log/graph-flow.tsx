@@ -46,7 +46,7 @@ function layoutFor(spec: GraphFlowSpec): FlowLayout {
 export function LogGraphFlow(props: VoidProps<{ spec: GraphFlowSpec }>) {
     const layout = () => layoutFor(props.spec)
     return (
-        <figure class="not-typeset relative my-8 graph-frame font-mono text-sm/6" aria-label={props.spec.title}>
+        <figure class="not-typeset graph-frame relative my-8 font-mono text-sm/6" aria-label={props.spec.title}>
             <div
                 class="absolute top-0 left-1/2 z-10 w-max -translate-x-1/2 -translate-y-1/2 bg-kk-ground px-3 text-xs tracking-widest text-(--graph-accent)"
                 aria-hidden="true"
