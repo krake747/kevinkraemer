@@ -90,7 +90,10 @@ export function CommandItemIcon(props: ComponentProps<typeof BaseCommandItemIcon
     const rest = omit(props, "class", "children")
 
     return (
-        <BaseCommandItemIcon {...rest} class={cx("size-4 shrink-0 opacity-70", props.class)}>
+        <BaseCommandItemIcon
+            {...rest}
+            class={cx("flex size-4 shrink-0 items-center justify-center opacity-70 [&_svg]:size-full", props.class)}
+        >
             {props.children}
         </BaseCommandItemIcon>
     )

@@ -17,7 +17,7 @@ export const DS_COMMAND_DOCS: DsAtomDocs = {
         {
             element: "Groups",
             description:
-                "A labelled cluster of rows under its own heading. Pages first, entries after. Groups and separators vanish when filtering empties them.",
+                "Each group carries a terminal label, $ ls pages/ for example. Groups and separators vanish when filtering empties them.",
         },
         {
             element: "Separator",

@@ -1,7 +1,20 @@
 import type { JSX } from "@solidjs/web"
 import { renderToContainer } from "@testing/render"
 import { createAgent } from "@ui-sdk/solid/agent"
-import { Command, CommandEmpty, CommandInput, CommandItem, CommandList } from "@ui/command"
+import {
+    Command,
+    CommandEmpty,
+    CommandGroup,
+    CommandGroupLabel,
+    CommandInput,
+    CommandItem,
+    CommandItemIcon,
+    CommandItemText,
+    CommandList,
+    CommandSeparator,
+    CommandShortcut,
+} from "@ui/command"
+import { SearchIcon } from "@ui/icon"
 import { afterEach, describe, expect, it } from "vite-plus/test"
 
 const agent = createAgent()
@@ -105,6 +118,81 @@ describe("the command frame", () => {
 
         expect(result.error?.message).toBeUndefined()
         expect(result.ok).toBe(true)
+        expect(ran).toEqual(["billing"])
+    })
+})
+
+function GroupedFrame(props: { onAction?: (commandValue: string) => void }) {
+    return (
+        <Command onAction={props.onAction}>
+            <CommandInput aria-label="Search actions" />
+            <CommandEmpty>No actions found.</CommandEmpty>
+            <CommandList>
+                <CommandGroup>
+                    <CommandGroupLabel>Pages</CommandGroupLabel>
+                    <CommandItem value="home">
+                        <CommandItemText>Home</CommandItemText>
+                    </CommandItem>
+                </CommandGroup>
+                <CommandSeparator />
+                <CommandGroup>
+                    <CommandGroupLabel>Actions</CommandGroupLabel>
+                    <CommandItem value="billing" shortcut="mod+b">
+                        <CommandItemIcon>
+                            <SearchIcon />
+                        </CommandItemIcon>
+                        <CommandItemText>Billing</CommandItemText>
+                        <CommandShortcut>{(state) => state.text}</CommandShortcut>
+                    </CommandItem>
+                </CommandGroup>
+            </CommandList>
+        </Command>
+    )
+}
+
+describe("the command groups", () => {
+    it("hides the separator when filtering empties one side", async () => {
+        const view = renderAttached(() => <GroupedFrame />)
+        for (let settle = 0; settle < 5; settle++) {
+            await tick()
+        }
+
+        const separator = () => view.querySelector('[data-slot="command-separator"]')
+        const isHidden = () => {
+            const element = separator()
+            return element instanceof HTMLElement && element.hidden
+        }
+        expect(separator()).not.toBeNull()
+        expect(isHidden()).toBe(false)
+
+        search(view, "bil")
+        await tick()
+
+        expect(isHidden()).toBe(true)
+    })
+
+    it("shows the shortcut keys for a command", async () => {
+        const view = renderAttached(() => <GroupedFrame />)
+        await tick()
+
+        const shortcut = view.querySelector('[data-slot="command-shortcut"]')
+        expect(shortcut?.textContent?.length).toBeGreaterThan(0)
+    })
+
+    it("runs a hidden command from its shortcut", async () => {
+        const ran: string[] = []
+        const view = renderAttached(() => <GroupedFrame onAction={(commandValue) => ran.push(commandValue)} />)
+        await tick()
+
+        search(view, "zzz")
+        await tick()
+        const items = [...view.querySelectorAll('[data-slot="command-item"]')]
+        expect(items.length).toBe(2)
+        expect(items.every((element) => element instanceof HTMLElement && element.hidden)).toBe(true)
+
+        document.dispatchEvent(new KeyboardEvent("keydown", { key: "b", ctrlKey: true, bubbles: true }))
+        await tick()
+
         expect(ran).toEqual(["billing"])
     })
 })
