@@ -120,6 +120,9 @@ jobs:
       - name: Install Playwright browsers
         run: vpx playwright install --with-deps chromium
 
+      - name: Generate content
+        run: vpr generate
+
       - name: Sweep prerendered routes for hydration failures
         run: node --import ./scripts/alias-loader.mjs scripts/check-hydration.mts
 
