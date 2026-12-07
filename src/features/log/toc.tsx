@@ -2,7 +2,6 @@ import type { LogTocEntry } from "@core/content/model"
 import { initialActiveHeadingId } from "@core/content/toc"
 import { DisclosureRow, DisclosureRowBody, DisclosureRowTrigger } from "@pattern/disclosure-row"
 import { PanelLabel } from "@pattern/panel"
-import { makeIntersectionObserver } from "@solid-primitives/intersection-observer"
 import { cva } from "@ui/cva.config"
 import { For, Show, createSignal, onSettled, type VoidProps } from "solid-js"
 
@@ -65,8 +64,7 @@ export function LogToc(props: VoidProps<{ entries: LogTocEntry[] }>) {
                 headings.flatMap((heading) => (heading instanceof HTMLElement ? [heading.id] : [])),
             ),
         )
-        const { stop } = makeIntersectionObserver(
-            headings,
+        const observer = new IntersectionObserver(
             (observed) => {
                 for (const one of observed) {
                     if (one.isIntersecting && one.target instanceof HTMLElement) {
@@ -76,8 +74,11 @@ export function LogToc(props: VoidProps<{ entries: LogTocEntry[] }>) {
             },
             { rootMargin: "-96px 0px -70% 0px" },
         )
+        for (const heading of headings) {
+            observer.observe(heading)
+        }
 
-        return stop
+        return () => observer.disconnect()
     })
 
     return (
