@@ -1,12 +1,12 @@
+import { ABOUT_WORK_BODY, ABOUT_WORK_HEADING } from "@core/content/about-page"
 import { DocumentSection, DocumentSectionBody, SectionHeading } from "@pattern/section"
+
 export function AboutWork() {
     return (
         <DocumentSection aria-labelledby="about-work-heading">
-            <SectionHeading id="about-work-heading">how i work</SectionHeading>
+            <SectionHeading id="about-work-heading">{ABOUT_WORK_HEADING}</SectionHeading>
             <DocumentSectionBody render={(renderProps) => <p {...renderProps} />}>
-                Finance still shapes how I work. Decisions happen with partial information and a tradeoff. Building
-                software is mostly the same. Behavioral finance at university taught me to ask why people choose what
-                they choose, and I still ask it when I build.
+                {ABOUT_WORK_BODY}
             </DocumentSectionBody>
         </DocumentSection>
     )

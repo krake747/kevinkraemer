@@ -17,10 +17,13 @@ function tokens(text: string): Set<string> {
 }
 
 const vocabulary = new Set([
-    ...buildTape(() => "")(catalogEntries).flatMap((print) => [
-        ...tokens(`${print.title} ${print.description}`),
-        ...print.path.toLowerCase().split(/[^a-z0-9]+/),
-    ]),
+    ...buildTape(() => "")(catalogEntries).flatMap((print) => {
+        if (print.kind !== "page") {
+            return [...tokens(`${print.title} ${print.description}`)]
+        }
+
+        return [...tokens(`${print.title} ${print.description}`), ...print.path.toLowerCase().split(/[^a-z0-9]+/)]
+    }),
     ...siteContent.logs.flatMap((logEntry) => [
         ...tokens(`${logEntry.title} ${logEntry.description}`),
         ...logEntry.id.split(/[^a-z0-9]+/),

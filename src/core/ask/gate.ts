@@ -1,6 +1,6 @@
 import { type AskPageJudgment } from "@core/ask/ask"
 import { ASK_UPSTREAM_RETRY, AskMalformedResponse, AskUpstream } from "@core/ask/errors"
-import type { TapePrint } from "@core/ask/tape"
+import { tapePrintKey, type TapePrint } from "@core/ask/tape"
 import { TypeSafeClient, noul } from "@typesafe-ai/sdk"
 import { Result } from "better-result"
 import * as v from "valibot"
@@ -33,7 +33,7 @@ export function buildGateState(question: string, tapePrints: TapePrint[]): GateS
         passer_by_question: question,
         pages: tapePrints.map((page) => {
             return {
-                url: page.path,
+                url: tapePrintKey(page),
                 title: page.title,
                 description: page.description,
                 content: page.content.slice(0, MAX_GATE_CONTENT_CHARS),
@@ -42,10 +42,10 @@ export function buildGateState(question: string, tapePrints: TapePrint[]): GateS
     }
 }
 
-function relevance(answers: AskAnswers, answerName: string, pagePath: string): Result<number, AskMalformedResponse> {
+function relevance(answers: AskAnswers, answerName: string, pageKey: string): Result<number, AskMalformedResponse> {
     const parsed = v.safeParse(NoulAnswerSchema, answers[answerName])
     if (!parsed.success) {
-        return Result.err(new AskMalformedResponse({ message: "Missing relevance answer", page: pagePath }))
+        return Result.err(new AskMalformedResponse({ message: "Missing relevance answer", page: pageKey }))
     }
 
     return Result.ok(parsed.output.noul)
@@ -68,10 +68,12 @@ export function parseJudgment(
         }
         const pageRelevance = yield* Result.all(
             tapePrints.map((page, index) =>
-                relevance(parsedResponse.output.answers, `${pagePrefix}${index}`, page.path).map((probability) => ({
-                    page,
-                    probability,
-                })),
+                relevance(parsedResponse.output.answers, `${pagePrefix}${index}`, tapePrintKey(page)).map(
+                    (probability) => ({
+                        page,
+                        probability,
+                    }),
+                ),
             ),
         )
 
@@ -108,7 +110,7 @@ export const createJudge =
                                                 `${pagePrefix}${index}`,
                                                 noul(
                                                     {
-                                                        page_url: page.path,
+                                                        page_url: tapePrintKey(page),
                                                         question:
                                                             "Does the site page with a `url` matching `page_url` contain information that helps answer `passer_by_question`?",
                                                     },

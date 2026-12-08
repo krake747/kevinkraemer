@@ -10,7 +10,12 @@ import * as v from "valibot"
 import { describe, expect, it, vi } from "vite-plus/test"
 
 const askResponseSchema = v.object({
-    sources: v.array(v.object({ path: v.string() })),
+    sources: v.array(
+        v.variant("kind", [
+            v.object({ kind: v.literal("page"), path: v.string() }),
+            v.object({ kind: v.literal("note"), title: v.string() }),
+        ]),
+    ),
     summary: v.optional(v.string()),
 })
 
@@ -24,7 +29,7 @@ const tapePrints = tapeFileResult.unwrapOr({ version: TAPE_VERSION, sourceHash: 
 
 function findPrint(path: string): TapePrint {
     const match = tapePrints.find((print) => {
-        return print.path === path
+        return print.kind === "page" && print.path === path
     })
     if (match === undefined) {
         throw new Error(`the generated tape has no ${path} page`)
@@ -153,7 +158,7 @@ describe("ask handler", () => {
         const response = await handler(getAskRequest("experience?", "false"))
         expect(response.status).toBe(200)
         const askResponse = readAskResponse(await response.json())
-        expect(askResponse.sources.map((source) => source.path)).toContain("/cv")
+        expect(askResponse.sources.map((source) => (source.kind === "page" ? source.path : null))).toContain("/cv")
         expect(askResponse.summary).toBeUndefined()
     })
 
@@ -176,6 +181,40 @@ describe("ask handler", () => {
         const response = await handler(getAskRequest("What did Kevin build?"))
         expect(response.status).toBe(200)
         expect(readAskResponse(await response.json()).summary).toBe("Kevin built a risk engine.")
+    })
+
+    it("returns kind on sources with no body text and no path on notes", async () => {
+        const handler = makeHandler({
+            dependencies: () => {
+                return {
+                    judge: async () => {
+                        return Result.ok({
+                            answerability: 0.95,
+                            pageRelevance: [
+                                {
+                                    page: {
+                                        kind: "note",
+                                        id: "risk",
+                                        title: "Risk habits",
+                                        description: "Risk notes.",
+                                        content: "Risk body.",
+                                    },
+                                    probability: 0.99,
+                                },
+                            ],
+                        })
+                    },
+                    answer: async () => {
+                        return Result.ok("unreachable")
+                    },
+                }
+            },
+        })
+        const response = await handler(getAskRequest("What shapes your taste?"))
+        expect(response.status).toBe(200)
+        const body: { sources: { kind: string; path?: string; title: string }[] } = await response.json()
+        expect(body.sources).toEqual([{ kind: "note", title: "Risk habits" }])
+        expect(JSON.stringify(body)).not.toContain("Risk body.")
     })
 
     it("503s when keys are not configured", async () => {

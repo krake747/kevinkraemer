@@ -1,11 +1,12 @@
 import { askSourceExclusions, rankSources, runAsk, type AskDependencies } from "@core/ask/ask"
 import { AskUnsupported, AskUpstream } from "@core/ask/errors"
+import { toAskSource } from "@core/ask/tape"
 import type { TapePrint } from "@core/ask/tape"
 import { Result } from "better-result"
 import { describe, expect, it } from "vite-plus/test"
 
 function makeTapePrint(path: string): TapePrint {
-    return { path, title: path, description: `${path} description`, content: `${path} content` }
+    return { kind: "page", path, title: path, description: `${path} description`, content: `${path} content` }
 }
 
 function hit(tapePrints: TapePrint[], probability = 0.95) {
@@ -52,6 +53,18 @@ describe("source ranking", () => {
         }
         expect(rankSources(judgment, false)).toEqual({ kind: "unsupported" })
     })
+
+    it("never excludes a note source", () => {
+        const note: TapePrint = {
+            kind: "note",
+            id: "risk",
+            title: "Risk habits",
+            description: "Risk notes.",
+            content: "Risk body.",
+        }
+        const judgment = { answerability: 0.95, pageRelevance: [{ page: note, probability: 0.99 }] }
+        expect(rankSources(judgment, false)).toEqual({ kind: "supported", sources: [note] })
+    })
 })
 
 describe("asking a question", () => {
@@ -67,7 +80,9 @@ describe("asking a question", () => {
             },
         }
         const result = await runAsk(dependencies)("experience?", false, tapePrints, new AbortController().signal)
-        expect(result.match({ ok: (answer) => answer, err: () => null })).toEqual({ sources: tapePrints })
+        expect(result.match({ ok: (answer) => answer, err: () => null })).toEqual({
+            sources: tapePrints.map(toAskSource),
+        })
         expect(answerCalled).toBe(false)
     })
 
@@ -79,9 +94,44 @@ describe("asking a question", () => {
         }
         const result = await runAsk(dependencies)("experience?", true, tapePrints, new AbortController().signal)
         expect(result.match({ ok: (answer) => answer, err: () => null })).toEqual({
-            sources: tapePrints,
+            sources: tapePrints.map(toAskSource),
             summary: "Kevin is a full-stack developer.",
         })
+    })
+
+    it("carries kind on sources and keeps body text out of them", async () => {
+        const note: TapePrint = {
+            kind: "note",
+            id: "risk",
+            title: "Risk habits",
+            description: "Risk notes.",
+            content: "Risk body.",
+        }
+        const dependencies: AskDependencies = {
+            judge: async () => Result.ok(hit([note])),
+            answer: async () => Result.ok("unreachable"),
+        }
+        const result = await runAsk(dependencies)("habits?", false, [note], new AbortController().signal)
+        const answer = result.match({ ok: (value) => value, err: () => null })
+        expect(answer).toEqual({ sources: [{ kind: "note", title: "Risk habits" }] })
+        expect(JSON.stringify(answer)).not.toContain("Risk body.")
+    })
+
+    it("leaves a note source without a path", async () => {
+        const note: TapePrint = {
+            kind: "note",
+            id: "risk",
+            title: "Risk habits",
+            description: "Risk notes.",
+            content: "Risk body.",
+        }
+        const dependencies: AskDependencies = {
+            judge: async () => Result.ok(hit([note])),
+            answer: async () => Result.ok("unreachable"),
+        }
+        const result = await runAsk(dependencies)("habits?", false, [note], new AbortController().signal)
+        const answer = result.match({ ok: (value) => value, err: () => null })
+        expect(answer?.sources[0]).not.toHaveProperty("path")
     })
 
     it("returns AskUnsupported when nothing clears the floor", async () => {

@@ -175,6 +175,7 @@ export default defineConfig({
             {
                 files: [
                     "src/document.tsx",
+                    "src/features/about/notes.tsx",
                     "src/features/home/about.tsx",
                     "src/features/log/body.tsx",
                     "src/features/log/no-script.tsx",

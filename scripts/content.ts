@@ -16,8 +16,10 @@ import { prerenderPaths } from "../src/core/site/prerender-paths.ts"
 const CONTENT_DIR = fileURLToPath(new URL("../content", import.meta.url))
 const GENERATED_CONTENT_PATH = fileURLToPath(new URL("../src/generated/content.ts", import.meta.url))
 
+import { validateNoteLinks } from "../src/core/content/background-notes.ts"
 import {
     AboutSchema,
+    BackgroundNoteSchema,
     CONTENT_BUNDLE_VERSION,
     ExperienceSchema,
     LogEntrySchema,
@@ -177,6 +179,26 @@ async function loadAbout() {
     }))
 }
 
+async function loadBackground() {
+    const entries = await loadMarkdown("background", BackgroundNoteSchema)
+    const notes = entries.map(({ id, body, html, frontmatter }) => ({
+        id,
+        title: frontmatter.title,
+        description: frontmatter.description,
+        visibility: frontmatter.visibility,
+        order: frontmatter.order,
+        tags: frontmatter.tags,
+        links: frontmatter.links,
+        body,
+        html,
+    }))
+    const errors = validateNoteLinks(notes)
+    if (errors.length > 0) {
+        throw new Error(`content/background: ${errors.join("; ")}`)
+    }
+    return notes
+}
+
 async function loadJson<T>(dir: string, schema: v.GenericSchema<unknown, T>) {
     const files = await readFiles(dir, ".json")
     const loadedEntries = []
@@ -277,6 +299,7 @@ const content = {
     },
     logs,
     about: await loadAbout(),
+    background: await loadBackground(),
     experience: await loadJson("experience", ExperienceSchema),
     uses: (await loadJson("uses", UsesSchema)).map(toUsesSection),
     credits: (await loadJson("credits", UsesSchema)).map(toUsesSection),
@@ -289,5 +312,5 @@ await writeFile(
     `import type { ContentBundle } from "@core/content/model"\n\nexport const content = ${JSON.stringify(content, null, 4)} satisfies ContentBundle\n`,
 )
 console.log(
-    `content: ${content.logs.length} log entries, ${content.about.length} about, ${content.experience.length} experience, ${content.uses.length} uses, ${content.credits.length} credits, ${content.projects.length} projects`,
+    `content: ${content.logs.length} log entries, ${content.about.length} about, ${content.background.length} background, ${content.experience.length} experience, ${content.uses.length} uses, ${content.credits.length} credits, ${content.projects.length} projects`,
 )
