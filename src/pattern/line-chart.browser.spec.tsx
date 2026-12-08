@@ -92,4 +92,57 @@ describe("the line chart", () => {
         expect(view.textContent).toContain("+€251")
         expect(view.querySelectorAll("circle").length).toBeGreaterThanOrEqual(3)
     })
+
+    it("anchors the edge x tick labels inward so the last label stays inside the frame", () => {
+        const view = renderToContainer(() => (
+            <LineChart
+                aria-label="Value against outcome"
+                series={[
+                    {
+                        id: "yours",
+                        points: [
+                            { x: -400, y: 0 },
+                            { x: 400, y: 10 },
+                        ],
+                    },
+                ]}
+                xDomain={[-400, 400]}
+                yDomain={[-60, 50]}
+                xName="outcome"
+                yName="value"
+            />
+        ))
+        const labels = [...view.querySelectorAll("text")]
+        const first = labels.find((label) => label.textContent === "-400")
+        const last = labels.find((label) => label.textContent === "400")
+
+        expect(first?.getAttribute("class")).toContain("[text-anchor:start]")
+        expect(last?.getAttribute("class")).toContain("[text-anchor:end]")
+    })
+
+    it("hides the lowest y tick label when it sits at the bottom of the plot area", () => {
+        const view = renderToContainer(() => (
+            <LineChart
+                aria-label="Value against outcome"
+                series={[
+                    {
+                        id: "yours",
+                        points: [
+                            { x: -400, y: -100 },
+                            { x: 400, y: 100 },
+                        ],
+                    },
+                ]}
+                xDomain={[-400, 400]}
+                yDomain={[-100, 100]}
+                xName="outcome"
+                yName="value"
+            />
+        ))
+        const labels = [...view.querySelectorAll("text")].map((label) => label.textContent)
+
+        expect(labels).not.toContain("-100")
+        expect(labels).toContain("0")
+        expect(view.querySelectorAll("line").length).toBeGreaterThan(0)
+    })
 })

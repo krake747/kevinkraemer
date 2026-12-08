@@ -89,6 +89,51 @@ const chartLabel = cva({
     },
 })
 
+const tickAnchor = cva({
+    base: "",
+    variants: {
+        position: {
+            first: "[text-anchor:start]",
+            middle: "[text-anchor:middle]",
+            last: "[text-anchor:end]",
+        },
+    },
+    defaultVariants: {
+        position: "middle",
+    },
+})
+
+function tickPosition(index: number, count: number): "first" | "middle" | "last" {
+    if (count <= 1) {
+        return "middle"
+    }
+    if (index === 0) {
+        return "first"
+    }
+    if (index === count - 1) {
+        return "last"
+    }
+
+    return "middle"
+}
+
+function isYTickLabelVisible(tickY: number, plotBottom: number, wide: boolean): boolean {
+    if (wide) {
+        return plotBottom - tickY >= 16
+    }
+
+    return plotBottom - tickY >= 32
+}
+
+function yTickLabelVisible(
+    tick: number,
+    yDomain: readonly [number, number],
+    current: ChartFrame,
+    wide: boolean,
+): boolean {
+    return isYTickLabelVisible(scaleY(tick, yDomain, current), current.height - current.padBottom, wide)
+}
+
 const probeCard = cva({
     base: "pointer-events-none absolute top-2 max-w-55 -translate-x-1/2 border border-kk-line bg-kk-panel px-3 py-2 font-mono text-[11px] tabular-nums transition-opacity duration-150 ease-out-quart",
     variants: {
@@ -413,7 +458,7 @@ export function LineChart(props: LineChartProps) {
                 onPointerLeave={() => setProbe(null)}
             >
                 <For each={xScale().ticks}>
-                    {(tick) => (
+                    {(tick, index) => (
                         <g>
                             <line
                                 x1={scaleX(tick, props.xDomain, frame())}
@@ -428,8 +473,10 @@ export function LineChart(props: LineChartProps) {
                             <text
                                 x={scaleX(tick, props.xDomain, frame())}
                                 y={xTickY()}
-                                text-anchor="middle"
-                                class={chartLabel({ size: labelSize() })}
+                                class={cx(
+                                    chartLabel({ size: labelSize() }),
+                                    tickAnchor({ position: tickPosition(index(), xScale().ticks.length) }),
+                                )}
                             >
                                 {formatTick(tick, xScale().step)}
                             </text>
@@ -449,14 +496,16 @@ export function LineChart(props: LineChartProps) {
                                 stroke-dasharray="2 4"
                                 opacity="0.7"
                             />
-                            <text
-                                x={frame().padLeft - 8}
-                                y={scaleY(tick, props.yDomain, frame()) + tickLift()}
-                                text-anchor="end"
-                                class={chartLabel({ size: labelSize() })}
-                            >
-                                {formatTick(tick, yScale().step)}
-                            </text>
+                            <Show when={yTickLabelVisible(tick, props.yDomain, frame(), isWide())}>
+                                <text
+                                    x={frame().padLeft - 8}
+                                    y={scaleY(tick, props.yDomain, frame()) + tickLift()}
+                                    text-anchor="end"
+                                    class={chartLabel({ size: labelSize() })}
+                                >
+                                    {formatTick(tick, yScale().step)}
+                                </text>
+                            </Show>
                         </g>
                     )}
                 </For>
@@ -514,8 +563,8 @@ export function LineChart(props: LineChartProps) {
                                 x2={geometry().lossX}
                                 y1={geometry().lossBottom}
                                 y2={geometry().levelY}
-                                class={cx("stroke-stone-500 dark:stroke-stone-300")}
-                                stroke-width="1"
+                                class={cx("stroke-stone-500 dark:stroke-stone-200")}
+                                stroke-width="1.5"
                                 stroke-dasharray={GUIDE_DASH.vertical}
                             />
                             <line
@@ -523,8 +572,8 @@ export function LineChart(props: LineChartProps) {
                                 x2={geometry().gainX}
                                 y1={geometry().zeroY}
                                 y2={geometry().levelY}
-                                class={cx("stroke-stone-500 dark:stroke-stone-300")}
-                                stroke-width="1"
+                                class={cx("stroke-stone-500 dark:stroke-stone-200")}
+                                stroke-width="1.5"
                                 stroke-dasharray={GUIDE_DASH.vertical}
                             />
                             <line
@@ -532,8 +581,8 @@ export function LineChart(props: LineChartProps) {
                                 x2={geometry().gainX}
                                 y1={geometry().levelY}
                                 y2={geometry().levelY}
-                                class={cx("stroke-stone-500 dark:stroke-stone-300")}
-                                stroke-width="1"
+                                class={cx("stroke-stone-500 dark:stroke-stone-200")}
+                                stroke-width="1.5"
                                 stroke-dasharray={GUIDE_DASH.horizontal}
                             />
                             <circle cx={geometry().lossX} cy={geometry().lossBottom} r="4" class={TONE_DOT.signal} />
