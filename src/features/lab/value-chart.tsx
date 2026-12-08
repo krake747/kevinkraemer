@@ -1,4 +1,4 @@
-import { PROSPECT_MEDIANS, prospectValue } from "@core/lab/prospect"
+import { PROSPECT_MEDIANS } from "@core/lab/prospect"
 import { createLabValueModel, type LabValueModel, type LabValueParams } from "@features/lab/value-model"
 import { LineChart } from "@pattern/line-chart"
 import { PanelLabel } from "@pattern/panel"
@@ -6,7 +6,7 @@ import { StackRow } from "@pattern/stack"
 import { Button } from "@ui/button"
 import { Field, FieldLabel } from "@ui/field"
 import { Slider, SliderControl, SliderIndicator, SliderThumb, SliderTrack, SliderValue } from "@ui/slider"
-import { For, Show, createContext, createMemo, useContext, type ParentProps } from "solid-js"
+import { Show, createContext, createMemo, useContext, type ParentProps } from "solid-js"
 
 const LabValueChartContext = createContext<LabValueModel>(undefined, { name: "LabValueChart" })
 
@@ -175,84 +175,6 @@ export function LabValueChartReadout(props: { format: (amount: number) => string
                         </p>
                         <p class="mt-2 font-sans text-sm/relaxed text-stone-600 dark:text-stone-400">
                             {`Losing ${props.format(100)} hurts as much as winning ${props.format(equivalent())} at your settings.`}
-                        </p>
-                    </>
-                )}
-            </Show>
-        </StackRow>
-    )
-}
-
-export function LabValueChartTable(props: { format: (amount: number) => string; points: Array<number> }) {
-    const model = useLabValueChart()
-    const rows = createMemo(() => {
-        const current = model.params()
-
-        return props.points.map((x) => {
-            const yours = prospectValue(x, current.alpha, current.beta, current.lambda)
-            const textbook = prospectValue(x, PROSPECT_MEDIANS.alpha, PROSPECT_MEDIANS.beta, PROSPECT_MEDIANS.lambda)
-
-            return {
-                x,
-                yours: yours.ok ? yours.value.toFixed(1) : "n/a",
-                textbook: textbook.ok ? textbook.value.toFixed(1) : "n/a",
-            }
-        })
-    })
-
-    return (
-        <StackRow>
-            <PanelLabel>selected outcomes</PanelLabel>
-            <table class="w-full text-left font-mono text-sm tabular-nums">
-                <caption class="sr-only">Value of selected outcomes at your settings and at the 1992 medians</caption>
-                <thead>
-                    <tr class="text-xs text-stone-600 dark:text-stone-400">
-                        <th scope="col" class="pb-2 font-normal">
-                            Outcome
-                        </th>
-                        <th scope="col" class="pb-2 font-normal">
-                            Your value
-                        </th>
-                        <th scope="col" class="pb-2 font-normal">
-                            1992 value
-                        </th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <For each={rows()}>
-                        {(row) => (
-                            <tr class="border-t border-kk-line text-stone-700 dark:text-stone-300">
-                                <th scope="row" class="py-2 font-normal text-stone-900 dark:text-stone-100">
-                                    {props.format(row.x)}
-                                </th>
-                                <td class="py-2">{row.yours}</td>
-                                <td class="py-2">{row.textbook}</td>
-                            </tr>
-                        )}
-                    </For>
-                </tbody>
-            </table>
-        </StackRow>
-    )
-}
-
-export function LabValueChartLive(props: { format: (amount: number) => string }) {
-    const model = useLabValueChart()
-
-    return (
-        <StackRow>
-            <PanelLabel>loss translated</PanelLabel>
-            <Show
-                when={model.lossEquivalent()}
-                fallback={<p class="font-mono text-sm text-stone-700 dark:text-stone-300">No value yet.</p>}
-            >
-                {(equivalent) => (
-                    <>
-                        <p class="font-mono text-xl tracking-tight text-stone-900 tabular-nums dark:text-stone-100">
-                            {props.format(equivalent())}
-                        </p>
-                        <p class="mt-1 font-sans text-xs/relaxed text-stone-600 dark:text-stone-400">
-                            {`matches a ${props.format(100)} loss`}
                         </p>
                     </>
                 )}
