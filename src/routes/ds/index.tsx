@@ -4,7 +4,9 @@ import { PageColumn, PageHeaderTitle } from "@pattern/page"
 import { RegisterRow, RegisterRowMeta, RegisterRowTitle } from "@pattern/register"
 import { Seo } from "@pattern/seo"
 import { TerminalCommandHeader } from "@pattern/terminal"
-import { For } from "solid-js"
+import type { ComponentProps } from "@solidjs/web"
+import { cx } from "@ui/cva.config"
+import { For, omit, type ParentProps } from "solid-js"
 
 const UI_ATOMS = DS_ATOMS.filter((atom) => atom.file.startsWith("src/ui/"))
 const PATTERN_ATOMS = DS_ATOMS.filter((atom) => atom.file.startsWith("src/pattern/"))
@@ -15,10 +17,12 @@ const FOUNDATIONS = [
     { id: "surfaces", title: "Surfaces", file: "src/app.css" },
 ] as const
 
-function DsAtomGroup(props: { label: string; atoms: readonly { id: string; title: string; file: string }[] }) {
+function DsAtomGroup(
+    props: ParentProps<{ atoms: readonly { id: string; title: string; file: string }[]; class?: string }>,
+) {
     return (
-        <section class="flex flex-col gap-2">
-            <p class="font-mono text-xs text-stone-600 dark:text-stone-400">{props.label}</p>
+        <section class={cx("flex flex-col gap-2", props.class)}>
+            {props.children}
             <For each={props.atoms}>
                 {(atom) => (
                     <RegisterRow href={`/ds/${atom.id}`}>
@@ -28,6 +32,16 @@ function DsAtomGroup(props: { label: string; atoms: readonly { id: string; title
                 )}
             </For>
         </section>
+    )
+}
+
+function DsAtomGroupLabel(props: ComponentProps<"p">) {
+    const rest = omit(props, "class", "children")
+
+    return (
+        <p {...rest} class={cx("font-mono text-xs text-stone-600 dark:text-stone-400", props.class)}>
+            {props.children}
+        </p>
     )
 }
 
@@ -45,9 +59,15 @@ export default function DsIndexRoute() {
             />
             <div class="mt-8 flex flex-col gap-12">
                 <DsInstallSection />
-                <DsAtomGroup label="foundations" atoms={FOUNDATIONS} />
-                <DsAtomGroup label="src/ui" atoms={UI_ATOMS} />
-                <DsAtomGroup label="src/pattern" atoms={PATTERN_ATOMS} />
+                <DsAtomGroup atoms={FOUNDATIONS}>
+                    <DsAtomGroupLabel>foundations</DsAtomGroupLabel>
+                </DsAtomGroup>
+                <DsAtomGroup atoms={UI_ATOMS}>
+                    <DsAtomGroupLabel>src/ui</DsAtomGroupLabel>
+                </DsAtomGroup>
+                <DsAtomGroup atoms={PATTERN_ATOMS}>
+                    <DsAtomGroupLabel>src/pattern</DsAtomGroupLabel>
+                </DsAtomGroup>
             </div>
         </PageColumn>
     )

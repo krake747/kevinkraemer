@@ -134,10 +134,11 @@ Incorrect: a hand-rolled heading and a raw measure:
 
 Most browsable lists are a `Register` of `RegisterRow`s, one action per row, with the row's title,
 description, and meta written as children of those parts. Empty states are `EmptyRegister`, with its
-title, note, and action as child parts, not JSX props. The way back is `ReturnToRegister`. A page
-with a side rail composes `RegisterWithRail`: main content (including the mobile disclosure) as
-children, and the rail as a child part, not a `rail` prop. The grid, the sticky offset, and the
-desktop-only aside stay in the component.
+title, note, and action as child parts, not JSX props. Failure states are `RegisterFailed`, the same
+parts with `RegisterFailedRetry` for the retry action, not `title` or `message` props. The way back
+is `ReturnToRegister`. A page with a side rail composes `RegisterWithRail`: main content (including
+the mobile disclosure) as children, and the rail as a child part, not a `rail` prop. The grid, the
+sticky offset, and the desktop-only aside stay in the component.
 
 Two ruled exceptions keep their own shape: `/projects` divides entries with a single rule and no
 frame (`docs/design/projects.md`), and `/cv` keeps its compact `$`-marked sections for print. Record
@@ -146,8 +147,9 @@ the label part, not a `label` prop.
 
 Allowed compounds are parent plus part: `RegisterRowTitle`, `RegisterRowDescription`,
 `RegisterRowMeta`, `RegisterWithRailMain`, `RegisterWithRailRail`, `EmptyRegisterTitle`,
-`EmptyRegisterNote`, `EmptyRegisterAction`, `ReturnToRegister`. No new kind is introduced; the kinds
-stay `Page`, `Section`, `Row`, `Panel`, `Header`, `Heading`, `Column`, `Frame`, `Label`, `Rail`.
+`EmptyRegisterNote`, `EmptyRegisterAction`, `RegisterFailed`, `RegisterFailedRetry`,
+`ReturnToRegister`. No new kind is introduced; the kinds stay `Page`, `Section`, `Row`, `Panel`,
+`Header`, `Heading`, `Column`, `Frame`, `Label`, `Rail`.
 
 ## Content models
 

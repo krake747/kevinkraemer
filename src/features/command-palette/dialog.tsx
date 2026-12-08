@@ -3,7 +3,7 @@ import { CommandPaletteHints } from "@features/command-palette/hints"
 import { CommandPaletteProvider, useCommandPalette } from "@features/command-palette/provider"
 import { CommandPaletteRowItem } from "@features/command-palette/row-item"
 import { useIsCoarsePointer } from "@pattern/pointer-kind"
-import { RegisterFailed } from "@pattern/register"
+import { EmptyRegisterNote, EmptyRegisterTitle, RegisterFailed, RegisterFailedRetry } from "@pattern/register"
 import { createEventListener } from "@solid-primitives/event-listener"
 import { usePreloadRoute } from "@solidjs/router"
 import { isServer } from "@solidjs/web"
@@ -11,10 +11,12 @@ import { inputHints } from "@ui-sdk/core"
 import {
     Command,
     CommandDialog,
+    CommandDialogTitle,
     CommandEmpty,
     CommandGroup,
     CommandGroupLabel,
     CommandInput,
+    CommandInputRow,
     CommandList,
 } from "@ui/command"
 import { Errored, For, createEffect, latest, type VoidProps } from "solid-js"
@@ -74,6 +76,7 @@ function CommandPaletteDialogBody(props: VoidProps<{ open: boolean; onOpenChange
             onOpenChange={props.onOpenChange}
             initialFocus={isCoarsePointer() ? "content" : "#command-palette-input"}
         >
+            <CommandDialogTitle>Command palette</CommandDialogTitle>
             <Command
                 query={latest(state.input)}
                 onQueryChange={actions.update}
@@ -84,10 +87,7 @@ function CommandPaletteDialogBody(props: VoidProps<{ open: boolean; onOpenChange
                     actions.run(rowId)
                 }}
             >
-                <div class="flex items-center gap-2 border-b border-kk-line px-4 focus-within:border-emerald-600 dark:focus-within:border-emerald-400">
-                    <span aria-hidden="true" class="font-mono text-sm text-emerald-800 dark:text-emerald-400">
-                        $
-                    </span>
+                <CommandInputRow>
                     <CommandInput
                         id="command-palette-input"
                         aria-label="Search commands and pages"
@@ -98,10 +98,14 @@ function CommandPaletteDialogBody(props: VoidProps<{ open: boolean; onOpenChange
                         enterkeyhint={searchHints.enterKeyHint}
                         inputmode={searchHints.inputMode}
                     />
-                </div>
+                </CommandInputRow>
                 <Errored
                     fallback={(error, retry) => (
-                        <RegisterFailed title="$ grep: search failed" message={String(error())} onRetry={retry} />
+                        <RegisterFailed>
+                            <EmptyRegisterTitle>$ grep: search failed</EmptyRegisterTitle>
+                            <EmptyRegisterNote>{String(error())}</EmptyRegisterNote>
+                            <RegisterFailedRetry onRetry={retry}>retry</RegisterFailedRetry>
+                        </RegisterFailed>
                     )}
                 >
                     <CommandEmpty>
