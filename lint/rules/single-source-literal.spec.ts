@@ -39,20 +39,20 @@ tester.run("kk/single-source-literal", singleSourceLiteral, {
         },
         {
             name: "edge specs may spell literals",
-            filename: "netlify/edge-functions/lib/descriptor.spec.ts",
+            filename: "src/core/site/negotiation.spec.ts",
             code: `expect(headers.get("Vary")).toBe("Accept, Accept-Encoding")`,
         },
     ],
     invalid: [
         {
-            name: "edge descriptor retypes the JSON content type (4 copies)",
-            filename: "netlify/edge-functions/lib/descriptor.ts",
+            name: "middleware retypes the JSON content type (4 copies)",
+            filename: "middleware/01-negotiation.ts",
             code: `const headers = { "Content-Type": "application/json; charset=utf-8" }`,
             errors: [{ messageId: "retyped" }],
         },
         {
-            name: "edge markdown retypes the negotiated Vary (e0a02af, 0e2ce82)",
-            filename: "netlify/edge-functions/markdown.ts",
+            name: "worker route retypes the negotiated Vary (e0a02af, 0e2ce82)",
+            filename: "routes/mcp.ts",
             code: `const headers = { Vary: "Accept, Accept-Encoding" }`,
             errors: [{ messageId: "retyped" }],
         },

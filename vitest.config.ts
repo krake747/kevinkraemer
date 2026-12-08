@@ -16,12 +16,7 @@ export default defineConfig({
                 test: {
                     name: "unit",
                     environment: "node",
-                    include: [
-                        "src/**/*.{test,spec}.{ts,tsx}",
-                        "netlify/**/*.spec.ts",
-                        "scripts/**/*.spec.ts",
-                        "lint/**/*.spec.ts",
-                    ],
+                    include: ["src/**/*.{test,spec}.{ts,tsx}", "scripts/**/*.spec.ts", "lint/**/*.spec.ts"],
                     exclude: ["**/*.browser.spec.{ts,tsx}"],
                 },
             },

@@ -14,5 +14,5 @@ Expect an initial response within 7 days. There is no bug bounty; this is a solo
 
 ## Scope
 
-In scope: the deployed site and the code in this repo. Out of scope: third-party services (Netlify,
-Cloudflare, Doppler). Report those to the vendor.
+In scope: the deployed site and the code in this repo. Out of scope: third-party services
+(Cloudflare, Doppler). Report those to the vendor.

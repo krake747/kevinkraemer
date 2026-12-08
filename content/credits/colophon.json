@@ -26,9 +26,9 @@
                     "note": "Static search index over the built pages."
                 },
                 {
-                    "name": "Netlify",
-                    "href": "https://www.netlify.com",
-                    "note": "Hosts the build and runs /ask plus /mcp as functions."
+                    "name": "Cloudflare Workers",
+                    "href": "https://workers.cloudflare.com",
+                    "note": "Hosts the build and runs /ask plus /mcp on the edge."
                 }
             ]
         },

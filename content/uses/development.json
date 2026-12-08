@@ -89,12 +89,7 @@
                 {
                     "name": "Cloudflare",
                     "href": "https://www.cloudflare.com",
-                    "note": "Domains and delivery."
-                },
-                {
-                    "name": "Netlify",
-                    "href": "https://www.netlify.com",
-                    "note": "Hosts this site."
+                    "note": "Domains, delivery, hosts this site on Workers."
                 },
                 {
                     "name": "Railway",

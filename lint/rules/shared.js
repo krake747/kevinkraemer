@@ -3,7 +3,7 @@ export function isUnderSrc(filename) {
 }
 
 export function isUnderEdge(filename) {
-    return /(^|\/)netlify\/edge-functions\//.test(filename)
+    return /(^|\/)(middleware|routes)\//.test(filename)
 }
 
 export function isUiOrPatternTsx(filename) {

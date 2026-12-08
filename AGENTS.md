@@ -1,7 +1,7 @@
 # Agents
 
 Solid 2 portfolio with terminal and Bloomberg aesthetics, Tailwind CSS v4, TypeScript, served by
-Vite with prerendered pages and Netlify functions.
+Cloudflare Workers with Void, prerendered pages plus `/ask` and `/mcp` routes.
 
 ## Coding rules
 

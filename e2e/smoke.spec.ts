@@ -131,7 +131,7 @@ test("trust pages are indexable with cross-links", async ({ page }) => {
     expect(about).toContain('href="/contact"')
     expect(about).toContain('href="/cv"')
     const privacy = (await (await page.request.get("/privacy")).text()).toLowerCase()
-    expect(privacy).toContain("netlify")
+    expect(privacy).toContain("cloudflare")
     expect(privacy).toContain("theme")
     expect(privacy).not.toContain("market mode")
     expect(privacy).not.toContain("google analytics")

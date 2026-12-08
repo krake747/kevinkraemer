@@ -38,7 +38,7 @@ implementation:
     The site is a single Solid application, prerendered into static pages at deploy time. Content
     lives in Markdown files and is validated against schemas during the build, catching mistakes
     before they reach production. Search uses a Pagefind index, while the ask box and agent
-    endpoints run as Netlify Functions.
+    endpoints run as Cloudflare Workers.
   - >-
     Every ask question passes a Jev System One gate first: a fast triage that judges whether the
     question is answerable from published pages, and which pages matter. Only grounded questions

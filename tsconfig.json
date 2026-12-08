@@ -26,7 +26,6 @@
     "include": [
         "src",
         "scripts",
-        "netlify",
         "e2e",
         "lint",
         "vite.config.ts",
