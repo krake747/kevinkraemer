@@ -23,6 +23,14 @@ pnpm-debug.log*
 # Local Netlify folder
 .netlify
 
+# Local Cloudflare build output
+.cloudflare/
+.wrangler/
+
+# void local state
+.void/
+.void-wrangler.jsonc
+
 # Agents
 .agents/plans/
 .agents/prs/

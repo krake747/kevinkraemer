@@ -35,5 +35,5 @@
         "vitest.setup.ts",
         "playwright.config.ts"
     ],
-    "exclude": ["scripts/prerender.ts"]
+    "exclude": ["scripts/prerender.ts", "env.ts", "void.config.ts", "routes", "middleware"]
 }

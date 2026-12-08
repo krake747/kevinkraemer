@@ -12,5 +12,3 @@
 /scalar.html /scalar 301
 /logs/*.html /logs/:splat 301
 /projects/*.html /projects/:splat 301
-/logs/* /404.html 404
-/projects/* /404.html 404

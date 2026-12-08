@@ -3,6 +3,10 @@
     "entry": [
         "public/rss.css",
         "netlify/edge-functions/markdown.ts",
+        "void.config.ts",
+        "env.ts",
+        "routes/*.ts",
+        "middleware/*.ts",
         "src/app.tsx",
         "src/middleware.ts",
         "src/document.tsx",

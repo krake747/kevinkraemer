@@ -27,6 +27,15 @@ import { checkRateLimit, rateLimitedResponse, rateLimitHeaders } from "./lib/rat
 type EdgeContext = {
     next: () => Promise<Response>
     ip?: string
+    fetchOrigin?: (input: URL, init?: RequestInit) => Promise<Response>
+}
+
+function originFetch(context: EdgeContext, url: URL, path: string, init?: RequestInit): Promise<Response> {
+    const target = new URL(path, url.origin)
+    if (context.fetchOrigin) {
+        return context.fetchOrigin(target, init)
+    }
+    return fetch(target, init)
 }
 
 const sourceHeader = "x-markdown-source"
@@ -108,7 +117,9 @@ function bypassHandler(input: NegotiateInput): Promise<Response | null> {
 }
 
 function agentHandler(input: NegotiateInput): Promise<Response | null> {
-    return isAgentMode(input.url.pathname, input.url.search) ? serveAgentView(input.url) : Promise.resolve(null)
+    return isAgentMode(input.url.pathname, input.url.search)
+        ? serveAgentView(input.context, input.url)
+        : Promise.resolve(null)
 }
 
 function apiHandler(input: NegotiateInput): Promise<Response | null> {
@@ -128,13 +139,13 @@ async function publishedHandler(input: NegotiateInput): Promise<Response | null>
 
 function jsonPageHandler(input: NegotiateInput): Promise<Response | null> {
     return wantsJSON(input.accept) && isNegotiablePage(input.url.pathname)
-        ? serveJsonPage(input.request, input.url)
+        ? serveJsonPage(input.context, input.request, input.url)
         : Promise.resolve(null)
 }
 
 function jsonFileHandler(input: NegotiateInput): Promise<Response | null> {
     return wantsJSON(input.accept) && isJsonWrappableFile(input.url.pathname)
-        ? serveJsonFile(input.request, input.url)
+        ? serveJsonFile(input.context, input.request, input.url)
         : Promise.resolve(null)
 }
 
@@ -143,7 +154,9 @@ function passthroughHandler(input: NegotiateInput): Promise<Response | null> {
 }
 
 function markdownHandler(input: NegotiateInput): Promise<Response | null> {
-    return isNegotiablePage(input.url.pathname) ? serveMarkdown(input.url) : Promise.resolve(input.context.next())
+    return isNegotiablePage(input.url.pathname)
+        ? serveMarkdown(input.context, input.url)
+        : Promise.resolve(input.context.next())
 }
 
 const negotiateHandlers: NegotiateHandler[] = [
@@ -168,9 +181,9 @@ async function negotiate(request: Request, context: EdgeContext): Promise<Respon
     return context.next()
 }
 
-async function serveAgentView(url: URL): Promise<Response> {
+async function serveAgentView(context: EdgeContext, url: URL): Promise<Response> {
     try {
-        const res = await fetch(new URL("/openapi.json", url.origin))
+        const res = await originFetch(context, url, "/openapi.json")
         if (!res.ok) {
             return agentUnavailableResponse()
         }
@@ -180,9 +193,9 @@ async function serveAgentView(url: URL): Promise<Response> {
     }
 }
 
-async function serveJsonPage(request: Request, url: URL): Promise<Response> {
+async function serveJsonPage(context: EdgeContext, request: Request, url: URL): Promise<Response> {
     try {
-        const res = await fetch(new URL(originHtmlPath(url.pathname), url.origin))
+        const res = await originFetch(context, url, originHtmlPath(url.pathname))
         if (!res.ok) {
             return withNegotiatedVary(pageNotFoundResponse(url.pathname))
         }
@@ -192,9 +205,9 @@ async function serveJsonPage(request: Request, url: URL): Promise<Response> {
     }
 }
 
-async function serveJsonFile(request: Request, url: URL): Promise<Response> {
+async function serveJsonFile(context: EdgeContext, request: Request, url: URL): Promise<Response> {
     try {
-        const res = await fetch(new URL(url.pathname, url.origin))
+        const res = await originFetch(context, url, url.pathname)
         if (!res.ok) {
             return withNegotiatedVary(pageNotFoundResponse(url.pathname))
         }
@@ -213,13 +226,13 @@ async function servePassthrough(context: EdgeContext, url: URL): Promise<Respons
     return response
 }
 
-async function serveMarkdown(url: URL): Promise<Response> {
-    const authored = await readAuthoredMarkdown(url)
+async function serveMarkdown(context: EdgeContext, url: URL): Promise<Response> {
+    const authored = await readAuthoredMarkdown(context, url)
     if (authored !== null) {
         return markdownResponse(authored)
     }
 
-    const res = await fetch(new URL(originHtmlPath(url.pathname), url.origin))
+    const res = await originFetch(context, url, originHtmlPath(url.pathname))
 
     if (!res.ok) {
         return new Response(markdownNotFoundBody(url.origin), {
@@ -235,9 +248,9 @@ async function serveMarkdown(url: URL): Promise<Response> {
     return markdownResponse(htmlToMarkdown(await res.text()))
 }
 
-async function readAuthoredMarkdown(url: URL): Promise<string | null> {
+async function readAuthoredMarkdown(context: EdgeContext, url: URL): Promise<string | null> {
     try {
-        const response = await fetch(new URL(url.pathname, url.origin), {
+        const response = await originFetch(context, url, url.pathname, {
             headers: { [sourceHeader]: "1" },
         })
         if (!response.ok) {

@@ -1,0 +1,14 @@
+{
+    "extends": "./tsconfig.json",
+    "compilerOptions": {
+        "types": ["node", "void/env"]
+    },
+    "include": [
+        "env.ts",
+        "void.config.ts",
+        "routes",
+        "middleware",
+        "netlify/edge-functions/lib/turndown-plugin-gfm.d.ts"
+    ],
+    "exclude": []
+}

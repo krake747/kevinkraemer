@@ -1,9 +1,11 @@
 # pnpm
 /fallow
 /fallow-setup
+/migrate-vite-cloudflare-to-void
 /reactivity-diagnostics
 /server-components
 /solid-2.0
 /solid-2.0-cheatsheet
 /ui-sdk
+/void
 # pnpm end
