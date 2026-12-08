@@ -3,19 +3,48 @@ import { renderToContainer } from "@testing/render"
 import { describe, expect, it } from "vite-plus/test"
 
 describe("the line chart", () => {
-    it("draws one polyline per series and names the axes", () => {
+    it("draws one smooth path per series with tick labels on both axes", () => {
         const view = renderToContainer(() => (
             <LineChart
                 aria-label="Value against outcome"
                 series={[
                     {
                         id: "textbook",
+                        tone: "ghost",
                         points: [
                             { x: -100, y: -50 },
                             { x: 100, y: 40 },
                         ],
                         dash: "5 4",
                     },
+                    {
+                        id: "yours",
+                        tone: "signal",
+                        points: [
+                            { x: -100, y: -60 },
+                            { x: 100, y: 50 },
+                        ],
+                        area: true,
+                    },
+                ]}
+                xDomain={[-100, 100]}
+                yDomain={[-60, 50]}
+                xName="outcome"
+                yName="value"
+            />
+        ))
+        const curves = [...view.querySelectorAll("path")].filter((path) => path.getAttribute("d")?.startsWith("M"))
+        expect(curves).toHaveLength(3)
+        expect(view.textContent).toContain("outcome")
+        expect(view.textContent).toContain("value")
+        expect(view.textContent).toContain("-100")
+    })
+
+    it("marks the reference point when zero sits inside both domains", () => {
+        const view = renderToContainer(() => (
+            <LineChart
+                aria-label="Value against outcome"
+                series={[
                     {
                         id: "yours",
                         points: [
@@ -30,8 +59,6 @@ describe("the line chart", () => {
                 yName="value"
             />
         ))
-        expect(view.querySelectorAll("polyline")).toHaveLength(2)
-        expect(view.textContent).toContain("outcome")
-        expect(view.textContent).toContain("value")
+        expect(view.querySelectorAll("circle").length).toBeGreaterThan(0)
     })
 })

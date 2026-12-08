@@ -1,6 +1,8 @@
 import { PROSPECT_MEDIANS, prospectValue } from "@core/lab/prospect"
 import { createLabValueModel, type LabValueModel, type LabValueParams } from "@features/lab/value-model"
 import { LineChart } from "@pattern/line-chart"
+import { PanelLabel } from "@pattern/panel"
+import { StackRow } from "@pattern/stack"
 import { Button } from "@ui/button"
 import { Field, FieldLabel } from "@ui/field"
 import { Slider, SliderControl, SliderIndicator, SliderThumb, SliderTrack, SliderValue } from "@ui/slider"
@@ -94,9 +96,7 @@ export function LabValueChartParam(props: LabValueChartParamProps) {
     )
 }
 
-export function LabValueChartCanvas(
-    props: ParentProps<{ showTextbook?: boolean; xName: string; yName: string; height?: number; class?: string }>,
-) {
+export function LabValueChartCanvas(props: ParentProps<{ showTextbook?: boolean; xName: string; yName: string }>) {
     const model = useLabValueChart()
     const showTextbook = () => props.showTextbook ?? true
     const series = createMemo(() => {
@@ -116,18 +116,38 @@ export function LabValueChartCanvas(
     })
 
     return (
-        <LineChart
-            aria-label="Value of gains and losses"
-            series={series()}
-            xDomain={[-200, 200]}
-            yDomain={yDomain()}
-            xName={props.xName}
-            yName={props.yName}
-            height={props.height}
-            class={props.class}
-        >
-            {props.children}
-        </LineChart>
+        <StackRow size="relaxed" class="bg-kk-stage">
+            <PanelLabel>
+                <span class="flex flex-wrap items-center gap-x-5 gap-y-1">
+                    <span class="flex items-center gap-2">
+                        <span
+                            aria-hidden="true"
+                            class="inline-block h-0 w-6 border-t-2 border-emerald-700 dark:border-emerald-400"
+                        />
+                        your curve
+                    </span>
+                    <Show when={showTextbook()}>
+                        <span class="flex items-center gap-2">
+                            <span
+                                aria-hidden="true"
+                                class="inline-block h-0 w-6 border-t-2 border-dashed border-stone-400 dark:border-stone-500"
+                            />
+                            1992 estimate
+                        </span>
+                    </Show>
+                </span>
+            </PanelLabel>
+            <LineChart
+                aria-label="Value of gains and losses, your curve against the 1992 estimate"
+                series={series()}
+                xDomain={[-200, 200]}
+                yDomain={yDomain()}
+                xName={props.xName}
+                yName={props.yName}
+            >
+                {props.children}
+            </LineChart>
+        </StackRow>
     )
 }
 
@@ -135,14 +155,31 @@ export function LabValueChartReadout(props: { format: (amount: number) => string
     const model = useLabValueChart()
 
     return (
-        <Show when={model.lossEquivalent()} fallback={<p class="font-semibold">That combination cannot be valued.</p>}>
-            {(equivalent) => (
-                <p
-                    aria-live="polite"
-                    class="font-semibold"
-                >{`Losing ${props.format(100)} hurts as much as winning ${props.format(equivalent())}.`}</p>
-            )}
-        </Show>
+        <StackRow>
+            <PanelLabel>loss translated</PanelLabel>
+            <Show
+                when={model.lossEquivalent()}
+                fallback={
+                    <p class="font-mono text-sm text-stone-700 dark:text-stone-300">
+                        That combination cannot be valued.
+                    </p>
+                }
+            >
+                {(equivalent) => (
+                    <>
+                        <p
+                            aria-live="polite"
+                            class="font-mono text-3xl tracking-tight text-stone-900 tabular-nums dark:text-stone-100"
+                        >
+                            {props.format(equivalent())}
+                        </p>
+                        <p class="mt-2 font-sans text-sm/relaxed text-stone-600 dark:text-stone-400">
+                            {`Losing ${props.format(100)} hurts as much as winning ${props.format(equivalent())} at your settings.`}
+                        </p>
+                    </>
+                )}
+            </Show>
+        </StackRow>
     )
 }
 
@@ -164,27 +201,38 @@ export function LabValueChartTable(props: { format: (amount: number) => string; 
     })
 
     return (
-        <table class="w-full text-left text-sm">
-            <caption class="sr-only">Value of selected outcomes at your settings and at the 1992 medians</caption>
-            <thead>
-                <tr>
-                    <th scope="col">Outcome</th>
-                    <th scope="col">Your value</th>
-                    <th scope="col">1992 value</th>
-                </tr>
-            </thead>
-            <tbody>
-                <For each={rows()}>
-                    {(row) => (
-                        <tr>
-                            <th scope="row">{props.format(row.x)}</th>
-                            <td>{row.yours}</td>
-                            <td>{row.textbook}</td>
-                        </tr>
-                    )}
-                </For>
-            </tbody>
-        </table>
+        <StackRow>
+            <PanelLabel>selected outcomes</PanelLabel>
+            <table class="w-full text-left font-mono text-sm tabular-nums">
+                <caption class="sr-only">Value of selected outcomes at your settings and at the 1992 medians</caption>
+                <thead>
+                    <tr class="text-xs text-stone-600 dark:text-stone-400">
+                        <th scope="col" class="pb-2 font-normal">
+                            Outcome
+                        </th>
+                        <th scope="col" class="pb-2 font-normal">
+                            Your value
+                        </th>
+                        <th scope="col" class="pb-2 font-normal">
+                            1992 value
+                        </th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <For each={rows()}>
+                        {(row) => (
+                            <tr class="border-t border-kk-line text-stone-700 dark:text-stone-300">
+                                <th scope="row" class="py-2 font-normal text-stone-900 dark:text-stone-100">
+                                    {props.format(row.x)}
+                                </th>
+                                <td class="py-2">{row.yours}</td>
+                                <td class="py-2">{row.textbook}</td>
+                            </tr>
+                        )}
+                    </For>
+                </tbody>
+            </table>
+        </StackRow>
     )
 }
 
