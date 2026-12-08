@@ -57,6 +57,12 @@ export const NAV_ENTRIES: NavEntry[] = [
         keywords: ["api", "docs", "agents", "openapi", "machine", "llm"],
         active: "exact",
     },
+    {
+        label: "~/labs",
+        href: "/labs",
+        keywords: ["labs", "experiments", "bias", "prospect", "decision"],
+        active: "exact",
+    },
     { label: "~/credits", href: "/credits", keywords: ["credits", "colophon", "stack", "built"], active: "exact" },
     {
         label: "~/ds",
