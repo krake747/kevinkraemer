@@ -236,6 +236,31 @@ export function LabValueChartTable(props: { format: (amount: number) => string; 
     )
 }
 
+export function LabValueChartLive(props: { format: (amount: number) => string }) {
+    const model = useLabValueChart()
+
+    return (
+        <StackRow>
+            <PanelLabel>loss translated</PanelLabel>
+            <Show
+                when={model.lossEquivalent()}
+                fallback={<p class="font-mono text-sm text-stone-700 dark:text-stone-300">No value yet.</p>}
+            >
+                {(equivalent) => (
+                    <>
+                        <p class="font-mono text-xl tracking-tight text-stone-900 tabular-nums dark:text-stone-100">
+                            {props.format(equivalent())}
+                        </p>
+                        <p class="mt-1 font-sans text-xs/relaxed text-stone-600 dark:text-stone-400">
+                            {`matches a ${props.format(100)} loss`}
+                        </p>
+                    </>
+                )}
+            </Show>
+        </StackRow>
+    )
+}
+
 export function LabValueChartReset(props: ParentProps) {
     const model = useLabValueChart()
 
