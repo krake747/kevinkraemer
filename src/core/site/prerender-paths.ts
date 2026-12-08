@@ -11,6 +11,8 @@ const PRERENDER_STATIC_PATHS = [
     "/credits",
     "/projects",
     "/logs",
+    "/labs",
+    "/labs/prospect-theory",
     "/search",
     "/scalar",
     "/ama",
