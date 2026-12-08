@@ -237,7 +237,7 @@
             "title": "KK theme",
             "description": "Portable subset of src/app.css: fonts, kk tokens, dark variant, and kk utilities. Tailwind CSS v4 required. Import after tailwindcss in consumer CSS, add the @ui tsconfig path, and install kk-fonts.",
             "categories": ["design-system"],
-            "docs": "Consumer setup: Solid 2 plus Tailwind CSS v4. Add \"@ui/*\": [\"./src/ui/*\"] to tsconfig paths (vite needs tsconfig paths too). Import this file after `@import \"tailwindcss\"`. Install the kk-fonts item so the @font-face files resolve under /fonts.",
+            "docs": "Consumer setup: Solid 2 plus Tailwind CSS v4. Add \"@ui/*\": [\"./src/ui/*\"] to tsconfig paths (vite needs tsconfig paths too). Import this file after `@import \"tailwindcss\"`. Install the kk-fonts item so the @font-face files resolve under /src/assets/fonts.",
             "files": [
                 {
                     "path": "registry/kk-theme.css",
@@ -250,33 +250,33 @@
             "name": "kk-fonts",
             "type": "registry:file",
             "title": "KK fonts",
-            "description": "Geist and OpenMono woff2 files served from /fonts. Installs alongside kk-theme.",
+            "description": "Geist and OpenMono woff2 files bundled from src/assets/fonts. Installs alongside kk-theme.",
             "categories": ["design-system"],
             "files": [
                 {
-                    "path": "public/fonts/geist-variable.woff2",
+                    "path": "src/assets/fonts/geist-variable.woff2",
                     "type": "registry:file",
-                    "target": "~/public/fonts/geist-variable.woff2"
+                    "target": "~/src/assets/fonts/geist-variable.woff2"
                 },
                 {
-                    "path": "public/fonts/openmono-latin-400-normal.woff2",
+                    "path": "src/assets/fonts/openmono-latin-400-normal.woff2",
                     "type": "registry:file",
-                    "target": "~/public/fonts/openmono-latin-400-normal.woff2"
+                    "target": "~/src/assets/fonts/openmono-latin-400-normal.woff2"
                 },
                 {
-                    "path": "public/fonts/openmono-latin-600-normal.woff2",
+                    "path": "src/assets/fonts/openmono-latin-600-normal.woff2",
                     "type": "registry:file",
-                    "target": "~/public/fonts/openmono-latin-600-normal.woff2"
+                    "target": "~/src/assets/fonts/openmono-latin-600-normal.woff2"
                 },
                 {
-                    "path": "public/fonts/openmono-latin-ext-400-normal.woff2",
+                    "path": "src/assets/fonts/openmono-latin-ext-400-normal.woff2",
                     "type": "registry:file",
-                    "target": "~/public/fonts/openmono-latin-ext-400-normal.woff2"
+                    "target": "~/src/assets/fonts/openmono-latin-ext-400-normal.woff2"
                 },
                 {
-                    "path": "public/fonts/openmono-latin-ext-600-normal.woff2",
+                    "path": "src/assets/fonts/openmono-latin-ext-600-normal.woff2",
                     "type": "registry:file",
-                    "target": "~/public/fonts/openmono-latin-ext-600-normal.woff2"
+                    "target": "~/src/assets/fonts/openmono-latin-ext-600-normal.woff2"
                 }
             ]
         }

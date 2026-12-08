@@ -7,6 +7,8 @@ import { colorScheme } from "@core/theme"
 import { themeColorDark, themeColorLight } from "@pattern/seo"
 import { preferencesScript } from "@ui-sdk/core"
 
+import openMono400Url from "../assets/fonts/openmono-latin-400-normal.woff2?url"
+
 const pageTitle = buildFullTitle("API Reference")
 const description =
     "Interactive reference for the kevinkraemer.com retrieval API: content negotiation, agent endpoints, the ask API, and the MCP server."
@@ -46,7 +48,7 @@ function htmlDocument(): string {
         <link rel="icon" type="image/svg+xml" href="/favicon.svg" media="(prefers-color-scheme: light)" />
         <link rel="icon" type="image/svg+xml" href="/favicon-light.svg" media="(prefers-color-scheme: dark)" />
         <title>${pageTitle}</title>
-        <link rel="preload" href="/fonts/openmono-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin="anonymous" />
+        <link rel="preload" href="${openMono400Url}" as="font" type="font/woff2" crossorigin="anonymous" />
         <style>
             html,
             body {

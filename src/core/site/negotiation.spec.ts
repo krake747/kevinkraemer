@@ -32,7 +32,7 @@ describe("metering", () => {
         ["/llms.txt", "", "text/html", false],
         ["/assets/index-abc123.js", "", "*/*", false],
         ["/pagefind/pagefind.js", "", "*/*", false],
-        ["/fonts/openmono-latin-400-normal.woff2", "", "*/*", false],
+        ["/assets/openmono-latin-400-normal-abc123.woff2", "", "*/*", false],
         ["/favicon.svg", "", "image/svg+xml", false],
         ["/openapi.json", "", "*/*", false],
         ["/.well-known/ard.json", "", "application/json", false],

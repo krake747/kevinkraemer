@@ -2,6 +2,10 @@ import { THEME_KEY } from "@core/theme"
 import { HydrationScript } from "@solidjs/web"
 import type { ParentProps } from "solid-js"
 
+import geistUrl from "./assets/fonts/geist-variable.woff2?url"
+import openMono400Url from "./assets/fonts/openmono-latin-400-normal.woff2?url"
+import openMono600Url from "./assets/fonts/openmono-latin-600-normal.woff2?url"
+
 const colorSchemeScript = `try{var v=localStorage.getItem(${JSON.stringify(THEME_KEY)});if(v==="light"||v==="dark")document.documentElement.setAttribute("data-color-scheme",v)}catch(e){}`
 
 export default function Document(props: ParentProps) {
@@ -19,27 +23,9 @@ export default function Document(props: ParentProps) {
                 <link rel="ard" href="/.well-known/ard.json" />
                 <link rel="icon" type="image/svg+xml" href="/favicon.svg" media="(prefers-color-scheme: light)" />
                 <link rel="icon" type="image/svg+xml" href="/favicon-light.svg" media="(prefers-color-scheme: dark)" />
-                <link
-                    rel="preload"
-                    href="/fonts/geist-variable.woff2"
-                    as="font"
-                    type="font/woff2"
-                    crossorigin="anonymous"
-                />
-                <link
-                    rel="preload"
-                    href="/fonts/openmono-latin-400-normal.woff2"
-                    as="font"
-                    type="font/woff2"
-                    crossorigin="anonymous"
-                />
-                <link
-                    rel="preload"
-                    href="/fonts/openmono-latin-600-normal.woff2"
-                    as="font"
-                    type="font/woff2"
-                    crossorigin="anonymous"
-                />
+                <link rel="preload" href={geistUrl} as="font" type="font/woff2" crossorigin="anonymous" />
+                <link rel="preload" href={openMono400Url} as="font" type="font/woff2" crossorigin="anonymous" />
+                <link rel="preload" href={openMono600Url} as="font" type="font/woff2" crossorigin="anonymous" />
                 <HydrationScript />
             </head>
             <body class="flex min-h-dvh flex-col selection:bg-emerald-200 selection:text-stone-900 dark:selection:bg-emerald-700 dark:selection:text-white">

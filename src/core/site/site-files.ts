@@ -220,7 +220,6 @@ const cacheBlocks = [
     ["/social-preview.png", PUBLIC_DAY_CACHE],
     [CV_PDF_PATH, PUBLIC_DAY_CACHE],
     ["/.well-known/*", PUBLIC_DAY_CACHE],
-    ["/fonts/*", PUBLIC_IMMUTABLE_CACHE],
     ["/assets/*", PUBLIC_IMMUTABLE_CACHE],
 ] as const
 
