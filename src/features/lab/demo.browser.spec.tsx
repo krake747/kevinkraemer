@@ -42,12 +42,12 @@ describe("the frame demo", () => {
     it("swaps the sentence without changing the math", async () => {
         const view = renderToContainer(() => <LabDemoFrame />)
         await settle()
-        expect(view.textContent).toContain("95%")
+        expect(view.textContent).toContain("7 of 10")
 
         const loss = [...view.querySelectorAll("button")].find((button) => button.textContent === "Loss frame")
         loss?.click()
         await settle()
-        expect(view.textContent).toContain("5%")
+        expect(view.textContent).toContain("3 of 10")
     })
 })
 

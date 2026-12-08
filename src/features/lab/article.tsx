@@ -61,7 +61,6 @@ export function LabArticleFraming() {
             <SectionHeading id="lab-framing-heading">framing effect</SectionHeading>
             <DocumentSectionBody>
                 <p>Wording changes choices when the numbers stay the same.</p>
-                <p>The gain frame reassures and the loss frame warns, but the facts are the same.</p>
             </DocumentSectionBody>
         </DocumentSection>
     )
