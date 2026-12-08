@@ -2,8 +2,8 @@
 
 Source of truth: `src/core/site/negotiation.ts`, `src/core/site/negotiation-handler.ts`,
 `src/core/site/negotiation-markdown.ts`, `src/core/site/negotiation-rate-limit.ts`, `middleware/`,
-`routes/`, `env.ts`, `void.config.ts`, and `scripts/preview.ts` for the local stack e2e runs
-against.
+`routes/`, `env.ts`, `src/core/ask/keys.ts`, `src/core/ask/create-ask.ts`, `void.config.ts`, and
+`scripts/preview.ts` for the local stack e2e runs against.
 
 ## Markdown and JSON negotiation
 
@@ -23,6 +23,19 @@ Conversion in `src/core/site/negotiation-markdown.ts`. See
 `pnpm preview` serves `dist/client/` through `scripts/preview.ts`, a Node server running the same
 negotiation handlers as production with file-backed origin reads; e2e runs against it. Production
 serves the same handlers from a Cloudflare Worker (`middleware/`, `routes/`).
+
+## AI Gateway for upstream calls
+
+`/ask` and the MCP ask tool share `src/core/ask/create-ask.ts`, so one pair of secrets covers both.
+`OPENAI_API_KEY` and `TYPESAFE_API_KEY` are required. `OPENAI_BASE_URL` and `TYPESAFE_BASE_URL` are
+optional overrides parsed in `src/core/ask/keys.ts` and passed to the SDKs as `baseURL`.
+
+To route through Cloudflare AI Gateway, create a gateway in the dashboard, then set
+`OPENAI_BASE_URL` to the gateway OpenAI endpoint and `TYPESAFE_BASE_URL` to a gateway custom
+provider endpoint for the Typesafe API. Caching, rate limits, retries, and per request logs then
+live in the gateway dashboard with no code change. Without the overrides the SDKs call the vendors
+directly. The same environment shape flows through `routes/ask.ts`, `routes/mcp.ts`,
+`src/routes/ask.ts`, and `src/routes/mcp.ts`, so preview and production stay identical.
 
 Response headers come from `buildHeaders()` in `src/core/site/site-files.ts`, which `pnpm generate`
 writes to `public/_headers` on every build, so edit the builder, never the file. After prerender,

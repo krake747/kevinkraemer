@@ -5,11 +5,19 @@ import * as v from "valibot"
 export type AskKeys = {
     typesafeApiKey: string
     openaiApiKey: string
+    typesafeBaseUrl?: string
+    openaiBaseUrl?: string
 }
 
 const AskKeysSchema = v.object({
     TYPESAFE_API_KEY: v.pipe(v.string(), v.minLength(1), v.description("Typesafe key for the fast decision gate")),
     OPENAI_API_KEY: v.pipe(v.string(), v.minLength(1), v.description("OpenAI key for answer synthesis")),
+    TYPESAFE_BASE_URL: v.optional(
+        v.pipe(v.string(), v.url(), v.description("AI Gateway endpoint for the Typesafe custom provider")),
+    ),
+    OPENAI_BASE_URL: v.optional(
+        v.pipe(v.string(), v.url(), v.description("AI Gateway OpenAI endpoint for answer synthesis")),
+    ),
 })
 
 export function getAskKeys(environment: unknown): Result<AskKeys, AskKeysMissing> {
@@ -21,5 +29,7 @@ export function getAskKeys(environment: unknown): Result<AskKeys, AskKeysMissing
     return Result.ok({
         typesafeApiKey: parsed.output.TYPESAFE_API_KEY,
         openaiApiKey: parsed.output.OPENAI_API_KEY,
+        typesafeBaseUrl: parsed.output.TYPESAFE_BASE_URL,
+        openaiBaseUrl: parsed.output.OPENAI_BASE_URL,
     })
 }

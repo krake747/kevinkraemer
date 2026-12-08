@@ -8,7 +8,12 @@ import { createAskHandler } from "../src/features/ask/create-handler"
 const askHandler = createAskHandler(
     createAsk({
         tape: tapeFileResult,
-        environment: { TYPESAFE_API_KEY: env.TYPESAFE_API_KEY, OPENAI_API_KEY: env.OPENAI_API_KEY },
+        environment: {
+            TYPESAFE_API_KEY: env.TYPESAFE_API_KEY,
+            OPENAI_API_KEY: env.OPENAI_API_KEY,
+            TYPESAFE_BASE_URL: env.TYPESAFE_BASE_URL,
+            OPENAI_BASE_URL: env.OPENAI_BASE_URL,
+        },
     }),
 )
 

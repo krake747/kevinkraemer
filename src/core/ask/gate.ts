@@ -80,14 +80,14 @@ export function parseJudgment(
 }
 
 export const createJudge =
-    (apiKey: string) =>
+    (apiKey: string, options?: { baseURL?: string }) =>
     (
         question: string,
         tapePrints: TapePrint[],
         abortSignal: AbortSignal,
     ): Promise<Result<AskPageJudgment, AskUpstream | AskMalformedResponse>> =>
         Result.gen(async function* () {
-            const client = new TypeSafeClient({ apiKey })
+            const client = new TypeSafeClient({ apiKey, baseURL: options?.baseURL })
             const response = yield* Result.await(
                 Result.tryPromise(
                     {
