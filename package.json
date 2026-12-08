@@ -9,7 +9,7 @@
     },
     "type": "module",
     "scripts": {
-        "build": "pnpm generate && vp build && node --import ./scripts/alias-loader.mjs scripts/prerender.ts && node --import ./scripts/alias-loader.mjs scripts/csp-hashes.ts && node scripts/function.ts && pagefind --site dist/client",
+        "build": "pnpm generate && VOID_STATIC_BUILD=1 vp build && node --import ./scripts/alias-loader.mjs scripts/prerender.ts && node --import ./scripts/alias-loader.mjs scripts/csp-hashes.ts && node scripts/function.ts && pagefind --site dist/client",
         "check:docs": "node scripts/checks/docs.mjs",
         "check:comments": "node scripts/checks/no-prose-comments.mjs",
         "check:agents": "node scripts/checks/agent-reachability.mjs",
@@ -26,7 +26,7 @@
         "prepare": "if [ \"$CI\" = \"true\" ]; then echo \"CI detected: skipping lefthook install\"; else lefthook install; fi",
         "preview": "BROWSER=none npxnetlify serve --offline --filter kevinkraemer",
         "prerender": "node scripts/prerender.ts",
-        "build:worker": "pnpm build && node scripts/worker-assets.mjs",
+        "build:worker": "vp build && pnpm build && node scripts/worker-assets.mjs",
         "test": "vp test run",
         "test:e2e": "playwright test",
         "test:vitest": "vp test run --config vitest.config.ts",

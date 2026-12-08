@@ -216,7 +216,7 @@ export default defineConfig({
         }),
         fileRoutes({ httpMethods: true }),
         tailwindcss(),
-        voidPlugin(),
+        ...(process.env.VOID_STATIC_BUILD === "1" ? [] : [voidPlugin()]),
     ]),
     resolve: { tsconfigPaths: true },
     optimizeDeps: { exclude: ["@ui-sdk/core"] },
