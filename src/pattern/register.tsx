@@ -5,7 +5,7 @@ import { Button } from "@ui/button"
 import { cva, cx, type VariantProps } from "@ui/cva.config"
 import { ArrowRightIcon, ChevronLeftIcon } from "@ui/icon"
 import { renderElement, type WithRender } from "@ui/render"
-import { merge, omit, type ParentProps, type VoidProps } from "solid-js"
+import { merge, omit, type ParentProps } from "solid-js"
 
 export function RegisterRow(props: ParentProps<{ href: string; class?: string } & WithRender>) {
     return (
@@ -176,15 +176,19 @@ export function EmptyRegisterAction(props: ComponentProps<"div">) {
     )
 }
 
-export function RegisterFailed(props: VoidProps<{ title: string; message: string; onRetry: () => void }>) {
+export function RegisterFailed(props: ParentProps<{ class?: string }>) {
     return (
-        <EmptyRegister size="relaxed" announce="assertive">
-            <EmptyRegisterTitle>{props.title}</EmptyRegisterTitle>
-            <EmptyRegisterNote>{props.message}</EmptyRegisterNote>
-            <EmptyRegisterAction>
-                <Button onClick={() => props.onRetry()}>retry</Button>
-            </EmptyRegisterAction>
+        <EmptyRegister size="relaxed" announce="assertive" class={cx(props.class)}>
+            {props.children}
         </EmptyRegister>
+    )
+}
+
+export function RegisterFailedRetry(props: ParentProps<{ onRetry: () => void; class?: string }>) {
+    return (
+        <EmptyRegisterAction class={cx(props.class)}>
+            <Button onClick={() => props.onRetry()}>{props.children}</Button>
+        </EmptyRegisterAction>
     )
 }
 

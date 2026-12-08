@@ -3,10 +3,12 @@ import { Button } from "@ui/button"
 import {
     Command,
     CommandDialog,
+    CommandDialogTitle,
     CommandEmpty,
     CommandGroup,
     CommandGroupLabel,
     CommandInput,
+    CommandInputRow,
     CommandItem,
     CommandItemIcon,
     CommandItemText,
@@ -36,14 +38,12 @@ export function DsCommandBody() {
                 Open palette
             </Button>
             <Show when={open()}>
-                <CommandDialog open={open()} onOpenChange={setOpen} title="Parts palette">
+                <CommandDialog open={open()} onOpenChange={setOpen}>
+                    <CommandDialogTitle>Parts palette</CommandDialogTitle>
                     <Command onAction={() => setOpen(false)}>
-                        <div class="flex items-center gap-2 border-b border-kk-line px-4 focus-within:border-emerald-600 dark:focus-within:border-emerald-400">
-                            <span aria-hidden="true" class="font-mono text-sm text-emerald-800 dark:text-emerald-400">
-                                $
-                            </span>
+                        <CommandInputRow>
                             <CommandInput aria-label="Search parts" placeholder="Type to filter" />
-                        </div>
+                        </CommandInputRow>
                         <CommandEmpty>No parts found.</CommandEmpty>
                         <CommandList>
                             <CommandGroup>

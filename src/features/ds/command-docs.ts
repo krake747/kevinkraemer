@@ -4,6 +4,19 @@ export const DS_COMMAND_DOCS: DsAtomDocs = {
     usage: "Command is the palette. It opens with the pages, then the actions, then whatever the search finds. Type and the list narrows, Enter runs the highlighted row. When nothing matches it says so, instead of showing a dead list.",
     props: [
         {
+            element: "Dialog",
+            description:
+                "The modal shell. It takes the open state and the initial focus, with the title and the palette as children.",
+        },
+        {
+            element: "Title",
+            description: "The accessible name. It stays visually hidden and is passed as a child of the dialog.",
+        },
+        {
+            element: "Input row",
+            description: "The dollar prompt row. It wraps the query input and keeps the border and focus behaviour.",
+        },
+        {
             element: "Input",
             description: "The query. Typing narrows the list below it. Name it with an aria-label so agents find it.",
         },

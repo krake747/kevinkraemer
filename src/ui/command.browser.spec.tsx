@@ -3,10 +3,13 @@ import { renderToContainer } from "@testing/render"
 import { createAgent } from "@ui-sdk/solid/agent"
 import {
     Command,
+    CommandDialog,
+    CommandDialogTitle,
     CommandEmpty,
     CommandGroup,
     CommandGroupLabel,
     CommandInput,
+    CommandInputRow,
     CommandItem,
     CommandItemIcon,
     CommandItemText,
@@ -194,5 +197,46 @@ describe("the command groups", () => {
         await tick()
 
         expect(ran).toEqual(["billing"])
+    })
+})
+
+describe("the command input row", () => {
+    it("renders the dollar prompt around the input", async () => {
+        const view = renderAttached(() => (
+            <Command>
+                <CommandInputRow>
+                    <CommandInput aria-label="Search actions" />
+                </CommandInputRow>
+                <CommandEmpty>No actions found.</CommandEmpty>
+                <CommandList>
+                    <CommandItem value="billing">Billing</CommandItem>
+                </CommandList>
+            </Command>
+        ))
+        await tick()
+
+        const prompt = view.querySelector('span[aria-hidden="true"]')
+        expect(prompt?.textContent).toBe("$")
+        expect(view.querySelector("input")?.getAttribute("aria-label")).toBe("Search actions")
+    })
+})
+
+describe("the command dialog", () => {
+    it("keeps the accessible name from its title child", async () => {
+        renderAttached(() => (
+            <CommandDialog open onOpenChange={() => {}}>
+                <CommandDialogTitle>Command palette</CommandDialogTitle>
+                <Command>
+                    <CommandInputRow>
+                        <CommandInput aria-label="Search actions" />
+                    </CommandInputRow>
+                </Command>
+            </CommandDialog>
+        ))
+        await tick()
+
+        const content = document.querySelector('[data-slot="dialog-content"]')
+        expect(content).not.toBeNull()
+        expect(content?.querySelector('[data-slot="dialog-title"]')?.textContent).toBe("Command palette")
     })
 })

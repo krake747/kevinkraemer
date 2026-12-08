@@ -150,20 +150,47 @@ export function CommandShortcut(props: ComponentProps<typeof BaseCommandShortcut
     )
 }
 
+export function CommandInputRow(props: ComponentProps<"div">) {
+    const rest = omit(props, "class", "children")
+
+    return (
+        <div
+            {...rest}
+            class={cx(
+                "flex items-center gap-2 border-b border-kk-line px-4 focus-within:border-emerald-600 dark:focus-within:border-emerald-400",
+                props.class,
+            )}
+        >
+            <span aria-hidden="true" class="font-mono text-sm text-emerald-800 dark:text-emerald-400">
+                $
+            </span>
+            {props.children}
+        </div>
+    )
+}
+
 type CommandDialogProps = ComponentProps<typeof Dialog> & {
-    title?: string
-    contentClass?: string
     initialFocus?: string
+    class?: string
+}
+
+export function CommandDialogTitle(props: ComponentProps<typeof DialogTitle>) {
+    const rest = omit(props, "class", "children")
+
+    return (
+        <DialogTitle {...rest} class={cx("sr-only", props.class)}>
+            {props.children}
+        </DialogTitle>
+    )
 }
 
 export function CommandDialog(props: CommandDialogProps) {
-    const rest = omit(props, "title", "contentClass", "initialFocus", "children")
+    const rest = omit(props, "class", "initialFocus", "children")
 
     return (
         <Dialog {...rest}>
             <DialogBackdrop />
-            <DialogContent align="top" initialFocus={props.initialFocus} class={props.contentClass}>
-                <DialogTitle class="sr-only">{props.title ?? "Command palette"}</DialogTitle>
+            <DialogContent align="top" initialFocus={props.initialFocus} class={props.class}>
                 {props.children}
             </DialogContent>
         </Dialog>

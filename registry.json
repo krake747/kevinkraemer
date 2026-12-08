@@ -81,7 +81,7 @@
             "name": "command",
             "type": "registry:ui",
             "title": "Command",
-            "description": "Command palette primitives styled for the kk terminal look, including the dialog shell.",
+            "description": "Command palette primitives for the kk terminal look, with dialog, title, and input row parts.",
             "categories": ["design-system"],
             "dependencies": ["@ui-sdk/solid@0.1.0-beta.24"],
             "registryDependencies": ["krake747/kevinkraemer/kk-cva-config", "krake747/kevinkraemer/dialog"],

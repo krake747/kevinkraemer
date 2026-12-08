@@ -5,7 +5,7 @@ import { SearchSkeleton } from "@features/search/skeleton"
 import { createPagefindSearch } from "@pattern/create-pagefind-search"
 import { createUrlQuery } from "@pattern/create-url-query"
 import { useIsCoarsePointer } from "@pattern/pointer-kind"
-import { RegisterFailed } from "@pattern/register"
+import { EmptyRegisterNote, EmptyRegisterTitle, RegisterFailed, RegisterFailedRetry } from "@pattern/register"
 import { inputHints, isComposing } from "@ui-sdk/core"
 import { Button } from "@ui/button"
 import { cx } from "@ui/cva.config"
@@ -80,7 +80,11 @@ export function SearchInterface() {
             <Show when={committedQuery().length >= MIN_QUERY_LENGTH} fallback={<SearchIntro />}>
                 <Errored
                     fallback={(error, retry) => (
-                        <RegisterFailed title="Search failed." message={String(error())} onRetry={retry} />
+                        <RegisterFailed>
+                            <EmptyRegisterTitle>Search failed.</EmptyRegisterTitle>
+                            <EmptyRegisterNote>{String(error())}</EmptyRegisterNote>
+                            <RegisterFailedRetry onRetry={retry}>retry</RegisterFailedRetry>
+                        </RegisterFailed>
                     )}
                 >
                     <Loading fallback={<SearchSkeleton />}>
