@@ -16,12 +16,12 @@ import {
 } from "@ui/command"
 import { ArrowRightIcon, MailIcon, SunMoonIcon } from "@ui/icon"
 import { Kbd } from "@ui/kbd"
-import { Show, createSignal } from "solid-js"
+import { Show, createSignal, type ParentProps } from "solid-js"
 
-function ShowcaseRow(props: { value: string; label: string }) {
+function ShowcaseRow(props: ParentProps<{ value: string }>) {
     return (
         <CommandItem value={props.value}>
-            <CommandItemText>{props.label}</CommandItemText>
+            <CommandItemText>{props.children}</CommandItemText>
             <ArrowRightIcon class="size-3.5 shrink-0 opacity-0 in-data-highlighted:opacity-100" />
         </CommandItem>
     )
@@ -48,9 +48,9 @@ export function DsCommandBody() {
                         <CommandList>
                             <CommandGroup>
                                 <CommandGroupLabel>$ ls pages/</CommandGroupLabel>
-                                <ShowcaseRow value="portfolio" label="~/portfolio" />
-                                <ShowcaseRow value="projects" label="~/projects" />
-                                <ShowcaseRow value="cv" label="~/cv" />
+                                <ShowcaseRow value="portfolio">~/portfolio</ShowcaseRow>
+                                <ShowcaseRow value="projects">~/projects</ShowcaseRow>
+                                <ShowcaseRow value="cv">~/cv</ShowcaseRow>
                             </CommandGroup>
                             <CommandSeparator />
                             <CommandGroup>
