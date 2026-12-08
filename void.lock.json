@@ -12,7 +12,16 @@
         "compatibility_date": "2026-03-24",
         "workers_dev": true,
         "preview_urls": true,
-        "routes": []
+        "routes": [
+            {
+                "pattern": "www.kevinkraemer.com",
+                "custom_domain": true
+            },
+            {
+                "pattern": "kevinkraemer.com",
+                "custom_domain": true
+            }
+        ]
     },
-    "text": "{\n  \"name\": \"kevinkraemer\",\n  \"account_id\": \"03dc52bc7c3c6bc4aac670f3a4a22c0a\",\n  \"compatibility_date\": \"2026-03-24\",\n  \"workers_dev\": true,\n  \"preview_urls\": true,\n  \"routes\": []\n}\n"
+    "text": "// void:published-traffic:v1:eyJ3b3JrZXJzX2RldiI6dHJ1ZSwicHJldmlld191cmxzIjp0cnVlLCJyb3V0ZXMiOlt7InBhdHRlcm4iOiJ3d3cua2V2aW5rcmFlbWVyLmNvbSIsImN1c3RvbV9kb21haW4iOnRydWV9LHsicGF0dGVybiI6Imtldmlua3JhZW1lci5jb20iLCJjdXN0b21fZG9tYWluIjp0cnVlfV19\n{\n  \"name\": \"kevinkraemer\",\n  \"account_id\": \"03dc52bc7c3c6bc4aac670f3a4a22c0a\",\n  \"compatibility_date\": \"2026-03-24\",\n  \"workers_dev\": true,\n  \"preview_urls\": true,\n  \"routes\": [\n    {\n      \"pattern\": \"www.kevinkraemer.com\",\n      \"custom_domain\": true\n    },\n    {\n      \"pattern\": \"kevinkraemer.com\",\n      \"custom_domain\": true\n    }\n  ]\n}\n"
 }
