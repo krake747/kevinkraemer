@@ -18,5 +18,8 @@ export default defineConfig({
     },
     routing: {
         notFound: "404-page",
+        redirects: {
+            "https://kevinkraemer.com/*": { to: "https://www.kevinkraemer.com/:splat", status: 301 },
+        },
     },
 })
