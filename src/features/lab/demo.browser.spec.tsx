@@ -1,6 +1,6 @@
 import { LabDemoBet, LabDemoFrame, LabDemoReference } from "@features/lab/demo"
 import { renderToContainer } from "@testing/render"
-import { describe, expect, it } from "vite-plus/test"
+import { afterEach, describe, expect, it } from "vite-plus/test"
 import { userEvent } from "vite-plus/test/browser/context"
 
 const tick = () => new Promise<void>((resolve) => setTimeout(resolve, 0))
@@ -11,14 +11,25 @@ const settle = async () => {
     }
 }
 
+const attached: Array<HTMLElement> = []
+
+afterEach(() => {
+    for (const node of attached.splice(0)) {
+        node.remove()
+    }
+})
+
 describe("the bet demo", () => {
     it("plays gains first, then losses, then reads the pair back", async () => {
         const view = renderToContainer(() => <LabDemoBet />)
+        document.body.appendChild(view)
+        attached.push(view)
         await settle()
 
         view.querySelector("button")?.click()
         await settle()
         expect(view.textContent).toContain("mirror")
+        expect(document.activeElement?.textContent).toContain("Lose €500 sure")
 
         const buttons = [...view.querySelectorAll("button")]
         buttons[buttons.length - 1]?.click()

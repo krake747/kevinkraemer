@@ -25,7 +25,6 @@ import { RegisterWithRail, RegisterWithRailMain, RegisterWithRailRail, ReturnToR
 import { DocumentSection, DocumentSectionBody, SectionHeading } from "@pattern/section"
 import { BreadcrumbSchema } from "@pattern/seo"
 import { TerminalCommandHeader } from "@pattern/terminal"
-import { Badge } from "@ui/badge"
 
 export default function LabsProspectTheoryRoute() {
     return (
@@ -41,10 +40,9 @@ export default function LabsProspectTheoryRoute() {
                 <header class="animate-rise">
                     <TerminalCommandHeader command="cat prospect-theory.md" class="mb-4" />
                     <PageHeaderTitle>Prospect Theory for Engineers</PageHeaderTitle>
-                    <p class="mt-3 flex flex-wrap gap-1.5" aria-label="Lab signals">
-                        <Badge variant="emerald">live</Badge>
-                        <Badge>estimation</Badge>
-                        <Badge>about 5 min</Badge>
+                    <p class="mt-3 font-mono text-xs text-stone-600 tabular-nums dark:text-stone-400">
+                        live · estimation · about 5 min
+                        <span aria-hidden="true" class="ml-2 inline-block size-2 bg-emerald-500/70" />
                     </p>
                     <p class="mt-6 flex flex-col gap-1 font-mono tabular-nums">
                         <span class="text-3xl text-stone-900 dark:text-stone-100">2.25×</span>
