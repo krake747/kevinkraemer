@@ -42,6 +42,7 @@ jobs:
   coverage:
     name: Code coverage
     runs-on: ubuntu-latest
+    timeout-minutes: 20
     steps:
       - name: Checkout code
         uses: actions/checkout@v7
@@ -75,33 +76,6 @@ jobs:
           path: coverage/
           retention-days: 7
 
-  e2e:
-    name: E2E
-    runs-on: ubuntu-latest
-    steps:
-      - name: Checkout code
-        uses: actions/checkout@v7
-
-      - name: Setup Vite+ and install dependencies
-        uses: ./.github/actions/setup
-
-      - name: Cache Playwright browsers
-        uses: actions/cache@v6
-        with:
-          path: ~/.cache/ms-playwright
-          key: ${{ runner.os }}-playwright-${{ hashFiles('pnpm-lock.yaml') }}
-          restore-keys: |
-            ${{ runner.os }}-playwright-
-
-      - name: Install Playwright browsers
-        run: vpx playwright install --with-deps chromium
-
-      - name: Build site
-        run: vpr build
-
-      - name: Run E2E
-        run: vpx playwright test
-
   build:
     name: Build
     runs-on: ubuntu-latest
@@ -127,7 +101,7 @@ jobs:
 
   gate:
     name: Full gate
-    needs: [static, coverage, e2e, build, docs]
+    needs: [static, coverage, build, docs]
     if: always()
     runs-on: ubuntu-latest
     steps:
