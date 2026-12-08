@@ -5,6 +5,7 @@ const mcpHandler = createMcpHandler({
     OPENAI_API_KEY: process.env.OPENAI_API_KEY,
     TYPESAFE_BASE_URL: process.env.TYPESAFE_BASE_URL,
     OPENAI_BASE_URL: process.env.OPENAI_BASE_URL,
+    CLOUDFLARE_AI_GATEWAY_TOKEN: process.env.CLOUDFLARE_AI_GATEWAY_TOKEN,
 })
 
 function respond(event: { request: Request }): Promise<Response> {

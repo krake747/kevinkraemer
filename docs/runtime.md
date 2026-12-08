@@ -29,6 +29,9 @@ serves the same handlers from a Cloudflare Worker (`middleware/`, `routes/`).
 `/ask` and the MCP ask tool share `src/core/ask/create-ask.ts`, so one pair of secrets covers both.
 `OPENAI_API_KEY` and `TYPESAFE_API_KEY` are required. `OPENAI_BASE_URL` and `TYPESAFE_BASE_URL` are
 optional overrides parsed in `src/core/ask/keys.ts` and passed to the SDKs as `baseURL`.
+`CLOUDFLARE_AI_GATEWAY_TOKEN` is required whenever the overrides point at the gateway: new gateways
+enforce authentication, and the Worker sends the token as `cf-aig-authorization` on both upstreams.
+An empty token behaves as unset; the SDKs then call the vendors directly when no override is set.
 
 To route through Cloudflare AI Gateway, create a gateway in the dashboard, then set
 `OPENAI_BASE_URL` to the gateway OpenAI endpoint and `TYPESAFE_BASE_URL` to a gateway custom

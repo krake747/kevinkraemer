@@ -22,6 +22,7 @@ describe("ask gateway wiring", () => {
                 OPENAI_API_KEY: "oa",
                 TYPESAFE_BASE_URL: "https://gateway.example.com/typesafe",
                 OPENAI_BASE_URL: "https://gateway.ai.cloudflare.com/v1/account/kevinkraemer/openai",
+                CLOUDFLARE_AI_GATEWAY_TOKEN: "cf-token",
             },
             makeDependencies: (keys) => {
                 seen = keys
@@ -44,6 +45,7 @@ describe("ask gateway wiring", () => {
             openaiApiKey: "oa",
             typesafeBaseUrl: "https://gateway.example.com/typesafe",
             openaiBaseUrl: "https://gateway.ai.cloudflare.com/v1/account/kevinkraemer/openai",
+            gatewayToken: "cf-token",
         })
     })
 })

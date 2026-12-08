@@ -7,6 +7,7 @@ export type AskKeys = {
     openaiApiKey: string
     typesafeBaseUrl?: string
     openaiBaseUrl?: string
+    gatewayToken?: string
 }
 
 const AskKeysSchema = v.object({
@@ -17,6 +18,9 @@ const AskKeysSchema = v.object({
     ),
     OPENAI_BASE_URL: v.optional(
         v.pipe(v.string(), v.url(), v.description("AI Gateway OpenAI endpoint for answer synthesis")),
+    ),
+    CLOUDFLARE_AI_GATEWAY_TOKEN: v.optional(
+        v.pipe(v.string(), v.description("Cloudflare API token sent as cf-aig-authorization")),
     ),
 })
 
@@ -31,5 +35,6 @@ export function getAskKeys(environment: unknown): Result<AskKeys, AskKeysMissing
         openaiApiKey: parsed.output.OPENAI_API_KEY,
         typesafeBaseUrl: parsed.output.TYPESAFE_BASE_URL,
         openaiBaseUrl: parsed.output.OPENAI_BASE_URL,
+        gatewayToken: parsed.output.CLOUDFLARE_AI_GATEWAY_TOKEN || undefined,
     })
 }
