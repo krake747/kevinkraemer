@@ -3,7 +3,9 @@ name: Preview
 # Shared preview worker: every PR deploys to kevinkraemer-preview, last deploy wins.
 # No cleanup job on close: deleting it would break other open PRs. Cloudflare keeps
 # workers until overwritten; Void's `project preview delete` only applies to the
-# static `--preview` model, not this full Worker with routes.
+# static `--preview` model, which refuses worker apps (measured: "--preview currently
+# supports static sites and single-page apps only"). Deploying PR code to the
+# kevinkraemer name would promote it to production traffic, so the separate name stays.
 
 on:
   pull_request:
