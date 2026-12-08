@@ -156,7 +156,7 @@ export function LabValueChartReadout(props: { format: (amount: number) => string
 
     return (
         <StackRow>
-            <PanelLabel>loss translated</PanelLabel>
+            <PanelLabel>matching gain</PanelLabel>
             <Show
                 when={model.lossEquivalent()}
                 fallback={

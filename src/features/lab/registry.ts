@@ -15,8 +15,8 @@ export type LabEntry = {
 export const LABS: Array<LabEntry> = [
     {
         id: "prospect-theory",
-        name: "Prospect Theory Playground",
-        tagline: "Three sliders and one curve about gains, losses, and why losses loom larger.",
+        name: "Prospect Theory",
+        tagline: "Gains, losses and why losses feel larger.",
         href: "/labs/prospect-theory",
         minutes: 5,
         figure: { value: "2.25×", label: "losses loom larger · 1992" },

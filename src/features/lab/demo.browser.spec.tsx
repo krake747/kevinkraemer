@@ -28,13 +28,13 @@ describe("the bet demo", () => {
 
         view.querySelector("button")?.click()
         await settle()
-        expect(view.textContent).toContain("mirror")
+        expect(view.textContent).toContain("other way round")
         expect(document.activeElement?.textContent).toContain("Lose €500 sure")
 
         const buttons = [...view.querySelectorAll("button")]
         buttons[buttons.length - 1]?.click()
         await settle()
-        expect(view.textContent).toContain("textbook pattern")
+        expect(view.textContent).toContain("pattern prospect theory predicts")
     })
 })
 
