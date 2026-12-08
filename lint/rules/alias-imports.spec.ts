@@ -37,6 +37,16 @@ tester.run("kk/alias-imports", aliasImports, {
             filename: "lint/rules/helper.ts",
             code: `import { helper } from "./helper-util"`,
         },
+        {
+            name: "relative import in middleware",
+            filename: "middleware/01-negotiation.ts",
+            code: `import { handleNegotiatedRequest } from "../src/core/site/negotiation-handler.ts"`,
+        },
+        {
+            name: "relative import in worker route",
+            filename: "routes/mcp.ts",
+            code: `import { createMcpHandler } from "../src/features/mcp/create-handler"`,
+        },
     ],
     invalid: [
         {
@@ -50,6 +60,18 @@ tester.run("kk/alias-imports", aliasImports, {
             filename: "src/features/log/card.tsx",
             code: `export { siteContent } from "../content/site-content"`,
             errors: [{ messageId: "relativeImport" }],
+        },
+        {
+            name: "alias import in middleware",
+            filename: "middleware/01-negotiation.ts",
+            code: `import { handleNegotiatedRequest } from "@core/site/negotiation-handler"`,
+            errors: [{ messageId: "aliasImport" }],
+        },
+        {
+            name: "alias import in worker route",
+            filename: "routes/mcp.ts",
+            code: `import { createMcpHandler } from "@features/mcp/create-handler"`,
+            errors: [{ messageId: "aliasImport" }],
         },
     ],
 })

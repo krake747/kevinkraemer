@@ -1,7 +1,9 @@
 # Runtime: edge negotiation, on-demand routes, preview
 
-Source of truth: `src/core/site/negotiation*.ts`, `middleware/`, `routes/`, `env.ts`,
-`void.config.ts`, and `scripts/preview.ts` for the local stack e2e runs against.
+Source of truth: `src/core/site/negotiation.ts`, `src/core/site/negotiation-handler.ts`,
+`src/core/site/negotiation-markdown.ts`, `src/core/site/negotiation-rate-limit.ts`, `middleware/`,
+`routes/`, `env.ts`, `void.config.ts`, and `scripts/preview.ts` for the local stack e2e runs
+against.
 
 ## Markdown and JSON negotiation
 
@@ -11,7 +13,8 @@ paths negotiate; `*.txt`, `*.xml`, images, `/.well-known/*`, `/assets/*`, and `/
 through. `Accept: application/json` returns a typed page descriptor; missing pages return a real 404
 problem body. No SPA fallback. Pure logic lives in `src/core/site/negotiation.ts`; orchestration
 with the rate limiter runs as plain async functions in `src/core/site/negotiation-handler.ts`.
-Conversion in `negotiation-markdown.ts`. See `docs/adr/0004-edge-negotiation-conversion.md`.
+Conversion in `src/core/site/negotiation-markdown.ts`. See
+`docs/adr/0004-edge-negotiation-conversion.md`.
 
 ## On-demand routes and preview
 

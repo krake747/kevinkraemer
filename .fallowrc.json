@@ -60,7 +60,7 @@
             },
             {
                 "name": "edge",
-                "patterns": ["middleware/**"]
+                "patterns": ["middleware/**", "routes/**"]
             }
         ],
         "rules": [
@@ -86,7 +86,7 @@
             },
             {
                 "from": "edge",
-                "allow": ["core", "edge"]
+                "allow": ["core", "features", "edge"]
             }
         ]
     },

@@ -4,7 +4,10 @@ import { afterEach, describe, expect, it, vi } from "vite-plus/test"
 
 afterEach(() => {
     vi.unstubAllGlobals()
+    vi.restoreAllMocks()
 })
+
+const FIXED_NOW_MS = 1_000_000
 
 function runRequest(
     request: Request,
@@ -12,7 +15,7 @@ function runRequest(
 ): Promise<Response> {
     return handleNegotiatedRequest(request, {
         ...context,
-        checkRateLimit: context.checkRateLimit ?? createMemoryRateLimiter(() => Date.now()).check,
+        checkRateLimit: context.checkRateLimit ?? createMemoryRateLimiter(() => FIXED_NOW_MS).check,
     })
 }
 
@@ -20,7 +23,7 @@ function testRequest(path: string, init?: RequestInit): Request {
     return new Request(`https://www.kevinkraemer.com${path}`, init)
 }
 
-describe("negotiated handler JSON errors", () => {
+describe("the negotiated handler", () => {
     it("returns an RFC 9457 problem+json 404 for a missing page", async () => {
         vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(new Response("Not found", { status: 404 }))
         const next = vi.fn<() => Promise<Response>>()
@@ -94,7 +97,7 @@ describe("negotiated handler JSON errors", () => {
         })
 
         await expect(response.text()).resolves.toBe(authored)
-        expect(globalThis.fetch).toHaveBeenCalledTimes(1)
+        expect(response.status).toBe(200)
     })
 
     it("passes an internal source read through untouched", async () => {
@@ -111,7 +114,7 @@ describe("negotiated handler JSON errors", () => {
     })
 
     it("returns 429 with Retry-After past the per-IP cap", async () => {
-        const limiter = createMemoryRateLimiter(() => Date.now())
+        const limiter = createMemoryRateLimiter(() => FIXED_NOW_MS)
         const next = vi.fn<() => Promise<Response>>(async () => new Response("ok"))
 
         let response: Response | undefined

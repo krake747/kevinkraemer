@@ -1,6 +1,6 @@
 import { defineRule } from "vite-plus/lint/plugins"
 
-import { isUnderSrc } from "./shared.js"
+import { isUnderEdge, isUnderSrc } from "./shared.js"
 
 const CODE_EXTENSIONS = new Set(["cjs", "cts", "js", "jsx", "mjs", "mts", "ts", "tsx"])
 
@@ -9,6 +9,10 @@ function isRelative(specifier) {
         return true
     }
     return specifier.startsWith("../")
+}
+
+function isAlias(specifier) {
+    return specifier.startsWith("@")
 }
 
 function extension(specifier) {
@@ -34,6 +38,8 @@ function isAllowlisted(filename) {
         return true
     }
     return (
+        filename.endsWith("src/core/site/descriptors.ts") ||
+        filename.endsWith("src/core/site/urls.ts") ||
         filename.endsWith("src/core/site/negotiation.ts") ||
         filename.endsWith("src/core/site/negotiation-descriptor.ts") ||
         filename.endsWith("src/core/site/negotiation-handler.ts") ||
@@ -50,9 +56,34 @@ export const aliasImports = defineRule({
         },
         messages: {
             relativeImport: "Use an alias import instead of relative {{specifier}}.",
+            aliasImport: "Use a relative import instead of alias {{specifier}} in edge files.",
         },
     },
     create(context) {
+        if (isUnderEdge(context.filename)) {
+            function checkEdgeImport(node) {
+                const specifier = node.source?.value
+                if (typeof specifier !== "string") {
+                    return
+                }
+                if (!isAlias(specifier)) {
+                    return
+                }
+                if (!isCodeSpecifier(specifier)) {
+                    return
+                }
+                context.report({ node, messageId: "aliasImport", data: { specifier } })
+            }
+            return {
+                ImportDeclaration: checkEdgeImport,
+                ExportAllDeclaration: checkEdgeImport,
+                ExportNamedDeclaration(node) {
+                    if (node.source !== null) {
+                        checkEdgeImport(node)
+                    }
+                },
+            }
+        }
         if (!isUnderSrc(context.filename)) {
             return {}
         }

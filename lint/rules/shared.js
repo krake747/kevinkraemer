@@ -3,6 +3,13 @@ export function isUnderSrc(filename) {
 }
 
 export function isUnderEdge(filename) {
+    if (/(^|\/)scripts\/preview\.ts$/.test(filename)) {
+        return true
+    }
+    if (isUnderSrc(filename)) {
+        return false
+    }
+
     return /(^|\/)(middleware|routes)\//.test(filename)
 }
 

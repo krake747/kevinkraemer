@@ -14,15 +14,18 @@ Solve compose in `src/routes`: read params, then `PageColumn`/`Seo` plus feature
 Sections and interactive pieces live in `src/features`, drop-in shared UI and generic behavior in
 `src/pattern` (imports only `core`, `ui`, `pattern`; takes data via props; names use `GLOSSARY.md`
 domain terms), styled primitives in `src/ui`, pure logic in `src/core` with data in `content`, edge
-code through relative imports only, with the negotiation core in `src/core/site/negotiation*.ts`
-shared by the worker middleware and the local preview server. A `feature` that two slices need moves
-down to `pattern`; never import across `features` when `pattern` fits. One exception: a `src` module
-the edge bundle imports joins the edge rule for its own imports, since the edge bundler resolves no
-aliases (`src/core/site/problem.ts` imports `./api-version.ts`, see
-`docs/adr/0004-edge-negotiation-conversion.md`). Keep the exception to modules the edge tree
-actually imports. A second exception: a `src` module a Node script loads without the alias loader
-also uses relative imports (`src/core/content/content-intake.ts` imports `./project-category.ts`,
-loaded by `scripts/content.ts`).
+entries through relative imports only, with the negotiation core in `src/core/site/negotiation.ts`,
+`src/core/site/negotiation-handler.ts`, `src/core/site/negotiation-markdown.ts`, and
+`src/core/site/negotiation-rate-limit.ts` shared by the worker middleware and the local preview
+server. A `feature` that two slices need moves down to `pattern`; never import across `features`
+when `pattern` fits. One exception: a `src` module the edge bundle imports joins the edge rule for
+its own imports, since the edge bundler resolves no aliases (`src/core/site/problem.ts` imports
+`./api-version.ts`, see `docs/adr/0004-edge-negotiation-conversion.md`). Keep the exception to
+modules the edge tree actually imports. A second exception: a `src` module a Node script loads
+without the alias loader also uses relative imports (`src/core/content/content-intake.ts` imports
+`./project-category.ts`, loaded by `scripts/content.ts`). Transitive `src` modules below the edge
+entries keep `@` aliases, resolved by the build; only direct edge entries plus the modules they pull
+into the bundle stay relative.
 
 ## Keep `src/ui` Solid only
 
@@ -33,11 +36,12 @@ to the feature that owns them, so `src/ui` holds no page-level composition.
 ## Serve request-time routes from `src/routes`, logic from `src/features`
 
 Why a host's request/response shape leaks into an endpoint's own policy, and a route that exists
-only in production cannot be exercised by `vite`. Solve put an on-demand endpoint in
-`src/routes/<name>.ts` with its transport policy (methods, CORS, problem bodies) at the top of the
-file; the handler lives in `src/features/<name>/` behind a `Request -> Response` function. The
-preview server (`scripts/preview.ts`) exercises them from the built server bundle; production serves
-`/ask` and `/mcp` from `routes/`.
+only in production cannot be exercised by `vite`. Solve put the transport policy (methods, CORS,
+problem bodies) in `src/features/<name>/` behind a `Request -> Response` function; both route trees
+stay thin delegates. `src/routes/<name>.ts` serves the static build plus preview bundle, root
+`routes/<name>.ts` serves production on Workers. The preview server (`scripts/preview.ts`) exercises
+the built bundle with file-backed origin reads plus local `_headers` and `_redirects` handling; that
+file serving is local only and intentionally not shared with core.
 
 ## Shape routes by kind: `page` vs `endpoint`, with two exemptions
 
