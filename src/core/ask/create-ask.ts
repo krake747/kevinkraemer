@@ -11,7 +11,11 @@ export type Ask = (rawRequest: unknown, abortSignal: AbortSignal) => Promise<Res
 
 function createAskDependencies(keys: AskKeys): AskDependencies {
     return {
-        judge: createJudge(keys.typesafeApiKey, { baseURL: keys.typesafeBaseUrl, gatewayToken: keys.gatewayToken }),
+        judge: createJudge(keys.typesafeApiKey, {
+            baseURL: keys.typesafeBaseUrl,
+            gatewayToken: keys.gatewayToken,
+            compression: keys.typesafeBaseUrl === undefined ? undefined : false,
+        }),
         answer: createAnswerer(keys.openaiApiKey, { baseURL: keys.openaiBaseUrl, gatewayToken: keys.gatewayToken }),
     }
 }

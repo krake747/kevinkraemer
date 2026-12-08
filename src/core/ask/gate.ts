@@ -80,7 +80,7 @@ export function parseJudgment(
 }
 
 export const createJudge =
-    (apiKey: string, options?: { baseURL?: string; gatewayToken?: string }) =>
+    (apiKey: string, options?: { baseURL?: string; gatewayToken?: string; compression?: false }) =>
     (
         question: string,
         tapePrints: TapePrint[],
@@ -90,6 +90,7 @@ export const createJudge =
             const client = new TypeSafeClient({
                 apiKey,
                 baseURL: options?.baseURL,
+                compression: options?.compression,
                 defaultHeaders:
                     options?.gatewayToken === undefined
                         ? undefined
