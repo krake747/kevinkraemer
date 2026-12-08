@@ -29,7 +29,7 @@ export default function LabsProspectTheoryRoute() {
         <DetailPage
             seo={{
                 title: "Prospect Theory · Labs",
-                description: "Loss aversion, framing, and reference points, with one configurable value curve.",
+                description: "Loss aversion, framing, and reference points, drawn from risk and software practice.",
                 path: "/labs/prospect-theory",
             }}
         >
@@ -37,7 +37,7 @@ export default function LabsProspectTheoryRoute() {
             <article class="mx-auto max-w-4xl">
                 <header class="animate-rise">
                     <TerminalCommandHeader command="cat prospect-theory.md" class="mb-4" />
-                    <PageHeaderTitle>Prospect Theory for Engineers</PageHeaderTitle>
+                    <PageHeaderTitle>Prospect Theory</PageHeaderTitle>
                 </header>
                 <div class="mt-8 flex flex-col gap-8">
                     <LabArticleWhat />
