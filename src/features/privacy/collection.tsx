@@ -10,9 +10,9 @@ export function PrivacyCollection() {
                     while you read.
                 </p>
                 <p>
-                    The site is hosted on Netlify. Like any web host, it processes standard request logs (IP address,
-                    requested URL, timestamp, user agent) to serve pages and protect against abuse. These logs are under
-                    Netlify's control and are not used by this site for profiling or marketing.
+                    The site is hosted on Cloudflare Workers. Like any web host, it processes standard request logs (IP
+                    address, requested URL, timestamp, user agent) to serve pages and protect against abuse. These logs
+                    are under Cloudflare's control and are not used by this site for profiling or marketing.
                 </p>
             </DocumentSectionBody>
         </DocumentSection>

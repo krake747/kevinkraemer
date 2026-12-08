@@ -1,16 +1,12 @@
 import * as v from "valibot"
 
-import { decodeHtmlEntities } from "../../../src/core/search/entities.ts"
-import { apiVersion } from "../../../src/core/site/api-version.ts"
-import type {
-    AgentView,
-    AgentViewEndpoint,
-    FileDescriptor,
-    PageDescriptor,
-} from "../../../src/core/site/descriptors.ts"
-import { originFor } from "../../../src/core/site/origin.ts"
-import { JSON_CONTENT_TYPE } from "../../../src/core/site/respond.ts"
-import { NEGOTIATED_VARY } from "../../../src/core/site/vary.ts"
+import { decodeHtmlEntities } from "../search/entities.ts"
+import { apiVersion } from "./api-version.ts"
+import type { AgentView, AgentViewEndpoint, FileDescriptor, PageDescriptor } from "./descriptors.ts"
+import { RATE_LIMIT_MAX_REQUESTS } from "./negotiation-rate-limit.ts"
+import { originFor } from "./origin.ts"
+import { JSON_CONTENT_TYPE } from "./respond.ts"
+import { NEGOTIATED_VARY } from "./vary.ts"
 
 const TITLE_PATTERN = /<title[^>]*>([\s\S]*?)<\/title>/i
 const META_TAG_PATTERN = /<meta\s[^>]*>/gi
@@ -25,6 +21,7 @@ function parseAttributes(tag: string): Record<string, string> {
     for (const match of tag.matchAll(ATTRIBUTE_PATTERN)) {
         attributes[match[1]?.toLowerCase() ?? ""] = match[3] ?? match[4] ?? ""
     }
+
     return attributes
 }
 
@@ -38,6 +35,7 @@ export function extractPageMeta(html: string): { title: string; description: str
             description = attributes["content"] ?? ""
         }
     }
+
     return {
         title: normalizeWhitespace(title),
         description: normalizeWhitespace(description),
@@ -120,7 +118,7 @@ export function buildAgentView(origin: string, doc: unknown): AgentView {
                 "All endpoints are unauthenticated public GETs and POSTs. No API keys exist and none are required.",
         },
         rateLimits: {
-            requestsPerMinute: 600,
+            requestsPerMinute: RATE_LIMIT_MAX_REQUESTS,
             scope: "per address across pages, negotiated representations, and API paths",
             headers: ["RateLimit-Limit", "RateLimit-Remaining", "RateLimit-Reset"],
             onExceeded: "HTTP 429 with Retry-After plus an RFC 9457 problem envelope.",

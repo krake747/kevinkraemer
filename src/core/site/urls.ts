@@ -1,5 +1,5 @@
-import { originFor } from "@core/site/origin"
-import { site } from "@core/site/site-meta"
+import { originFor } from "./origin.ts"
+import { site } from "./site-meta.ts"
 
 export const origin = originFor(site.url)
 

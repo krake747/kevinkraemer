@@ -7,5 +7,11 @@
             "command": ["npx", "@playwright/mcp@latest"],
             "enabled": true,
         },
+        "servers": {
+            "cloudflare-api": {
+                "type": "remote",
+                "url": "https://mcp.cloudflare.com/mcp",
+            },
+        },
     },
 }

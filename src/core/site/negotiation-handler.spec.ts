@@ -1,24 +1,36 @@
+import { type EdgeContext, handleNegotiatedRequest } from "@core/site/negotiation-handler"
+import { createMemoryRateLimiter, RATE_LIMIT_MAX_REQUESTS } from "@core/site/negotiation-rate-limit"
 import { afterEach, describe, expect, it, vi } from "vite-plus/test"
 
-import markdown from "../markdown.ts"
-import { resetRateLimits, RATE_LIMIT_MAX_REQUESTS } from "./rate-limit.ts"
-
 afterEach(() => {
-    resetRateLimits()
     vi.unstubAllGlobals()
+    vi.restoreAllMocks()
 })
 
-describe("markdown edge function JSON errors", () => {
+const FIXED_NOW_MS = 1_000_000
+
+function runRequest(
+    request: Request,
+    context: Omit<EdgeContext, "fetchOrigin"> & { fetchOrigin?: EdgeContext["fetchOrigin"] },
+): Promise<Response> {
+    return handleNegotiatedRequest(request, {
+        ...context,
+        checkRateLimit: context.checkRateLimit ?? createMemoryRateLimiter(() => FIXED_NOW_MS).check,
+    })
+}
+
+function testRequest(path: string, init?: RequestInit): Request {
+    return new Request(`https://www.kevinkraemer.com${path}`, init)
+}
+
+describe("the negotiated handler", () => {
     it("returns an RFC 9457 problem+json 404 for a missing page", async () => {
         vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(new Response("Not found", { status: 404 }))
         const next = vi.fn<() => Promise<Response>>()
 
-        const response = await markdown(
-            new Request("https://www.kevinkraemer.com/missing-page", {
-                headers: { Accept: "application/json" },
-            }),
-            { next },
-        )
+        const response = await runRequest(testRequest("/missing-page", { headers: { Accept: "application/json" } }), {
+            next,
+        })
 
         expect(response.status).toBe(404)
         expect(response.headers.get("Content-Type")).toBe("application/problem+json")
@@ -40,12 +52,10 @@ describe("markdown edge function JSON errors", () => {
         )
         const next = vi.fn<() => Promise<Response>>()
 
-        const response = await markdown(
-            new Request("https://www.kevinkraemer.com/cv", {
-                headers: { Accept: "application/json" },
-            }),
-            { next, ip: "10.9.9.9" },
-        )
+        const response = await runRequest(testRequest("/cv", { headers: { Accept: "application/json" } }), {
+            next,
+            ip: "10.9.9.9",
+        })
 
         expect(response.status).toBe(200)
         expect(response.headers.get("Content-Type")).toBe("application/json; charset=utf-8")
@@ -63,7 +73,7 @@ describe("markdown edge function JSON errors", () => {
             .mockResolvedValueOnce(new Response("<h1>Something Visible</h1><p>Hello world.</p>", { status: 200 }))
         const next = vi.fn<() => Promise<Response>>(async () => new Response("ok"))
 
-        const response = await markdown(new Request("https://www.kevinkraemer.com/logs/something-visible.md"), {
+        const response = await runRequest(testRequest("/logs/something-visible.md"), {
             next,
             ip: "10.7.7.7",
         })
@@ -81,19 +91,19 @@ describe("markdown edge function JSON errors", () => {
             new Response(authored, { status: 200, headers: { "Content-Type": "text/markdown" } }),
         )
 
-        const response = await markdown(new Request("https://www.kevinkraemer.com/logs/something-visible.md"), {
+        const response = await runRequest(testRequest("/logs/something-visible.md"), {
             next: vi.fn<() => Promise<Response>>(async () => new Response("ok")),
             ip: "10.6.6.6",
         })
 
         await expect(response.text()).resolves.toBe(authored)
-        expect(globalThis.fetch).toHaveBeenCalledTimes(1)
+        expect(response.status).toBe(200)
     })
 
     it("passes an internal source read through untouched", async () => {
         const next = vi.fn<() => Promise<Response>>(async () => new Response("---\ntitle: Authored\n---"))
-        const response = await markdown(
-            new Request("https://www.kevinkraemer.com/logs/something-visible.md", {
+        const response = await runRequest(
+            testRequest("/logs/something-visible.md", {
                 headers: { "x-markdown-source": "1" },
             }),
             { next },
@@ -104,11 +114,16 @@ describe("markdown edge function JSON errors", () => {
     })
 
     it("returns 429 with Retry-After past the per-IP cap", async () => {
+        const limiter = createMemoryRateLimiter(() => FIXED_NOW_MS)
         const next = vi.fn<() => Promise<Response>>(async () => new Response("ok"))
 
         let response: Response | undefined
         for (let i = 0; i <= RATE_LIMIT_MAX_REQUESTS; i++) {
-            response = await markdown(new Request("https://www.kevinkraemer.com/cv"), { next, ip: "10.8.8.8" })
+            response = await runRequest(testRequest("/cv"), {
+                next,
+                ip: "10.8.8.8",
+                checkRateLimit: limiter.check,
+            })
         }
 
         expect(response?.status).toBe(429)

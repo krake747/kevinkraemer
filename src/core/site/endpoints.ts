@@ -361,7 +361,7 @@ export const endpoints: Endpoint[] = [
             operationId: "getPrivacyPage",
             summary: "Privacy statement",
             description:
-                "Data handling facts: static output, no analytics, no tracking, no cookies, localStorage limited to the theme preference, Netlify request logs.",
+                "Data handling facts: static output, no analytics, no tracking, no cookies, localStorage limited to the theme preference, Cloudflare request logs.",
         }),
     },
     {
@@ -377,7 +377,7 @@ export const endpoints: Endpoint[] = [
             operationId: "getCreditsPage",
             summary: "Credits",
             description:
-                "Colophon: Solid app prerendered to static pages, Tailwind CSS, Valibot schemas, Pagefind search, Netlify hosting with /ask and /mcp functions, Jev System One triage gate, OpenAI answers with nothing stored.",
+                "Colophon: Solid app prerendered to static pages, Tailwind CSS, Valibot schemas, Pagefind search, Cloudflare Workers hosting with /ask and /mcp worker routes, Jev System One triage gate, OpenAI answers with nothing stored.",
         }),
     },
     {

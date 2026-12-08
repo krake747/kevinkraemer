@@ -7,7 +7,7 @@ const root = new URL("../..", import.meta.url).pathname
 
 const IGNORED_PREFIXES = [".agents/", ".opencode/"]
 const IGNORED_PATHS = ["src/generated"]
-const PATH_PATTERN = /`((?:src|docs|scripts|netlify|e2e)\/[A-Za-z0-9_./-]+?)`/g
+const PATH_PATTERN = /`((?:src|docs|scripts|e2e)\/[A-Za-z0-9_./-]+?)`/g
 const LINK_PATTERN = /\]\(([^)\s]+)\)/g
 const LINE_POINTER_PATTERN =
     /[A-Za-z0-9_./[\]-]+\.(?:tsx?|mts|mjs|cjs|js|css|md|json|toml|ya?ml):(\d+)(?:-\d+)?(?![\w:])/g

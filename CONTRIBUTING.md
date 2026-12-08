@@ -25,7 +25,9 @@ index, so run `vpr build` once before you test search.
 Doppler, never in files.
 
 - Local: `doppler run -- vp dev`, or any command that needs them.
-- Deploy: Doppler syncs them into the Netlify environment variables.
+- Deploy: sync them to the `kevinkraemer` Worker before deploying (`doppler secrets download` piped
+  to `wrangler secret bulk`, or render a file outside the repo and `void secret sync` it).
+  `void deploy` refuses to upload when a required name is missing remotely.
 - CI needs no keys: tests use fake keys and the static build does not read them.
 
 Without keys, all works except `/ask`.
@@ -82,5 +84,5 @@ and what you left for CI. The rules for this are in
 
 ## Deploy
 
-Netlify builds and serves the prerendered client plus the `/ask` and `/mcp` function. Details are in
-[`docs/runtime.md`](docs/runtime.md).
+Cloudflare Workers serve the prerendered client plus the `/ask` and `/mcp` routes, deployed with
+Void. Details are in [`docs/runtime.md`](docs/runtime.md).

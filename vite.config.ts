@@ -2,6 +2,7 @@ import solid from "@solidjs/vite-plugin"
 import tailwindcss from "@tailwindcss/vite"
 import { fileRoutes } from "filesystem-routing/vite"
 import { defineConfig, lazyPlugins } from "vite-plus"
+import { voidPlugin } from "void"
 
 export default defineConfig({
     fmt: {
@@ -183,7 +184,7 @@ export default defineConfig({
                 },
             },
         ],
-        ignorePatterns: ["dist", "scripts/prerender.ts", ".agents/**"],
+        ignorePatterns: ["dist", ".cloudflare", "scripts/prerender.ts", "scripts/preview.ts", ".agents/**"],
         jsPlugins: [
             {
                 name: "kk",
@@ -211,9 +212,11 @@ export default defineConfig({
                 middleware: "./src/middleware.ts",
             },
             ssr: true,
+            env: false,
         }),
         fileRoutes({ httpMethods: true }),
         tailwindcss(),
+        ...(process.env.VOID_STATIC_BUILD === "1" ? [] : [voidPlugin()]),
     ]),
     resolve: { tsconfigPaths: true },
     optimizeDeps: { exclude: ["@ui-sdk/core"] },

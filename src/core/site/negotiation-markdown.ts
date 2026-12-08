@@ -1,7 +1,7 @@
 import Turndown from "turndown"
 import { gfm } from "turndown-plugin-gfm"
 
-import { cleanHtml } from "../../../src/core/content/html.ts"
+import { cleanHtml } from "../content/html.ts"
 
 const turndown = new Turndown({
     headingStyle: "atx",

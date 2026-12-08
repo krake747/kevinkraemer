@@ -1,13 +1,12 @@
-import { describe, expect, it } from "vite-plus/test"
-
-import { apiVersion } from "../../../src/core/site/api-version.ts"
+import { apiVersion } from "@core/site/api-version"
 import {
     agentViewResponse,
     buildAgentView,
     extractPageMeta,
     fileDescriptorResponse,
     pageDescriptorResponse,
-} from "./descriptor.ts"
+} from "@core/site/negotiation-descriptor"
+import { describe, expect, it } from "vite-plus/test"
 
 describe("page metadata", () => {
     it("reads the title and the description meta tag", () => {

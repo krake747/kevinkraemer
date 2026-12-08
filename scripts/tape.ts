@@ -73,13 +73,13 @@ function joinData(dataFiles: string[]): string {
 const staticContent: Record<string, string> = {
     "/contact": `Email: ${site.email}. GitHub: github.com/krake747. LinkedIn: linkedin.com/in/kevin-kraemer-5b1a0583/.
 Based in Luxembourg (CET), replies in about two business days, open to roles and collaborations.`,
-    "/privacy": `No analytics, no tracking, no cookies. The site is static output served by Netlify, which records request logs.
+    "/privacy": `No analytics, no tracking, no cookies. The site is static output served by Cloudflare Workers, which records request logs.
 localStorage stores only the theme preference (light or dark). No personal data is collected or sold.`,
     "/developers": `Machine-readable endpoints: llms.txt (site index), llms-full.txt (every log entry), openapi.json (OpenAPI),
 .well-known/api-catalog (RFC 9264 linkset), rss.xml, sitemap. Every page also serves markdown for Accept: text/markdown
 and a typed JSON descriptor for Accept: application/json.`,
     "/credits": `Colophon: the site is one Solid app prerendered to static pages, styled with Tailwind CSS, schemas with Valibot,
-search with Pagefind, hosted on Netlify with /ask and /mcp as functions. Ask triages through Jev System One and answers
+search with Pagefind, hosted on Cloudflare Workers with /ask and /mcp as worker routes. Ask triages through Jev System One and answers
 with OpenAI from published pages, storing nothing.`,
 }
 

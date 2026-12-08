@@ -1,0 +1,49 @@
+name: Preview
+
+# Shared preview worker: every PR deploys to kevinkraemer-preview, last deploy wins.
+# No cleanup job on close: deleting it would break other open PRs. Cloudflare keeps
+# workers until overwritten; Void's `project preview delete` only applies to the
+# static `--preview` model, which refuses worker apps (measured: "--preview currently
+# supports static sites and single-page apps only"). Deploying PR code to the
+# kevinkraemer name would promote it to production traffic, so the separate name stays.
+
+on:
+  pull_request:
+    types: [opened, synchronize, reopened]
+
+permissions:
+  contents: read
+  pull-requests: write
+
+concurrency:
+  group: ${{ github.workflow }}-pr-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  deploy:
+    name: Preview deploy
+    if: github.event.pull_request.head.repo.full_name == github.repository && github.actor != 'dependabot[bot]'
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v7
+
+      - name: Setup Vite+ and install dependencies
+        uses: ./.github/actions/setup
+
+      - name: Deploy preview Worker
+        env:
+          VOID_WORKER_NAME: kevinkraemer-preview
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: pnpm exec void deploy --platform cloudflare
+
+      - name: Comment preview URL
+        env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+          URL: https://kevinkraemer-preview.kraemer-kevin747.workers.dev
+        run: |
+          if ! gh pr view "$PR" --json comments --jq '.comments[].body' | grep -qF "$URL"; then
+            gh pr comment "$PR" --body "Preview: $URL (shared worker, no secrets: /ask answers 503 here)"
+          fi

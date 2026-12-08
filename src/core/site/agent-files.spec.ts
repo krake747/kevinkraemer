@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from "node:fs"
+import { readFileSync } from "node:fs"
 import { resolve } from "node:path"
 
 import { apiVersion } from "@core/site/api-version"
@@ -195,13 +195,6 @@ describe("the logs guide", () => {
 })
 
 describe("the deployment", () => {
-    it("keeps test files out of the Netlify edge-function entrypoint directory", () => {
-        const edgeFunctionFiles = readdirSync(resolve(process.cwd(), "netlify/edge-functions"))
-        const testFiles = edgeFunctionFiles.filter((file) => /\.(spec|test)\.ts$/.test(file))
-
-        expect(testFiles).toEqual([])
-    })
-
     it("has no SPA fallback masking real 404 responses", () => {
         let exists = true
         try {

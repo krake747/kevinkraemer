@@ -53,6 +53,7 @@ them via `docs/agents/domain.md`.
 | 0009 | Agent discovery without a robots directive         |
 | 0010 | Build-time script hashes for a strict CSP          |
 | 0012 | The theme change reveals from the toggle           |
+| 0013 | Netlify removal with owned preview server          |
 
 ## Review
 

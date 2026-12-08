@@ -1,6 +1,4 @@
-import { describe, expect, it } from "vite-plus/test"
-
-import { apiVersion } from "../../../src/core/site/api-version.ts"
+import { apiVersion } from "@core/site/api-version"
 import {
     apiNotFoundResponse,
     isAgentMode,
@@ -16,7 +14,8 @@ import {
     wantsMarkdown,
     wantsMarkdownExtension,
     withVary,
-} from "./negotiation.ts"
+} from "@core/site/negotiation"
+import { describe, expect, it } from "vite-plus/test"
 
 describe("metering", () => {
     it.each([
@@ -255,6 +254,7 @@ describe("Vary header handling", () => {
     it("preserves status and body", () => {
         const response = withVary(new Response("payload", { status: 404 }), "Accept")
         expect(response.status).toBe(404)
+
         return expect(response.text()).resolves.toBe("payload")
     })
 })

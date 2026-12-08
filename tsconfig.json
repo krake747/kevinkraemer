@@ -26,7 +26,6 @@
     "include": [
         "src",
         "scripts",
-        "netlify",
         "e2e",
         "lint",
         "vite.config.ts",
@@ -35,5 +34,5 @@
         "vitest.setup.ts",
         "playwright.config.ts"
     ],
-    "exclude": ["scripts/prerender.ts"]
+    "exclude": ["scripts/prerender.ts", "scripts/preview.ts", "env.ts", "void.config.ts", "routes", "middleware"]
 }

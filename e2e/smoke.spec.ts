@@ -9,25 +9,48 @@ async function waitForHydration(page: Page) {
 }
 
 test("prerendered routes hydrate without browser errors", async ({ page }) => {
+    test.slow()
     const failures: string[] = []
+    let currentPath = ""
     page.on("pageerror", (error) => failures.push(`${error.name}: ${error.message}`))
     page.on("console", (message) => {
         const text = message.text()
+        if (currentPath === "/404" && /status of 404/.test(text)) {
+            return
+        }
         if (message.type() === "error" || /Hydration|unclaimed server-rendered/.test(text)) {
             failures.push(`${message.type()}: ${text}`)
         }
     })
+    page.on("requestfailed", (request) => {
+        const errorText = request.failure()?.errorText ?? ""
+        if (errorText === "net::ERR_ABORTED") {
+            return
+        }
+        failures.push(`requestfailed: ${request.method()} ${request.url()} ${errorText}`)
+    })
+    page.on("response", (response) => {
+        if (response.status() >= 400 && !(currentPath === "/404" && response.status() === 404)) {
+            failures.push(`http ${response.status()}: ${response.request().method()} ${response.url()}`)
+        }
+    })
 
     const routes = [
-        ...prerenderedRoutes().filter((route) => route !== "/scalar" && route !== "/404"),
+        ...prerenderedRoutes().filter((route) => route !== "/404"),
+        "/404",
         "/logs?q=zzzz-no-such-post",
         "/search?q=memo",
     ]
 
     for (const path of routes) {
+        const before = failures.length
+        currentPath = path
         await page.goto(path)
-        await page.locator(HYDRATED).waitFor({ state: "attached" })
-        expect(failures, `${path} logged browser errors`).toEqual([])
+        if (path !== "/scalar") {
+            await page.locator(HYDRATED).waitFor({ state: "attached" })
+        }
+        await page.waitForTimeout(1000)
+        expect(failures.slice(before), `${path} logged browser errors`).toEqual([])
     }
 
     await page.goto("/")
@@ -131,7 +154,7 @@ test("trust pages are indexable with cross-links", async ({ page }) => {
     expect(about).toContain('href="/contact"')
     expect(about).toContain('href="/cv"')
     const privacy = (await (await page.request.get("/privacy")).text()).toLowerCase()
-    expect(privacy).toContain("netlify")
+    expect(privacy).toContain("cloudflare")
     expect(privacy).toContain("theme")
     expect(privacy).not.toContain("market mode")
     expect(privacy).not.toContain("google analytics")

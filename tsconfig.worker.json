@@ -1,0 +1,8 @@
+{
+    "extends": "./tsconfig.json",
+    "compilerOptions": {
+        "types": ["node", "void/env"]
+    },
+    "include": ["env.ts", "void.config.ts", "routes", "middleware", "src/core/site/turndown-plugin-gfm.d.ts"],
+    "exclude": []
+}

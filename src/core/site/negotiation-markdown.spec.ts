@@ -1,6 +1,5 @@
+import { htmlToMarkdown } from "@core/site/negotiation-markdown"
 import { describe, expect, it } from "vite-plus/test"
-
-import { htmlToMarkdown } from "./markdown.ts"
 
 describe("HTML to Markdown", () => {
     it("converts content and removes site chrome", () => {
