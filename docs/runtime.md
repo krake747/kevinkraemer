@@ -1,8 +1,7 @@
 # Runtime: edge negotiation, on-demand routes, preview
 
-Source of truth: `src/core/site/negotiation*.ts`, `middleware/`, `routes/`, `env.ts`, and
-`void.config.ts`. The Netlify entry (`netlify/edge-functions/markdown.ts`, `netlify.toml`,
-`scripts/function.ts`) is only the local preview emulator e2e runs against.
+Source of truth: `src/core/site/negotiation*.ts`, `middleware/`, `routes/`, `env.ts`,
+`void.config.ts`, and `scripts/preview.ts` for the local stack e2e runs against.
 
 ## Markdown and JSON negotiation
 
@@ -17,12 +16,10 @@ Conversion in `negotiation-markdown.ts`. See `docs/adr/0004-edge-negotiation-con
 ## On-demand routes and preview
 
 `/ask` and `/mcp` are file-system routes whose handlers live in `src/features/` behind
-`Request -> Response`. `scripts/function.ts` emits `dist/functions/api.mjs` and declares both paths
-in its inline `config`. The MCP server card is a static file; the edge layer stamps its media type.
-`pnpm preview` serves `dist/client/` with the function and edge function through the Netlify CLI and
-is the local stack exercising negotiation; e2e runs against it. Production serves the same handlers
-from a Cloudflare Worker (`middleware/`, `routes/`). The shared negotiation code lives in
-`src/core/site/negotiation*.ts`; the Netlify entry is a thin adapter over it.
+`Request -> Response`. The MCP server card is a static file; the edge layer stamps its media type.
+`pnpm preview` serves `dist/client/` through `scripts/preview.ts`, a Node server running the same
+negotiation program as production with file-backed origin reads; e2e runs against it. Production
+serves the same handlers from a Cloudflare Worker (`middleware/`, `routes/`).
 
 Response headers come from `buildHeaders()` in `src/core/site/site-files.ts`, which `pnpm generate`
 writes to `public/_headers` on every build, so edit the builder, never the file. After prerender,

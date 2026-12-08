@@ -184,7 +184,7 @@ export default defineConfig({
                 },
             },
         ],
-        ignorePatterns: ["dist", ".cloudflare", "scripts/prerender.ts", ".agents/**"],
+        ignorePatterns: ["dist", ".cloudflare", "scripts/prerender.ts", "scripts/preview.ts", ".agents/**"],
         jsPlugins: [
             {
                 name: "kk",

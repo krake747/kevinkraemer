@@ -1,8 +1,8 @@
 # Architecture: Solid plus Vite
 
 Source of truth: `vite.config.ts`, `src/routes/**`, `src/app.tsx`, `src/document.tsx`,
-`src/features/**`, `src/pattern/**`, `src/core/**`, `content/**`, plus the thin Netlify preview
-adapter in `netlify/edge-functions/**`.
+`src/features/**`, `src/pattern/**`, `src/core/**`, `content/**`, plus the worker runtime in
+`middleware/**`, `routes/**`, and the local preview server in `scripts/preview.ts`.
 
 A change is done when every file sits behind its `boundary`.
 
@@ -15,10 +15,10 @@ Sections and interactive pieces live in `src/features`, drop-in shared UI and ge
 `src/pattern` (imports only `core`, `ui`, `pattern`; takes data via props; names use `GLOSSARY.md`
 domain terms), styled primitives in `src/ui`, pure logic in `src/core` with data in `content`, edge
 code through relative imports only, with the negotiation core in `src/core/site/negotiation*.ts`
-shared by the worker middleware and the Netlify preview adapter. A `feature` that two slices need
-moves down to `pattern`; never import across `features` when `pattern` fits. One exception: a `src`
-module the edge bundle imports joins the edge rule for its own imports, since the edge bundler
-resolves no aliases (`src/core/site/problem.ts` imports `./api-version.ts`, see
+shared by the worker middleware and the local preview server. A `feature` that two slices need moves
+down to `pattern`; never import across `features` when `pattern` fits. One exception: a `src` module
+the edge bundle imports joins the edge rule for its own imports, since the edge bundler resolves no
+aliases (`src/core/site/problem.ts` imports `./api-version.ts`, see
 `docs/adr/0004-edge-negotiation-conversion.md`). Keep the exception to modules the edge tree
 actually imports. A second exception: a `src` module a Node script loads without the alias loader
 also uses relative imports (`src/core/content/content-intake.ts` imports `./project-category.ts`,
@@ -35,8 +35,9 @@ to the feature that owns them, so `src/ui` holds no page-level composition.
 Why a host's request/response shape leaks into an endpoint's own policy, and a route that exists
 only in production cannot be exercised by `vite`. Solve put an on-demand endpoint in
 `src/routes/<name>.ts` with its transport policy (methods, CORS, problem bodies) at the top of the
-file; the handler lives in `src/features/<name>/` behind a `Request -> Response` function. Deploys
-through `scripts/function.ts`.
+file; the handler lives in `src/features/<name>/` behind a `Request -> Response` function. The
+preview server (`scripts/preview.ts`) exercises them from the built server bundle; production serves
+`/ask` and `/mcp` from `routes/`.
 
 ## Shape routes by kind: `page` vs `endpoint`, with two exemptions
 

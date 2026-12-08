@@ -50,12 +50,12 @@ paste the passing run. The PR Evidence section carries both.
   only in the `browser` project: `node` runs the server build, where effects never run, so a node
   probe of timers or effects proves nothing. Throwaway probe specs use the `*.probe.*` name and
   never run; the `test.exclude` in `vitest.config.ts` keeps them out of both projects.
-- **E2E `e2e/**`** Why smoke proves wiring across pages, hydration, and the edge function. Solve
-  `playwright.config.ts` `webServer: pnpm preview` (the Netlify CLI builds and serves the production
-  stack), wait on `html[data-hydrated]` (set by `onHydrationEnd` in `src/app.tsx`) before
-  interacting, then assert via `toBeVisible` and `toHaveAttribute`. The preview command builds what
-  it serves, so start it once and let `reuseExistingServer` reuse it; run `pnpm build` alone only
-  when the prerendered output is itself the question.
+- **E2E `e2e/**`** Why smoke proves wiring across pages, hydration, and the edge layer. Solve
+  `playwright.config.ts` `webServer: pnpm preview` (`scripts/preview.ts` serves the production stack
+  with the same negotiation program), wait on `html[data-hydrated]` (set by `onHydrationEnd` in
+  `src/app.tsx`) before interacting, then assert via `toBeVisible` and `toHaveAttribute`. The
+  preview command builds what it serves, so start it once and let `reuseExistingServer` reuse it;
+  run `pnpm build` alone only when the prerendered output is itself the question.
 
 ## Mocking: mock the `boundary`, not the behavior
 
@@ -75,7 +75,7 @@ Why an agent that stops a server destroys the developer's session and its own HM
 first with `curl -sf http://localhost:5173/`; if it answers, work against it. Never stop or kill a
 server you did not start. If you must start one, leave it running when you are done or ask first.
 `pnpm dev` serves 5173; Playwright runs `pnpm preview --port 4321`, while a bare `pnpm preview`
-keeps the Netlify CLI default port.
+serves the default port 8888.
 
 ## Visual probing: `scripts/probe.mts`
 

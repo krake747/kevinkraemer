@@ -2,7 +2,6 @@
     "$schema": "./node_modules/fallow/schema.json",
     "entry": [
         "public/rss.css",
-        "netlify/edge-functions/markdown.ts",
         "void.config.ts",
         "env.ts",
         "routes/*.ts",
@@ -36,12 +35,7 @@
         "maxCrap": 30,
         "ignore": ["scripts/**"]
     },
-    "ignoreExports": [
-        {
-            "file": "netlify/edge-functions/markdown.ts",
-            "exports": ["config"]
-        }
-    ],
+    "ignoreExports": [],
     "boundaries": {
         "zones": [
             {
@@ -66,7 +60,7 @@
             },
             {
                 "name": "edge",
-                "patterns": ["netlify/edge-functions/**"]
+                "patterns": ["middleware/**"]
             }
         ],
         "rules": [

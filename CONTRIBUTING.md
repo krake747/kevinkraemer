@@ -84,5 +84,5 @@ and what you left for CI. The rules for this are in
 
 ## Deploy
 
-Netlify builds and serves the prerendered client plus the `/ask` and `/mcp` function. Details are in
-[`docs/runtime.md`](docs/runtime.md).
+Cloudflare Workers serve the prerendered client plus the `/ask` and `/mcp` routes, deployed with
+Void. Details are in [`docs/runtime.md`](docs/runtime.md).
