@@ -54,8 +54,9 @@ paste the passing run. The PR Evidence section carries both.
   `playwright.config.ts` `webServer: pnpm preview` (`scripts/preview.ts` serves the production stack
   with the same negotiation program), wait on `html[data-hydrated]` (set by `onHydrationEnd` in
   `src/app.tsx`) before interacting, then assert via `toBeVisible` and `toHaveAttribute`. The
-  preview command builds what it serves, so start it once and let `reuseExistingServer` reuse it;
-  run `pnpm build` alone only when the prerendered output is itself the question.
+  preview command serves `dist/` as built, so run `pnpm build` first, then start it once and let
+  `reuseExistingServer` reuse it; run `pnpm build` alone only when the prerendered output is itself
+  the question.
 
 ## Mocking: mock the `boundary`, not the behavior
 

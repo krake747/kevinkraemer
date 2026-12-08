@@ -96,6 +96,9 @@ jobs:
       - name: Install Playwright browsers
         run: vpx playwright install --with-deps chromium
 
+      - name: Build site
+        run: vpr build
+
       - name: Run E2E
         run: vpx playwright test
 
