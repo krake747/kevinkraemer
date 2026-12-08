@@ -41,8 +41,8 @@ export function createLabValueModel(initial: LabValueParams = PROSPECT_MEDIANS) 
 
         return points
     }
-    const yours = createMemo(() => sample(params(), -200, 200, 101))
-    const textbook = createMemo(() => sample(PROSPECT_MEDIANS, -200, 200, 101))
+    const yours = createMemo(() => sample(params(), -400, 400, 161))
+    const textbook = createMemo(() => sample(PROSPECT_MEDIANS, -400, 400, 161))
     const series = createMemo((): Array<LineChartSeries> => {
         return [
             { id: "textbook", tone: "ghost", points: textbook(), dash: "5 4", width: 1.5 },

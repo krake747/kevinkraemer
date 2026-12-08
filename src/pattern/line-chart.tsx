@@ -1,5 +1,6 @@
+import { createMediaQuery } from "@solid-primitives/media"
 import type { ComponentProps } from "@solidjs/web"
-import { cx } from "@ui/cva.config"
+import { cva, cx } from "@ui/cva.config"
 import { For, Show, createMemo, createSignal, omit } from "solid-js"
 
 type LineChartPoint = {
@@ -17,20 +18,53 @@ export type LineChartSeries = {
     area?: boolean
 }
 
+export type LineChartGuides = {
+    lossX: number
+    gainX: number
+    level: number
+    lossLabel: string
+    gainLabel: string
+}
+
 type LineChartProps = ComponentProps<"div"> & {
     series: Array<LineChartSeries>
     xDomain: readonly [number, number]
     yDomain: readonly [number, number]
     xName: string
     yName: string
+    guides?: LineChartGuides
+}
+
+type ChartFrame = {
+    height: number
+    padLeft: number
+    padRight: number
+    padTop: number
+    padBottom: number
+}
+
+type GuideGeometry = {
+    lossX: number
+    lossBottom: number
+    gainX: number
+    levelY: number
+    zeroY: number
+    lossLabel: string
+    gainLabel: string
+    lossLabelX: number
+    gainLabelX: number
+    labelY: number
 }
 
 const VIEW_WIDTH = 600
-const VIEW_HEIGHT = 340
-const PAD_LEFT = 46
-const PAD_RIGHT = 14
-const PAD_TOP = 14
-const PAD_BOTTOM = 30
+const VIEW_HEIGHT_WIDE = 340
+const VIEW_HEIGHT_NARROW = 560
+const WIDE_QUERY = "(min-width: 640px)"
+
+const GUIDE_DASH = {
+    vertical: "6 3",
+    horizontal: "1 4",
+} as const
 
 const TONE_STROKE = {
     signal: "stroke-emerald-700 dark:stroke-emerald-400",
@@ -42,32 +76,62 @@ const TONE_DOT = {
     ghost: "fill-stone-400 dark:fill-stone-500",
 } as const
 
-function scaleX(value: number, domain: readonly [number, number]): number {
+const chartLabel = cva({
+    base: "fill-stone-500 font-mono tabular-nums dark:fill-stone-300",
+    variants: {
+        size: {
+            wide: "text-[10px]",
+            narrow: "text-[23px]",
+        },
+    },
+    defaultVariants: {
+        size: "wide",
+    },
+})
+
+const probeCard = cva({
+    base: "pointer-events-none absolute top-2 max-w-55 -translate-x-1/2 border border-kk-line bg-kk-panel px-3 py-2 font-mono text-[11px] tabular-nums transition-opacity duration-150 ease-out-quart",
+    variants: {
+        visible: {
+            true: "opacity-100",
+            false: "opacity-0",
+        },
+    },
+    defaultVariants: {
+        visible: false,
+    },
+})
+
+function scaleX(value: number, domain: readonly [number, number], frame: ChartFrame): number {
     const [low, high] = domain
     if (high === low) {
-        return PAD_LEFT
+        return frame.padLeft
     }
 
-    return PAD_LEFT + ((value - low) / (high - low)) * (VIEW_WIDTH - PAD_LEFT - PAD_RIGHT)
+    return frame.padLeft + ((value - low) / (high - low)) * (VIEW_WIDTH - frame.padLeft - frame.padRight)
 }
 
-function scaleY(value: number, domain: readonly [number, number]): number {
+function scaleY(value: number, domain: readonly [number, number], frame: ChartFrame): number {
     const [low, high] = domain
     if (high === low) {
-        return VIEW_HEIGHT - PAD_BOTTOM
+        return frame.height - frame.padBottom
     }
 
-    return VIEW_HEIGHT - PAD_BOTTOM - ((value - low) / (high - low)) * (VIEW_HEIGHT - PAD_TOP - PAD_BOTTOM)
+    return (
+        frame.height -
+        frame.padBottom -
+        ((value - low) / (high - low)) * (frame.height - frame.padTop - frame.padBottom)
+    )
 }
 
 function inDomain(value: number, domain: readonly [number, number]): boolean {
     return value >= domain[0] && value <= domain[1]
 }
 
-function invertX(pixel: number, domain: readonly [number, number]): number {
+function invertX(pixel: number, domain: readonly [number, number], frame: ChartFrame): number {
     const [low, high] = domain
 
-    return low + ((pixel - PAD_LEFT) / (VIEW_WIDTH - PAD_LEFT - PAD_RIGHT)) * (high - low)
+    return low + ((pixel - frame.padLeft) / (VIEW_WIDTH - frame.padLeft - frame.padRight)) * (high - low)
 }
 
 function niceTicks(low: number, high: number, count: number): { ticks: Array<number>; step: number } {
@@ -99,8 +163,9 @@ function toPlotPoints(
     points: Array<LineChartPoint>,
     xDomain: readonly [number, number],
     yDomain: readonly [number, number],
+    frame: ChartFrame,
 ): Array<PlotPoint> {
-    return points.map((point) => ({ x: scaleX(point.x, xDomain), y: scaleY(point.y, yDomain) }))
+    return points.map((point) => ({ x: scaleX(point.x, xDomain, frame), y: scaleY(point.y, yDomain, frame) }))
 }
 
 function segmentCommand(previous: PlotPoint, current: PlotPoint, next: PlotPoint, following: PlotPoint): string {
@@ -116,8 +181,9 @@ function smoothPath(
     points: Array<LineChartPoint>,
     xDomain: readonly [number, number],
     yDomain: readonly [number, number],
+    frame: ChartFrame,
 ): string {
-    const plotted = toPlotPoints(points, xDomain, yDomain)
+    const plotted = toPlotPoints(points, xDomain, yDomain, frame)
     const head = plotted.at(0)
     if (head === undefined) {
         return ""
@@ -140,8 +206,9 @@ function areaPath(
     points: Array<LineChartPoint>,
     xDomain: readonly [number, number],
     yDomain: readonly [number, number],
+    frame: ChartFrame,
 ): string {
-    const line = smoothPath(points, xDomain, yDomain)
+    const line = smoothPath(points, xDomain, yDomain, frame)
     if (line === "" || points.length === 0) {
         return ""
     }
@@ -150,25 +217,145 @@ function areaPath(
     if (first === undefined || last === undefined) {
         return ""
     }
-    const baseline = scaleY(0, yDomain)
+    const baseline = scaleY(0, yDomain, frame)
 
-    return `${line}L${scaleX(last.x, xDomain).toFixed(1)},${baseline.toFixed(1)}L${scaleX(first.x, xDomain).toFixed(1)},${baseline.toFixed(1)}Z`
+    return `${line}L${scaleX(last.x, xDomain, frame).toFixed(1)},${baseline.toFixed(1)}L${scaleX(first.x, xDomain, frame).toFixed(1)},${baseline.toFixed(1)}Z`
+}
+
+function guideHalfWidth(label: string, fontSize: number): number {
+    return (label.length * fontSize * 0.6) / 2 + 4
+}
+
+type GuideAnchor = {
+    value: number
+    min: number
+    max: number
+}
+
+function guideAnchor(raw: number, half: number, plotLeft: number, plotRight: number): GuideAnchor {
+    const min = Math.min(Math.max(plotLeft + half, half), plotRight - half)
+    const max = Math.max(Math.min(plotRight - half, VIEW_WIDTH - half), min)
+
+    return { value: Math.max(min, Math.min(max, raw)), min, max }
+}
+
+function resolveGuidePair(loss: GuideAnchor, gain: GuideAnchor, separation: number): { lossX: number; gainX: number } {
+    if (gain.value - loss.value >= separation) {
+        return { lossX: loss.value, gainX: gain.value }
+    }
+    const pushed = loss.value + separation
+    if (pushed <= gain.max) {
+        return { lossX: loss.value, gainX: pushed }
+    }
+    const gainX = gain.max
+    const lossX = Math.max(loss.min, gainX - separation)
+
+    return { lossX, gainX }
+}
+
+function buildGuideGeometry(
+    xDomain: readonly [number, number],
+    yDomain: readonly [number, number],
+    guides: LineChartGuides,
+    current: ChartFrame,
+    wide: boolean,
+): GuideGeometry {
+    const domainHigh = xDomain[1] ?? guides.gainX
+    const shownGainX = Math.min(guides.gainX, domainHigh)
+    const plotLeft = current.padLeft
+    const plotRight = VIEW_WIDTH - current.padRight
+    const fontSize = wide ? 10 : 23
+    const halfLoss = guideHalfWidth(guides.lossLabel, fontSize)
+    const halfGain = guideHalfWidth(guides.gainLabel, fontSize)
+    const loss = guideAnchor(scaleX(guides.lossX, xDomain, current), halfLoss, plotLeft, plotRight)
+    const gain = guideAnchor(scaleX(shownGainX, xDomain, current), halfGain, plotLeft, plotRight)
+    const resolved = resolveGuidePair(loss, gain, halfLoss + halfGain + 8)
+    const labelY = wide ? current.height - 8 : current.height - 14
+
+    return {
+        lossX: scaleX(guides.lossX, xDomain, current),
+        lossBottom: scaleY(-guides.level, yDomain, current),
+        gainX: scaleX(shownGainX, xDomain, current),
+        levelY: scaleY(guides.level, yDomain, current),
+        zeroY: scaleY(0, yDomain, current),
+        lossLabel: guides.lossLabel,
+        gainLabel: guides.gainLabel,
+        lossLabelX: resolved.lossX,
+        gainLabelX: resolved.gainX,
+        labelY,
+    }
 }
 
 export function LineChart(props: LineChartProps) {
-    const rest = omit(props, "class", "children", "series", "xDomain", "yDomain", "xName", "yName", "aria-label")
+    const rest = omit(
+        props,
+        "class",
+        "children",
+        "series",
+        "xDomain",
+        "yDomain",
+        "xName",
+        "yName",
+        "aria-label",
+        "guides",
+    )
+    const isWide = createMediaQuery(WIDE_QUERY, true)
+    const frame = createMemo((): ChartFrame => {
+        if (isWide()) {
+            return { height: VIEW_HEIGHT_WIDE, padLeft: 46, padRight: 14, padTop: 14, padBottom: 52 }
+        }
+
+        return { height: VIEW_HEIGHT_NARROW, padLeft: 84, padRight: 14, padTop: 68, padBottom: 88 }
+    })
+    const labelSize = () => {
+        if (isWide()) {
+            return "wide" as const
+        }
+
+        return "narrow" as const
+    }
+    const tickLift = () => {
+        if (isWide()) {
+            return 3
+        }
+
+        return 7
+    }
+    const axisNameY = () => {
+        if (isWide()) {
+            return frame().padTop - 2
+        }
+
+        return 26
+    }
+    const xTickY = () => {
+        const current = frame()
+        if (isWide()) {
+            return current.height - current.padBottom + 16
+        }
+
+        return current.height - current.padBottom + 30
+    }
     const [probe, setProbe] = createSignal<number | null>(null)
-    const zeroY = () => scaleY(0, props.yDomain)
-    const zeroX = () => scaleX(0, props.xDomain)
+    const zeroY = () => scaleY(0, props.yDomain, frame())
+    const zeroX = () => scaleX(0, props.xDomain, frame())
     const showsOrigin = () => inDomain(0, props.xDomain) && inDomain(0, props.yDomain)
     const xScale = createMemo(() => niceTicks(props.xDomain[0] ?? 0, props.xDomain[1] ?? 0, 4))
     const yScale = createMemo(() => niceTicks(props.yDomain[0] ?? 0, props.yDomain[1] ?? 0, 4))
+    const guideGeometry = createMemo((): GuideGeometry | undefined => {
+        const guides = props.guides
+        if (guides === undefined) {
+            return undefined
+        }
+
+        return buildGuideGeometry(props.xDomain, props.yDomain, guides, frame(), isWide())
+    })
     const snapped = createMemo(() => {
         const pixel = probe()
         if (pixel === null) {
             return undefined
         }
-        const value = invertX(pixel, props.xDomain)
+        const value = invertX(pixel, props.xDomain, frame())
 
         return props.series.map((entry) => {
             let nearest = entry.points[0]
@@ -199,7 +386,7 @@ export function LineChart(props: LineChartProps) {
             return 0
         }
 
-        return invertX(pixel, props.xDomain)
+        return invertX(pixel, props.xDomain, frame())
     }
     const handleMove = (event: PointerEvent) => {
         const target = event.currentTarget
@@ -210,14 +397,15 @@ export function LineChart(props: LineChartProps) {
         if (rect.width === 0) {
             return
         }
+        const current = frame()
         const pixel = ((event.clientX - rect.left) / rect.width) * VIEW_WIDTH
-        setProbe(Math.max(PAD_LEFT, Math.min(VIEW_WIDTH - PAD_RIGHT, pixel)))
+        setProbe(Math.max(current.padLeft, Math.min(VIEW_WIDTH - current.padRight, pixel)))
     }
 
     return (
         <div {...rest} class={cx("relative w-full touch-pan-y select-none", props.class)}>
             <svg
-                viewBox={`0 0 ${VIEW_WIDTH} ${VIEW_HEIGHT}`}
+                viewBox={`0 0 ${VIEW_WIDTH} ${frame().height}`}
                 class="h-auto w-full cursor-crosshair"
                 role="img"
                 aria-label={props["aria-label"]}
@@ -228,20 +416,20 @@ export function LineChart(props: LineChartProps) {
                     {(tick) => (
                         <g>
                             <line
-                                x1={scaleX(tick, props.xDomain)}
-                                x2={scaleX(tick, props.xDomain)}
-                                y1={PAD_TOP}
-                                y2={VIEW_HEIGHT - PAD_BOTTOM}
+                                x1={scaleX(tick, props.xDomain, frame())}
+                                x2={scaleX(tick, props.xDomain, frame())}
+                                y1={frame().padTop}
+                                y2={frame().height - frame().padBottom}
                                 class="stroke-kk-line"
                                 stroke-width="1"
                                 stroke-dasharray="2 4"
                                 opacity="0.7"
                             />
                             <text
-                                x={scaleX(tick, props.xDomain)}
-                                y={VIEW_HEIGHT - 10}
+                                x={scaleX(tick, props.xDomain, frame())}
+                                y={xTickY()}
                                 text-anchor="middle"
-                                class="fill-stone-500 font-mono text-[10px] tabular-nums dark:fill-stone-400"
+                                class={chartLabel({ size: labelSize() })}
                             >
                                 {formatTick(tick, xScale().step)}
                             </text>
@@ -252,20 +440,20 @@ export function LineChart(props: LineChartProps) {
                     {(tick) => (
                         <g>
                             <line
-                                x1={PAD_LEFT}
-                                x2={VIEW_WIDTH - PAD_RIGHT}
-                                y1={scaleY(tick, props.yDomain)}
-                                y2={scaleY(tick, props.yDomain)}
+                                x1={frame().padLeft}
+                                x2={VIEW_WIDTH - frame().padRight}
+                                y1={scaleY(tick, props.yDomain, frame())}
+                                y2={scaleY(tick, props.yDomain, frame())}
                                 class="stroke-kk-line"
                                 stroke-width="1"
                                 stroke-dasharray="2 4"
                                 opacity="0.7"
                             />
                             <text
-                                x={PAD_LEFT - 8}
-                                y={scaleY(tick, props.yDomain) + 3}
+                                x={frame().padLeft - 8}
+                                y={scaleY(tick, props.yDomain, frame()) + tickLift()}
                                 text-anchor="end"
-                                class="fill-stone-500 font-mono text-[10px] tabular-nums dark:fill-stone-400"
+                                class={chartLabel({ size: labelSize() })}
                             >
                                 {formatTick(tick, yScale().step)}
                             </text>
@@ -274,8 +462,8 @@ export function LineChart(props: LineChartProps) {
                 </For>
                 <Show when={inDomain(0, props.yDomain)}>
                     <line
-                        x1={PAD_LEFT}
-                        x2={VIEW_WIDTH - PAD_RIGHT}
+                        x1={frame().padLeft}
+                        x2={VIEW_WIDTH - frame().padRight}
                         y1={zeroY()}
                         y2={zeroY()}
                         class="stroke-stone-400 dark:stroke-stone-500"
@@ -286,8 +474,8 @@ export function LineChart(props: LineChartProps) {
                     <line
                         x1={zeroX()}
                         x2={zeroX()}
-                        y1={PAD_TOP}
-                        y2={VIEW_HEIGHT - PAD_BOTTOM}
+                        y1={frame().padTop}
+                        y2={frame().height - frame().padBottom}
                         class="stroke-stone-400 dark:stroke-stone-500"
                         stroke-width="1"
                     />
@@ -297,13 +485,13 @@ export function LineChart(props: LineChartProps) {
                         <g>
                             <Show when={entry.area}>
                                 <path
-                                    d={areaPath(entry.points, props.xDomain, props.yDomain)}
+                                    d={areaPath(entry.points, props.xDomain, props.yDomain, frame())}
                                     class="fill-emerald-500/10"
                                     stroke="none"
                                 />
                             </Show>
                             <path
-                                d={smoothPath(entry.points, props.xDomain, props.yDomain)}
+                                d={smoothPath(entry.points, props.xDomain, props.yDomain, frame())}
                                 fill="none"
                                 class={cx(TONE_STROKE[entry.tone ?? "signal"])}
                                 stroke={entry.stroke}
@@ -318,12 +506,63 @@ export function LineChart(props: LineChartProps) {
                 <Show when={showsOrigin()}>
                     <circle cx={zeroX()} cy={zeroY()} r="3.5" class="fill-emerald-600 dark:fill-emerald-400" />
                 </Show>
+                <Show when={guideGeometry()}>
+                    {(geometry) => (
+                        <g>
+                            <line
+                                x1={geometry().lossX}
+                                x2={geometry().lossX}
+                                y1={geometry().lossBottom}
+                                y2={geometry().levelY}
+                                class={cx("stroke-stone-500 dark:stroke-stone-300")}
+                                stroke-width="1"
+                                stroke-dasharray={GUIDE_DASH.vertical}
+                            />
+                            <line
+                                x1={geometry().gainX}
+                                x2={geometry().gainX}
+                                y1={geometry().zeroY}
+                                y2={geometry().levelY}
+                                class={cx("stroke-stone-500 dark:stroke-stone-300")}
+                                stroke-width="1"
+                                stroke-dasharray={GUIDE_DASH.vertical}
+                            />
+                            <line
+                                x1={geometry().lossX}
+                                x2={geometry().gainX}
+                                y1={geometry().levelY}
+                                y2={geometry().levelY}
+                                class={cx("stroke-stone-500 dark:stroke-stone-300")}
+                                stroke-width="1"
+                                stroke-dasharray={GUIDE_DASH.horizontal}
+                            />
+                            <circle cx={geometry().lossX} cy={geometry().lossBottom} r="4" class={TONE_DOT.signal} />
+                            <circle cx={geometry().gainX} cy={geometry().levelY} r="4" class={TONE_DOT.signal} />
+                            <text
+                                x={geometry().lossLabelX}
+                                y={geometry().labelY}
+                                text-anchor="middle"
+                                class={chartLabel({ size: labelSize() })}
+                            >
+                                {geometry().lossLabel}
+                            </text>
+                            <text
+                                x={geometry().gainLabelX}
+                                y={geometry().labelY}
+                                text-anchor="middle"
+                                class={chartLabel({ size: labelSize() })}
+                            >
+                                {geometry().gainLabel}
+                            </text>
+                        </g>
+                    )}
+                </Show>
                 <Show when={probe() !== null}>
                     <line
                         x1={probe() ?? 0}
                         x2={probe() ?? 0}
-                        y1={PAD_TOP}
-                        y2={VIEW_HEIGHT - PAD_BOTTOM}
+                        y1={frame().padTop}
+                        y2={frame().height - frame().padBottom}
                         class="stroke-stone-400 dark:stroke-stone-500"
                         stroke-width="1"
                         stroke-dasharray="3 3"
@@ -333,8 +572,8 @@ export function LineChart(props: LineChartProps) {
                             <Show when={mark}>
                                 {(point) => (
                                     <circle
-                                        cx={scaleX(point().x, props.xDomain)}
-                                        cy={scaleY(point().y, props.yDomain)}
+                                        cx={scaleX(point().x, props.xDomain, frame())}
+                                        cy={scaleY(point().y, props.yDomain, frame())}
                                         r="4"
                                         class={cx(TONE_DOT[point().tone])}
                                     />
@@ -344,28 +583,25 @@ export function LineChart(props: LineChartProps) {
                     </For>
                 </Show>
                 <text
-                    x={VIEW_WIDTH - PAD_RIGHT}
-                    y={PAD_TOP - 2}
+                    x={VIEW_WIDTH - frame().padRight}
+                    y={axisNameY()}
                     text-anchor="end"
-                    class="fill-stone-500 font-mono text-[10px] dark:fill-stone-400"
+                    class={chartLabel({ size: labelSize() })}
                 >
                     {props.xName}
                 </text>
                 <text
-                    x={PAD_LEFT - 8}
-                    y={PAD_TOP - 2}
+                    x={frame().padLeft - 8}
+                    y={axisNameY()}
                     text-anchor="end"
-                    class="fill-stone-500 font-mono text-[10px] dark:fill-stone-400"
+                    class={chartLabel({ size: labelSize() })}
                 >
                     {props.yName}
                 </text>
             </svg>
             <div
                 aria-hidden="true"
-                class={cx(
-                    "pointer-events-none absolute top-2 max-w-55 -translate-x-1/2 border border-kk-line bg-kk-panel px-3 py-2 font-mono text-[11px] tabular-nums transition-opacity duration-150 ease-out-quart",
-                    probe() === null ? "opacity-0" : "opacity-100",
-                )}
+                class={probeCard({ visible: probe() !== null })}
                 style={{ left: `${probePercent()}%` }}
             >
                 <p class="text-stone-600 dark:text-stone-400">{`outcome ${probeValue().toFixed(0)}`}</p>

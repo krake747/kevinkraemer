@@ -61,4 +61,35 @@ describe("the line chart", () => {
         ))
         expect(view.querySelectorAll("circle").length).toBeGreaterThan(0)
     })
+
+    it("draws loss aversion guides with labels below the hover probe", () => {
+        const view = renderToContainer(() => (
+            <LineChart
+                aria-label="Value against outcome"
+                series={[
+                    {
+                        id: "yours",
+                        points: [
+                            { x: -400, y: -130 },
+                            { x: 251, y: 129.5 },
+                        ],
+                    },
+                ]}
+                xDomain={[-400, 400]}
+                yDomain={[-160, 220]}
+                xName="outcome"
+                yName="value"
+                guides={{
+                    lossX: -100,
+                    gainX: 251,
+                    level: 129.5,
+                    lossLabel: "−€100",
+                    gainLabel: "+€251",
+                }}
+            />
+        ))
+        expect(view.textContent).toContain("−€100")
+        expect(view.textContent).toContain("+€251")
+        expect(view.querySelectorAll("circle").length).toBeGreaterThanOrEqual(3)
+    })
 })
