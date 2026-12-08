@@ -23,6 +23,7 @@ const PRERENDER_STATIC_PATHS = [
     "/ds/code",
     "/ds/code-block",
     "/ds/command",
+    "/ds/decor-mark",
     "/ds/icon",
     "/ds/kbd",
     "/ds/anchor",

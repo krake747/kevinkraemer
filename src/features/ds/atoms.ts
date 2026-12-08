@@ -10,6 +10,8 @@ import { DsCodeBody } from "@features/ds/code-body"
 import { DS_CODE_DOCS } from "@features/ds/code-docs"
 import { DsCommandBody } from "@features/ds/command-body"
 import { DS_COMMAND_DOCS } from "@features/ds/command-docs"
+import { DsDecorMarkBody } from "@features/ds/decor-mark-body"
+import { DS_DECOR_MARK_DOCS } from "@features/ds/decor-mark-docs"
 import { DsIconBody } from "@features/ds/icon-body"
 import { DS_ICON_DOCS } from "@features/ds/icon-docs"
 import { DsInputBody } from "@features/ds/input-body"
@@ -56,6 +58,13 @@ export const DS_ATOMS: DsAtom[] = [
         file: "src/ui/command.tsx",
         Body: DsCommandBody,
         docs: DS_COMMAND_DOCS,
+    },
+    {
+        id: "decor-mark",
+        title: "Decor mark",
+        file: "src/ui/decor-mark.tsx",
+        Body: DsDecorMarkBody,
+        docs: DS_DECOR_MARK_DOCS,
     },
     {
         id: "code-block",
