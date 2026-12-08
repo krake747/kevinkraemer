@@ -1,6 +1,7 @@
 # Runtime: edge negotiation, on-demand routes, preview
 
-Source of truth: `netlify/edge-functions/`, `netlify.toml`, `scripts/function.ts`, `src/routes/`.
+Source of truth: `netlify/edge-functions/`, `netlify.toml`, `scripts/function.ts`, `src/routes/`,
+plus the production path in `middleware/`, `routes/`, `env.ts`, and `void.config.ts`.
 
 ## Markdown and JSON negotiation
 
@@ -16,8 +17,9 @@ conversion in `lib/markdown.ts`. See `docs/adr/0004-edge-negotiation-conversion.
 `/ask` and `/mcp` are file-system routes whose handlers live in `src/features/` behind
 `Request -> Response`. `scripts/function.ts` emits `dist/functions/api.mjs` and declares both paths
 in its inline `config`. The MCP server card is a static file; the edge layer stamps its media type.
-`pnpm preview` serves `dist/client/` with the function and edge function and is the only local stack
-exercising negotiation; e2e runs against it. Keep `netlify/edge-functions/` to production
+`pnpm preview` serves `dist/client/` with the function and edge function through the Netlify CLI and
+is the local stack exercising negotiation; e2e runs against it. Production serves the same handlers
+from a Cloudflare Worker (`middleware/`, `routes/`). Keep `netlify/edge-functions/` to production
 entrypoints plus `lib/`; no top-level specs there.
 
 Response headers come from `buildHeaders()` in `src/core/site/site-files.ts`, which `pnpm generate`

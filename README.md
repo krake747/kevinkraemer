@@ -1,10 +1,8 @@
 # Kevin Kraemer · Full-stack Developer Portfolio
 
-[![Netlify Status](https://api.netlify.com/api/v1/badges/f958cbb7-8d3f-46d3-bde7-a7fd5d8a636f/deploy-status)](https://app.netlify.com/projects/kevinkraemer/deploys)
-
 A terminal-inspired portfolio: a CV, logs, uses, contact, and a machine-readable surface for agents
 (`llms.txt`, `openapi.json`, `/mcp`). Solid 2 with prerendered pages, Tailwind CSS v4, Pagefind, and
-Netlify functions for the on-demand endpoints.
+a Cloudflare Worker for the on-demand endpoints.
 
 ## Features
 
