@@ -1,5 +1,4 @@
 import { formatEuro } from "@features/lab/format"
-import { PanelLabel } from "@pattern/panel"
 import { StackRow } from "@pattern/stack"
 import { Button } from "@ui/button"
 import { Field, FieldLabel } from "@ui/field"
@@ -32,7 +31,6 @@ export function LabDemoBet() {
 
     return (
         <StackRow>
-            <PanelLabel>try it · two flips</PanelLabel>
             <div class="flex flex-col gap-4">
                 <Show
                     when={stage() === "gains"}
@@ -102,7 +100,6 @@ export function LabDemoFrame() {
 
     return (
         <StackRow>
-            <PanelLabel>try it · same batch, two sentences</PanelLabel>
             <div class="flex flex-col gap-4">
                 <div class="flex flex-wrap gap-2">
                     <Button variant={frame() === "gain" ? "primary" : "secondary"} onClick={() => setFrame("gain")}>
@@ -140,7 +137,6 @@ export function LabDemoReference() {
 
     return (
         <StackRow>
-            <PanelLabel>try it · move the zero line</PanelLabel>
             <div class="flex flex-col gap-4">
                 <Field>
                     <Slider
