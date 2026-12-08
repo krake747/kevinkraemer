@@ -127,6 +127,7 @@ describe("the agent view response", () => {
         const response = agentViewResponse("https://www.kevinkraemer.com", { info: {}, paths: {} })
         expect(response.status).toBe(200)
         expect(response.headers.get("Content-Type")).toBe("application/json; charset=utf-8")
+        expect(response.headers.get("Cache-Control")).toBe("public, max-age=3600")
         expect(response.headers.get("API-Version")).toBe(apiVersion)
         const body = await response.json()
         expect(body.site).toBe("https://www.kevinkraemer.com/")
@@ -143,6 +144,7 @@ describe("file descriptors", () => {
         })
         expect(response.status).toBe(200)
         expect(response.headers.get("Content-Type")).toBe("application/json; charset=utf-8")
+        expect(response.headers.get("Cache-Control")).toBe("public, max-age=3600")
         expect(response.headers.get("API-Version")).toBe(apiVersion)
         expect(response.headers.get("Vary")).toBe("Accept, Accept-Encoding")
         expect(await response.json()).toEqual({
@@ -162,6 +164,7 @@ describe("page descriptors", () => {
         })
         expect(response.status).toBe(200)
         expect(response.headers.get("Content-Type")).toBe("application/json; charset=utf-8")
+        expect(response.headers.get("Cache-Control")).toBe("public, max-age=3600")
         expect(response.headers.get("API-Version")).toBe(apiVersion)
         expect(response.headers.get("Vary")).toBe("Accept, Accept-Encoding")
         expect(await response.json()).toEqual({

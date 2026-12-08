@@ -1,4 +1,5 @@
 import { apiVersion } from "./api-version.ts"
+import { PUBLIC_HOUR_CACHE } from "./cache-control.ts"
 import { agentViewResponse, fileDescriptorResponse, pageDescriptorResponse } from "./negotiation-descriptor.ts"
 import { htmlToMarkdown } from "./negotiation-markdown.ts"
 import {
@@ -71,6 +72,7 @@ function markdownResponse(markdown: string): Response {
         status: 200,
         headers: {
             "Content-Type": "text/markdown; charset=utf-8",
+            "Cache-Control": PUBLIC_HOUR_CACHE,
             Vary: NEGOTIATED_VARY,
             "API-Version": apiVersion,
             "x-markdown-tokens": String(tokenCount),

@@ -2,6 +2,7 @@ import * as v from "valibot"
 
 import { decodeHtmlEntities } from "../search/entities.ts"
 import { apiVersion } from "./api-version.ts"
+import { PUBLIC_HOUR_CACHE } from "./cache-control.ts"
 import type { AgentView, AgentViewEndpoint, FileDescriptor, PageDescriptor } from "./descriptors.ts"
 import { RATE_LIMIT_MAX_REQUESTS } from "./negotiation-rate-limit.ts"
 import { originFor } from "./origin.ts"
@@ -55,6 +56,7 @@ export function fileDescriptorResponse({ url, contentType, content }: FileDescri
         status: 200,
         headers: {
             "Content-Type": JSON_CONTENT_TYPE,
+            "Cache-Control": PUBLIC_HOUR_CACHE,
             "API-Version": apiVersion,
             Vary: NEGOTIATED_VARY,
         },
@@ -151,6 +153,7 @@ export function agentViewResponse(origin: string, doc: unknown): Response {
         status: 200,
         headers: {
             "Content-Type": JSON_CONTENT_TYPE,
+            "Cache-Control": PUBLIC_HOUR_CACHE,
             "API-Version": apiVersion,
         },
     })
@@ -171,6 +174,7 @@ export function pageDescriptorResponse({ url, html }: PageDescriptorOptions): Re
         status: 200,
         headers: {
             "Content-Type": JSON_CONTENT_TYPE,
+            "Cache-Control": PUBLIC_HOUR_CACHE,
             "API-Version": apiVersion,
             Vary: NEGOTIATED_VARY,
         },

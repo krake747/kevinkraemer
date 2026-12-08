@@ -80,6 +80,7 @@ describe("the negotiated handler", () => {
 
         expect(response.status).toBe(200)
         expect(response.headers.get("Content-Type")).toBe("text/markdown; charset=utf-8")
+        expect(response.headers.get("Cache-Control")).toBe("public, max-age=3600")
         expect(response.headers.get("API-Version")).toBe("1.0.0")
         await expect(response.text()).resolves.toContain("Something Visible")
         expect(next).not.toHaveBeenCalled()
