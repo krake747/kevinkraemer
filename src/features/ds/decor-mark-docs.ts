@@ -1,13 +1,13 @@
 import type { DsAtomDocs } from "@features/ds/button-docs"
 
 export const DS_DECOR_MARK_DOCS: DsAtomDocs = {
-    usage: "DecorMark is the small plus on the joint where two borders meet. It marks the seam between chrome cells or panel cells, the way a registration mark frames a print sheet. It is decoration: the component is hidden from screen readers and never carries state.",
+    usage: "DecorMark is the small plus on the joint where two borders meet. It marks the seam between chrome cells or panel cells, the way a registration mark frames a print sheet. It is decoration. Screen readers skip it, and it holds no state.",
     props: [
         {
-            element: "Corner",
+            element: "Position",
             points: [
-                "top-left, top-right, bottom-right, and bottom-left anchor the mark to that corner of its parent cell.",
-                "Anchor from the cell that meets an internal joint. The mark straddles both borders and stays inside the panel.",
+                "One value per corner of the parent cell. The default is top-left.",
+                "Place it inside the relative cell that touches the joint. The mark straddles both borders without leaving the panel.",
             ],
         },
         {

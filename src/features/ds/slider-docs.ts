@@ -1,17 +1,16 @@
 import type { DsAtomDocs } from "@features/ds/button-docs"
 
 export const DS_SLIDER_DOCS: DsAtomDocs = {
-    usage: "Slider sets a number you judge by eye, like the bend of a curve. You drag the thumb until the page looks right, then read the number back. No page ships one yet. It joins the kit because a parameter with no exact answer still needs a control that behaves the same everywhere.",
+    usage: "Slider sets a number you judge by eye, like the bend of a curve. You drag the thumb until the page looks right, then read the number back. No page ships one yet. The first parameter with no exact answer will need it.",
     props: [
         {
             element: "Field",
             description:
-                "Wrap the slider in Field and put FieldLabel in the row above the control. The label names the thumb; Slider does not take a label prop.",
+                "Wrap the slider in Field and put FieldLabel in the row above the control. FieldLabel names the thumb; Slider takes no label prop.",
         },
         {
             element: "Root",
-            description:
-                "Holds the value and the form input. It wraps the whole control, so the label row and the rail stay together.",
+            description: "Holds the value and the form input. The label row and the rail go inside it.",
         },
         {
             element: "Value",
@@ -36,7 +35,7 @@ export const DS_SLIDER_DOCS: DsAtomDocs = {
         {
             element: "Thumb",
             description:
-                "The square you drag. The real range input sits hidden inside it, which is why the focus ring is drawn on the square. Name it with the field label, or an aria-label when there is no room for one.",
+                "The square you drag. The real range input hides inside it, and the focus ring goes on the square.",
         },
         {
             element: "Range",
@@ -47,7 +46,7 @@ export const DS_SLIDER_DOCS: DsAtomDocs = {
     practices: [
         {
             kind: "do",
-            text: "Use a slider when the eye can judge the value. Curve shape, weight, threshold: drag until it looks right.",
+            text: "Use a slider when the eye can judge the value.",
         },
         {
             kind: "do",
@@ -55,7 +54,7 @@ export const DS_SLIDER_DOCS: DsAtomDocs = {
         },
         {
             kind: "do",
-            text: "Name every thumb. A single thumb takes the FieldLabel; a range names each one with aria-label, Minimum and Maximum.",
+            text: "Name every thumb. One thumb takes FieldLabel; a range gets 'Minimum' and 'Maximum'.",
         },
         {
             kind: "dont",
