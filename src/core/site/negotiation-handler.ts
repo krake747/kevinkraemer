@@ -1,9 +1,13 @@
-import { Effect, Option } from "effect"
-
 import { apiVersion } from "./api-version.ts"
 import { agentViewResponse, fileDescriptorResponse, pageDescriptorResponse } from "./negotiation-descriptor.ts"
 import { htmlToMarkdown } from "./negotiation-markdown.ts"
-import { type RateLimitDecision, RateLimiter, rateLimitedResponse, rateLimitHeaders } from "./negotiation-rate-limit.ts"
+import {
+    createMemoryRateLimiter,
+    rateLimitedResponse,
+    rateLimitHeaders,
+    type RateLimitCheck,
+    type RateLimitDecision,
+} from "./negotiation-rate-limit.ts"
 import {
     agentUnavailableResponse,
     apiNotFoundResponse,
@@ -31,7 +35,10 @@ export type EdgeContext = {
     next: () => Promise<Response>
     ip?: string
     fetchOrigin?: (input: URL, init?: RequestInit) => Promise<Response>
+    checkRateLimit?: RateLimitCheck
 }
+
+const defaultLimiter = createMemoryRateLimiter()
 
 function originFetch(context: EdgeContext, url: URL, path: string, init?: RequestInit): Promise<Response> {
     const target = new URL(path, url.origin)
@@ -79,162 +86,174 @@ type NegotiateInput = {
     wantsMarkdown: boolean
 }
 
-type NegotiateHandler = (input: NegotiateInput) => Effect.Effect<Option.Option<Response>>
+type NegotiateHandler = (input: NegotiateInput) => Promise<Response | null>
 
-const bypassHandler: NegotiateHandler = (input) => {
+async function bypassHandler(input: NegotiateInput): Promise<Response | null> {
     if (isBypassPath(input.url.pathname)) {
-        return Effect.map(
-            Effect.promise(() => input.context.next()),
-            (response) => Option.some(response),
-        )
+        return input.context.next()
     }
 
-    return Effect.succeed(Option.none())
+    return null
 }
 
-const serveAgentView = Effect.fnUntraced(function* (context: EdgeContext, url: URL) {
-    const fetched = yield* Effect.option(Effect.tryPromise(() => originFetch(context, url, "/openapi.json")))
-    if (Option.isNone(fetched)) {
+async function serveAgentView(context: EdgeContext, url: URL): Promise<Response> {
+    let fetched: Response
+    try {
+        fetched = await originFetch(context, url, "/openapi.json")
+    } catch {
         return agentUnavailableResponse()
     }
-    if (!fetched.value.ok) {
+    if (!fetched.ok) {
         return agentUnavailableResponse()
     }
-    const parsed = yield* Effect.option(Effect.tryPromise(() => fetched.value.json()))
-    if (Option.isNone(parsed)) {
+    let parsed: unknown
+    try {
+        parsed = await fetched.json()
+    } catch {
         return agentUnavailableResponse()
     }
 
-    return agentViewResponse(url.origin, parsed.value)
-})
+    return agentViewResponse(url.origin, parsed)
+}
 
-const agentHandler: NegotiateHandler = (input) => {
+async function agentHandler(input: NegotiateInput): Promise<Response | null> {
     if (isAgentMode(input.url.pathname, input.url.search)) {
-        return Effect.map(serveAgentView(input.context, input.url), (response) => Option.some(response))
+        return serveAgentView(input.context, input.url)
     }
 
-    return Effect.succeed(Option.none())
+    return null
 }
 
-const apiHandler: NegotiateHandler = (input) => {
+async function apiHandler(input: NegotiateInput): Promise<Response | null> {
     if (isApiPath(input.url.pathname)) {
-        return Effect.succeed(Option.some(withNegotiatedVary(apiNotFoundResponse(input.url.pathname))))
+        return withNegotiatedVary(apiNotFoundResponse(input.url.pathname))
     }
 
-    return Effect.succeed(Option.none())
+    return null
 }
 
-const publishedHandler: NegotiateHandler = (input) =>
-    Effect.gen(function* () {
-        const mediaType = publishedMediaType(input.url.pathname)
-        if (mediaType === undefined) {
-            return Option.none()
-        }
-        const response = yield* Effect.promise(() => input.context.next())
-        if (!response.ok) {
-            return Option.some(response)
-        }
+async function publishedHandler(input: NegotiateInput): Promise<Response | null> {
+    const mediaType = publishedMediaType(input.url.pathname)
+    if (mediaType === undefined) {
+        return null
+    }
+    const response = await input.context.next()
+    if (!response.ok) {
+        return response
+    }
 
-        return Option.some(withHeaders(response, { "Content-Type": mediaType }))
-    })
+    return withHeaders(response, { "Content-Type": mediaType })
+}
 
-const serveJsonPage = Effect.fnUntraced(function* (context: EdgeContext, request: Request, url: URL) {
-    const fetched = yield* Effect.option(
-        Effect.tryPromise(() => originFetch(context, url, originHtmlPath(url.pathname))),
-    )
-    if (Option.isNone(fetched) || !fetched.value.ok) {
+async function serveJsonPage(context: EdgeContext, request: Request, url: URL): Promise<Response> {
+    let fetched: Response
+    try {
+        fetched = await originFetch(context, url, originHtmlPath(url.pathname))
+    } catch {
         return withNegotiatedVary(pageNotFoundResponse(url.pathname))
     }
-    const parsed = yield* Effect.option(Effect.tryPromise(() => fetched.value.text()))
-    if (Option.isNone(parsed)) {
+    if (!fetched.ok) {
+        return withNegotiatedVary(pageNotFoundResponse(url.pathname))
+    }
+    let parsed: string
+    try {
+        parsed = await fetched.text()
+    } catch {
         return withNegotiatedVary(upstreamUnavailableResponse())
     }
 
-    return withNegotiatedVary(pageDescriptorResponse({ url: request.url, html: parsed.value }))
-})
+    return withNegotiatedVary(pageDescriptorResponse({ url: request.url, html: parsed }))
+}
 
-const jsonPageHandler: NegotiateHandler = (input) => {
+async function jsonPageHandler(input: NegotiateInput): Promise<Response | null> {
     if (wantsJSON(input.accept) && isNegotiablePage(input.url.pathname)) {
-        return Effect.map(serveJsonPage(input.context, input.request, input.url), (response) => Option.some(response))
+        return serveJsonPage(input.context, input.request, input.url)
     }
 
-    return Effect.succeed(Option.none())
+    return null
 }
 
-const serveJsonFile = Effect.fnUntraced(function* (context: EdgeContext, request: Request, url: URL) {
-    const fetched = yield* Effect.option(Effect.tryPromise(() => originFetch(context, url, url.pathname)))
-    if (Option.isNone(fetched) || !fetched.value.ok) {
+async function serveJsonFile(context: EdgeContext, request: Request, url: URL): Promise<Response> {
+    let fetched: Response
+    try {
+        fetched = await originFetch(context, url, url.pathname)
+    } catch {
         return withNegotiatedVary(pageNotFoundResponse(url.pathname))
     }
-    const contentType = fetched.value.headers.get("content-type")?.split(";")[0]?.trim() || "text/plain"
-    const parsed = yield* Effect.option(Effect.tryPromise(() => fetched.value.text()))
-    if (Option.isNone(parsed)) {
+    if (!fetched.ok) {
+        return withNegotiatedVary(pageNotFoundResponse(url.pathname))
+    }
+    const contentType = fetched.headers.get("content-type")?.split(";")[0]?.trim() || "text/plain"
+    let parsed: string
+    try {
+        parsed = await fetched.text()
+    } catch {
         return withNegotiatedVary(upstreamUnavailableResponse())
     }
 
-    return withNegotiatedVary(fileDescriptorResponse({ url: request.url, contentType, content: parsed.value }))
-})
-
-const jsonFileHandler: NegotiateHandler = (input) => {
-    if (wantsJSON(input.accept) && isJsonWrappableFile(input.url.pathname)) {
-        return Effect.map(serveJsonFile(input.context, input.request, input.url), (response) => Option.some(response))
-    }
-
-    return Effect.succeed(Option.none())
+    return withNegotiatedVary(fileDescriptorResponse({ url: request.url, contentType, content: parsed }))
 }
 
-const servePassthrough = Effect.fnUntraced(function* (context: EdgeContext, url: URL) {
-    const response = yield* Effect.promise(() => context.next())
+async function jsonFileHandler(input: NegotiateInput): Promise<Response | null> {
+    if (wantsJSON(input.accept) && isJsonWrappableFile(input.url.pathname)) {
+        return serveJsonFile(input.context, input.request, input.url)
+    }
+
+    return null
+}
+
+async function servePassthrough(context: EdgeContext, url: URL): Promise<Response> {
+    const response = await context.next()
     if (isNegotiablePage(url.pathname)) {
         return withVary(response, "Accept")
     }
 
     return response
-})
-
-const passthroughHandler: NegotiateHandler = (input) => {
-    if (input.wantsMarkdown) {
-        return Effect.succeed(Option.none())
-    }
-
-    return Effect.map(servePassthrough(input.context, input.url), (response) => Option.some(response))
 }
 
-const readAuthoredMarkdown = Effect.fnUntraced(function* (context: EdgeContext, url: URL) {
-    const fetched = yield* Effect.option(
-        Effect.tryPromise(() =>
-            originFetch(context, url, url.pathname, {
-                headers: { [sourceHeader]: "1" },
-            }),
-        ),
-    )
-    if (Option.isNone(fetched) || !fetched.value.ok) {
+async function passthroughHandler(input: NegotiateInput): Promise<Response | null> {
+    if (input.wantsMarkdown) {
         return null
     }
-    const contentType = fetched.value.headers.get("content-type") ?? ""
+
+    return servePassthrough(input.context, input.url)
+}
+
+async function readAuthoredMarkdown(context: EdgeContext, url: URL): Promise<string | null> {
+    let fetched: Response
+    try {
+        fetched = await originFetch(context, url, url.pathname, {
+            headers: { [sourceHeader]: "1" },
+        })
+    } catch {
+        return null
+    }
+    if (!fetched.ok) {
+        return null
+    }
+    const contentType = fetched.headers.get("content-type") ?? ""
     if (contentType.includes("text/html")) {
         return null
     }
-    const parsed = yield* Effect.option(Effect.tryPromise(() => fetched.value.text()))
-    if (Option.isNone(parsed)) {
+    try {
+        return await fetched.text()
+    } catch {
         return null
     }
+}
 
-    return parsed.value
-})
-
-const serveMarkdown = Effect.fnUntraced(function* (context: EdgeContext, url: URL) {
-    const authored = yield* readAuthoredMarkdown(context, url)
+async function serveMarkdown(context: EdgeContext, url: URL): Promise<Response> {
+    const authored = await readAuthoredMarkdown(context, url)
     if (authored !== null) {
         return markdownResponse(authored)
     }
-    const fetched = yield* Effect.option(
-        Effect.tryPromise(() => originFetch(context, url, originHtmlPath(url.pathname))),
-    )
-    if (Option.isNone(fetched)) {
+    let fetched: Response
+    try {
+        fetched = await originFetch(context, url, originHtmlPath(url.pathname))
+    } catch {
         return upstreamUnavailableResponse()
     }
-    if (!fetched.value.ok) {
+    if (!fetched.ok) {
         return new Response(markdownNotFoundBody(url.origin), {
             status: 404,
             headers: {
@@ -244,23 +263,22 @@ const serveMarkdown = Effect.fnUntraced(function* (context: EdgeContext, url: UR
             },
         })
     }
-    const parsed = yield* Effect.option(Effect.tryPromise(() => fetched.value.text()))
-    if (Option.isNone(parsed)) {
+    let parsed: string
+    try {
+        parsed = await fetched.text()
+    } catch {
         return upstreamUnavailableResponse()
     }
 
-    return markdownResponse(htmlToMarkdown(parsed.value))
-})
+    return markdownResponse(htmlToMarkdown(parsed))
+}
 
-const markdownHandler: NegotiateHandler = (input) => {
+async function markdownHandler(input: NegotiateInput): Promise<Response | null> {
     if (isNegotiablePage(input.url.pathname)) {
-        return Effect.map(serveMarkdown(input.context, input.url), (response) => Option.some(response))
+        return serveMarkdown(input.context, input.url)
     }
 
-    return Effect.map(
-        Effect.promise(() => input.context.next()),
-        (response) => Option.some(response),
-    )
+    return input.context.next()
 }
 
 const negotiateHandlers: ReadonlyArray<NegotiateHandler> = [
@@ -274,26 +292,20 @@ const negotiateHandlers: ReadonlyArray<NegotiateHandler> = [
     markdownHandler,
 ]
 
-const negotiate = Effect.fnUntraced(function* (input: NegotiateInput) {
+async function negotiate(input: NegotiateInput): Promise<Response> {
     for (const handle of negotiateHandlers) {
-        const response = yield* handle(input)
-        if (Option.isSome(response)) {
-            return response.value
+        const response = await handle(input)
+        if (response !== null) {
+            return response
         }
     }
 
-    return yield* Effect.promise(() => input.context.next())
-})
+    return input.context.next()
+}
 
-export const handleNegotiatedRequest: (
-    request: Request,
-    context: EdgeContext,
-) => Effect.Effect<Response, never, RateLimiter> = Effect.fnUntraced(function* (
-    request: Request,
-    context: EdgeContext,
-) {
+export async function handleNegotiatedRequest(request: Request, context: EdgeContext): Promise<Response> {
     if (isSourceRequest(request)) {
-        return yield* Effect.promise(() => context.next())
+        return context.next()
     }
     const url = new URL(request.url)
     const accept = request.headers.get("accept") ?? ""
@@ -305,14 +317,14 @@ export const handleNegotiatedRequest: (
         wantsMarkdown: wantsMarkdown(accept) || wantsMarkdownExtension(url.pathname),
     }
     if (!isMeteredPath(url.pathname, url.search, accept)) {
-        return yield* negotiate(input)
+        return negotiate(input)
     }
     const ip = clientIp(request, context)
     if (ip === null) {
-        return yield* negotiate(input)
+        return negotiate(input)
     }
-    const limiter = yield* RateLimiter
-    const decision: RateLimitDecision = yield* limiter.check(ip)
+    const check = context.checkRateLimit ?? defaultLimiter.check
+    const decision: RateLimitDecision = check(ip)
     if (decision.limited) {
         return withVary(
             withHeaders(rateLimitedResponse(decision.retryAfterSec), rateLimitHeaders(decision)),
@@ -320,7 +332,7 @@ export const handleNegotiatedRequest: (
             "Accept-Encoding",
         )
     }
-    const response = yield* negotiate(input)
+    const response = await negotiate(input)
 
     return withHeaders(response, rateLimitHeaders(decision))
-})
+}

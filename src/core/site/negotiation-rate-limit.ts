@@ -1,5 +1,3 @@
-import { Clock, Context, Effect, Layer, Ref } from "effect"
-
 import { problemResponse } from "./problem.ts"
 
 const RATE_LIMIT_WINDOW_MS = 60_000
@@ -61,28 +59,17 @@ export function checkRateLimit(store: RateLimitStore, clientIp: string, nowMs: n
     }
 }
 
-export class RateLimiter extends Context.Service<
-    RateLimiter,
-    {
-        readonly check: (clientIp: string) => Effect.Effect<RateLimitDecision>
+export type RateLimitCheck = (clientIp: string) => RateLimitDecision
+
+export function createMemoryRateLimiter(now: () => number = () => Date.now()): {
+    check: RateLimitCheck
+    store: RateLimitStore
+} {
+    const store = createRateLimitStore()
+    return {
+        store,
+        check: (clientIp: string) => checkRateLimit(store, clientIp, now()),
     }
->()("kevinkraemer/site/RateLimiter") {
-    static readonly layer = Layer.effect(
-        RateLimiter,
-        Effect.gen(function* () {
-            const hits = yield* Ref.make(createRateLimitStore())
-            return {
-                check: (clientIp: string) =>
-                    Effect.gen(function* () {
-                        const nowMs = yield* Clock.currentTimeMillis
-                        return yield* Ref.modify(hits, (store) => {
-                            const decision = checkRateLimit(store, clientIp, nowMs)
-                            return [decision, store] as const
-                        })
-                    }),
-            }
-        }),
-    )
 }
 
 export function rateLimitHeaders(decision: RateLimitDecision): Record<string, string> {

@@ -3,17 +3,12 @@ import { createServer, type IncomingMessage, type ServerResponse } from "node:ht
 import { extname, join } from "node:path"
 import { fileURLToPath } from "node:url"
 
-import { ManagedRuntime } from "effect"
-
 import { handleRequest } from "../dist/server/server.js"
 import { handleNegotiatedRequest } from "../src/core/site/negotiation-handler.ts"
-import { RateLimiter } from "../src/core/site/negotiation-rate-limit.ts"
 import { isBypassPath } from "../src/core/site/negotiation.ts"
 
 const root = fileURLToPath(new URL("../", import.meta.url))
 const clientDir = join(root, "dist", "client")
-
-const runtime = ManagedRuntime.make(RateLimiter.layer)
 
 type HeaderBlock = { pattern: string; headers: Array<[string, string]> }
 
@@ -283,12 +278,10 @@ async function start(port: number): Promise<void> {
                 headers.set(name, value)
             }
             const request = new Request(url, { method: nodeRequest.method ?? "GET", headers, body })
-            const response = await runtime.runPromise(
-                handleNegotiatedRequest(request, {
-                    next: () => next(request, url),
-                    fetchOrigin,
-                }),
-            )
+            const response = await handleNegotiatedRequest(request, {
+                next: () => next(request, url),
+                fetchOrigin,
+            })
             sendResponse(nodeResponse, response, nodeRequest.method === "HEAD")
         }
         run().catch(() => {

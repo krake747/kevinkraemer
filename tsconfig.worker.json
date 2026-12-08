@@ -3,13 +3,6 @@
     "compilerOptions": {
         "types": ["node", "void/env"]
     },
-    "include": [
-        "env.ts",
-        "void.config.ts",
-        "routes",
-        "middleware",
-        "netlify/edge-functions/markdown.ts",
-        "src/core/site/turndown-plugin-gfm.d.ts"
-    ],
+    "include": ["env.ts", "void.config.ts", "routes", "middleware", "src/core/site/turndown-plugin-gfm.d.ts"],
     "exclude": []
 }
