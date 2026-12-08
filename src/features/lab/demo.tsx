@@ -83,7 +83,7 @@ export function LabDemoBet() {
                         <p aria-live="polite" class="font-sans text-sm/relaxed text-stone-700 dark:text-stone-300">
                             {gains() === "sure" && losses() === "gamble"
                                 ? "Sure gain, risky loss: the textbook pattern. Certainty wins on gains, hope wins on losses."
-                                : "Off the diagonal. Compare your pair against the curve below: steep below zero, flat above it."}
+                                : "Not the textbook pair. Compare yours against the curve below: steep below zero, flat above it."}
                         </p>
                         <p>
                             <Button variant="ghost" onClick={restart}>
