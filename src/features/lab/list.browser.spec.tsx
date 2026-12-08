@@ -4,10 +4,11 @@ import { renderToContainer } from "@testing/render"
 import { describe, expect, it } from "vite-plus/test"
 
 describe("the lab list", () => {
-    it("links the prospect theory entry", () => {
+    it("links the prospect theory entry with its headline figure", () => {
         const view = renderToContainer(() => <LabList labs={LABS} />)
         const link = view.querySelector('a[href="/labs/prospect-theory"]')
         expect(link).not.toBeNull()
         expect(link?.textContent).toContain("Prospect Theory Playground")
+        expect(view.textContent).toContain("2.25")
     })
 })

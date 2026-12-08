@@ -30,14 +30,14 @@ export function LabArticleLoss() {
                 <p>Losses weigh more than equal gains. The 1992 estimate puts the ratio near 2.25.</p>
                 <p>Take two offers with the same expected value.</p>
                 <ul class="list-disc pl-5">
-                    <li>Offer A: a 50 percent chance to gain 1,000,000 yen.</li>
-                    <li>Offer B: a guaranteed gain of 500,000 yen.</li>
+                    <li>Offer A: a 50 percent chance to gain €1,000.</li>
+                    <li>Offer B: a guaranteed gain of €500.</li>
                 </ul>
-                <p>Most people take the sure 500,000 yen. The risk of gaining nothing feels larger than the math.</p>
+                <p>Most people take the sure €500. The risk of gaining nothing feels larger than the math.</p>
                 <p>Flip it to losses and the pattern reverses.</p>
                 <ul class="list-disc pl-5">
-                    <li>Offer A: a 50 percent chance to lose 1,000,000 yen.</li>
-                    <li>Offer B: a guaranteed loss of 500,000 yen.</li>
+                    <li>Offer A: a 50 percent chance to lose €1,000.</li>
+                    <li>Offer B: a guaranteed loss of €500.</li>
                 </ul>
                 <p>Many now take the gamble. A sure loss hurts, so people risk more to avoid it.</p>
             </DocumentSectionBody>
@@ -71,12 +71,12 @@ export function LabArticleReference() {
             <SectionHeading id="lab-reference-heading">reference point</SectionHeading>
             <DocumentSectionBody>
                 <p>A reference point is the benchmark people use to code an outcome as gain or loss.</p>
-                <p>Imagine a yearly bonus of 100,000 yen.</p>
+                <p>Imagine a yearly bonus of €1,000.</p>
                 <ul class="list-disc pl-5">
-                    <li>Case A: you receive 100,000 yen as usual. It reads as a gain.</li>
-                    <li>Case B: you heard it might be 200,000 yen, then receive 100,000 yen. It reads as a loss.</li>
+                    <li>Case A: you receive €1,000 as usual. It reads as a gain.</li>
+                    <li>Case B: you heard it might be €2,000, then receive €1,000. It reads as a loss.</li>
                 </ul>
-                <p>The yen match. The expectation moves the zero line, and the feeling follows it.</p>
+                <p>The euros match. The expectation moves the zero line, and the feeling follows it.</p>
                 <p>Stakeholders do the same. Ask what baseline they compare against before you report a number.</p>
             </DocumentSectionBody>
         </DocumentSection>
@@ -90,9 +90,8 @@ export function LabArticlePractice() {
             <DocumentSectionBody>
                 <p>In product work, frame billing around what is saved and keep familiar UI stable.</p>
                 <p>
-                    A price line that reads save 800 yen invites action. The same line as pay 3,200 yen invites
-                    hesitation. A large UI change resets the reference point, so explain it early and keep a transition
-                    period.
+                    A line that reads save €8 invites action. The same line as pay €32 invites hesitation. A large UI
+                    change resets the reference point, so explain it early and keep a transition period.
                 </p>
                 <p>In system work, frame estimates around completion odds and frame debt around future gain.</p>
                 <p>

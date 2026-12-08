@@ -45,8 +45,8 @@ export function createLabValueModel(initial: LabValueParams = PROSPECT_MEDIANS) 
     const textbook = createMemo(() => sample(PROSPECT_MEDIANS, -200, 200, 101))
     const series = createMemo((): Array<LineChartSeries> => {
         return [
-            { id: "textbook", points: textbook(), dash: "5 4", width: 1.5 },
-            { id: "yours", points: yours(), width: 2.5 },
+            { id: "textbook", tone: "ghost", points: textbook(), dash: "5 4", width: 1.5 },
+            { id: "yours", tone: "signal", points: yours(), width: 2.5, area: true },
         ]
     })
     const lossEquivalent = createMemo(() => {
