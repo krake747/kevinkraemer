@@ -80,14 +80,21 @@ export function parseJudgment(
 }
 
 export const createJudge =
-    (apiKey: string) =>
+    (apiKey: string, options?: { baseURL?: string; gatewayToken?: string }) =>
     (
         question: string,
         tapePrints: TapePrint[],
         abortSignal: AbortSignal,
     ): Promise<Result<AskPageJudgment, AskUpstream | AskMalformedResponse>> =>
         Result.gen(async function* () {
-            const client = new TypeSafeClient({ apiKey })
+            const client = new TypeSafeClient({
+                apiKey,
+                baseURL: options?.baseURL,
+                defaultHeaders:
+                    options?.gatewayToken === undefined
+                        ? undefined
+                        : { "cf-aig-authorization": `Bearer ${options.gatewayToken}` },
+            })
             const response = yield* Result.await(
                 Result.tryPromise(
                     {

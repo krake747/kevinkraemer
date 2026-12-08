@@ -22,7 +22,9 @@ index, so run `vpr build` once before you test search.
 ## Secrets
 
 `TYPESAFE_API_KEY` and `OPENAI_API_KEY` are needed for `/ask` and the MCP ask tool. They live in
-Doppler, never in files.
+Doppler, never in files. `TYPESAFE_BASE_URL`, `OPENAI_BASE_URL`, and `CLOUDFLARE_AI_GATEWAY_TOKEN`
+are needed only when routing through Cloudflare AI Gateway; set them to the gateway endpoints and an
+API token with AI Gateway Run permission, or leave them unset to call the vendors directly.
 
 - Local: `doppler run -- vp dev`, or any command that needs them.
 - Deploy: sync them to the `kevinkraemer` Worker before deploying (`doppler secrets download` piped
