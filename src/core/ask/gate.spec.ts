@@ -1,7 +1,10 @@
+import { createAsk } from "@core/ask/create-ask"
 import { AskMalformedResponse } from "@core/ask/errors"
-import { buildGateState, parseJudgment } from "@core/ask/gate"
-import type { TapePrint } from "@core/ask/tape"
-import { describe, expect, it } from "vite-plus/test"
+import { buildGateState, createJudge, parseJudgment } from "@core/ask/gate"
+import { TAPE_VERSION, type TapePrint } from "@core/ask/tape"
+import { Result } from "better-result"
+import * as v from "valibot"
+import { describe, expect, it, vi } from "vite-plus/test"
 
 const tapePrints: TapePrint[] = [
     { path: "/cv", title: "CV", description: "Career facts", content: "Career facts content" },
@@ -64,5 +67,112 @@ describe("the gate prompt", () => {
         const longPrints = [{ path: "/logs", title: "Logs", description: "Writing", content: "x".repeat(9000) }]
         const [page] = buildGateState("anything", longPrints).pages
         expect(page?.content.length).toBe(6000)
+    })
+})
+
+function readFetchInit(init: unknown): { headers: Headers; body: unknown } {
+    const parsed = v.safeParse(v.object({ body: v.optional(v.unknown()), headers: v.optional(v.unknown()) }), init)
+    if (!parsed.success) {
+        return { headers: new Headers(), body: undefined }
+    }
+    const rawHeaders = parsed.output.headers
+    if (rawHeaders instanceof Headers) {
+        return { headers: rawHeaders, body: parsed.output.body }
+    }
+    const guarded = v.safeParse(v.record(v.string(), v.string()), rawHeaders)
+    if (guarded.success) {
+        return { headers: new Headers(guarded.output), body: parsed.output.body }
+    }
+
+    return { headers: new Headers(), body: parsed.output.body }
+}
+
+describe("the judge transport", () => {
+    const bigPrint: TapePrint = {
+        path: "/logs",
+        title: "Logs",
+        description: "Writing",
+        content: "x".repeat(4000),
+    }
+
+    async function runJudgeThroughStub(judge: ReturnType<typeof createJudge>) {
+        const seen: { headers: Headers; body: unknown }[] = []
+        vi.stubGlobal("fetch", async (_url: unknown, init: unknown) => {
+            seen.push(readFetchInit(init))
+
+            return Response.json({
+                answers: {
+                    answerable: { type: "noul", noul: 0.95 },
+                    page_0: { type: "noul", noul: 0.9 },
+                },
+            })
+        })
+        try {
+            const result = await judge("Where can I reach Kevin?", [bigPrint], AbortSignal.timeout(5000))
+
+            return { seen, answerability: result.match({ ok: (judgment) => judgment.answerability, err: () => null }) }
+        } finally {
+            vi.unstubAllGlobals()
+        }
+    }
+
+    it("compresses large bodies on the direct path", async () => {
+        const { seen, answerability } = await runJudgeThroughStub(createJudge("ts"))
+
+        expect(answerability).toBe(0.95)
+        expect(seen[0]?.headers.get("content-encoding")).toBe("zstd")
+    })
+
+    it("sends plain JSON when compression is off", async () => {
+        const { seen, answerability } = await runJudgeThroughStub(
+            createJudge("ts", { baseURL: "https://gateway.example.com/typesafe", compression: false }),
+        )
+
+        expect(answerability).toBe(0.95)
+        expect(seen[0]?.headers.get("content-encoding")).toBeNull()
+        expect(() => JSON.parse(String(seen[0]?.body))).not.toThrow()
+    })
+
+    it("sends plain JSON through the gateway without per call flags", async () => {
+        const seen: { headers: Headers; body: unknown }[] = []
+        vi.stubGlobal("fetch", async (_url: unknown, init: unknown) => {
+            const { body, headers } = readFetchInit(init)
+            seen.push({ headers, body })
+            const parsed = v.safeParse(
+                v.object({ state: v.object({ pages: v.array(v.unknown()) }) }),
+                JSON.parse(String(body)),
+            )
+            const pageCount = parsed.success ? parsed.output.state.pages.length : 0
+
+            return Response.json({
+                answers: Object.fromEntries([
+                    ["answerable", { type: "noul", noul: 0.95 }],
+                    ...Array.from({ length: pageCount }, (_, index) => [`page_${index}`, { type: "noul", noul: 0.9 }]),
+                ]),
+            })
+        })
+        try {
+            const ask = createAsk({
+                tape: Result.ok({
+                    version: TAPE_VERSION,
+                    sourceHash: "spec",
+                    prints: [bigPrint, { ...bigPrint, path: "/cv" }],
+                }),
+                environment: {
+                    TYPESAFE_API_KEY: "ts",
+                    OPENAI_API_KEY: "oa",
+                    TYPESAFE_BASE_URL: "https://gateway.example.com/typesafe",
+                },
+            })
+            const result = await ask(
+                { question: "Where can I reach Kevin?", summarize: false },
+                AbortSignal.timeout(5000),
+            )
+            expect(result.match({ ok: (answer) => answer.sources.length, err: () => 0 })).toBe(2)
+        } finally {
+            vi.unstubAllGlobals()
+        }
+
+        expect(seen[0]?.headers.get("content-encoding")).toBeNull()
     })
 })
