@@ -1,3 +1,4 @@
+/// <reference types="node" />
 import { defineConfig } from "void/config"
 
 export default defineConfig({
@@ -11,6 +12,9 @@ export default defineConfig({
     },
     cloudflare: {
         name: process.env.VOID_WORKER_NAME ?? "kevinkraemer",
+        workers_dev: true,
+        preview_urls: true,
+        routes: [],
     },
     routing: {
         notFound: "404-page",

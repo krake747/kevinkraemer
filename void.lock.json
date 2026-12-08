@@ -1,12 +1,18 @@
 {
     "version": 1,
     "source": {
-        "name": "kevinkraemer-preview"
+        "name": "kevinkraemer",
+        "workers_dev": true,
+        "preview_urls": true,
+        "routes": []
     },
     "resolved": {
-        "name": "kevinkraemer-preview",
+        "name": "kevinkraemer",
         "account_id": "03dc52bc7c3c6bc4aac670f3a4a22c0a",
-        "compatibility_date": "2026-03-24"
+        "compatibility_date": "2026-03-24",
+        "workers_dev": true,
+        "preview_urls": true,
+        "routes": []
     },
-    "text": "{\n  \"name\": \"kevinkraemer-preview\",\n  \"account_id\": \"03dc52bc7c3c6bc4aac670f3a4a22c0a\",\n  \"compatibility_date\": \"2026-03-24\"\n}\n"
+    "text": "{\n  \"name\": \"kevinkraemer\",\n  \"account_id\": \"03dc52bc7c3c6bc4aac670f3a4a22c0a\",\n  \"compatibility_date\": \"2026-03-24\",\n  \"workers_dev\": true,\n  \"preview_urls\": true,\n  \"routes\": []\n}\n"
 }
