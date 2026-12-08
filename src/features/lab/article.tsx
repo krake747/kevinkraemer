@@ -16,7 +16,7 @@ export function LabArticleWhat() {
                     <li>The same facts decide differently when framed differently.</li>
                     <li>Gains and losses are read from a reference point, not from total wealth.</li>
                 </ul>
-                <p>Humans decide with emotion and context. Engineers who see that make calmer calls.</p>
+                <p>Humans decide with emotion and context. Once you see that, you make calmer calls.</p>
             </DocumentSectionBody>
         </DocumentSection>
     )
@@ -86,18 +86,25 @@ export function LabArticleReference() {
 export function LabArticlePractice() {
     return (
         <DocumentSection aria-labelledby="lab-practice-heading">
-            <SectionHeading id="lab-practice-heading">using it in engineering</SectionHeading>
+            <SectionHeading id="lab-practice-heading">in markets and software</SectionHeading>
             <DocumentSectionBody>
-                <p>In product work, frame billing around what is saved and keep familiar UI stable.</p>
                 <p>
-                    A line that reads save €8 invites action. The same line as pay €32 invites hesitation. A large UI
-                    change resets the reference point, so explain it early and keep a transition period.
+                    On a risk desk, I watched the same number land twice. A projected loss of €2 million reads as
+                    routine against a €5 million limit and as a crisis against last quarter's €500,000 result. The model
+                    output never moved. The reference point did.
                 </p>
-                <p>In system work, frame estimates around completion odds and frame debt around future gain.</p>
                 <p>
-                    There is an 80 percent chance this finishes within 20 days calms more than it takes at most 20 days.
-                    Fixing debt now to gain 10 days each quarter wins more support than warning about future risk.
+                    Frame the number from the listener's baseline, not yours. There is an 80 percent chance this stays
+                    inside the limit calms more than the worst case is €2 million, even when both describe the same
+                    distribution. Name the baseline first, then give the number.
                 </p>
+                <p>
+                    Software runs on the same wiring. An estimate that reads there is an 80 percent chance this finishes
+                    within 20 days wins calmer approval than it takes at most 20 days. Debt work framed as 10 days
+                    gained each quarter gets funded; framed as future risk, it waits. A familiar UI is a reference point
+                    too, so explain a redesign early and keep a transition period.
+                </p>
+                <p>Price the loss honestly, frame the gain clearly, and ask what zero line the other side uses.</p>
             </DocumentSectionBody>
         </DocumentSection>
     )
