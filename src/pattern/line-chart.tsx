@@ -345,7 +345,7 @@ export function LineChart(props: LineChartProps) {
                 </Show>
                 <text
                     x={VIEW_WIDTH - PAD_RIGHT}
-                    y={VIEW_HEIGHT - 10}
+                    y={PAD_TOP - 2}
                     text-anchor="end"
                     class="fill-stone-500 font-mono text-[10px] dark:fill-stone-400"
                 >
