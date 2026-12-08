@@ -28,6 +28,7 @@ const PRERENDER_STATIC_PATHS = [
     "/ds/kbd",
     "/ds/anchor",
     "/ds/input",
+    "/ds/slider",
     "/ds/toggle",
 ] as const
 

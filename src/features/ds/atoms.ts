@@ -18,6 +18,8 @@ import { DsInputBody } from "@features/ds/input-body"
 import { DS_INPUT_DOCS } from "@features/ds/input-docs"
 import { DsKbdBody } from "@features/ds/kbd-body"
 import { DS_KBD_DOCS } from "@features/ds/kbd-docs"
+import { DsSliderBody } from "@features/ds/slider-body"
+import { DS_SLIDER_DOCS } from "@features/ds/slider-docs"
 import { DsToggleBody } from "@features/ds/toggle-body"
 import { DS_TOGGLE_DOCS } from "@features/ds/toggle-docs"
 import type { Component } from "solid-js"
@@ -100,6 +102,13 @@ export const DS_ATOMS: DsAtom[] = [
         file: "src/ui/input.tsx",
         Body: DsInputBody,
         docs: DS_INPUT_DOCS,
+    },
+    {
+        id: "slider",
+        title: "Slider",
+        file: "src/ui/slider.tsx",
+        Body: DsSliderBody,
+        docs: DS_SLIDER_DOCS,
     },
     {
         id: "toggle",

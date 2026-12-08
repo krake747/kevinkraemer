@@ -46,16 +46,16 @@ the documented exception. Board cells are columns of one panel, not list rows.
 
 ## Controls: which component
 
-URL change goes to `Anchor`; filter toggle to `Toggle`; action to `Button`; label to `Badge`.
-`Anchor` variants: `prose` default, `mono`, `muted`; `size` is `xs`, `sm`, `base`, `2xl`; underline
-is on by default. No call-site restyle. `Button` variants `primary` / `secondary` / `ghost`; never
-navigates, never disabled: omit instead. `Toggle` is `aria-pressed` filter state only. `Badge`
-variants `neutral` / `emerald`, one fixed size, static by default; link styling applies only when
-the badge renders as an `a` through `render`. Off-site links take `external` on `Anchor`: new tab
-plus the `sr-only` note, no call-site attrs. When a `Badge` is a link, the caller puts `href`,
-`target` and `rel` on that `a` in `render`, and puts the `sr-only` note in its children for an
-off-site tab. Same-site documents (feeds, text files, the PDF) keep `rel="external"`: the value is
-the router's opt-out from client-side navigation, not a new tab.
+URL change goes to `Anchor`; filter toggle to `Toggle`; action to `Button`; label to `Badge`; a
+number set by feel to `Slider`. `Anchor` variants: `prose` default, `mono`, `muted`; `size` is `xs`,
+`sm`, `base`, `2xl`; underline is on by default. No call-site restyle. `Button` variants `primary` /
+`secondary` / `ghost`; never navigates, never disabled: omit instead. `Toggle` is `aria-pressed`
+filter state only. `Badge` variants `neutral` / `emerald`, one fixed size, static by default; link
+styling applies only when the badge renders as an `a` through `render`. Off-site links take
+`external` on `Anchor`: new tab plus the `sr-only` note, no call-site attrs. When a `Badge` is a
+link, the caller puts `href`, `target` and `rel` on that `a` in `render`, and puts the `sr-only`
+note in its children for an off-site tab. Same-site documents (feeds, text files, the PDF) keep
+`rel="external"`: the value is the router's opt-out from client-side navigation, not a new tab.
 
 ## Forms: `Input`, focus, hit areas
 
@@ -64,7 +64,8 @@ the router's opt-out from client-side navigation, not a new tab.
 screens; never gate it on a width breakpoint. Focus is `focus-within:border-emerald-500` plus
 `ring-emerald-500/20`; the global default is `:focus-visible outline-emerald-500`. Under
 `forced-colors: active` that outline is `2px solid CanvasText`. Never ship `outline-none` alone.
-Small targets grow via `hit-area-*`; the `ghost` `Button` and `Toggle` already carry theirs. Scroll
-containers use `kk-scrollbar` plus `scroll-fade-y`. No checkbox, radio, switch, select, or textarea
-ships; a needed toggle is a feature-owned `StackRow compact` `role="switch"` row promoted to
-`src/ui` only on second use.
+`Slider` is the one continuous control: a hairline rail, a square thumb, and a readout beside the
+label. Name every thumb. Small targets grow via `hit-area-*`; the `ghost` `Button` and `Toggle`
+already carry theirs. Scroll containers use `kk-scrollbar` plus `scroll-fade-y`. No checkbox, radio,
+switch, select, or textarea ships; a needed toggle is a feature-owned `StackRow compact`
+`role="switch"` row promoted to `src/ui` only on second use.

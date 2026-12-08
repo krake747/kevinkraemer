@@ -184,6 +184,38 @@
             ]
         },
         {
+            "name": "field",
+            "type": "registry:ui",
+            "title": "Field",
+            "description": "Form field frame with label styling for labelled controls.",
+            "categories": ["design-system"],
+            "dependencies": ["@ui-sdk/solid@0.1.0-beta.24"],
+            "registryDependencies": ["krake747/kevinkraemer/kk-cva-config"],
+            "files": [
+                {
+                    "path": "src/ui/field.tsx",
+                    "type": "registry:ui",
+                    "target": "~/src/ui/field.tsx"
+                }
+            ]
+        },
+        {
+            "name": "slider",
+            "type": "registry:ui",
+            "title": "Slider",
+            "description": "Square-thumb slider built on the ui-sdk primitive, for parameters set by feel.",
+            "categories": ["design-system"],
+            "dependencies": ["@ui-sdk/solid@0.1.0-beta.24"],
+            "registryDependencies": ["krake747/kevinkraemer/kk-cva-config"],
+            "files": [
+                {
+                    "path": "src/ui/slider.tsx",
+                    "type": "registry:ui",
+                    "target": "~/src/ui/slider.tsx"
+                }
+            ]
+        },
+        {
             "name": "toggle",
             "type": "registry:ui",
             "title": "Toggle",
