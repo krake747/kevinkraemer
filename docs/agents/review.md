@@ -6,8 +6,8 @@ Mistakes to avoid going forward. Checked at diff time. Project and code quality 
 Review enforces the standards. Each section cites its parent standard or owning doc. Mechanical
 parts defer to `pnpm lint`; prose here keeps only the why and the smell.
 
-Source of truth: `tsconfig.json` paths, `src/features/**` and `src/pattern/**` file lists,
-`netlify/edge-functions/**`.
+Source of truth: `tsconfig.json` paths, `src/features/**` and `src/pattern/**` file lists, the edge
+tree (`netlify/edge-functions/**`, `middleware/**`, `routes/**`, `src/core/site/negotiation*.ts`).
 
 A diff is done when names and imports sit behind their `boundary`.
 
@@ -81,10 +81,11 @@ component is the smell.
 
 Why `@scope/*` aliases shorten paths and survive moves. Solve import via the `@scope/*` aliases
 defined in `tsconfig.json`: every module import in `src` uses one, even within a single folder; keep
-`netlify/edge-functions/**` on relative imports only, no `@` alias. The alias exceptions live in
-`architecture.md`. Enforced by `kk/alias-imports` and the Fallow pack `edge-no-aliases`.
-Orchestrator and chrome leaves may import across features; do not treat those as boundary
-violations.
+the edge tree on relative imports only, no `@` alias. The edge tree is `netlify/edge-functions/**`,
+`middleware/**`, `routes/**`, and the `src/core/site/negotiation*.ts` modules the edge imports;
+detail lives in `architecture.md`. Enforced by `kk/alias-imports` and the Fallow pack
+`edge-no-aliases`. Orchestrator and chrome leaves may import across features; do not treat those as
+boundary violations.
 
 ## Import order: packages, then aliases (Tooling)
 

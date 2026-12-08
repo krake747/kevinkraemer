@@ -1,7 +1,8 @@
 # Runtime: edge negotiation, on-demand routes, preview
 
-Source of truth: `netlify/edge-functions/`, `netlify.toml`, `scripts/function.ts`, `src/routes/`,
-plus the production path in `middleware/`, `routes/`, `env.ts`, and `void.config.ts`.
+Source of truth: `src/core/site/negotiation*.ts`, `middleware/`, `routes/`, `env.ts`, and
+`void.config.ts`. The Netlify entry (`netlify/edge-functions/markdown.ts`, `netlify.toml`,
+`scripts/function.ts`) is only the local preview emulator e2e runs against.
 
 ## Markdown and JSON negotiation
 
@@ -9,8 +10,9 @@ plus the production path in `middleware/`, `routes/`, `env.ts`, and `void.config
 `Content-Type: text/markdown` plus `x-markdown-tokens`. Extension-less, `.html`, and `.md` page
 paths negotiate; `*.txt`, `*.xml`, images, `/.well-known/*`, `/assets/*`, and `/pagefind/*` pass
 through. `Accept: application/json` returns a typed page descriptor; missing pages return a real 404
-problem body. No SPA fallback. Pure logic lives in `netlify/edge-functions/lib/negotiation.ts`;
-conversion in `lib/markdown.ts`. See `docs/adr/0004-edge-negotiation-conversion.md`.
+problem body. No SPA fallback. Pure logic lives in `src/core/site/negotiation.ts`; orchestration
+with the rate limiter runs as an Effect program in `src/core/site/negotiation-handler.ts`.
+Conversion in `negotiation-markdown.ts`. See `docs/adr/0004-edge-negotiation-conversion.md`.
 
 ## On-demand routes and preview
 
@@ -19,8 +21,8 @@ conversion in `lib/markdown.ts`. See `docs/adr/0004-edge-negotiation-conversion.
 in its inline `config`. The MCP server card is a static file; the edge layer stamps its media type.
 `pnpm preview` serves `dist/client/` with the function and edge function through the Netlify CLI and
 is the local stack exercising negotiation; e2e runs against it. Production serves the same handlers
-from a Cloudflare Worker (`middleware/`, `routes/`). Keep `netlify/edge-functions/` to production
-entrypoints plus `lib/`; no top-level specs there.
+from a Cloudflare Worker (`middleware/`, `routes/`). The shared negotiation code lives in
+`src/core/site/negotiation*.ts`; the Netlify entry is a thin adapter over it.
 
 Response headers come from `buildHeaders()` in `src/core/site/site-files.ts`, which `pnpm generate`
 writes to `public/_headers` on every build, so edit the builder, never the file. After prerender,

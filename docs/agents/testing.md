@@ -38,10 +38,9 @@ paste the passing run. The PR Evidence section carries both.
 
 ## Tiers: one branch per target
 
-- **Logic `src/core/**`, `netlify/**`** Why pure `node` suffices. Solve keep in the `unit` project,
-  parameterize with `it.each`, inject RNG and time. Lock a fixed bug as a `fast-check` property in a
-  sibling `*.property.spec.ts` (`src/core/site/vary.property.spec.ts`); it runs in the `unit`
-  project too.
+- **Logic `src/core/**`** Why pure `node` suffices. Solve keep in the `unit` project, parameterize
+  with `it.each`, inject RNG and time. Lock a fixed bug as a `fast-check` property in a sibling
+  `*.property.spec.ts` (`src/core/site/vary.property.spec.ts`); it runs in the `unit` project too.
 - **Components `src/features/**`, `src/ui/**`** Why component behavior needs a real browser, not a
   DOM simulation. Solve mount with `renderToContainer` from `@testing/render`
   (`outcome-view.browser.spec.tsx`), which renders into a detached container and disposes it after

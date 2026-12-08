@@ -8,7 +8,8 @@
         "void.config.ts",
         "routes",
         "middleware",
-        "netlify/edge-functions/lib/turndown-plugin-gfm.d.ts"
+        "netlify/edge-functions/markdown.ts",
+        "src/core/site/turndown-plugin-gfm.d.ts"
     ],
     "exclude": []
 }

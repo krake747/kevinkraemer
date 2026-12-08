@@ -30,7 +30,16 @@ function isCodeSpecifier(specifier) {
 }
 
 function isAllowlisted(filename) {
-    return filename.endsWith("src/core/site/problem.ts") || filename.endsWith("src/core/content/content-intake.ts")
+    if (filename.endsWith("src/core/site/problem.ts") || filename.endsWith("src/core/content/content-intake.ts")) {
+        return true
+    }
+    return (
+        filename.endsWith("src/core/site/negotiation.ts") ||
+        filename.endsWith("src/core/site/negotiation-descriptor.ts") ||
+        filename.endsWith("src/core/site/negotiation-handler.ts") ||
+        filename.endsWith("src/core/site/negotiation-markdown.ts") ||
+        filename.endsWith("src/core/site/negotiation-rate-limit.ts")
+    )
 }
 
 export const aliasImports = defineRule({

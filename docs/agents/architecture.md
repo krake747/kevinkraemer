@@ -1,7 +1,8 @@
 # Architecture: Solid plus Vite
 
 Source of truth: `vite.config.ts`, `src/routes/**`, `src/app.tsx`, `src/document.tsx`,
-`src/features/**`, `src/pattern/**`, `src/core/**`, `content/**`, `netlify/edge-functions/**`.
+`src/features/**`, `src/pattern/**`, `src/core/**`, `content/**`, plus the thin Netlify preview
+adapter in `netlify/edge-functions/**`.
 
 A change is done when every file sits behind its `boundary`.
 
@@ -13,10 +14,11 @@ Solve compose in `src/routes`: read params, then `PageColumn`/`Seo` plus feature
 Sections and interactive pieces live in `src/features`, drop-in shared UI and generic behavior in
 `src/pattern` (imports only `core`, `ui`, `pattern`; takes data via props; names use `GLOSSARY.md`
 domain terms), styled primitives in `src/ui`, pure logic in `src/core` with data in `content`, edge
-code in `netlify/edge-functions` with relative imports only. A `feature` that two slices need moves
-down to `pattern`; never import across `features` when `pattern` fits. One exception: a `src` module
-the edge bundle imports joins the edge rule for its own imports, since the edge bundler resolves no
-aliases (`src/core/site/problem.ts` imports `./api-version.ts`, see
+code through relative imports only, with the negotiation core in `src/core/site/negotiation*.ts`
+shared by the worker middleware and the Netlify preview adapter. A `feature` that two slices need
+moves down to `pattern`; never import across `features` when `pattern` fits. One exception: a `src`
+module the edge bundle imports joins the edge rule for its own imports, since the edge bundler
+resolves no aliases (`src/core/site/problem.ts` imports `./api-version.ts`, see
 `docs/adr/0004-edge-negotiation-conversion.md`). Keep the exception to modules the edge tree
 actually imports. A second exception: a `src` module a Node script loads without the alias loader
 also uses relative imports (`src/core/content/content-intake.ts` imports `./project-category.ts`,

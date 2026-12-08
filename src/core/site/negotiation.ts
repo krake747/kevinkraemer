@@ -1,5 +1,5 @@
-import { problemResponse } from "../../../src/core/site/problem.ts"
-import { NEGOTIATED_VARY_TOKENS, mergeVary } from "../../../src/core/site/vary.ts"
+import { problemResponse } from "./problem.ts"
+import { NEGOTIATED_VARY_TOKENS, mergeVary } from "./vary.ts"
 
 const NEGOTIABLE_EXTENSIONS = new Set(["html", "md"])
 const NON_NEGOTIABLE_PREFIXES = ["/.well-known/", "/assets/", "/pagefind/", "/mcp/"]
@@ -22,6 +22,7 @@ export function isApiPath(pathname: string): boolean {
     if (normalized === "/api" || normalized === "/v1") {
         return true
     }
+
     return normalized.startsWith("/api/") || normalized.startsWith("/v1/")
 }
 
@@ -30,6 +31,7 @@ export function isAgentMode(pathname: string, search: string): boolean {
     if (normalized !== "/" && normalized !== "/index.html") {
         return false
     }
+
     return new URLSearchParams(search).get("mode") === "agent"
 }
 
@@ -40,6 +42,7 @@ function extensionOf(pathname: string): string | null {
     if (!lastSegment.includes(".")) {
         return null
     }
+
     return lastSegment.slice(lastSegment.lastIndexOf(".") + 1)
 }
 
@@ -51,6 +54,7 @@ export function isJsonWrappableFile(pathname: string): boolean {
     if (extension === null) {
         return false
     }
+
     return JSON_WRAPPABLE_EXTENSIONS.has(extension)
 }
 
@@ -73,6 +77,7 @@ export function isMeteredPath(pathname: string, search: string, accept: string):
     if (isAgentMode(pathname, search) || isApiPath(pathname) || isNegotiablePage(pathname)) {
         return true
     }
+
     return wantsJSON(accept) && isJsonWrappableFile(pathname)
 }
 
@@ -87,6 +92,7 @@ export function isNegotiablePage(pathname: string): boolean {
     if (extension === null) {
         return true
     }
+
     return NEGOTIABLE_EXTENSIONS.has(extension)
 }
 
@@ -99,12 +105,14 @@ export function originHtmlPath(pathname: string): string {
     if (trimmed.endsWith(".html")) {
         return trimmed
     }
+
     return `${trimmed}.html`
 }
 
 export function withVary(response: Response, ...tokens: string[]): Response {
     const headers = new Headers(response.headers)
     headers.set("Vary", mergeVary(headers.get("Vary"), ...tokens))
+
     return new Response(response.body, {
         status: response.status,
         statusText: response.statusText,
@@ -114,6 +122,19 @@ export function withVary(response: Response, ...tokens: string[]): Response {
 
 export function withNegotiatedVary(response: Response): Response {
     return withVary(response, ...NEGOTIATED_VARY_TOKENS)
+}
+
+export function withHeaders(response: Response, headers: Record<string, string>): Response {
+    const merged = new Headers(response.headers)
+    for (const [headerName, headerValue] of Object.entries(headers)) {
+        merged.set(headerName, headerValue)
+    }
+
+    return new Response(response.body, {
+        status: response.status,
+        statusText: response.statusText,
+        headers: merged,
+    })
 }
 
 export function pageNotFoundResponse(pathname: string): Response {
