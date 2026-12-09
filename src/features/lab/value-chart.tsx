@@ -1,5 +1,5 @@
 import { PROSPECT_MEDIANS } from "@core/lab/prospect"
-import { formatEuro, renderMath } from "@features/lab/format"
+import { formatEuro } from "@features/lab/format"
 import { createLabValueModel, type LabValueModel, type LabValueParams } from "@features/lab/value-model"
 import { LineChart, type LineChartGuides } from "@pattern/line-chart"
 import { PanelLabel } from "@pattern/panel"
@@ -218,31 +218,6 @@ export function LabValueChartReadout(props: { format: (amount: number) => string
                     </>
                 )}
             </Show>
-        </StackRow>
-    )
-}
-
-export function LabValueChartFormula() {
-    const model = useLabValueChart()
-    const alpha = () => model.alpha().toFixed(2)
-    const beta = () => model.beta().toFixed(2)
-    const lambda = () => model.lambda().toFixed(2)
-    const gains = () => renderMath(`v(x) = x^{${alpha()}}`)
-    const losses = () => renderMath(`v(x) = -${lambda()}(-x)^{${beta()}}`)
-
-    return (
-        <StackRow>
-            <PanelLabel>formula</PanelLabel>
-            <div class="flex flex-col gap-3 text-stone-900 dark:text-stone-100">
-                <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                    <span innerHTML={gains()} />
-                    <span class="font-sans text-sm/relaxed text-stone-600 dark:text-stone-400">for x ≥ 0</span>
-                </div>
-                <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                    <span innerHTML={losses()} />
-                    <span class="font-sans text-sm/relaxed text-stone-600 dark:text-stone-400">for x &lt; 0</span>
-                </div>
-            </div>
         </StackRow>
     )
 }

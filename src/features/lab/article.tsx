@@ -46,7 +46,10 @@ export function LabArticleEvaluation() {
         <DocumentSection aria-labelledby="lab-evaluation-heading">
             <SectionHeading id="lab-evaluation-heading">the evaluation</SectionHeading>
             <DocumentSectionBody>
-                <p>A prospect with outcomes x1 to xn, each with probability p1 to pn, values as the weighted sum.</p>
+                <p>
+                    A prospect with outcomes x<sub>1</sub> to x<sub>n</sub>, each with probability p<sub>1</sub> to p
+                    <sub>n</sub>, values as the weighted sum.
+                </p>
                 <div
                     class="text-stone-900 dark:text-stone-100"
                     innerHTML={renderMath("V = \\sum_{i=1}^n \\pi(p_i) v(x_i)", true)}

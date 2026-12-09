@@ -13,7 +13,6 @@ import { formatEuro } from "@features/lab/format"
 import {
     LabValueChartCanvas,
     LabValueChartControls,
-    LabValueChartFormula,
     LabValueChartParam,
     LabValueChartReadout,
     LabValueChartReset,
@@ -75,7 +74,6 @@ export default function LabsProspectTheoryRoute() {
                                         Loss aversion
                                     </LabValueChartParam>
                                 </LabValueChartControls>
-                                <LabValueChartFormula />
                                 <LabValueChartCanvas xName="outcome in euros" yName="value" />
                                 <LabValueChartReadout format={formatEuro} />
                                 <LabValueChartReset>Reset to 1992 medians</LabValueChartReset>
