@@ -1,4 +1,4 @@
-import { apiVersion } from "./api-version.ts"
+import { apiVersion } from "@core/site/api-version"
 
 export const PROBLEM_TITLES = {
     400: "Bad Request",

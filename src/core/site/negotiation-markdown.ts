@@ -1,7 +1,6 @@
+import { cleanHtml } from "@core/content/html"
 import Turndown from "turndown"
 import { gfm } from "turndown-plugin-gfm"
-
-import { cleanHtml } from "../content/html.ts"
 
 const turndown = new Turndown({
     headingStyle: "atx",

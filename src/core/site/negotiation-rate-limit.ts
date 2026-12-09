@@ -1,4 +1,4 @@
-import { problemResponse } from "./problem.ts"
+import { problemResponse } from "@core/site/problem"
 
 const RATE_LIMIT_WINDOW_MS = 60_000
 export const RATE_LIMIT_MAX_REQUESTS = 600

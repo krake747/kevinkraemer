@@ -34,18 +34,7 @@ function isCodeSpecifier(specifier) {
 }
 
 function isAllowlisted(filename) {
-    if (filename.endsWith("src/core/site/problem.ts") || filename.endsWith("src/core/content/content-intake.ts")) {
-        return true
-    }
-    return (
-        filename.endsWith("src/core/site/descriptors.ts") ||
-        filename.endsWith("src/core/site/urls.ts") ||
-        filename.endsWith("src/core/site/negotiation.ts") ||
-        filename.endsWith("src/core/site/negotiation-descriptor.ts") ||
-        filename.endsWith("src/core/site/negotiation-handler.ts") ||
-        filename.endsWith("src/core/site/negotiation-markdown.ts") ||
-        filename.endsWith("src/core/site/negotiation-rate-limit.ts")
-    )
+    return filename.endsWith("src/core/content/content-intake.ts")
 }
 
 export const aliasImports = defineRule({

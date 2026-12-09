@@ -1,14 +1,5 @@
-import { apiVersion } from "./api-version.ts"
-import { PUBLIC_HOUR_CACHE } from "./cache-control.ts"
-import { agentViewResponse, fileDescriptorResponse, pageDescriptorResponse } from "./negotiation-descriptor.ts"
-import { htmlToMarkdown } from "./negotiation-markdown.ts"
-import {
-    createMemoryRateLimiter,
-    rateLimitedResponse,
-    rateLimitHeaders,
-    type RateLimitCheck,
-    type RateLimitDecision,
-} from "./negotiation-rate-limit.ts"
+import { apiVersion } from "@core/site/api-version"
+import { PUBLIC_HOUR_CACHE } from "@core/site/cache-control"
 import {
     agentUnavailableResponse,
     apiNotFoundResponse,
@@ -29,8 +20,17 @@ import {
     withHeaders,
     withNegotiatedVary,
     withVary,
-} from "./negotiation.ts"
-import { NEGOTIATED_VARY } from "./vary.ts"
+} from "@core/site/negotiation"
+import { agentViewResponse, fileDescriptorResponse, pageDescriptorResponse } from "@core/site/negotiation-descriptor"
+import { htmlToMarkdown } from "@core/site/negotiation-markdown"
+import {
+    createMemoryRateLimiter,
+    rateLimitedResponse,
+    rateLimitHeaders,
+    type RateLimitCheck,
+    type RateLimitDecision,
+} from "@core/site/negotiation-rate-limit"
+import { NEGOTIATED_VARY } from "@core/site/vary"
 
 export type EdgeContext = {
     next: () => Promise<Response>

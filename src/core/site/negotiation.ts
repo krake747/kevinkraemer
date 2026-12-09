@@ -1,5 +1,5 @@
-import { problemResponse } from "./problem.ts"
-import { NEGOTIATED_VARY_TOKENS, mergeVary } from "./vary.ts"
+import { problemResponse } from "@core/site/problem"
+import { NEGOTIATED_VARY_TOKENS, mergeVary } from "@core/site/vary"
 
 const NEGOTIABLE_EXTENSIONS = new Set(["html", "md"])
 const NON_NEGOTIABLE_PREFIXES = ["/.well-known/", "/assets/", "/pagefind/", "/mcp/"]

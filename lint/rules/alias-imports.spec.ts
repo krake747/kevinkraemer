@@ -23,11 +23,6 @@ tester.run("kk/alias-imports", aliasImports, {
             code: `import "./app.css"`,
         },
         {
-            name: "relative import in the allowlisted file",
-            filename: "src/core/site/problem.ts",
-            code: `import { apiVersion } from "./api-version.ts"`,
-        },
-        {
             name: "relative import in the content intake allowlisted file",
             filename: "src/core/content/content-intake.ts",
             code: `import { PROJECT_CATEGORIES } from "./project-category.ts"`,
