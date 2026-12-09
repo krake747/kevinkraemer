@@ -1,14 +1,11 @@
 import { sectionTrail } from "@core/site/urls"
 import {
-    LabArticleEvaluation,
-    LabArticleFraming,
     LabArticleLoss,
     LabArticleReference,
     LabArticleSources,
     LabArticleWhat,
     LabArticleWhy,
 } from "@features/lab/article"
-import { LabDemoBet, LabDemoReference } from "@features/lab/demo"
 import { formatEuro } from "@features/lab/format"
 import {
     LabValueChartCanvas,
@@ -44,14 +41,7 @@ export default function LabsProspectTheoryRoute() {
                 <div class="mt-8 flex flex-col gap-8">
                     <LabArticleWhy />
                     <LabArticleWhat />
-                    <LabArticleEvaluation />
                     <LabArticleLoss />
-                    <DocumentSection aria-labelledby="lab-bet-heading">
-                        <SectionHeading id="lab-bet-heading">the coin flip</SectionHeading>
-                        <div class="mt-6">
-                            <LabDemoBet />
-                        </div>
-                    </DocumentSection>
                     <DocumentSection id="lab-curve" aria-labelledby="lab-curve-heading" class="scroll-mt-24">
                         <SectionHeading id="lab-curve-heading">the curve, your settings</SectionHeading>
                         <DocumentSectionBody>
@@ -80,14 +70,7 @@ export default function LabsProspectTheoryRoute() {
                             </div>
                         </LabValueChartRoot>
                     </DocumentSection>
-                    <LabArticleFraming />
                     <LabArticleReference />
-                    <DocumentSection aria-labelledby="lab-zero-heading">
-                        <SectionHeading id="lab-zero-heading">expected bonus</SectionHeading>
-                        <div class="mt-6">
-                            <LabDemoReference />
-                        </div>
-                    </DocumentSection>
                     <LabArticleSources />
                 </div>
                 <p class="mt-10">

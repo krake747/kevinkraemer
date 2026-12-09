@@ -1,3 +1,4 @@
+import { LabDemoBet, LabDemoReference } from "@features/lab/demo"
 import { renderMath } from "@features/lab/format"
 import { DocumentSection, DocumentSectionBody, SectionHeading } from "@pattern/section"
 import { Anchor } from "@ui/anchor"
@@ -36,16 +37,6 @@ export function LabArticleWhat() {
                     <li>The same facts lead to different choices when they are framed differently.</li>
                     <li>People judge gains and losses against a reference point.</li>
                 </ul>
-            </DocumentSectionBody>
-        </DocumentSection>
-    )
-}
-
-export function LabArticleEvaluation() {
-    return (
-        <DocumentSection aria-labelledby="lab-evaluation-heading">
-            <SectionHeading id="lab-evaluation-heading">the evaluation</SectionHeading>
-            <DocumentSectionBody>
                 <p>
                     A prospect with outcomes x<sub>1</sub> to x<sub>n</sub>, each with probability p<sub>1</sub> to p
                     <sub>n</sub>, values as the weighted sum.
@@ -88,17 +79,9 @@ export function LabArticleLoss() {
                     in general.
                 </p>
             </DocumentSectionBody>
-        </DocumentSection>
-    )
-}
-
-export function LabArticleFraming() {
-    return (
-        <DocumentSection aria-labelledby="lab-framing-heading">
-            <SectionHeading id="lab-framing-heading">framing effect</SectionHeading>
-            <DocumentSectionBody>
-                <p>Wording changes choices when the numbers stay the same.</p>
-            </DocumentSectionBody>
+            <div class="mt-6">
+                <LabDemoBet />
+            </div>
         </DocumentSection>
     )
 }
@@ -106,13 +89,19 @@ export function LabArticleFraming() {
 export function LabArticleReference() {
     return (
         <DocumentSection aria-labelledby="lab-reference-heading">
-            <SectionHeading id="lab-reference-heading">reference point</SectionHeading>
+            <SectionHeading id="lab-reference-heading">reference points and framing</SectionHeading>
             <DocumentSectionBody>
                 <p>A reference point is the benchmark people use to judge an outcome as a gain or a loss.</p>
                 <p>
                     A yearly bonus of €1,000 reads as a gain when it is the usual amount, and as a loss when €2,000 was
                     expected.
                 </p>
+            </DocumentSectionBody>
+            <div class="mt-6">
+                <LabDemoReference />
+            </div>
+            <DocumentSectionBody class="mt-4">
+                <p>Wording changes choices when the numbers stay the same.</p>
             </DocumentSectionBody>
         </DocumentSection>
     )
