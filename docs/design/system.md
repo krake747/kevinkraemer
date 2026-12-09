@@ -43,8 +43,10 @@ Allowed, in this order of preference:
    `registry/kk-theme.css` and the `src/ui` variants. Dark surfaces are the exception: they read the
    `kk-*` tokens (`bg-kk-ground`, `bg-kk-panel`, `bg-kk-tint`, `bg-kk-stage`, `border-kk-line`),
    defined in `@theme` with measured values, because no Tailwind default matches the target.
-3. **`@theme` tokens**: `--ease-out-quart` and the other easing curves, `--graph-accent`,
-   `--graph-frame`, `--graph-muted`, `--graph-faint` for the graph utilities.
+3. **`@theme` tokens**: `--ease-out-quart` and the other easing curves. The graph colors
+   (`--graph-accent`, `--graph-frame`, `--graph-muted`, `--graph-faint`) are plain `:root`
+   declarations in `prose.css`, beside their dark overrides: nothing uses them as theme keys, so
+   `@theme` would tree-shake them away.
 
 Never:
 
