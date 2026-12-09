@@ -49,12 +49,20 @@ export function createLabValueModel(initial: LabValueParams = PROSPECT_MEDIANS) 
             { id: "yours", tone: "signal", points: yours(), width: 2.5, area: true },
         ]
     })
-    const lossEquivalent = createMemo(() => {
+    const lossLevel = createMemo(() => {
         const loss = prospectValue(-100, alpha(), beta(), lambda())
         if (!loss.ok) {
             return undefined
         }
-        const back = prospectCertaintyEquivalent(-loss.value, alpha(), beta(), lambda())
+
+        return -loss.value
+    })
+    const lossEquivalent = createMemo(() => {
+        const level = lossLevel()
+        if (level === undefined) {
+            return undefined
+        }
+        const back = prospectCertaintyEquivalent(level, alpha(), beta(), lambda())
         if (!back.ok) {
             return undefined
         }
@@ -62,7 +70,7 @@ export function createLabValueModel(initial: LabValueParams = PROSPECT_MEDIANS) 
         return back.value
     })
 
-    return { alpha, beta, lambda, params, setParam, reset, series, lossEquivalent }
+    return { alpha, beta, lambda, params, setParam, reset, series, lossLevel, lossEquivalent }
 }
 
 export type LabValueModel = ReturnType<typeof createLabValueModel>

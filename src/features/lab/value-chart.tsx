@@ -1,4 +1,4 @@
-import { PROSPECT_MEDIANS, prospectValue } from "@core/lab/prospect"
+import { PROSPECT_MEDIANS } from "@core/lab/prospect"
 import { formatEuro } from "@features/lab/format"
 import { createLabValueModel, type LabValueModel, type LabValueParams } from "@features/lab/value-model"
 import { LineChart, type LineChartGuides } from "@pattern/line-chart"
@@ -44,16 +44,11 @@ type LabValueChartParamProps = ParentProps<{
     min: number
     max: number
     step: number
-    value?: number
-    onInput?: (next: number) => void
 }>
 
 export function LabValueChartParam(props: LabValueChartParamProps) {
     const model = useLabValueChart()
     const current = () => {
-        if (props.value !== undefined) {
-            return props.value
-        }
         if (props.param === "alpha") {
             return model.alpha()
         }
@@ -63,15 +58,6 @@ export function LabValueChartParam(props: LabValueChartParamProps) {
 
         return model.lambda()
     }
-    const handleInput = (next: number) => {
-        if (props.onInput !== undefined) {
-            props.onInput(next)
-
-            return
-        }
-        model.setParam(props.param, next)
-    }
-
     return (
         <Field>
             <Slider
@@ -82,7 +68,7 @@ export function LabValueChartParam(props: LabValueChartParamProps) {
                 format={readoutFormat}
                 onValueChange={(next) => {
                     if (typeof next === "number") {
-                        handleInput(next)
+                        model.setParam(props.param, next)
                     }
                 }}
             >
@@ -116,11 +102,10 @@ export function LabValueChartCanvas(props: ParentProps<{ showTextbook?: boolean;
         if (gain === undefined) {
             return undefined
         }
-        const loss = prospectValue(LOSS_X, model.alpha(), model.beta(), model.lambda())
-        if (!loss.ok) {
+        const level = model.lossLevel()
+        if (level === undefined) {
             return undefined
         }
-        const level = -loss.value
         if (!Number.isFinite(level) || !Number.isFinite(gain)) {
             return undefined
         }

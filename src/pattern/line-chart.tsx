@@ -1,5 +1,6 @@
 import { createMediaQuery } from "@solid-primitives/media"
 import type { ComponentProps } from "@solidjs/web"
+import { clamp } from "@ui-sdk/core/number"
 import { cva, cx } from "@ui/cva.config"
 import { For, Show, createMemo, createSignal, omit } from "solid-js"
 
@@ -278,10 +279,10 @@ type GuideAnchor = {
 }
 
 function guideAnchor(raw: number, half: number, plotLeft: number, plotRight: number): GuideAnchor {
-    const min = Math.min(Math.max(plotLeft + half, half), plotRight - half)
-    const max = Math.max(Math.min(plotRight - half, VIEW_WIDTH - half), min)
+    const min = clamp(plotLeft + half, half, plotRight - half)
+    const max = clamp(plotRight - half, min, VIEW_WIDTH - half)
 
-    return { value: Math.max(min, Math.min(max, raw)), min, max }
+    return { value: clamp(raw, min, max), min, max }
 }
 
 function resolveGuidePair(loss: GuideAnchor, gain: GuideAnchor, separation: number): { lossX: number; gainX: number } {
@@ -423,7 +424,7 @@ export function LineChart(props: LineChartProps) {
         }
         const raw = (pixel / VIEW_WIDTH) * 100
 
-        return Math.max(16, Math.min(84, raw))
+        return clamp(raw, 16, 84)
     }
     const probeValue = () => {
         const pixel = probe()
@@ -444,7 +445,7 @@ export function LineChart(props: LineChartProps) {
         }
         const current = frame()
         const pixel = ((event.clientX - rect.left) / rect.width) * VIEW_WIDTH
-        setProbe(Math.max(current.padLeft, Math.min(VIEW_WIDTH - current.padRight, pixel)))
+        setProbe(clamp(pixel, current.padLeft, VIEW_WIDTH - current.padRight))
     }
 
     return (
