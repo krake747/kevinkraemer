@@ -11,9 +11,8 @@ export function LabArticleWhy() {
                 <p>
                     At university I joined the experimental finance labs. You went into the lab without knowing what the
                     experiment would be. You made your choices, and the professors and PhD students later used the
-                    results in their papers.
+                    results in their papers. I enjoyed them a lot.
                 </p>
-                <p>I enjoyed them a lot.</p>
                 <p>I like behavioural finance because it teaches people about their own decisions.</p>
                 <p>This small lab is my version of those rooms, so you can try it yourself.</p>
             </DocumentSectionBody>
@@ -26,9 +25,9 @@ export function LabArticleWhat() {
         <DocumentSection aria-labelledby="lab-what-heading">
             <SectionHeading id="lab-what-heading">what prospect theory says</SectionHeading>
             <DocumentSectionBody>
-                <p>Why do people play it safe with gains, and take risks with losses?</p>
+                <p>Why do people choose the sure thing with gains, and take risks with losses?</p>
                 <p>
-                    Prospect theory is the answer Daniel Kahneman and Amos Tversky gave in 1979. It explains choices
+                    Daniel Kahneman and Amos Tversky published prospect theory in 1979 to answer it. It explains choices
                     that expected utility could not explain.
                 </p>
                 <ul class="list-disc pl-5">
@@ -73,7 +72,7 @@ export function LabArticleLoss() {
             <DocumentSectionBody>
                 <p>
                     A loss hurts more than a gain of the same size feels good. The 1992 estimate puts the ratio near
-                    2.25. The two questions below put you in that spot.
+                    2.25. The two questions below let you try it yourself.
                 </p>
             </DocumentSectionBody>
             <div class="mt-6">
@@ -95,7 +94,7 @@ export function LabArticleReference() {
             <SectionHeading id="lab-reference-heading">reference points and framing</SectionHeading>
             <DocumentSectionBody>
                 <p>
-                    The list at the top named three ideas, and loss aversion took the first. The other two live here:
+                    The list at the top named three ideas, and the first leads to loss aversion. The other two are here:
                     the point you judge against, and the words around it.
                 </p>
                 <p>
@@ -111,8 +110,7 @@ export function LabArticleReference() {
                 <LabDemoReference />
             </div>
             <DocumentSectionBody class="mt-4">
-                <p>The same holds for words.</p>
-                <p>Wording changes choices when the numbers stay the same.</p>
+                <p>The same holds for words: wording changes choices when the numbers stay the same.</p>
             </DocumentSectionBody>
         </DocumentSection>
     )
@@ -123,10 +121,7 @@ export function LabArticleWhyItMatters() {
         <DocumentSection aria-labelledby="lab-why-it-matters-heading">
             <SectionHeading id="lab-why-it-matters-heading">why it matters</SectionHeading>
             <DocumentSectionBody>
-                <p>
-                    In the slider above, the €1,000 bonus feels like a gain if you expected €500, and a loss if you
-                    expected €2,000. The comparison changes how you judge it.
-                </p>
+                <p>The comparison changes how you judge an outcome.</p>
                 <p>
                     Investors make these comparisons too. They judge returns against what they expected, past results,
                     or a benchmark. A loss can weigh more than a gain of the same size, so how a financial professional

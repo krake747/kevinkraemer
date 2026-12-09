@@ -49,8 +49,8 @@ export default function LabsProspectTheoryRoute() {
                         <DocumentSectionBody>
                             <p>
                                 Three numbers shape this curve. Alpha bends the gains side, beta bends the losses side,
-                                and loss aversion decides how much heavier losses sit. That 2.25 above is where the loss
-                                aversion slider starts.
+                                and loss aversion decides how much steeper the losses side is. That 2.25 above is where
+                                the loss aversion slider starts.
                             </p>
                             <LabValueChartFormula />
                             <p>
