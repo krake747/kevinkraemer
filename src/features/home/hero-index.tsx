@@ -5,7 +5,7 @@ import { For } from "solid-js"
 
 const HERO_INDEX = [
     { label: "projects", href: "/projects", display: "ls ~/projects" },
-    { label: "logs", href: "/logs", display: "tail -f ~/logs" },
+    { label: "labs", href: "/labs", display: "ls ~/labs" },
     { label: "contact", href: "/contact", display: "say hello" },
     { label: "ask", href: "/ama", display: 'echo "ask anything"' },
 ] as const
