@@ -73,6 +73,7 @@
         "@types/turndown": "^5.0.6",
         "@vitest/browser-playwright": "catalog:",
         "@vitest/coverage-v8": "catalog:",
+        "cf": "1.0.0",
         "eslint-plugin-solid": "~0.20.1",
         "fallow": "^3.53.0",
         "fast-check": "^4.11.0",
