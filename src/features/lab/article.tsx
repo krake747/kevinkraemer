@@ -8,15 +8,14 @@ export function LabArticleWhy() {
         <DocumentSection aria-labelledby="lab-why-heading">
             <SectionHeading id="lab-why-heading">why I built this</SectionHeading>
             <DocumentSectionBody>
-                <p>I like behavioural finance because of what it teaches people about their own decisions.</p>
-                <p>I built this small lab to share a bit of that in a way you can try for yourself.</p>
+                <p>I like behavioural finance because it teaches people about their own decisions.</p>
+                <p>I built this small lab so you can try it yourself.</p>
                 <p>
                     The idea comes from university, where I joined the experimental finance labs and enjoyed them a lot.
                 </p>
-                <p>I decided to bring a small version of that to my personal website.</p>
                 <p>
-                    You entered the lab without knowing what the experiment would be. The professors and PhD students
-                    later used the results as empirical research for their papers.
+                    You went into the lab without knowing what the experiment would be. The professors and PhD students
+                    later used the results in their papers.
                 </p>
             </DocumentSectionBody>
         </DocumentSection>
@@ -29,38 +28,37 @@ export function LabArticleWhat() {
             <SectionHeading id="lab-what-heading">what prospect theory says</SectionHeading>
             <DocumentSectionBody>
                 <p>
-                    Prospect theory describes how people decide under risk. Daniel Kahneman and Amos Tversky proposed it
-                    in 1979 to explain choices that expected utility could not explain.
+                    Prospect theory is about how people decide under risk. Daniel Kahneman and Amos Tversky came up with
+                    it in 1979 to explain choices that expected utility could not explain.
                 </p>
                 <ul class="list-disc pl-5">
-                    <li>People treat gains and losses asymmetrically.</li>
+                    <li>People treat gains and losses differently.</li>
                     <li>The same facts lead to different choices when they are framed differently.</li>
                     <li>People judge gains and losses against a reference point.</li>
                 </ul>
                 <p>
-                    A prospect with outcomes x<sub>1</sub> to x<sub>n</sub>, each with probability p<sub>1</sub> to p
-                    <sub>n</sub>, values as the weighted sum.
+                    A prospect is a choice with several possible outcomes, x<sub>1</sub> to x<sub>n</sub>. Each outcome
+                    x<sub>i</sub> has a probability, p<sub>i</sub>. Its value is the weighted sum.
                 </p>
                 <div
                     class="text-stone-900 dark:text-stone-100"
                     innerHTML={renderMath("V = \\sum_{i=1}^n \\pi(p_i) v(x_i)", true)}
                 />
                 <ul class="list-disc pl-5">
-                    <li>V: overall value of the prospect to the decision maker.</li>
+                    <li>V: how much the prospect is worth to the person making it.</li>
                     <li>
-                        x<sub>i</sub>: outcome i, measured as a gain or loss against the reference point, not final
+                        x<sub>i</sub>: one outcome, counted as a gain or a loss from the reference point, not from total
                         wealth.
                     </li>
                     <li>
-                        p<sub>i</sub>: objective probability that outcome x<sub>i</sub> occurs.
+                        p<sub>i</sub>: the actual chance that outcome x<sub>i</sub> happens.
                     </li>
                     <li>
-                        v(x<sub>i</sub>): subjective value of gain or loss x<sub>i</sub>. The curve below plots this
-                        function.
+                        v(x<sub>i</sub>): what the gain or loss x<sub>i</sub> feels like. The curve below draws this.
                     </li>
                     <li>
-                        π(p<sub>i</sub>): decision weight for probability p<sub>i</sub>. Small probabilities weigh more
-                        than they should, moderate to high ones weigh less.
+                        π(p<sub>i</sub>): the weight people give to probability p<sub>i</sub>. They give small chances
+                        more weight than the numbers say, and medium to large chances less.
                     </li>
                 </ul>
             </DocumentSectionBody>
@@ -73,7 +71,10 @@ export function LabArticleLoss() {
         <DocumentSection aria-labelledby="lab-loss-heading">
             <SectionHeading id="lab-loss-heading">loss aversion</SectionHeading>
             <DocumentSectionBody>
-                <p>Losses weigh more than equal gains. The 1992 estimate puts the ratio near 2.25.</p>
+                <p>
+                    A loss hurts more than a gain of the same size feels good. The 1992 estimate puts the ratio near
+                    2.25.
+                </p>
                 <p>
                     Loss aversion was the part that opened my eyes. It also helped me understand how to deal with losses
                     in general.
@@ -91,10 +92,12 @@ export function LabArticleReference() {
         <DocumentSection aria-labelledby="lab-reference-heading">
             <SectionHeading id="lab-reference-heading">reference points and framing</SectionHeading>
             <DocumentSectionBody>
-                <p>A reference point is the benchmark people use to judge an outcome as a gain or a loss.</p>
                 <p>
-                    A yearly bonus of €1,000 reads as a gain when it is the usual amount, and as a loss when €2,000 was
-                    expected.
+                    A reference point is what you compare an outcome with. Anything above it counts as a gain, and
+                    anything below it as a loss.
+                </p>
+                <p>
+                    A €1,000 bonus feels like a gain when €500 was expected, and like a loss when €2,000 was expected.
                 </p>
             </DocumentSectionBody>
             <div class="mt-6">

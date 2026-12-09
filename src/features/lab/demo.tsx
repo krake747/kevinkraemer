@@ -26,16 +26,16 @@ function lossesChoice(pick: BetPick): string {
 
 function betVerdict(gains: BetPick, losses: BetPick): string {
     if (gains === "sure" && losses === "gamble") {
-        return "That is the classic pattern: cautious with gains, bold to avoid a sure loss."
+        return "You picked what most people pick: the sure gain and the risky loss."
     }
     if (gains === "sure" && losses === "sure") {
-        return "Cautious both ways. Most people switch on the loss and risk the flip rather than lock in a sure €500 loss."
+        return "You played it safe both times. Most people risk the flip on the loss instead of accepting a sure loss."
     }
     if (gains === "gamble" && losses === "gamble") {
-        return "Bold both ways. Most people lock in the sure €500 gain and only gamble to avoid the loss."
+        return "You took the risk both times. Most people take the sure gain instead of a coin flip."
     }
 
-    return "Mirror image of the classic pattern. Most people do the opposite: take the sure gain, risk the flip on the loss."
+    return "You picked the opposite of what most people pick: the risky gain and the sure loss."
 }
 
 export function LabDemoBet() {
@@ -115,7 +115,8 @@ export function LabDemoBet() {
                 <Show when={gains() !== null}>
                     <div ref={lossesQuestion}>
                         <p class="font-sans text-sm/relaxed text-stone-600 dark:text-stone-400">
-                            Now the other way round: a sure loss of €500, or a coin flip to lose €1,000.
+                            Now the other way round: lose €500 for sure, or flip a coin and lose €1,000 on heads and
+                            nothing on tails.
                         </p>
                         <div class="mt-3 flex flex-wrap gap-2">
                             <Button
@@ -139,19 +140,20 @@ export function LabDemoBet() {
                             <PanelLabel>result</PanelLabel>
                             <dl class="flex flex-col gap-1 font-sans text-sm/relaxed">
                                 <div class="flex flex-wrap gap-x-2">
-                                    <dt class="text-stone-600 dark:text-stone-400">Gains, you:</dt>
-                                    <dd class="text-stone-900 dark:text-stone-100">{gainsLabel()}</dd>
-                                    <dd class="text-stone-600 dark:text-stone-400">Classic: Take €500 sure</dd>
+                                    <dt class="text-stone-600 dark:text-stone-400">Gains</dt>
+                                    <dd class="text-stone-900 dark:text-stone-100">You: {gainsLabel()}</dd>
+                                    <dd class="text-stone-600 dark:text-stone-400">Most people: Take €500 sure</dd>
                                 </div>
                                 <div class="flex flex-wrap gap-x-2">
-                                    <dt class="text-stone-600 dark:text-stone-400">Losses, you:</dt>
-                                    <dd class="text-stone-900 dark:text-stone-100">{lossesLabel()}</dd>
-                                    <dd class="text-stone-600 dark:text-stone-400">Classic: Risk the flip</dd>
+                                    <dt class="text-stone-600 dark:text-stone-400">Losses</dt>
+                                    <dd class="text-stone-900 dark:text-stone-100">You: {lossesLabel()}</dd>
+                                    <dd class="text-stone-600 dark:text-stone-400">Most people: Risk the flip</dd>
                                 </div>
                             </dl>
                         </div>
                         <p aria-live="polite" class="font-sans text-sm/relaxed text-stone-700 dark:text-stone-300">
-                            {verdict()} Both pairs average €500, so the split shows the curve, not the arithmetic.
+                            {verdict()} Both choices are worth the same on average: €500 in the first question, minus
+                            €500 in the second.
                         </p>
                         <div class="flex flex-wrap gap-2">
                             <a href="#lab-curve" class={button({ variant: "secondary" })}>

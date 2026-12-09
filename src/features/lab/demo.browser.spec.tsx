@@ -43,11 +43,12 @@ describe("the bet demo", () => {
         expect(document.activeElement?.textContent).toContain("Lose €500 sure")
 
         await pick(view, "Risk the flip")
-        expect(view.textContent).toContain("Gains, you:")
-        expect(view.textContent).toContain("Losses, you:")
-        expect(view.textContent).toContain("Classic: Take €500 sure")
-        expect(view.textContent).toContain("Classic: Risk the flip")
-        expect(view.textContent).toContain("classic pattern")
+        expect(view.textContent).toContain("You: Take €500 sure")
+        expect(view.textContent).toContain("You: Risk the flip")
+        expect(view.textContent).toContain("Most people: Take €500 sure")
+        expect(view.textContent).toContain("Most people: Risk the flip")
+        expect(view.textContent).toContain("what most people pick")
+        expect(view.textContent).toContain("Both choices are worth the same on average")
         expect(view.querySelector('a[href="#lab-curve"]')?.textContent).toContain("See it on the curve")
     })
 
@@ -56,7 +57,7 @@ describe("the bet demo", () => {
 
         await pick(view, "Take €500 sure")
         await pick(view, "Lose €500 sure")
-        expect(view.textContent).toContain("Cautious both ways")
+        expect(view.textContent).toContain("played it safe both times")
     })
 
     it("names the bold miss when both picks gamble", async () => {
@@ -68,10 +69,10 @@ describe("the bet demo", () => {
         first?.click()
         await settle()
         await pick(view, "Risk the flip")
-        expect(view.textContent).toContain("Bold both ways")
+        expect(view.textContent).toContain("took the risk both times")
     })
 
-    it("names the mirror image when the pair runs opposite", async () => {
+    it("names the opposite pick when the pair runs the other way", async () => {
         const view = await renderBet()
 
         const first = [...view.querySelectorAll("button")].find((button) =>
@@ -80,7 +81,7 @@ describe("the bet demo", () => {
         first?.click()
         await settle()
         await pick(view, "Lose €500 sure")
-        expect(view.textContent).toContain("Mirror image")
+        expect(view.textContent).toContain("opposite of what most people pick")
     })
 
     it("updates the verdict when a pick changes and restarts cleanly", async () => {
@@ -88,14 +89,14 @@ describe("the bet demo", () => {
 
         await pick(view, "Take €500 sure")
         await pick(view, "Risk the flip")
-        expect(view.textContent).toContain("classic pattern")
+        expect(view.textContent).toContain("what most people pick")
 
         await pick(view, "Lose €500 sure")
-        expect(view.textContent).toContain("Cautious both ways")
+        expect(view.textContent).toContain("played it safe both times")
 
         await pick(view, "Start over")
         await settle()
-        expect(view.textContent).not.toContain("Gains, you:")
+        expect(view.textContent).not.toContain("Most people:")
         expect(view.textContent).not.toContain("other way round")
         expect(document.activeElement?.textContent).toContain("Take €500 sure")
     })

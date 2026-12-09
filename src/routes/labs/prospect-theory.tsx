@@ -47,8 +47,8 @@ export default function LabsProspectTheoryRoute() {
                         <DocumentSectionBody>
                             <p>
                                 The dashed line is the 1992 estimate. Drag the sliders or move your pointer over the
-                                chart. The solid line follows your settings, and the readout below shows the gain that
-                                matches a loss of €100.
+                                chart. The solid line follows the sliders. The number below shows the gain that feels
+                                the same as a loss of €100.
                             </p>
                         </DocumentSectionBody>
                         <LabValueChartRoot>
@@ -66,7 +66,7 @@ export default function LabsProspectTheoryRoute() {
                                 </LabValueChartControls>
                                 <LabValueChartCanvas xName="outcome in euros" yName="value" />
                                 <LabValueChartReadout format={formatEuro} />
-                                <LabValueChartReset>Reset to 1992 medians</LabValueChartReset>
+                                <LabValueChartReset>Reset to the 1992 estimate</LabValueChartReset>
                             </div>
                         </LabValueChartRoot>
                     </DocumentSection>
