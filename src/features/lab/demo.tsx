@@ -1,26 +1,62 @@
 import { formatEuro } from "@features/lab/format"
+import { PanelLabel } from "@pattern/panel"
 import { StackRow } from "@pattern/stack"
-import { Button } from "@ui/button"
+import { Button, button } from "@ui/button"
 import { Field, FieldLabel } from "@ui/field"
 import { Slider, SliderControl, SliderIndicator, SliderThumb, SliderTrack, SliderValue } from "@ui/slider"
 import { Show, createEffect, createMemo, createSignal } from "solid-js"
 
 type BetPick = "sure" | "gamble"
 
+function gainsChoice(pick: BetPick): string {
+    if (pick === "sure") {
+        return "Take €500 sure"
+    }
+
+    return "Risk the flip"
+}
+
+function lossesChoice(pick: BetPick): string {
+    if (pick === "sure") {
+        return "Lose €500 sure"
+    }
+
+    return "Risk the flip"
+}
+
+function betVerdict(gains: BetPick, losses: BetPick): string {
+    if (gains === "sure" && losses === "gamble") {
+        return "That is the classic pattern: cautious with gains, bold to avoid a sure loss."
+    }
+    if (gains === "sure" && losses === "sure") {
+        return "Cautious both ways. Most people switch on the loss and risk the flip rather than lock in a sure €500 loss."
+    }
+    if (gains === "gamble" && losses === "gamble") {
+        return "Bold both ways. Most people lock in the sure €500 gain and only gamble to avoid the loss."
+    }
+
+    return "Mirror image of the classic pattern. Most people do the opposite: take the sure gain, risk the flip on the loss."
+}
+
 export function LabDemoBet() {
     const [gains, setGains] = createSignal<BetPick | null>(null)
     const [losses, setLosses] = createSignal<BetPick | null>(null)
-    const stage = () => (gains() === null ? "gains" : "losses")
     const done = () => gains() !== null && losses() !== null
-    let question: HTMLDivElement | undefined
+    let gainsQuestion: HTMLDivElement | undefined
+    let lossesQuestion: HTMLDivElement | undefined
 
     createEffect(
-        () => stage(),
+        () => gains(),
         (current, previous) => {
-            if (previous === undefined || current !== "losses") {
+            if (previous === undefined) {
                 return
             }
-            question?.querySelector("button")?.focus()
+            if (current !== null && lossesQuestion !== undefined) {
+                lossesQuestion.querySelector("button")?.focus()
+            }
+            if (current === null && gainsQuestion !== undefined) {
+                gainsQuestion.querySelector("button")?.focus()
+            }
         },
     )
 
@@ -29,47 +65,68 @@ export function LabDemoBet() {
         setLosses(null)
     }
 
+    const gainsLabel = () => {
+        const pick = gains()
+        if (pick === null) {
+            return ""
+        }
+
+        return gainsChoice(pick)
+    }
+
+    const lossesLabel = () => {
+        const pick = losses()
+        if (pick === null) {
+            return ""
+        }
+
+        return lossesChoice(pick)
+    }
+
+    const verdict = () => {
+        const first = gains()
+        const second = losses()
+        if (first === null || second === null) {
+            return ""
+        }
+
+        return betVerdict(first, second)
+    }
+
     return (
         <StackRow>
             <div class="flex flex-col gap-4">
-                <Show
-                    when={stage() === "gains"}
-                    fallback={
-                        <div ref={question}>
-                            <p class="font-sans text-sm/relaxed text-stone-600 dark:text-stone-400">
-                                Now the other way round: a sure loss of €500, or a coin flip to lose €1,000.
-                            </p>
-                            <div class="mt-3 flex flex-wrap gap-2">
-                                <Button
-                                    variant={losses() === "sure" ? "primary" : "secondary"}
-                                    onClick={() => setLosses("sure")}
-                                >
-                                    Lose €500 sure
-                                </Button>
-                                <Button
-                                    variant={losses() === "gamble" ? "primary" : "secondary"}
-                                    onClick={() => setLosses("gamble")}
-                                >
-                                    Risk the flip
-                                </Button>
-                            </div>
-                        </div>
-                    }
-                >
-                    <div ref={question}>
+                <div ref={gainsQuestion}>
+                    <p class="font-sans text-sm/relaxed text-stone-600 dark:text-stone-400">
+                        A coin flip pays €1,000 on heads and nothing on tails. You can also take €500 for sure.
+                    </p>
+                    <div class="mt-3 flex flex-wrap gap-2">
+                        <Button variant={gains() === "sure" ? "primary" : "secondary"} onClick={() => setGains("sure")}>
+                            Take €500 sure
+                        </Button>
+                        <Button
+                            variant={gains() === "gamble" ? "primary" : "secondary"}
+                            onClick={() => setGains("gamble")}
+                        >
+                            Risk the flip
+                        </Button>
+                    </div>
+                </div>
+                <Show when={gains() !== null}>
+                    <div ref={lossesQuestion}>
                         <p class="font-sans text-sm/relaxed text-stone-600 dark:text-stone-400">
-                            A coin flip pays €1,000 on heads and nothing on tails. You can also take €500 for sure.
+                            Now the other way round: a sure loss of €500, or a coin flip to lose €1,000.
                         </p>
                         <div class="mt-3 flex flex-wrap gap-2">
                             <Button
-                                variant={gains() === "sure" ? "primary" : "secondary"}
-                                onClick={() => setGains("sure")}
+                                variant={losses() === "sure" ? "primary" : "secondary"}
+                                onClick={() => setLosses("sure")}
                             >
-                                Take €500 sure
+                                Lose €500 sure
                             </Button>
                             <Button
-                                variant={gains() === "gamble" ? "primary" : "secondary"}
-                                onClick={() => setGains("gamble")}
+                                variant={losses() === "gamble" ? "primary" : "secondary"}
+                                onClick={() => setLosses("gamble")}
                             >
                                 Risk the flip
                             </Button>
@@ -77,17 +134,33 @@ export function LabDemoBet() {
                     </div>
                 </Show>
                 <Show when={done()}>
-                    <div class="flex flex-col gap-3">
+                    <div class="flex flex-col gap-3 border-t border-kk-line pt-4">
+                        <div>
+                            <PanelLabel>result</PanelLabel>
+                            <dl class="flex flex-col gap-1 font-sans text-sm/relaxed">
+                                <div class="flex flex-wrap gap-x-2">
+                                    <dt class="text-stone-600 dark:text-stone-400">Gains, you:</dt>
+                                    <dd class="text-stone-900 dark:text-stone-100">{gainsLabel()}</dd>
+                                    <dd class="text-stone-600 dark:text-stone-400">Classic: Take €500 sure</dd>
+                                </div>
+                                <div class="flex flex-wrap gap-x-2">
+                                    <dt class="text-stone-600 dark:text-stone-400">Losses, you:</dt>
+                                    <dd class="text-stone-900 dark:text-stone-100">{lossesLabel()}</dd>
+                                    <dd class="text-stone-600 dark:text-stone-400">Classic: Risk the flip</dd>
+                                </div>
+                            </dl>
+                        </div>
                         <p aria-live="polite" class="font-sans text-sm/relaxed text-stone-700 dark:text-stone-300">
-                            {gains() === "sure" && losses() === "gamble"
-                                ? "You picked the sure gain and the risky loss, which is the pattern prospect theory predicts."
-                                : "Your picks do not match that pattern. The curve below is steep below zero and flat above it."}
+                            {verdict()} Both pairs average €500, so the split shows the curve, not the arithmetic.
                         </p>
-                        <p>
-                            <Button variant="ghost" onClick={restart}>
+                        <div class="flex flex-wrap gap-2">
+                            <a href="#lab-curve" class={button({ variant: "secondary" })}>
+                                See it on the curve
+                            </a>
+                            <Button variant="secondary" onClick={restart}>
                                 Start over
                             </Button>
-                        </p>
+                        </div>
                     </div>
                 </Show>
             </div>

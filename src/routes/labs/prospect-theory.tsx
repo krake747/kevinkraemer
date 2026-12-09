@@ -52,7 +52,7 @@ export default function LabsProspectTheoryRoute() {
                             <LabDemoBet />
                         </div>
                     </DocumentSection>
-                    <DocumentSection aria-labelledby="lab-curve-heading">
+                    <DocumentSection id="lab-curve" aria-labelledby="lab-curve-heading" class="scroll-mt-24">
                         <SectionHeading id="lab-curve-heading">the curve, your settings</SectionHeading>
                         <DocumentSectionBody>
                             <p>
