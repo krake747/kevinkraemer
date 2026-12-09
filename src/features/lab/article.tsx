@@ -1,3 +1,4 @@
+import { renderMath } from "@features/lab/format"
 import { DocumentSection, DocumentSectionBody, SectionHeading } from "@pattern/section"
 import { Anchor } from "@ui/anchor"
 
@@ -34,6 +35,40 @@ export function LabArticleWhat() {
                     <li>People treat gains and losses asymmetrically.</li>
                     <li>The same facts lead to different choices when they are framed differently.</li>
                     <li>People judge gains and losses against a reference point.</li>
+                </ul>
+            </DocumentSectionBody>
+        </DocumentSection>
+    )
+}
+
+export function LabArticleEvaluation() {
+    return (
+        <DocumentSection aria-labelledby="lab-evaluation-heading">
+            <SectionHeading id="lab-evaluation-heading">the evaluation</SectionHeading>
+            <DocumentSectionBody>
+                <p>A prospect with outcomes x1 to xn, each with probability p1 to pn, values as the weighted sum.</p>
+                <div
+                    class="text-stone-900 dark:text-stone-100"
+                    innerHTML={renderMath("V = \\sum_{i=1}^n \\pi(p_i) v(x_i)", true)}
+                />
+                <p class="font-mono text-xs text-stone-600 dark:text-stone-400">V = sum π(p_i) v(x_i), i = 1..n</p>
+                <ul class="list-disc pl-5">
+                    <li>V: overall value of the prospect to the decision maker.</li>
+                    <li>
+                        x<sub>i</sub>: outcome i, measured as a gain or loss against the reference point, not final
+                        wealth.
+                    </li>
+                    <li>
+                        p<sub>i</sub>: objective probability that outcome x<sub>i</sub> occurs.
+                    </li>
+                    <li>
+                        v(x<sub>i</sub>): subjective value of gain or loss x<sub>i</sub>. The curve below plots this
+                        function.
+                    </li>
+                    <li>
+                        π(p<sub>i</sub>): decision weight for probability p<sub>i</sub>. Small probabilities weigh more
+                        than they should, moderate to high ones weigh less.
+                    </li>
                 </ul>
             </DocumentSectionBody>
         </DocumentSection>

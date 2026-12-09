@@ -176,6 +176,8 @@ export default defineConfig({
                 files: [
                     "src/document.tsx",
                     "src/features/home/about.tsx",
+                    "src/features/lab/article.tsx",
+                    "src/features/lab/value-chart.tsx",
                     "src/features/log/body.tsx",
                     "src/features/log/no-script.tsx",
                 ],

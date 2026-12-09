@@ -1,6 +1,7 @@
 import {
     LabValueChartCanvas,
     LabValueChartControls,
+    LabValueChartFormula,
     LabValueChartParam,
     LabValueChartReadout,
     LabValueChartRoot,
@@ -63,6 +64,7 @@ function TestChart() {
                     Loss aversion
                 </LabValueChartParam>
             </LabValueChartControls>
+            <LabValueChartFormula />
             <LabValueChartCanvas xName="outcome in euros" yName="value" />
             <LabValueChartReadout format={formatEuro} />
         </LabValueChartRoot>
@@ -87,6 +89,30 @@ describe("the lab value chart", () => {
             </LabValueChartRoot>
         ))
         expect(view.textContent).not.toContain("1992 estimate")
+    })
+})
+
+describe("the value function formula", () => {
+    it("shows both branches at the 1992 medians", async () => {
+        const view = renderAttached(() => <TestChart />)
+        await settle()
+
+        expect(view.querySelectorAll(".katex").length).toBe(2)
+        expect(view.textContent).toContain("v(x) = x^0.88 for x >= 0")
+        expect(view.textContent).toContain("v(x) = -2.25(-x)^0.88 for x < 0")
+    })
+
+    it("follows the loss aversion slider", async () => {
+        const view = renderAttached(() => <TestChart />)
+        await settle()
+        expect(view.textContent).toContain("-2.25(-x)^0.88")
+
+        sliderByLabel(view, "Loss aversion").focus()
+        await userEvent.keyboard("{ArrowRight}")
+        await settle()
+
+        expect(view.textContent).toContain("-2.30(-x)^0.88")
+        expect(view.textContent).not.toContain("-2.25(-x)^0.88")
     })
 })
 

@@ -1,5 +1,6 @@
 import { sectionTrail } from "@core/site/urls"
 import {
+    LabArticleEvaluation,
     LabArticleFraming,
     LabArticleLoss,
     LabArticleReference,
@@ -12,6 +13,7 @@ import { formatEuro } from "@features/lab/format"
 import {
     LabValueChartCanvas,
     LabValueChartControls,
+    LabValueChartFormula,
     LabValueChartParam,
     LabValueChartReadout,
     LabValueChartReset,
@@ -22,6 +24,8 @@ import { ReturnToRegister } from "@pattern/register"
 import { DocumentSection, DocumentSectionBody, SectionHeading } from "@pattern/section"
 import { BreadcrumbSchema } from "@pattern/seo"
 import { TerminalCommandHeader } from "@pattern/terminal"
+
+import "katex/dist/katex.min.css"
 
 export default function LabsProspectTheoryRoute() {
     return (
@@ -41,6 +45,7 @@ export default function LabsProspectTheoryRoute() {
                 <div class="mt-8 flex flex-col gap-8">
                     <LabArticleWhy />
                     <LabArticleWhat />
+                    <LabArticleEvaluation />
                     <LabArticleLoss />
                     <DocumentSection aria-labelledby="lab-bet-heading">
                         <SectionHeading id="lab-bet-heading">the coin flip</SectionHeading>
@@ -70,6 +75,7 @@ export default function LabsProspectTheoryRoute() {
                                         Loss aversion
                                     </LabValueChartParam>
                                 </LabValueChartControls>
+                                <LabValueChartFormula />
                                 <LabValueChartCanvas xName="outcome in euros" yName="value" />
                                 <LabValueChartReadout format={formatEuro} />
                                 <LabValueChartReset>Reset to 1992 medians</LabValueChartReset>
