@@ -1,4 +1,4 @@
-import type { apiVersion } from "./api-version.ts"
+import type { apiVersion } from "@core/site/api-version"
 
 export type PageDescriptor = {
     url: string

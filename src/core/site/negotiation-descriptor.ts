@@ -1,13 +1,12 @@
+import { decodeHtmlEntities } from "@core/search/entities"
+import { apiVersion } from "@core/site/api-version"
+import { PUBLIC_HOUR_CACHE } from "@core/site/cache-control"
+import type { AgentView, AgentViewEndpoint, FileDescriptor, PageDescriptor } from "@core/site/descriptors"
+import { RATE_LIMIT_MAX_REQUESTS } from "@core/site/negotiation-rate-limit"
+import { originFor } from "@core/site/origin"
+import { JSON_CONTENT_TYPE } from "@core/site/respond"
+import { NEGOTIATED_VARY } from "@core/site/vary"
 import * as v from "valibot"
-
-import { decodeHtmlEntities } from "../search/entities.ts"
-import { apiVersion } from "./api-version.ts"
-import { PUBLIC_HOUR_CACHE } from "./cache-control.ts"
-import type { AgentView, AgentViewEndpoint, FileDescriptor, PageDescriptor } from "./descriptors.ts"
-import { RATE_LIMIT_MAX_REQUESTS } from "./negotiation-rate-limit.ts"
-import { originFor } from "./origin.ts"
-import { JSON_CONTENT_TYPE } from "./respond.ts"
-import { NEGOTIATED_VARY } from "./vary.ts"
 
 const TITLE_PATTERN = /<title[^>]*>([\s\S]*?)<\/title>/i
 const META_TAG_PATTERN = /<meta\s[^>]*>/gi

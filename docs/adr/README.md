@@ -45,7 +45,6 @@ them via `docs/agents/domain.md`.
 | 0001 | Prerendered Solid pages with full hydration        |
 | 0002 | Headless primitives and owned preferences          |
 | 0003 | One styling hook and a shared mechanism layer      |
-| 0004 | Edge-local negotiation with shared conversion      |
 | 0005 | Build-time search for a static site                |
 | 0006 | Consolidated agent discovery with ARD and MCP card |
 | 0007 | SEO from one source with readable feeds            |

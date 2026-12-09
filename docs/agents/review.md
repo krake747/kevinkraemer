@@ -80,12 +80,14 @@ component is the smell.
 ## Import alias: use `@scope/*` except `edge` (Architecture)
 
 Why `@scope/*` aliases shorten paths and survive moves. Solve import via the `@scope/*` aliases
-defined in `tsconfig.json`: every module import in `src` uses one, even within a single folder; keep
-the edge tree on relative imports only, no `@` alias. The edge tree is `middleware/**`, `routes/**`,
-`scripts/preview.ts`, and the `src/core/site/negotiation*.ts` modules the edge imports; detail lives
-in `architecture.md`. Enforced by `kk/alias-imports` and the Fallow pack `edge-no-aliases`.
-Orchestrator and chrome leaves may import across features; do not treat those as boundary
-violations.
+defined in `tsconfig.json`: every module import in `src` uses one, even within a single folder,
+including the negotiation modules the edge imports. Keep the edge entries on relative imports only,
+no `@` alias, because the Void worker build does not resolve aliases from root `routes/` and
+`middleware/` and the preview entry matches them. The edge entries are `middleware/**`, `routes/**`,
+and `scripts/preview.ts`; the only `src` exception is `src/core/content/content-intake.ts`, loaded
+by `scripts/content.ts` without the alias loader. Detail lives in `architecture.md`. Enforced by
+`kk/alias-imports` and the Fallow pack `edge-no-aliases`. Orchestrator and chrome leaves may import
+across features; do not treat those as boundary violations.
 
 ## Import order: packages, then aliases (Tooling)
 

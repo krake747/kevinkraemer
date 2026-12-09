@@ -11,21 +11,18 @@ A change is done when every file sits behind its `boundary`.
 Why a page composed inside a feature hides the route's shape and locks sections to one ordering.
 Solve compose in `src/routes`: read params, then `PageColumn`/`Seo` plus feature sections in order.
 `src/features` exports sections and stateful interfaces behind domain names, never a `page`.
-Sections and interactive pieces live in `src/features`, drop-in shared UI and generic behavior in
+Sections and interactive pieces live in `src/features`, drop-in shared UI and generic behaviour in
 `src/pattern` (imports only `core`, `ui`, `pattern`; takes data via props; names use `GLOSSARY.md`
-domain terms), styled primitives in `src/ui`, pure logic in `src/core` with data in `content`, edge
-entries through relative imports only, with the negotiation core in `src/core/site/negotiation.ts`,
-`src/core/site/negotiation-handler.ts`, `src/core/site/negotiation-markdown.ts`, and
-`src/core/site/negotiation-rate-limit.ts` shared by the worker middleware and the local preview
-server. A `feature` that two slices need moves down to `pattern`; never import across `features`
-when `pattern` fits. One exception: a `src` module the edge bundle imports joins the edge rule for
-its own imports, since the edge bundler resolves no aliases (`src/core/site/problem.ts` imports
-`./api-version.ts`, see `docs/adr/0004-edge-negotiation-conversion.md`). Keep the exception to
-modules the edge tree actually imports. A second exception: a `src` module a Node script loads
-without the alias loader also uses relative imports (`src/core/content/content-intake.ts` imports
-`./project-category.ts`, loaded by `scripts/content.ts`). Transitive `src` modules below the edge
-entries keep `@` aliases, resolved by the build; only direct edge entries plus the modules they pull
-into the bundle stay relative.
+domain terms), styled primitives in `src/ui`, pure logic in `src/core` with data in `content`. Edge
+entries use relative imports only: `middleware/**`, `routes/**`, and `scripts/preview.ts`. The Void
+worker build does not resolve `@` aliases from root `routes/` and `middleware/`, and the preview
+entry matches them for consistency. Modules under `src/` use `@` aliases, including the negotiation
+core in `src/core/site/negotiation.ts`, `src/core/site/negotiation-handler.ts`,
+`src/core/site/negotiation-markdown.ts`, and `src/core/site/negotiation-rate-limit.ts` shared by the
+worker middleware and the local preview server. A `feature` that two slices need moves down to
+`pattern`; never import across `features` when `pattern` fits. One exception: a `src` module a Node
+script loads without the alias loader uses relative imports (`src/core/content/content-intake.ts`
+imports `./project-category.ts`, loaded by `scripts/content.ts`).
 
 ## Keep `src/ui` Solid only
 

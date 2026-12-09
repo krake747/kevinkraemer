@@ -14,7 +14,7 @@ through. `Accept: application/json` returns a typed page descriptor; missing pag
 problem body. No SPA fallback. Pure logic lives in `src/core/site/negotiation.ts`; orchestration
 with the rate limiter runs as plain async functions in `src/core/site/negotiation-handler.ts`.
 Conversion in `src/core/site/negotiation-markdown.ts`. See
-`docs/adr/0004-edge-negotiation-conversion.md`.
+`docs/adr/0013-netlify-removal-owned-preview.md`.
 
 ## On-demand routes and preview
 
