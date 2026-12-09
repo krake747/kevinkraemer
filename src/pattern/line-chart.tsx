@@ -57,7 +57,7 @@ type GuideGeometry = {
 }
 
 const VIEW_WIDTH = 600
-const VIEW_HEIGHT_WIDE = 340
+const VIEW_HEIGHT_WIDE = 396
 const VIEW_HEIGHT_NARROW = 560
 const WIDE_QUERY = "(min-width: 640px)"
 
@@ -347,7 +347,7 @@ export function LineChart(props: LineChartProps) {
     const isWide = createMediaQuery(WIDE_QUERY, true)
     const frame = createMemo((): ChartFrame => {
         if (isWide()) {
-            return { height: VIEW_HEIGHT_WIDE, padLeft: 46, padRight: 14, padTop: 14, padBottom: 52 }
+            return { height: VIEW_HEIGHT_WIDE, padLeft: 46, padRight: 14, padTop: 70, padBottom: 52 }
         }
 
         return { height: VIEW_HEIGHT_NARROW, padLeft: 84, padRight: 14, padTop: 68, padBottom: 88 }
@@ -368,7 +368,7 @@ export function LineChart(props: LineChartProps) {
     }
     const axisNameY = () => {
         if (isWide()) {
-            return frame().padTop - 2
+            return frame().padTop - 54
         }
 
         return 26
