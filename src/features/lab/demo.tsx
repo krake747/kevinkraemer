@@ -37,7 +37,7 @@ export function LabDemoBet() {
                     fallback={
                         <div ref={question}>
                             <p class="font-sans text-sm/relaxed text-stone-600 dark:text-stone-400">
-                                Now the mirror: a sure loss of €500, or a coin flip to lose €1,000.
+                                Now the other way round: a sure loss of €500, or a coin flip to lose €1,000.
                             </p>
                             <div class="mt-3 flex flex-wrap gap-2">
                                 <Button
@@ -58,7 +58,7 @@ export function LabDemoBet() {
                 >
                     <div ref={question}>
                         <p class="font-sans text-sm/relaxed text-stone-600 dark:text-stone-400">
-                            A coin flip pays €1,000 on heads, nothing on tails. Or take €500 sure.
+                            A coin flip pays €1,000 on heads and nothing on tails. You can also take €500 for sure.
                         </p>
                         <div class="mt-3 flex flex-wrap gap-2">
                             <Button
@@ -80,8 +80,8 @@ export function LabDemoBet() {
                     <div class="flex flex-col gap-3">
                         <p aria-live="polite" class="font-sans text-sm/relaxed text-stone-700 dark:text-stone-300">
                             {gains() === "sure" && losses() === "gamble"
-                                ? "Sure gain, risky loss: the textbook pattern. Certainty wins on gains, hope wins on losses."
-                                : "Not the textbook pair. Compare yours against the curve below: steep below zero, flat above it."}
+                                ? "You picked the sure gain and the risky loss, which is the pattern prospect theory predicts."
+                                : "Your picks do not match that pattern. The curve below is steep below zero and flat above it."}
                         </p>
                         <p>
                             <Button variant="ghost" onClick={restart}>
@@ -109,11 +109,11 @@ export function LabDemoFrame() {
                         Loss frame
                     </Button>
                 </div>
-                <p aria-live="polite" class="font-mono text-xl tracking-tight text-stone-900 dark:text-stone-100">
-                    {frame() === "gain" ? "95% pathogen free" : "5% contain pathogens"}
-                </p>
+                <output aria-live="polite" class="font-mono text-xl tracking-tight text-stone-900 dark:text-stone-100">
+                    {frame() === "gain" ? "This fund gained in 7 of 10 years" : "This fund lost in 3 of 10 years"}
+                </output>
                 <p class="font-sans text-sm/relaxed text-stone-600 dark:text-stone-400">
-                    Same batch, same math. Watch which sentence you trust, then flip it.
+                    Both versions describe the same fund.
                 </p>
             </div>
         </StackRow>
@@ -126,13 +126,13 @@ export function LabDemoReference() {
     const verdict = createMemo(() => {
         const gap = delta()
         if (gap > 0) {
-            return `reads as a ${formatEuro(gap)} gain`
+            return `You expected ${formatEuro(expected())} and received ${formatEuro(1000)}, so it feels like a ${formatEuro(gap)} gain.`
         }
         if (gap < 0) {
-            return `reads as a ${formatEuro(-gap)} loss`
+            return `You expected ${formatEuro(expected())} and received ${formatEuro(1000)}, so it feels like a ${formatEuro(-gap)} loss.`
         }
 
-        return "lands exactly on expectation: no gain, no loss"
+        return `You expected ${formatEuro(expected())} and received ${formatEuro(1000)}, so it feels like neither a gain nor a loss.`
     })
 
     return (
@@ -164,7 +164,7 @@ export function LabDemoReference() {
                     </Slider>
                 </Field>
                 <p aria-live="polite" class="font-sans text-sm/relaxed text-stone-700 dark:text-stone-300">
-                    {`€1,000 received ${verdict()} against ${formatEuro(expected())} expected.`}
+                    {verdict()}
                 </p>
             </div>
         </StackRow>

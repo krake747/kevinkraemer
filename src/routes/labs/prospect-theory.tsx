@@ -1,12 +1,11 @@
 import { sectionTrail } from "@core/site/urls"
 import {
     LabArticleFraming,
-    LabArticleLeadership,
     LabArticleLoss,
-    LabArticlePractice,
     LabArticleReference,
     LabArticleSources,
     LabArticleWhat,
+    LabArticleWhy,
 } from "@features/lab/article"
 import { LabDemoBet, LabDemoFrame, LabDemoReference } from "@features/lab/demo"
 import { formatEuro } from "@features/lab/format"
@@ -29,7 +28,7 @@ export default function LabsProspectTheoryRoute() {
         <DetailPage
             seo={{
                 title: "Prospect Theory · Labs",
-                description: "Loss aversion, framing, and reference points, drawn from risk and software practice.",
+                description: "Loss aversion, framing, and reference points.",
                 path: "/labs/prospect-theory",
             }}
         >
@@ -40,10 +39,11 @@ export default function LabsProspectTheoryRoute() {
                     <PageHeaderTitle>Prospect Theory</PageHeaderTitle>
                 </header>
                 <div class="mt-8 flex flex-col gap-8">
+                    <LabArticleWhy />
                     <LabArticleWhat />
                     <LabArticleLoss />
                     <DocumentSection aria-labelledby="lab-bet-heading">
-                        <SectionHeading id="lab-bet-heading">take the flip</SectionHeading>
+                        <SectionHeading id="lab-bet-heading">the coin flip</SectionHeading>
                         <div class="mt-6">
                             <LabDemoBet />
                         </div>
@@ -52,8 +52,9 @@ export default function LabsProspectTheoryRoute() {
                         <SectionHeading id="lab-curve-heading">the curve, your settings</SectionHeading>
                         <DocumentSectionBody>
                             <p>
-                                The dashed line is the 1992 estimate. Drag the sliders and hover the stage to probe it.
-                                The solid line follows, and the readout translates a €100 loss into its matching gain.
+                                The dashed line is the 1992 estimate. Drag the sliders or move your pointer over the
+                                chart. The solid line follows your settings, and the readout below shows the gain that
+                                matches a loss of €100.
                             </p>
                         </DocumentSectionBody>
                         <LabValueChartRoot>
@@ -77,20 +78,18 @@ export default function LabsProspectTheoryRoute() {
                     </DocumentSection>
                     <LabArticleFraming />
                     <DocumentSection aria-labelledby="lab-flip-heading">
-                        <SectionHeading id="lab-flip-heading">flip the frame</SectionHeading>
+                        <SectionHeading id="lab-flip-heading">the two frames</SectionHeading>
                         <div class="mt-6">
                             <LabDemoFrame />
                         </div>
                     </DocumentSection>
                     <LabArticleReference />
                     <DocumentSection aria-labelledby="lab-zero-heading">
-                        <SectionHeading id="lab-zero-heading">move the zero line</SectionHeading>
+                        <SectionHeading id="lab-zero-heading">expected bonus</SectionHeading>
                         <div class="mt-6">
                             <LabDemoReference />
                         </div>
                     </DocumentSection>
-                    <LabArticlePractice />
-                    <LabArticleLeadership />
                     <LabArticleSources />
                 </div>
                 <p class="mt-10">

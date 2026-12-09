@@ -1,6 +1,5 @@
 import type { LabEntry, LabFigure } from "@features/lab/registry"
 import { Anchor } from "@ui/anchor"
-import { Badge } from "@ui/badge"
 import { For, Show, type VoidProps } from "solid-js"
 
 function LabListFigure(props: VoidProps<{ figure: LabFigure }>) {
@@ -42,17 +41,6 @@ export function LabList(props: VoidProps<{ labs: Array<LabEntry> }>) {
                             <p class="max-w-prose font-sans text-base/relaxed text-stone-700 dark:text-stone-300">
                                 {lab.tagline}
                             </p>
-                            <ul aria-label="Lab signals" class="m-0 flex list-none flex-wrap gap-1.5 p-0">
-                                <li>
-                                    <Badge variant="emerald">live</Badge>
-                                </li>
-                                <li>
-                                    <Badge>estimation</Badge>
-                                </li>
-                                <li>
-                                    <Badge>value curve</Badge>
-                                </li>
-                            </ul>
                         </div>
                     </li>
                 )}

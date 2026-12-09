@@ -127,6 +127,10 @@
         @apply text-balance;
     }
 
+    output {
+        @apply block text-balance;
+    }
+
     code {
         @apply font-mono;
     }
