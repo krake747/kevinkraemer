@@ -8,7 +8,7 @@ import {
     LabArticleWhat,
     LabArticleWhy,
 } from "@features/lab/article"
-import { LabDemoBet, LabDemoFrame, LabDemoReference } from "@features/lab/demo"
+import { LabDemoBet, LabDemoReference } from "@features/lab/demo"
 import { formatEuro } from "@features/lab/format"
 import {
     LabValueChartCanvas,
@@ -81,12 +81,6 @@ export default function LabsProspectTheoryRoute() {
                         </LabValueChartRoot>
                     </DocumentSection>
                     <LabArticleFraming />
-                    <DocumentSection aria-labelledby="lab-flip-heading">
-                        <SectionHeading id="lab-flip-heading">the two frames</SectionHeading>
-                        <div class="mt-6">
-                            <LabDemoFrame />
-                        </div>
-                    </DocumentSection>
                     <LabArticleReference />
                     <DocumentSection aria-labelledby="lab-zero-heading">
                         <SectionHeading id="lab-zero-heading">expected bonus</SectionHeading>

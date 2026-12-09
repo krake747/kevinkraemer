@@ -1,4 +1,4 @@
-import { LabDemoBet, LabDemoFrame, LabDemoReference } from "@features/lab/demo"
+import { LabDemoBet, LabDemoReference } from "@features/lab/demo"
 import { renderToContainer } from "@testing/render"
 import { afterEach, describe, expect, it } from "vite-plus/test"
 import { userEvent } from "vite-plus/test/browser/context"
@@ -101,28 +101,15 @@ describe("the bet demo", () => {
     })
 })
 
-describe("the frame demo", () => {
-    it("swaps the sentence without changing the math", async () => {
-        const view = renderToContainer(() => <LabDemoFrame />)
-        await settle()
-        expect(view.textContent).toContain("7 of 10")
-
-        const loss = [...view.querySelectorAll("button")].find((button) => button.textContent === "Loss frame")
-        loss?.click()
-        await settle()
-        expect(view.textContent).toContain("3 of 10")
-    })
-})
-
 describe("the reference demo", () => {
-    it("states the bonus against expectation in plain words", async () => {
+    it("opens on a felt loss and states the bonus against expectation in plain words", async () => {
         const view = renderToContainer(() => <LabDemoReference />)
         document.body.appendChild(view)
         attached.push(view)
         await settle()
 
         const line = () => view.querySelector('[aria-live="polite"]')?.textContent
-        expect(line()).toBe("You expected €1,000 and received €1,000, so it feels like neither a gain nor a loss.")
+        expect(line()).toBe("You expected €2,000 and received €1,000, so it feels like a €1,000 loss.")
 
         const rangeInput = () => {
             const input = view.querySelector('input[type="range"]')
@@ -139,10 +126,10 @@ describe("the reference demo", () => {
                 await settle()
             }
         }
+        await press("{ArrowLeft}", 10)
+        expect(line()).toBe("You expected €1,000 and received €1,000, so it feels like neither a gain nor a loss.")
+
         await press("{ArrowLeft}", 5)
         expect(line()).toBe("You expected €500 and received €1,000, so it feels like a €500 gain.")
-
-        await press("{ArrowRight}", 10)
-        expect(line()).toBe("You expected €1,500 and received €1,000, so it feels like a €500 loss.")
     })
 })

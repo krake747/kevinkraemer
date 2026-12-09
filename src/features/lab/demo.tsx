@@ -168,33 +168,8 @@ export function LabDemoBet() {
     )
 }
 
-export function LabDemoFrame() {
-    const [frame, setFrame] = createSignal<"gain" | "loss">("gain")
-
-    return (
-        <StackRow>
-            <div class="flex flex-col gap-4">
-                <div class="flex flex-wrap gap-2">
-                    <Button variant={frame() === "gain" ? "primary" : "secondary"} onClick={() => setFrame("gain")}>
-                        Gain frame
-                    </Button>
-                    <Button variant={frame() === "loss" ? "primary" : "secondary"} onClick={() => setFrame("loss")}>
-                        Loss frame
-                    </Button>
-                </div>
-                <output aria-live="polite" class="font-mono text-xl tracking-tight text-stone-900 dark:text-stone-100">
-                    {frame() === "gain" ? "This fund gained in 7 of 10 years" : "This fund lost in 3 of 10 years"}
-                </output>
-                <p class="font-sans text-sm/relaxed text-stone-600 dark:text-stone-400">
-                    Both versions describe the same fund.
-                </p>
-            </div>
-        </StackRow>
-    )
-}
-
 export function LabDemoReference() {
-    const [expected, setExpected] = createSignal(1000)
+    const [expected, setExpected] = createSignal(2000)
     const delta = createMemo(() => 1000 - expected())
     const verdict = createMemo(() => {
         const gap = delta()
