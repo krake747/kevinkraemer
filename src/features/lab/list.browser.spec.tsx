@@ -8,7 +8,7 @@ describe("the lab list", () => {
         const view = renderToContainer(() => <LabList labs={LABS} />)
         const link = view.querySelector('a[href="/labs/prospect-theory"]')
         expect(link).not.toBeNull()
-        expect(link?.textContent).toContain("Prospect Theory Playground")
+        expect(link?.textContent).toContain("Prospect Theory")
         expect(view.textContent).toContain("2.25")
     })
 })

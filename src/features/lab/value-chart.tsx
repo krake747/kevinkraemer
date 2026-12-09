@@ -1,6 +1,7 @@
-import { PROSPECT_MEDIANS } from "@core/lab/prospect"
+import { PROSPECT_MEDIANS, prospectValue } from "@core/lab/prospect"
+import { formatEuro } from "@features/lab/format"
 import { createLabValueModel, type LabValueModel, type LabValueParams } from "@features/lab/value-model"
-import { LineChart } from "@pattern/line-chart"
+import { LineChart, type LineChartGuides } from "@pattern/line-chart"
 import { PanelLabel } from "@pattern/panel"
 import { StackRow } from "@pattern/stack"
 import { Button } from "@ui/button"
@@ -23,6 +24,10 @@ const readoutFormat: Intl.NumberFormatOptions = {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
 }
+
+const LOSS_AMOUNT = 100
+const LOSS_X = -100
+const X_DOMAIN: readonly [number, number] = [-400, 400]
 
 export function LabValueChartRoot(props: ParentProps<{ initial?: LabValueParams }>) {
     const model = createLabValueModel(props.initial ?? PROSPECT_MEDIANS)
@@ -106,13 +111,61 @@ export function LabValueChartCanvas(props: ParentProps<{ showTextbook?: boolean;
 
         return model.series().filter((entry) => entry.id !== "textbook")
     })
+    const guides = createMemo((): LineChartGuides | undefined => {
+        const gain = model.lossEquivalent()
+        if (gain === undefined) {
+            return undefined
+        }
+        const loss = prospectValue(LOSS_X, model.alpha(), model.beta(), model.lambda())
+        if (!loss.ok) {
+            return undefined
+        }
+        const level = -loss.value
+        if (!Number.isFinite(level) || !Number.isFinite(gain)) {
+            return undefined
+        }
+        if (level <= 0) {
+            return undefined
+        }
+        const edge = X_DOMAIN[1] ?? 400
+        if (gain > edge) {
+            return {
+                lossX: LOSS_X,
+                gainX: gain,
+                level,
+                lossLabel: `−${formatEuro(LOSS_AMOUNT)}`,
+                gainLabel: `→ +${formatEuro(gain)}`,
+            }
+        }
+
+        return {
+            lossX: LOSS_X,
+            gainX: gain,
+            level,
+            lossLabel: `−${formatEuro(LOSS_AMOUNT)}`,
+            gainLabel: `+${formatEuro(gain)}`,
+        }
+    })
     const yDomain = createMemo((): readonly [number, number] => {
         const ys = series().flatMap((entry) => entry.points.map((point) => point.y))
+        const level = guides()?.level
+        if (level !== undefined) {
+            ys.push(level)
+        }
         const low = Math.min(0, ...ys)
         const high = Math.max(0, ...ys)
         const padding = (high - low) * 0.08
 
         return [Math.floor((low - padding) / 20) * 20, Math.ceil((high + padding) / 20) * 20]
+    })
+    const accessibleName = createMemo(() => {
+        const base = "Value of gains and losses, your curve against the 1992 estimate"
+        const gain = model.lossEquivalent()
+        if (gain === undefined) {
+            return base
+        }
+
+        return `${base}. A loss of €100 matches a gain of ${formatEuro(gain)}.`
     })
 
     return (
@@ -138,12 +191,13 @@ export function LabValueChartCanvas(props: ParentProps<{ showTextbook?: boolean;
                 </span>
             </PanelLabel>
             <LineChart
-                aria-label="Value of gains and losses, your curve against the 1992 estimate"
+                aria-label={accessibleName()}
                 series={series()}
-                xDomain={[-200, 200]}
+                xDomain={X_DOMAIN}
                 yDomain={yDomain()}
                 xName={props.xName}
                 yName={props.yName}
+                guides={guides()}
             >
                 {props.children}
             </LineChart>
@@ -156,7 +210,7 @@ export function LabValueChartReadout(props: { format: (amount: number) => string
 
     return (
         <StackRow>
-            <PanelLabel>loss translated</PanelLabel>
+            <PanelLabel>matching gain</PanelLabel>
             <Show
                 when={model.lossEquivalent()}
                 fallback={
