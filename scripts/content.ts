@@ -3,9 +3,11 @@ import { mkdir, readdir, readFile, writeFile } from "node:fs/promises"
 import { join } from "node:path"
 import { fileURLToPath } from "node:url"
 
+import type { BlockNode, InlineNode, MarkdownDocument } from "@tanstack/markdown"
+import { renderHtml } from "@tanstack/markdown/html"
+import { parseMarkdown } from "@tanstack/markdown/parser"
 import { monthNames } from "@ui-sdk/core/date"
 import GithubSlugger from "github-slugger"
-import { defineHastPlugin, defineMdastPlugin, markdownToHtml } from "satteri"
 import * as v from "valibot"
 import { parse as parseYaml } from "yaml"
 
@@ -56,70 +58,197 @@ function readFiles(dir: string, extension: string): Promise<string[]> {
     return readdir(join(CONTENT_DIR, dir)).then((files) => files.filter((file) => file.endsWith(extension)))
 }
 
+const graphBlock = /^:::graph-flow(\{[^}]*\})?[ \t]*\r?\n[\s\S]*?^:::[ \t]*$/gm
+const graphAttribute = /([A-Za-z][\w-]*)="([^"]*)"/g
+const graphMarker = "KKGRAPHSLOT"
+const htmlComment = /<!--[\s\S]*?-->/g
+const commentMarker = "KKHTMLCOMMENT"
+
+function parseGraphDirective(block: string, fileName: string): GraphFlowSpec {
+    const header = block.split("\n")[0] ?? ""
+    const attributes: Record<string, string> = {}
+    for (const match of header.matchAll(graphAttribute)) {
+        const key = match[1]
+        const value = match[2]
+        if (key !== undefined && value !== undefined) {
+            attributes[key] = value
+        }
+    }
+    const title = attributes.title ?? "CHAIN"
+    const flow = parseFlow(attributes.flow ?? "chain", fileName)
+    const compare = attributes.compare
+    if (compare === undefined) {
+        return { kind: "single", title, flow }
+    }
+    const third = attributes.third
+    return {
+        kind: "compare",
+        title,
+        flow,
+        compare: parseFlow(compare, fileName),
+        ...(third === undefined ? {} : { third: parseFlow(third, fileName) }),
+    }
+}
+
+function extractGraphDirectives(markdown: string, fileName: string): { markdown: string; graphs: GraphFlowSpec[] } {
+    const graphs: GraphFlowSpec[] = []
+    const stripped = markdown.replace(graphBlock, (block) => {
+        const index = graphs.length
+        graphs.push(parseGraphDirective(block, fileName))
+        return `\n\n${graphMarker}${index}\n\n`
+    })
+
+    return { markdown: stripped, graphs }
+}
+
+function restoreGraphSlots(html: string, count: number): string {
+    let restored = html
+    for (let index = 0; index < count; index += 1) {
+        restored = restored.replace(`<p>${graphMarker}${index}</p>`, `<div data-graph-slot="${index}"></div>`)
+    }
+
+    return restored
+}
+
+function extractHtmlComments(markdown: string): { markdown: string; comments: string[] } {
+    const comments: string[] = []
+    const stripped = markdown.replace(htmlComment, (comment) => {
+        const index = comments.length
+        comments.push(comment)
+        return `\n\n${commentMarker}${index}\n\n`
+    })
+
+    return { markdown: stripped, comments }
+}
+
+function restoreHtmlComments(html: string, comments: string[]): string {
+    let restored = html
+    for (let index = 0; index < comments.length; index += 1) {
+        const comment = comments[index] ?? ""
+        restored = restored.replace(`<p>${commentMarker}${index}</p>`, () => comment)
+    }
+
+    return restored
+}
+
+const smartOpeners = new Set([" ", "\t", "\n", "(", "[", "{", "\u2013", "\u2014"])
+
+function isSmartOpener(char: string): boolean {
+    return smartOpeners.has(char)
+}
+
+function isWordChar(char: string | undefined): boolean {
+    return char !== undefined && /[\p{L}\p{N}]/u.test(char)
+}
+
+function smartenText(value: string): string {
+    const dashed = value.replaceAll("---", "\u2014").replaceAll("--", "\u2013")
+    let result = ""
+    for (let index = 0; index < dashed.length; index += 1) {
+        const char = dashed[index] ?? ""
+        const previous = index === 0 ? " " : (dashed[index - 1] ?? " ")
+        if (char === '"') {
+            result += isSmartOpener(previous) ? "\u201c" : "\u201d"
+        } else if (char === "'") {
+            const next = dashed[index + 1]
+            if (!isWordChar(previous) && isWordChar(next)) {
+                result += "\u2018"
+            } else {
+                result += "\u2019"
+            }
+        } else {
+            result += char
+        }
+    }
+
+    return result
+}
+
+function smartenInline(nodes: InlineNode[]): void {
+    for (const node of nodes) {
+        if (node.type === "text") {
+            node.value = smartenText(node.value)
+        } else if (
+            node.type === "strong" ||
+            node.type === "emphasis" ||
+            node.type === "strike" ||
+            node.type === "link"
+        ) {
+            smartenInline(node.children)
+        }
+    }
+}
+
+function smartenBlocks(nodes: BlockNode[]): void {
+    for (const node of nodes) {
+        if (node.type === "heading" || node.type === "paragraph") {
+            smartenInline(node.children)
+        } else if (node.type === "blockquote") {
+            smartenBlocks(node.children)
+        } else if (node.type === "list") {
+            for (const item of node.items) {
+                smartenBlocks(item.children)
+            }
+        } else if (node.type === "table") {
+            for (const cell of [...node.header, ...node.rows.flat()]) {
+                smartenInline(cell.children)
+            }
+        }
+    }
+}
+
+function smartenDocument(document: MarkdownDocument): void {
+    smartenBlocks(document.children)
+}
+
+function inlineText(node: InlineNode): string {
+    if (node.type === "text" || node.type === "inlineCode") {
+        return node.value
+    }
+    if (node.type === "image") {
+        return node.alt
+    }
+    if (node.type === "strong" || node.type === "emphasis" || node.type === "strike" || node.type === "link") {
+        return node.children.map(inlineText).join("")
+    }
+
+    return ""
+}
+
+function collectToc(document: MarkdownDocument, toc: LogTocEntry[]): void {
+    for (const node of document.children) {
+        if (node.type === "heading" && node.depth === 2 && node.id !== undefined) {
+            const text = node.children.map(inlineText).join("").trim()
+            if (text.length > 0) {
+                toc.push({ id: node.id, text })
+            }
+        }
+    }
+}
+
 function renderMarkdown(
     markdown: string,
     fileName: string,
 ): { html: string; graphs: GraphFlowSpec[]; toc: LogTocEntry[]; frontmatter: string } {
-    const graphs: GraphFlowSpec[] = []
     const toc: LogTocEntry[] = []
     const slugger = new GithubSlugger()
-
-    const markdownResult = markdownToHtml(markdown, {
-        features: { gfm: true, directive: true, math: true, headingAttributes: true, smartPunctuation: true },
-        mdastPlugins: [
-            defineMdastPlugin({
-                name: "graph-flow",
-                containerDirective(node, ctx) {
-                    if (node.name !== "graph-flow") {
-                        return
-                    }
-                    const attributes = node.attributes ?? {}
-                    const title = attributes.title ?? "CHAIN"
-                    const flow = parseFlow(attributes.flow ?? "chain", fileName)
-                    const compareFlowName = attributes.compare ?? undefined
-                    const thirdFlowName = attributes.third ?? undefined
-                    const index = graphs.length
-                    if (compareFlowName === undefined) {
-                        graphs.push({ kind: "single", title, flow })
-                    } else {
-                        graphs.push({
-                            kind: "compare",
-                            title,
-                            flow,
-                            compare: parseFlow(compareFlowName, fileName),
-                            ...(thirdFlowName === undefined ? {} : { third: parseFlow(thirdFlowName, fileName) }),
-                        })
-                    }
-                    ctx.replaceNode(node, { type: "html", value: `<div data-graph-slot="${index}"></div>` })
-                },
-            }),
-        ],
-        hastPlugins: [
-            defineHastPlugin({
-                name: "heading-ids",
-                element: {
-                    filter: ["h1", "h2", "h3", "h4", "h5", "h6"],
-                    visit(node, ctx) {
-                        const text = ctx.textContent(node)
-                        const id = slugger.slug(text)
-                        ctx.setProperty(node, "id", id)
-                        if (node.tagName === "h2") {
-                            const trimmed = text.trim()
-                            if (trimmed.length > 0) {
-                                toc.push({ id, text: trimmed })
-                            }
-                        }
-                    },
-                },
-            }),
-        ],
+    const prepared = extractGraphDirectives(markdown, fileName)
+    const withComments = extractHtmlComments(prepared.markdown)
+    const document = parseMarkdown(withComments.markdown, {
+        headingIds: (text) => slugger.slug(text.trim()),
     })
-
-    const frontmatter = markdownResult.frontmatter
-    if (frontmatter === null) {
-        throw new Error("markdown document has no frontmatter")
+    smartenDocument(document)
+    collectToc(document, toc)
+    const frontmatter = document.frontmatter
+    if (frontmatter === undefined) {
+        throw new Error(`${fileName}: markdown document has no frontmatter`)
     }
-    return { html: markdownResult.html, graphs, toc, frontmatter: frontmatter.value }
+    const html = restoreHtmlComments(
+        restoreGraphSlots(renderHtml(document), prepared.graphs.length),
+        withComments.comments,
+    )
+
+    return { html: html === "" ? html : `${html}\n`, graphs: prepared.graphs, toc, frontmatter }
 }
 
 function extractBody(markdown: string, fileName: string): string {
