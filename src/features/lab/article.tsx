@@ -51,7 +51,6 @@ export function LabArticleEvaluation() {
                     class="text-stone-900 dark:text-stone-100"
                     innerHTML={renderMath("V = \\sum_{i=1}^n \\pi(p_i) v(x_i)", true)}
                 />
-                <p class="font-mono text-xs text-stone-600 dark:text-stone-400">V = sum π(p_i) v(x_i), i = 1..n</p>
                 <ul class="list-disc pl-5">
                     <li>V: overall value of the prospect to the decision maker.</li>
                     <li>

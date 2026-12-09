@@ -229,7 +229,6 @@ export function LabValueChartFormula() {
     const lambda = () => model.lambda().toFixed(2)
     const gains = () => renderMath(`v(x) = x^{${alpha()}}`)
     const losses = () => renderMath(`v(x) = -${lambda()}(-x)^{${beta()}}`)
-    const plain = () => `v(x) = x^${alpha()} for x >= 0; v(x) = -${lambda()}(-x)^${beta()} for x < 0`
 
     return (
         <StackRow>
@@ -243,7 +242,6 @@ export function LabValueChartFormula() {
                     <span innerHTML={losses()} />
                     <span class="font-sans text-sm/relaxed text-stone-600 dark:text-stone-400">for x &lt; 0</span>
                 </div>
-                <p class="font-mono text-xs text-stone-600 dark:text-stone-400">{plain()}</p>
             </div>
         </StackRow>
     )

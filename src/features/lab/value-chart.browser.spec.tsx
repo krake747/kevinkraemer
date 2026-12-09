@@ -98,21 +98,23 @@ describe("the value function formula", () => {
         await settle()
 
         expect(view.querySelectorAll(".katex").length).toBe(2)
-        expect(view.textContent).toContain("v(x) = x^0.88 for x >= 0")
-        expect(view.textContent).toContain("v(x) = -2.25(-x)^0.88 for x < 0")
+        const tex = [...view.querySelectorAll("annotation")].map((node) => node.textContent)
+        expect(tex).toContain("v(x) = x^{0.88}")
+        expect(tex).toContain("v(x) = -2.25(-x)^{0.88}")
     })
 
     it("follows the loss aversion slider", async () => {
         const view = renderAttached(() => <TestChart />)
         await settle()
-        expect(view.textContent).toContain("-2.25(-x)^0.88")
+        const tex = () => [...view.querySelectorAll("annotation")].map((node) => node.textContent)
+        expect(tex()).toContain("v(x) = -2.25(-x)^{0.88}")
 
         sliderByLabel(view, "Loss aversion").focus()
         await userEvent.keyboard("{ArrowRight}")
         await settle()
 
-        expect(view.textContent).toContain("-2.30(-x)^0.88")
-        expect(view.textContent).not.toContain("-2.25(-x)^0.88")
+        expect(tex()).toContain("v(x) = -2.30(-x)^{0.88}")
+        expect(tex()).not.toContain("v(x) = -2.25(-x)^{0.88}")
     })
 })
 
