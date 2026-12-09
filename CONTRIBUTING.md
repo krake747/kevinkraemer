@@ -46,8 +46,8 @@ Use `vp` for built-ins, `vpr` for repo scripts, `vpx` for one-off tools. The ful
 - `vpr test:unit`: run the node unit project for a fast loop;
   `vp test run --config vitest.config.ts` adds the browser project; the test tiers are in
   [`docs/agents/testing.md`](docs/agents/testing.md)
-- `vpx playwright test`: run e2e tests on the production build (one-time
-  `vpx playwright install --with-deps chromium`)
+- `vpx playwright test`: run e2e tests on the production build; run `vpr build` first, since the
+  preview server serves `dist/` as built (one-time `vpx playwright install --with-deps chromium`)
 
 `src/generated` rebuilds on dev, build, and type-check. Run `vpr generate` again if content looks
 old.
@@ -56,6 +56,7 @@ old.
 
 ```bash
 vpr verify
+vpr build
 vpx playwright test
 ```
 
