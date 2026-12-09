@@ -126,13 +126,13 @@ export function LabDemoReference() {
     const verdict = createMemo(() => {
         const gap = delta()
         if (gap > 0) {
-            return `reads as a ${formatEuro(gap)} gain`
+            return `You expected ${formatEuro(expected())} and received ${formatEuro(1000)}, so it feels like a ${formatEuro(gap)} gain.`
         }
         if (gap < 0) {
-            return `reads as a ${formatEuro(-gap)} loss`
+            return `You expected ${formatEuro(expected())} and received ${formatEuro(1000)}, so it feels like a ${formatEuro(-gap)} loss.`
         }
 
-        return "lands exactly on expectation: no gain, no loss"
+        return `You expected ${formatEuro(expected())} and received ${formatEuro(1000)}, so it feels like neither a gain nor a loss.`
     })
 
     return (
@@ -164,7 +164,7 @@ export function LabDemoReference() {
                     </Slider>
                 </Field>
                 <p aria-live="polite" class="font-sans text-sm/relaxed text-stone-700 dark:text-stone-300">
-                    {`€1,000 received ${verdict()} against ${formatEuro(expected())} expected.`}
+                    {verdict()}
                 </p>
             </div>
         </StackRow>

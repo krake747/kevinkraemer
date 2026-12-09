@@ -52,18 +52,34 @@ describe("the frame demo", () => {
 })
 
 describe("the reference demo", () => {
-    it("lands on expectation at first, then reads a loss when hopes rise", async () => {
+    it("states the bonus against expectation in plain words", async () => {
         const view = renderToContainer(() => <LabDemoReference />)
+        document.body.appendChild(view)
+        attached.push(view)
         await settle()
-        expect(view.textContent).toContain("no gain, no loss")
 
-        const input = view.querySelector('input[type="range"]')
-        if (!(input instanceof HTMLInputElement)) {
-            throw new Error("the reference demo has no slider")
+        const line = () => view.querySelector('[aria-live="polite"]')?.textContent
+        expect(line()).toBe("You expected €1,000 and received €1,000, so it feels like neither a gain nor a loss.")
+
+        const rangeInput = () => {
+            const input = view.querySelector('input[type="range"]')
+            if (!(input instanceof HTMLInputElement)) {
+                throw new Error("the reference demo has no slider")
+            }
+
+            return input
         }
-        input.focus()
-        await userEvent.keyboard("{ArrowRight}{ArrowRight}{ArrowRight}{ArrowRight}{ArrowRight}")
-        await settle()
-        expect(view.textContent).toContain("loss")
+        const press = async (key: string, times: number) => {
+            for (let count = 0; count < times; count++) {
+                rangeInput().focus()
+                await userEvent.keyboard(key)
+                await settle()
+            }
+        }
+        await press("{ArrowLeft}", 5)
+        expect(line()).toBe("You expected €500 and received €1,000, so it feels like a €500 gain.")
+
+        await press("{ArrowRight}", 10)
+        expect(line()).toBe("You expected €1,500 and received €1,000, so it feels like a €500 loss.")
     })
 })
