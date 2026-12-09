@@ -109,9 +109,9 @@ export function LabDemoFrame() {
                         Loss frame
                     </Button>
                 </div>
-                <p aria-live="polite" class="font-mono text-xl tracking-tight text-stone-900 dark:text-stone-100">
+                <output aria-live="polite" class="font-mono text-xl tracking-tight text-stone-900 dark:text-stone-100">
                     {frame() === "gain" ? "This fund gained in 7 of 10 years" : "This fund lost in 3 of 10 years"}
-                </p>
+                </output>
                 <p class="font-sans text-sm/relaxed text-stone-600 dark:text-stone-400">
                     Both versions describe the same fund.
                 </p>

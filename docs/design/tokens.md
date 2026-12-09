@@ -32,8 +32,8 @@ is applied with `font-mono`, which resolves to it, in `400` and `600`. Log and s
 mono. Hierarchy elsewhere comes from size and weight, never a second family. Sizes: `text-xs`
 chrome, `text-sm` secondary, `text-base` body and inputs, floor `text-[11px]` dense data only. One
 prose measure: `max-w-prose` at `text-*/[1.8]`; UI copy at component width. Size and leading combine
-in one class, never a separate `leading-*`. `tracking-tight` on headings. Headings `text-balance`,
-body `text-pretty`. `tabular-nums` on dates, counts, figures.
+in one class, never a separate `leading-*`. `tracking-tight` on headings. Headings and `output`
+result lines `text-balance`, body `text-pretty`. `tabular-nums` on dates, counts, figures.
 
 ## Surfaces: `Panel, Not Hairline`
 
