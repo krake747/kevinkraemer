@@ -1,6 +1,7 @@
 import {
     LabValueChartCanvas,
     LabValueChartControls,
+    LabValueChartFormula,
     LabValueChartParam,
     LabValueChartReadout,
     LabValueChartRoot,
@@ -68,6 +69,16 @@ function TestChart() {
         </LabValueChartRoot>
     )
 }
+
+describe("the value function formula", () => {
+    it("shows the gain and loss branches with their slider parameters", () => {
+        const view = renderToContainer(() => <LabValueChartFormula />)
+        const tex = [...view.querySelectorAll("annotation")].map((node) => node.textContent)
+
+        expect(tex).toContain("v(x) = x^{\\alpha}")
+        expect(tex).toContain("v(x) = -\\lambda(-x)^{\\beta}")
+    })
+})
 
 describe("the lab value chart", () => {
     it("draws the textbook and personal curves with a legend and a readout", () => {

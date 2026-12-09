@@ -1,5 +1,5 @@
 import { PROSPECT_MEDIANS } from "@core/lab/prospect"
-import { formatEuro } from "@features/lab/format"
+import { formatEuro, renderMath } from "@features/lab/format"
 import { createLabValueModel, type LabValueModel, type LabValueParams } from "@features/lab/value-model"
 import { LineChart, type LineChartGuides } from "@pattern/line-chart"
 import { PanelLabel } from "@pattern/panel"
@@ -37,6 +37,21 @@ export function LabValueChartRoot(props: ParentProps<{ initial?: LabValueParams 
 
 export function LabValueChartControls(props: ParentProps) {
     return <div class="grid gap-4 sm:grid-cols-3">{props.children}</div>
+}
+
+export function LabValueChartFormula() {
+    return (
+        <div class="flex flex-col gap-2 text-stone-900 dark:text-stone-100">
+            <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span innerHTML={renderMath("v(x) = x^{\\alpha}")} />
+                <span class="font-sans text-sm/relaxed text-stone-600 dark:text-stone-400">for x ≥ 0</span>
+            </div>
+            <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                <span innerHTML={renderMath("v(x) = -\\lambda(-x)^{\\beta}")} />
+                <span class="font-sans text-sm/relaxed text-stone-600 dark:text-stone-400">for x &lt; 0</span>
+            </div>
+        </div>
+    )
 }
 
 type LabValueChartParamProps = ParentProps<{
