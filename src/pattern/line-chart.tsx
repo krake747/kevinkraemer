@@ -54,10 +54,12 @@ type GuideGeometry = {
     gainLabel: string
     lossLabelX: number
     gainLabelX: number
-    labelY: number
+    lossLabelY: number
+    gainLabelY: number
 }
 
 const VIEW_WIDTH = 600
+const AXIS_VALUE_X = 20
 const VIEW_HEIGHT_WIDE = 396
 const VIEW_HEIGHT_NARROW = 560
 const WIDE_QUERY = "(min-width: 640px)"
@@ -316,7 +318,10 @@ function buildGuideGeometry(
     const loss = guideAnchor(scaleX(guides.lossX, xDomain, current), halfLoss, plotLeft, plotRight)
     const gain = guideAnchor(scaleX(shownGainX, xDomain, current), halfGain, plotLeft, plotRight)
     const resolved = resolveGuidePair(loss, gain, halfLoss + halfGain + 8)
-    const labelY = wide ? current.height - 8 : current.height - 14
+    const plotTop = current.padTop
+    const plotBottom = current.height - current.padBottom
+    const lossLabelY = clamp(scaleY(-guides.level, yDomain, current) + 16, plotTop + 10, plotBottom - 6)
+    const gainLabelY = clamp(scaleY(guides.level, yDomain, current) - 12, plotTop + 10, plotBottom - 6)
 
     return {
         lossX: scaleX(guides.lossX, xDomain, current),
@@ -328,7 +333,8 @@ function buildGuideGeometry(
         gainLabel: guides.gainLabel,
         lossLabelX: resolved.lossX,
         gainLabelX: resolved.gainX,
-        labelY,
+        lossLabelY,
+        gainLabelY,
     }
 }
 
@@ -348,10 +354,10 @@ export function LineChart(props: LineChartProps) {
     const isWide = createMediaQuery(WIDE_QUERY, true)
     const frame = createMemo((): ChartFrame => {
         if (isWide()) {
-            return { height: VIEW_HEIGHT_WIDE, padLeft: 46, padRight: 14, padTop: 70, padBottom: 52 }
+            return { height: VIEW_HEIGHT_WIDE, padLeft: 72, padRight: 14, padTop: 70, padBottom: 52 }
         }
 
-        return { height: VIEW_HEIGHT_NARROW, padLeft: 84, padRight: 14, padTop: 68, padBottom: 88 }
+        return { height: VIEW_HEIGHT_NARROW, padLeft: 112, padRight: 14, padTop: 68, padBottom: 88 }
     })
     const labelSize = () => {
         if (isWide()) {
@@ -369,11 +375,13 @@ export function LineChart(props: LineChartProps) {
     }
     const axisNameY = () => {
         if (isWide()) {
-            return frame().padTop - 54
+            return frame().height - 8
         }
 
-        return 26
+        return frame().height - 14
     }
+    const axisNameX = () => (frame().padLeft + (VIEW_WIDTH - frame().padRight)) / 2
+    const axisValueY = () => (frame().padTop + (frame().height - frame().padBottom)) / 2
     const xTickY = () => {
         const current = frame()
         if (isWide()) {
@@ -590,7 +598,7 @@ export function LineChart(props: LineChartProps) {
                             <circle cx={geometry().gainX} cy={geometry().levelY} r="4" class={TONE_DOT.signal} />
                             <text
                                 x={geometry().lossLabelX}
-                                y={geometry().labelY}
+                                y={geometry().lossLabelY}
                                 text-anchor="middle"
                                 class={chartLabel({ size: labelSize() })}
                             >
@@ -598,7 +606,7 @@ export function LineChart(props: LineChartProps) {
                             </text>
                             <text
                                 x={geometry().gainLabelX}
-                                y={geometry().labelY}
+                                y={geometry().gainLabelY}
                                 text-anchor="middle"
                                 class={chartLabel({ size: labelSize() })}
                             >
@@ -632,18 +640,14 @@ export function LineChart(props: LineChartProps) {
                         )}
                     </For>
                 </Show>
-                <text
-                    x={VIEW_WIDTH - frame().padRight}
-                    y={axisNameY()}
-                    text-anchor="end"
-                    class={chartLabel({ size: labelSize() })}
-                >
+                <text x={axisNameX()} y={axisNameY()} text-anchor="middle" class={chartLabel({ size: labelSize() })}>
                     {props.xName}
                 </text>
                 <text
-                    x={frame().padLeft - 8}
-                    y={axisNameY()}
-                    text-anchor="end"
+                    x={AXIS_VALUE_X}
+                    y={axisValueY()}
+                    text-anchor="middle"
+                    transform={`rotate(-90 ${AXIS_VALUE_X} ${axisValueY()})`}
                     class={chartLabel({ size: labelSize() })}
                 >
                     {props.yName}

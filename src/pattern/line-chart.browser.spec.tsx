@@ -62,7 +62,7 @@ describe("the line chart", () => {
         expect(view.querySelectorAll("circle").length).toBeGreaterThan(0)
     })
 
-    it("draws loss aversion guides with labels below the hover probe", () => {
+    it("draws loss aversion guides with labels beside their dots", () => {
         const view = renderToContainer(() => (
             <LineChart
                 aria-label="Value against outcome"
@@ -90,7 +90,25 @@ describe("the line chart", () => {
         ))
         expect(view.textContent).toContain("−€100")
         expect(view.textContent).toContain("+€251")
-        expect(view.querySelectorAll("circle").length).toBeGreaterThanOrEqual(3)
+        const dots = [...view.querySelectorAll("circle")]
+        expect(dots.length).toBeGreaterThanOrEqual(3)
+        const labels = [...view.querySelectorAll("text")]
+        const lossLabel = labels.find((label) => label.textContent === "−€100")
+        const gainLabel = labels.find((label) => label.textContent === "+€251")
+        const lossDot = dots[1]
+        const gainDot = dots[2]
+        expect(
+            Math.abs(Number(lossLabel?.getAttribute("x")) - Number(lossDot?.getAttribute("cx"))),
+        ).toBeLessThanOrEqual(1)
+        expect(
+            Math.abs(Number(lossLabel?.getAttribute("y")) - (Number(lossDot?.getAttribute("cy")) + 16)),
+        ).toBeLessThanOrEqual(1)
+        expect(
+            Math.abs(Number(gainLabel?.getAttribute("x")) - Number(gainDot?.getAttribute("cx"))),
+        ).toBeLessThanOrEqual(1)
+        expect(
+            Math.abs(Number(gainLabel?.getAttribute("y")) - (Number(gainDot?.getAttribute("cy")) - 12)),
+        ).toBeLessThanOrEqual(1)
     })
 
     it("anchors the edge x tick labels inward so the last label stays inside the frame", () => {
@@ -146,7 +164,7 @@ describe("the line chart", () => {
         expect(view.querySelectorAll("line").length).toBeGreaterThan(0)
     })
 
-    it("keeps the value name clear of the top tick label at the worst overshoot", () => {
+    it("sets the value name rotated clear of the tick labels", () => {
         vi.stubGlobal("matchMedia", () => ({
             matches: true,
             media: "(min-width: 640px)",
@@ -178,19 +196,15 @@ describe("the line chart", () => {
         const labels = [...view.querySelectorAll("text")]
         document.body.appendChild(view)
         const valueName = labels.find((label) => label.textContent === "value")
-        const tickBoxes = labels.filter((label) => label.textContent === "400").map((label) => label.getBBox())
-        const topTick = tickBoxes.reduce((top, box) => {
-            if (box.y < top.y) {
-                return box
-            }
-
-            return top
-        })
-        const valueBox = valueName?.getBBox()
+        const tickLeft = labels
+            .filter((label) => label.getAttribute("text-anchor") === "end")
+            .map((label) => label.getBBox())
+            .reduce((left, box) => Math.min(left, box.x), Number.POSITIVE_INFINITY)
         view.remove()
-        expect(valueBox?.y).toBeGreaterThanOrEqual(0)
-        expect(topTick.y).toBeGreaterThanOrEqual(0)
-        expect((valueBox?.y ?? 0) + (valueBox?.height ?? 0) + 4).toBeLessThanOrEqual(topTick.y)
+        expect(valueName?.getAttribute("transform")).toContain("rotate(-90")
+        const valueX = Number(valueName?.getAttribute("x"))
+        expect(valueX - 8).toBeGreaterThanOrEqual(0)
+        expect(valueX + 8).toBeLessThanOrEqual(tickLeft)
         vi.unstubAllGlobals()
     })
 })
