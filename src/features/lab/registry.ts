@@ -29,4 +29,12 @@ export const LABS: Array<LabEntry> = [
         minutes: 5,
         figure: { value: "+€100", label: "the broad frame, in both states" },
     },
+    {
+        id: "price-paths",
+        name: "Price Paths",
+        tagline: "Same plus 10 percent, different ride.",
+        href: "/labs/price-paths",
+        minutes: 5,
+        figure: { value: "+10%", label: "same close, different path" },
+    },
 ]

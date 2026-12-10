@@ -1,6 +1,8 @@
+import { PRICE_PATH_KINK_PERIOD_2 } from "@core/lab/price-path"
 import { LabDemoBet, LabDemoReference } from "@features/lab/demo"
 import { renderMath } from "@features/lab/format"
 import { LabNarrowFramingDemo } from "@features/lab/narrow-framing"
+import { LabPricePathsDemo } from "@features/lab/price-paths"
 import { DocumentSection, DocumentSectionBody, SectionHeading } from "@pattern/section"
 import { Anchor } from "@ui/anchor"
 
@@ -204,6 +206,86 @@ export function LabArticleFramingSources() {
                     <Anchor href="https://doi.org/10.2307/2550046">Scientia 98:108-122</Anchor>). Tversky and Kahneman
                     ran the two-question version as part of their framing work (
                     <Anchor href="https://doi.org/10.1126/science.7455683">Science 211(4481):453-458</Anchor>).
+                </p>
+            </DocumentSectionBody>
+        </DocumentSection>
+    )
+}
+
+export function LabArticlePricePathsWhat() {
+    return (
+        <DocumentSection aria-labelledby="lab-price-paths-what-heading">
+            <SectionHeading id="lab-price-paths-what-heading">what the two rides are</SectionHeading>
+            <DocumentSectionBody>
+                <p>Why does the same plus 10 percent feel different depending on the road there?</p>
+                <p>
+                    Both rides start at 61 and close the year at 67.1, plus 10.0 percent. The climb-first ride kinks up
+                    to 79.31, plus 30.0 percent, after seven months, then fades. The dip-first ride kinks down to 42.7,
+                    minus 30.0 percent, then recovers. A shared second year runs the dip-first shape again, kinking to{" "}
+                    {PRICE_PATH_KINK_PERIOD_2}, and closes the two years at 73.81, plus 21.0 percent overall.
+                </p>
+                <p>
+                    Each leg is a random walk with drift, the workhorse model for price paths. The lab locks the kink
+                    and the close to those values, so the contrast stays exact on every replay while the wiggles in
+                    between stay random.
+                </p>
+            </DocumentSectionBody>
+        </DocumentSection>
+    )
+}
+
+export function LabArticlePricePathsDemo() {
+    return (
+        <DocumentSection aria-labelledby="lab-price-paths-demo-heading">
+            <SectionHeading id="lab-price-paths-demo-heading">pick a ride, then pick a frame</SectionHeading>
+            <DocumentSectionBody>
+                <p>
+                    Pick the ride you would rather have held, then pick whether to judge that year alone or as one leg
+                    of both years. The chart reveals both rides only after you pick, so the first answer stays yours.
+                </p>
+            </DocumentSectionBody>
+            <div class="mt-6">
+                <LabPricePathsDemo />
+            </div>
+        </DocumentSection>
+    )
+}
+
+export function LabArticlePricePathsFrame() {
+    return (
+        <DocumentSection aria-labelledby="lab-price-paths-frame-heading">
+            <SectionHeading id="lab-price-paths-frame-heading">judge the year or judge the total</SectionHeading>
+            <DocumentSectionBody>
+                <p>
+                    A narrow frame scores the kink and the close as separate gains and losses against a moving
+                    reference. With loss aversion near 2.25, the interim dip weighs more than the matching recovery, so
+                    the year feels worse than its plus 10 percent close.
+                </p>
+                <p>
+                    A broad frame scores the whole stretch from the 61 start. The dip-first year is then one leg of a
+                    plus 21 percent total, and the interim dip washes out. Investors who check monthly statements live
+                    in the narrow frame, and may sell a ride they would keep if they judged the total.
+                </p>
+            </DocumentSectionBody>
+        </DocumentSection>
+    )
+}
+
+export function LabArticlePricePathsSources() {
+    return (
+        <DocumentSection aria-labelledby="lab-price-paths-sources-heading">
+            <SectionHeading id="lab-price-paths-sources-heading">sources</SectionHeading>
+            <DocumentSectionBody>
+                <p>
+                    Loss aversion and the value function come from Kahneman and Tversky 1979 (
+                    <Anchor href="https://doi.org/10.2307/1914185">Econometrica 47(2):263-291</Anchor>) with the 1992
+                    median estimate (
+                    <Anchor href="https://doi.org/10.1007/BF00122574">
+                        Journal of Risk and Uncertainty 5(4):297-323
+                    </Anchor>
+                    ). Frequent evaluation plus loss aversion is Benartzi and Thaler 1995 (
+                    <Anchor href="https://doi.org/10.2307/2117876">Quarterly Journal of Economics 110(1):73-92</Anchor>
+                    ).
                 </p>
             </DocumentSectionBody>
         </DocumentSection>
