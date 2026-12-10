@@ -319,6 +319,13 @@ export function LabArticlePricePathsStudy() {
                     and tracked what participants remembered of the peak and trough instead.
                 </p>
                 <p>
+                    The survey also asked the price at which holding felt neutral to sell. Distance from that
+                    self-stated reference point moved satisfaction in the first year only, another reference-point
+                    effect. The confidence intervals told their own story: their width meant nothing, but their skew was
+                    significant with the opposite sign to Grosshans and Zeisberger, so estimates hugged the remembered
+                    peak or trough. The pattern repeated in memory even where the forecast barely moved.
+                </p>
+                <p>
                     Read through Tversky and Kahneman 1981, the two moves are segregating and integrating. The demo lets
                     you try both: judge each year alone from its kink, or judge the whole stretch as one total.
                 </p>
