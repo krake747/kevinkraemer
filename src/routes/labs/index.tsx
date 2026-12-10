@@ -1,4 +1,5 @@
 import { canonicalUrlFor } from "@core/site/urls"
+import { LabArticleWhy } from "@features/lab/article"
 import { LabList } from "@features/lab/list"
 import { LABS } from "@features/lab/registry"
 import { DocumentPage, PageHeaderTitle } from "@pattern/page"
@@ -14,10 +15,11 @@ export default function LabsRoute() {
             </header>
             <Seo
                 title="Labs"
-                description="Small experiments about how people decide. Prospect theory first."
+                description="Small experiments about how people decide. Prospect theory, narrow framing, and price paths."
                 path="/labs"
             />
             <BreadcrumbSchema trail={[{ name: "Home", url: canonicalUrlFor("/") }, { name: "Labs" }]} />
+            <LabArticleWhy />
             <LabList labs={LABS} />
         </DocumentPage>
     )
