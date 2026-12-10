@@ -41,6 +41,13 @@ without restating it. _Avoid_: blog roll, news, journal
 **Log Entry**: One written piece under `/logs`, addressed to the Passer-by and reachable at
 `/logs/{id}`. _Avoid_: post, blog post, article
 
+**Lab**: One small interactive experiment about how people decide, listed on `/labs` under
+`ls ~/labs` and reachable at `/labs/{id}` under `cat {id}.md`. The `/labs` index lists the entries
+in `LABS` (`src/features/lab/registry.ts`), and each lab page is a route in `src/routes/labs` that
+composes its prose sections, demos, and value chart from `src/features/lab`. Unlike a Log Entry, a
+lab has no markdown file in `content/`; its prose and its interactive parts live in code. _Avoid_:
+playground, sandbox, log entry
+
 **Passer-by**: The assumed Log reader: anyone arriving at an entry directly from a search result or
 shared link, with zero prior context about Kevin or the site. _Avoid_: audience, visitor, reader
 
