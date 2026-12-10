@@ -1,7 +1,9 @@
 import { formatEuro } from "@features/lab/format"
 import { PanelLabel } from "@pattern/panel"
 import { StackRow } from "@pattern/stack"
+import { Radio, RadioGroup } from "@ui-sdk/solid/radio"
 import { Button, button } from "@ui/button"
+import { cx } from "@ui/cva.config"
 import { Field, FieldLabel } from "@ui/field"
 import { Slider, SliderControl, SliderIndicator, SliderThumb, SliderTrack, SliderValue } from "@ui/slider"
 import { Show, createEffect, createMemo, createSignal } from "solid-js"
@@ -37,6 +39,11 @@ function betVerdict(gains: BetPick, losses: BetPick): string {
 
     return "You picked the opposite of what most people pick: the risky gain and the sure loss."
 }
+
+const betOption = cx(
+    button({ variant: "secondary" }),
+    "data-checked:border-0 data-checked:bg-stone-900 data-checked:text-stone-100 data-checked:hover:border-transparent data-checked:hover:bg-stone-700 data-checked:hover:text-stone-100 dark:data-checked:bg-stone-100 dark:data-checked:text-stone-950 dark:data-checked:hover:bg-white dark:data-checked:hover:text-stone-950",
+)
 
 export function LabDemoBet() {
     const [gains, setGains] = createSignal<BetPick | null>(null)
@@ -97,41 +104,53 @@ export function LabDemoBet() {
         <StackRow>
             <div class="flex flex-col gap-4">
                 <div ref={gainsQuestion}>
-                    <p class="font-sans text-sm/relaxed text-stone-600 dark:text-stone-400">
+                    <p id="lab-bet-gains-question" class="font-sans text-sm/relaxed text-stone-600 dark:text-stone-400">
                         A coin flip pays €1,000 on heads and nothing on tails. You can also take €500 for sure.
                     </p>
-                    <div class="mt-3 flex flex-wrap gap-2">
-                        <Button variant={gains() === "sure" ? "primary" : "secondary"} onClick={() => setGains("sure")}>
+                    <RadioGroup
+                        value={gains()}
+                        onValueChange={(value) => {
+                            if (value === "sure" || value === "gamble") {
+                                setGains(value)
+                            }
+                        }}
+                        aria-labelledby="lab-bet-gains-question"
+                        class="mt-3 flex flex-wrap gap-2"
+                    >
+                        <Radio value="sure" class={betOption}>
                             Take €500 sure
-                        </Button>
-                        <Button
-                            variant={gains() === "gamble" ? "primary" : "secondary"}
-                            onClick={() => setGains("gamble")}
-                        >
+                        </Radio>
+                        <Radio value="gamble" class={betOption}>
                             Risk the flip
-                        </Button>
-                    </div>
+                        </Radio>
+                    </RadioGroup>
                 </div>
                 <Show when={gains() !== null}>
                     <div ref={lossesQuestion}>
-                        <p class="font-sans text-sm/relaxed text-stone-600 dark:text-stone-400">
+                        <p
+                            id="lab-bet-losses-question"
+                            class="font-sans text-sm/relaxed text-stone-600 dark:text-stone-400"
+                        >
                             Now the other way round: lose €500 for sure, or flip a coin and lose €1,000 on heads and
                             nothing on tails.
                         </p>
-                        <div class="mt-3 flex flex-wrap gap-2">
-                            <Button
-                                variant={losses() === "sure" ? "primary" : "secondary"}
-                                onClick={() => setLosses("sure")}
-                            >
+                        <RadioGroup
+                            value={losses()}
+                            onValueChange={(value) => {
+                                if (value === "sure" || value === "gamble") {
+                                    setLosses(value)
+                                }
+                            }}
+                            aria-labelledby="lab-bet-losses-question"
+                            class="mt-3 flex flex-wrap gap-2"
+                        >
+                            <Radio value="sure" class={betOption}>
                                 Lose €500 sure
-                            </Button>
-                            <Button
-                                variant={losses() === "gamble" ? "primary" : "secondary"}
-                                onClick={() => setLosses("gamble")}
-                            >
+                            </Radio>
+                            <Radio value="gamble" class={betOption}>
                                 Risk the flip
-                            </Button>
-                        </div>
+                            </Radio>
+                        </RadioGroup>
                     </div>
                 </Show>
                 <Show when={done()}>
