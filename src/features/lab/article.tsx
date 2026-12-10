@@ -196,6 +196,25 @@ export function LabArticleFramingBroad() {
     )
 }
 
+export function LabArticleFramingWhyItMatters() {
+    return (
+        <DocumentSection aria-labelledby="lab-framing-why-it-matters-heading">
+            <SectionHeading id="lab-framing-why-it-matters-heading">why frames matter</SectionHeading>
+            <DocumentSectionBody>
+                <p>
+                    E is the stupid answer that two smart answers add up to. Nobody picks it on purpose. They pick it
+                    one sensible question at a time.
+                </p>
+                <p>
+                    The small version ships in software. A checkout that asks about each add-on separately gets
+                    different answers than one that prices the bundle. The questions are the frame, and whoever orders
+                    them chooses it.
+                </p>
+            </DocumentSectionBody>
+        </DocumentSection>
+    )
+}
+
 export function LabArticleFramingSources() {
     return (
         <DocumentSection aria-labelledby="lab-framing-sources-heading">
@@ -218,6 +237,12 @@ export function LabArticlePricePathsWhat() {
             <SectionHeading id="lab-price-paths-what-heading">what the two rides are</SectionHeading>
             <DocumentSectionBody>
                 <p>Why does the same plus 10 percent feel different depending on the road there?</p>
+                <p>
+                    I built these rides in the spring of 2018, for a seminar with Michael Kirchler at Innsbruck. The job
+                    was to manufacture two price paths with identical closes and opposite shapes, and the tuning took
+                    far longer than the theory: nudge the drift, re-seed, re-plot, check the kink. The notebook that did
+                    it is the one this lab is built from.
+                </p>
                 <p>
                     Both rides start at 61 and close the year at 67.1, plus 10.0 percent. The climb-first ride kinks up
                     to 79.31, plus 30.0 percent, after seven months, then fades. The dip-first ride kinks down to 42.7,
@@ -268,6 +293,11 @@ export function LabArticlePricePathsFrame() {
                     plus 21 percent total, and the interim dip washes out. Investors who check monthly statements live
                     in the narrow frame, and may sell a ride they would keep if they judged the total.
                 </p>
+                <p>
+                    Grosshans and Zeisberger put it as soccer: a draw feels different after chasing it than after giving
+                    up a lead. Stocks have no final whistle, which is why the second year matters. It asks whether the
+                    feeling carries over. It did not.
+                </p>
             </DocumentSectionBody>
         </DocumentSection>
     )
@@ -289,8 +319,28 @@ export function LabArticlePricePathsStudy() {
                     and tracked what participants remembered of the peak and trough instead.
                 </p>
                 <p>
-                    Read through Tversky and Kahneman 1981, the demo offers both postures: segregate, judging each year
-                    alone from its kink, or integrate, judging the whole stretch as one total.
+                    Read through Tversky and Kahneman 1981, the two moves are segregating and integrating. The demo lets
+                    you try both: judge each year alone from its kink, or judge the whole stretch as one total.
+                </p>
+            </DocumentSectionBody>
+        </DocumentSection>
+    )
+}
+
+export function LabArticlePricePathsSurprise() {
+    return (
+        <DocumentSection aria-labelledby="lab-price-paths-surprise-heading">
+            <SectionHeading id="lab-price-paths-surprise-heading">what surprised me</SectionHeading>
+            <DocumentSectionBody>
+                <p>
+                    The gap I expected is not the gap I got. I thought the first year would tint the second. It did not:
+                    satisfaction reset with the current chart. And the estimates barely moved at all, 71.02 against
+                    71.29, both short of another plus 10 percent. The pattern changed how the year felt and left the
+                    forecast alone.
+                </p>
+                <p>
+                    The honest footnote is the sample. 101 students, no pay. I trust the shape of it more than the
+                    decimals.
                 </p>
             </DocumentSectionBody>
         </DocumentSection>

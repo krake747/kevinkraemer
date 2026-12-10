@@ -4,6 +4,7 @@ import {
     LabArticleFramingDemo,
     LabArticleFramingSources,
     LabArticleFramingWhat,
+    LabArticleFramingWhyItMatters,
     LabArticleWhy,
 } from "@features/lab/article"
 import { DetailPage, PageHeaderTitle } from "@pattern/page"
@@ -31,6 +32,7 @@ export default function LabsNarrowFramingRoute() {
                     <LabArticleFramingWhat />
                     <LabArticleFramingDemo />
                     <LabArticleFramingBroad />
+                    <LabArticleFramingWhyItMatters />
                     <LabArticleFramingSources />
                 </div>
                 <p class="mt-10">
