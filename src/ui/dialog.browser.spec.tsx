@@ -88,6 +88,10 @@ describe("the dialog frame", () => {
 
     it("closes on Escape and returns focus to its trigger", async () => {
         const view = renderAttached(() => <ShareFrame />)
+        const motion = document.createElement("style")
+        motion.textContent =
+            '[data-slot="dialog-content"], [data-slot="dialog-backdrop"] { transition: none !important; animation: none !important; }'
+        view.appendChild(motion)
         const trigger = openShare(view)
         await tick()
         const content = document.querySelector('[data-slot="dialog-content"]')
