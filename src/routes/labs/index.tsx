@@ -1,4 +1,5 @@
 import { canonicalUrlFor } from "@core/site/urls"
+import { LabArticleWhy } from "@features/lab/article"
 import { LabList } from "@features/lab/list"
 import { LABS } from "@features/lab/registry"
 import { DocumentPage, PageHeaderTitle } from "@pattern/page"
@@ -18,6 +19,7 @@ export default function LabsRoute() {
                 path="/labs"
             />
             <BreadcrumbSchema trail={[{ name: "Home", url: canonicalUrlFor("/") }, { name: "Labs" }]} />
+            <LabArticleWhy />
             <LabList labs={LABS} />
         </DocumentPage>
     )

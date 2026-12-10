@@ -5,7 +5,6 @@ import {
     LabArticleFramingSources,
     LabArticleFramingWhat,
     LabArticleFramingWhyItMatters,
-    LabArticleWhy,
 } from "@features/lab/article"
 import { DetailPage, PageHeaderTitle } from "@pattern/page"
 import { ReturnToRegister } from "@pattern/register"
@@ -28,7 +27,6 @@ export default function LabsNarrowFramingRoute() {
                     <PageHeaderTitle>Narrow Framing</PageHeaderTitle>
                 </header>
                 <div class="mt-8 flex flex-col gap-8">
-                    <LabArticleWhy />
                     <LabArticleFramingWhat />
                     <LabArticleFramingDemo />
                     <LabArticleFramingBroad />
