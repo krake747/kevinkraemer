@@ -58,16 +58,15 @@ function feltValue(amount: number): number | undefined {
     return result.value
 }
 
-const udpNarrowFelt =
-    (feltValue(PRICE_PATH_KINK_UP - PRICE_PATH_START) ?? 0) +
-    (feltValue(PRICE_PATH_CLOSE_PERIOD_1 - PRICE_PATH_KINK_UP) ?? 0)
-const dupNarrowFelt =
-    (feltValue(PRICE_PATH_KINK_DOWN - PRICE_PATH_START) ?? 0) +
-    (feltValue(PRICE_PATH_CLOSE_PERIOD_1 - PRICE_PATH_KINK_DOWN) ?? 0)
-const broadFelt = feltValue(PRICE_PATH_CLOSE_PERIOD_1 - PRICE_PATH_START) ?? 0
+const udpFinalFelt = feltValue(PRICE_PATH_CLOSE_PERIOD_1 - PRICE_PATH_KINK_UP) ?? 0
+const dupFinalFelt = feltValue(PRICE_PATH_CLOSE_PERIOD_1 - PRICE_PATH_KINK_DOWN) ?? 0
 
 function formatFelt(value: number): string {
     return value.toFixed(1)
+}
+
+function formatMU(amount: number): string {
+    return `${Math.round(amount * 100) / 100}`
 }
 
 function rideVerdict(pick: RidePick): string {
@@ -85,10 +84,10 @@ function frameVerdict(pick: RidePick, frame: FramePick): string {
         return `In a broad frame this year is one leg of a ${formatReturn(CLOSE_RETURN_TOTAL)} total, from ${PRICE_PATH_START} to ${PRICE_PATH_CLOSE_PERIOD_2}. The interim dip washes out.`
     }
     if (pick === "udp") {
-        return `In a narrow frame the fall from the kink counts on its own: felt value ${formatFelt(udpNarrowFelt)} against ${formatFelt(broadFelt)} for the close alone. Loss aversion near ${PROSPECT_MEDIANS.lambda} makes the late fall sting more than the early climb pleased.`
+        return `In a narrow frame the kink becomes the reference: your ride ends ${formatMU(PRICE_PATH_KINK_UP - PRICE_PATH_CLOSE_PERIOD_1)} below it, felt value ${formatFelt(udpFinalFelt)}. The dip-first ride ends ${formatMU(PRICE_PATH_CLOSE_PERIOD_1 - PRICE_PATH_KINK_DOWN)} above its kink, felt value ${formatFelt(dupFinalFelt)}. Loss aversion near ${PROSPECT_MEDIANS.lambda} stretches that gap, so the same ${formatReturn(CLOSE_RETURN_1)} close feels different.`
     }
 
-    return `In a narrow frame the early dip counts on its own: felt value ${formatFelt(dupNarrowFelt)} against ${formatFelt(broadFelt)} for the close alone. Loss aversion near ${PROSPECT_MEDIANS.lambda} makes the dip weigh more than the matching recovery.`
+    return `In a narrow frame the kink becomes the reference: your ride ends ${formatMU(PRICE_PATH_CLOSE_PERIOD_1 - PRICE_PATH_KINK_DOWN)} above it, felt value ${formatFelt(dupFinalFelt)}. The climb-first ride ends ${formatMU(PRICE_PATH_KINK_UP - PRICE_PATH_CLOSE_PERIOD_1)} below its kink, felt value ${formatFelt(udpFinalFelt)}. Loss aversion near ${PROSPECT_MEDIANS.lambda} stretches that gap, so the same ${formatReturn(CLOSE_RETURN_1)} close feels different.`
 }
 
 export function LabPricePathsDemo() {
@@ -133,7 +132,10 @@ export function LabPricePathsDemo() {
             return ""
         }
 
-        return `${rideVerdict(ride)} ${frameVerdict(ride, framing)}`
+        const study =
+            " In the 2018 Innsbruck study behind these rides, 101 students scored the dip-first year 1.55 and the climb-first year 0.40 on a minus 4 to plus 4 scale, while their 12-month price estimates barely differed at 71.29 against 71.02."
+
+        return `${rideVerdict(ride)} ${frameVerdict(ride, framing)}${study}`
     }
 
     return (
