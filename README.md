@@ -10,7 +10,8 @@ a Cloudflare Worker for the on-demand endpoints.
 - `/ask`: questions over site content, with sources
 - Machine surface: `llms.txt`, `openapi.json`, `/mcp`, and API docs at `/scalar`
 - Logs with RSS feed, plus CV, projects, uses, and contact pages
-- Labs: small interactive experiments about how people decide, starting with prospect theory
+- Labs: small interactive experiments about how people decide, from prospect theory to narrow
+  framing
 - Light and dark theme, follows the system until the visitor chooses
 
 Production: [www.kevinkraemer.com](https://www.kevinkraemer.com)
