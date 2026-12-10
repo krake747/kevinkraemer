@@ -1,22 +1,20 @@
-export type LabFigure = {
-    value: string
-    label: string
-}
-
 export type LabEntry = {
     id: string
     name: string
     tagline: string
     href: string
     minutes: number
-    figure: LabFigure
+    figure: {
+        value: string
+        label: string
+    }
 }
 
 export const LABS: Array<LabEntry> = [
     {
         id: "prospect-theory",
         name: "Prospect Theory",
-        tagline: "Gains, losses and why losses feel larger.",
+        tagline: "Place the bets: losses loom 2.25×.",
         href: "/labs/prospect-theory",
         minutes: 5,
         figure: { value: "2.25×", label: "losses loom larger · 1992" },
@@ -24,7 +22,7 @@ export const LABS: Array<LabEntry> = [
     {
         id: "narrow-framing",
         name: "Narrow Framing",
-        tagline: "Two small frames, one dominated bundle.",
+        tagline: "Split the bundle: F pays €100 more in both states.",
         href: "/labs/narrow-framing",
         minutes: 5,
         figure: { value: "+€100", label: "the broad frame, in both states" },
@@ -32,7 +30,7 @@ export const LABS: Array<LabEntry> = [
     {
         id: "price-paths",
         name: "Price Paths",
-        tagline: "Same plus 10 percent, different ride.",
+        tagline: "Drag the path: same +10% close, different ride.",
         href: "/labs/price-paths",
         minutes: 5,
         figure: { value: "+10%", label: "same close, different path" },
