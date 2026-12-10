@@ -17,7 +17,7 @@ export function LabArticleWhy() {
                     results in their papers. I enjoyed them a lot.
                 </p>
                 <p>I like behavioural finance because it teaches people about their own decisions.</p>
-                <p>This small lab is my version of those rooms, so you can try it yourself.</p>
+                <p>These small labs are my version of those rooms, so you can try them yourself.</p>
             </DocumentSectionBody>
         </DocumentSection>
     )
@@ -236,7 +236,7 @@ export function LabArticlePricePathsWhat() {
         <DocumentSection aria-labelledby="lab-price-paths-what-heading">
             <SectionHeading id="lab-price-paths-what-heading">what the two rides are</SectionHeading>
             <DocumentSectionBody>
-                <p>Why does the same plus 10 percent feel different depending on the road there?</p>
+                <p>The ending is identical. Nothing else about these two years is.</p>
                 <p>
                     I built these rides in the spring of 2018, for a seminar with Michael Kirchler at Innsbruck. The job
                     was to manufacture two price paths with identical closes and opposite shapes, and the tuning took
