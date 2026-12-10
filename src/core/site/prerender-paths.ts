@@ -14,6 +14,7 @@ const PRERENDER_STATIC_PATHS = [
     "/labs",
     "/labs/prospect-theory",
     "/labs/narrow-framing",
+    "/labs/price-paths",
     "/search",
     "/scalar",
     "/ama",
