@@ -163,7 +163,10 @@ export function LabArticleFramingDemo() {
         <DocumentSection aria-labelledby="lab-framing-demo-heading">
             <SectionHeading id="lab-framing-demo-heading">two questions, then the bundle</SectionHeading>
             <DocumentSectionBody>
-                <p>Answer each question on its own. The page adds your answers together after the second one.</p>
+                <p>
+                    Answer each question on its own, then choose directly between the combined bundles. The direct pick
+                    is the same choice, framed broadly.
+                </p>
             </DocumentSectionBody>
             <div class="mt-6">
                 <LabNarrowFramingDemo />

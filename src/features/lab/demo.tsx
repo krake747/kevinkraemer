@@ -46,7 +46,7 @@ const betOption = cva({
     defaultVariants: { variant: "secondary" },
 })
 
-export function LabDemoResult(props: { first: string; firstMost: string; second: string; secondMost: string }) {
+function LabDemoResult(props: { first: string; firstMost: string; second: string; secondMost: string }) {
     return (
         <div>
             <PanelLabel>result</PanelLabel>
