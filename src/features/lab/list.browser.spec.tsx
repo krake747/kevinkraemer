@@ -19,4 +19,12 @@ describe("the lab list", () => {
         expect(link?.textContent).toContain("Narrow Framing")
         expect(view.textContent).toContain("€100")
     })
+
+    it("links the price paths entry with its headline figure", () => {
+        const view = renderToContainer(() => <LabList labs={LABS} />)
+        const link = view.querySelector('a[href="/labs/price-paths"]')
+        expect(link).not.toBeNull()
+        expect(link?.textContent).toContain("Price Paths")
+        expect(view.textContent).toContain("+10%")
+    })
 })

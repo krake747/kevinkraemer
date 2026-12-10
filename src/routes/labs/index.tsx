@@ -14,7 +14,7 @@ export default function LabsRoute() {
             </header>
             <Seo
                 title="Labs"
-                description="Small experiments about how people decide. Prospect theory and narrow framing."
+                description="Small experiments about how people decide. Prospect theory, narrow framing, and price paths."
                 path="/labs"
             />
             <BreadcrumbSchema trail={[{ name: "Home", url: canonicalUrlFor("/") }, { name: "Labs" }]} />
