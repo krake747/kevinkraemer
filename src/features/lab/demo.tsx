@@ -46,6 +46,26 @@ const betOption = cva({
     defaultVariants: { variant: "secondary" },
 })
 
+export function LabDemoResult(props: { first: string; firstMost: string; second: string; secondMost: string }) {
+    return (
+        <div>
+            <PanelLabel>result</PanelLabel>
+            <dl class="flex flex-col gap-1 font-sans text-sm/relaxed">
+                <div class="flex flex-wrap gap-x-2">
+                    <dt class="text-stone-600 dark:text-stone-400">Gains</dt>
+                    <dd class="text-stone-900 dark:text-stone-100">You: {props.first}</dd>
+                    <dd class="text-stone-600 dark:text-stone-400">Most people: {props.firstMost}</dd>
+                </div>
+                <div class="flex flex-wrap gap-x-2">
+                    <dt class="text-stone-600 dark:text-stone-400">Losses</dt>
+                    <dd class="text-stone-900 dark:text-stone-100">You: {props.second}</dd>
+                    <dd class="text-stone-600 dark:text-stone-400">Most people: {props.secondMost}</dd>
+                </div>
+            </dl>
+        </div>
+    )
+}
+
 export function LabDemoBet() {
     const [gains, setGains] = createSignal<BetPick | null>(null)
     const [losses, setLosses] = createSignal<BetPick | null>(null)
@@ -156,21 +176,12 @@ export function LabDemoBet() {
                 </Show>
                 <Show when={done()}>
                     <div class="flex flex-col gap-3 border-t border-kk-line pt-4">
-                        <div>
-                            <PanelLabel>result</PanelLabel>
-                            <dl class="flex flex-col gap-1 font-sans text-sm/relaxed">
-                                <div class="flex flex-wrap gap-x-2">
-                                    <dt class="text-stone-600 dark:text-stone-400">Gains</dt>
-                                    <dd class="text-stone-900 dark:text-stone-100">You: {gainsLabel()}</dd>
-                                    <dd class="text-stone-600 dark:text-stone-400">Most people: Take €500 sure</dd>
-                                </div>
-                                <div class="flex flex-wrap gap-x-2">
-                                    <dt class="text-stone-600 dark:text-stone-400">Losses</dt>
-                                    <dd class="text-stone-900 dark:text-stone-100">You: {lossesLabel()}</dd>
-                                    <dd class="text-stone-600 dark:text-stone-400">Most people: Risk the flip</dd>
-                                </div>
-                            </dl>
-                        </div>
+                        <LabDemoResult
+                            first={gainsLabel()}
+                            firstMost="Take €500 sure"
+                            second={lossesLabel()}
+                            secondMost="Risk the flip"
+                        />
                         <p aria-live="polite" class="font-sans text-sm/relaxed text-stone-700 dark:text-stone-300">
                             {verdict()} Both choices are worth the same on average: €500 in the first question, minus
                             €500 in the second.

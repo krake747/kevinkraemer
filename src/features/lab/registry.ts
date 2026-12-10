@@ -21,4 +21,12 @@ export const LABS: Array<LabEntry> = [
         minutes: 5,
         figure: { value: "2.25×", label: "losses loom larger · 1992" },
     },
+    {
+        id: "narrow-framing",
+        name: "Narrow Framing",
+        tagline: "Two small frames, one dominated bundle.",
+        href: "/labs/narrow-framing",
+        minutes: 5,
+        figure: { value: "+€100", label: "the broad frame, in both states" },
+    },
 ]
