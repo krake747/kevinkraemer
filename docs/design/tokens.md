@@ -47,8 +47,9 @@ the documented exception. Board cells are columns of one panel, not list rows.
 ## Controls: which component
 
 URL change goes to `Anchor`; filter toggle to `Toggle`; action to `Button`; label to `Badge`; a
-number set by feel to `Slider`. `Anchor` variants: `prose` default, `mono`, `muted`; `size` is `xs`,
-`sm`, `base`, `2xl`; underline is on by default. No call-site restyle. `Button` variants `primary` /
+number set by feel to `Slider`. One of a few options goes to a ui-sdk radio group (feature-owned
+until second use). `Anchor` variants: `prose` default, `mono`, `muted`; `size` is `xs`, `sm`,
+`base`, `2xl`; underline is on by default. No call-site restyle. `Button` variants `primary` /
 `secondary` / `ghost`; never navigates, never disabled: omit instead. `Toggle` is `aria-pressed`
 filter state only. `Badge` variants `neutral` / `emerald`, one fixed size, static by default; link
 styling applies only when the badge renders as an `a` through `render`. Off-site links take
@@ -66,6 +67,10 @@ screens; never gate it on a width breakpoint. Focus is `focus-within:border-emer
 `forced-colors: active` that outline is `2px solid CanvasText`. Never ship `outline-none` alone.
 `Slider` is the one continuous control: a hairline rail, a square thumb, and a readout beside the
 label. Name every thumb. Small targets grow via `hit-area-*`; the `ghost` `Button` and `Toggle`
-already carry theirs. Scroll containers use `kk-scrollbar` plus `scroll-fade-y`. No checkbox, radio,
+already carry theirs. Scroll containers use `kk-scrollbar` plus `scroll-fade-y`. No checkbox,
 switch, select, or textarea ships; a needed toggle is a feature-owned `StackRow compact`
-`role="switch"` row promoted to `src/ui` only on second use.
+`role="switch"` row promoted to `src/ui` only on second use. A single choice between a few options
+uses the ui-sdk radio group (`RadioGroup` and `Radio` from `@ui-sdk/solid/radio`), feature-owned
+like the switch row and promoted to `src/ui` and `/ds` only on second use. Its selected look builds
+on the `secondary` `Button` look, with `data-checked:` for the selected state, and keyboard use
+follows the radio pattern.

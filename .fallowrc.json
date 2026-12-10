@@ -90,5 +90,5 @@
             }
         ]
     },
-    "ignoreDependencies": ["filesystem-routing", "github-slugger", "puppeteer-core", "satteri", "yaml"]
+    "ignoreDependencies": ["filesystem-routing", "github-slugger", "puppeteer-core", "yaml"]
 }

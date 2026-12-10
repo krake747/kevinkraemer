@@ -34,6 +34,37 @@ async function pick(view: HTMLElement, name: string): Promise<void> {
     await settle()
 }
 
+function requiredGroup(view: HTMLElement, labelledby: string): HTMLElement {
+    const group = view.querySelector(`[role="radiogroup"][aria-labelledby="${labelledby}"]`)
+    if (!(group instanceof HTMLElement)) {
+        throw new Error(`missing radio group ${labelledby}`)
+    }
+
+    return group
+}
+
+function radioOptions(group: HTMLElement): Array<HTMLButtonElement> {
+    const options: Array<HTMLButtonElement> = []
+    for (const option of group.querySelectorAll('button[role="radio"]')) {
+        if (!(option instanceof HTMLButtonElement)) {
+            throw new Error("radio option is not a button")
+        }
+        options.push(option)
+    }
+
+    return options
+}
+
+function requiredPair(options: Array<HTMLButtonElement>): [HTMLButtonElement, HTMLButtonElement] {
+    const first = options[0]
+    const second = options[1]
+    if (first === undefined || second === undefined || options.length !== 2) {
+        throw new Error("expected exactly two radio options")
+    }
+
+    return [first, second]
+}
+
 describe("the bet demo", () => {
     it("plays gains first, then losses, then reads the pair back", async () => {
         const view = await renderBet()
@@ -99,6 +130,105 @@ describe("the bet demo", () => {
         expect(view.textContent).not.toContain("Most people:")
         expect(view.textContent).not.toContain("other way round")
         expect(document.activeElement?.textContent).toContain("Take €500 sure")
+    })
+
+    it("offers each question as one labelled group with nothing checked at first", async () => {
+        const view = await renderBet()
+
+        const gainsGroup = requiredGroup(view, "lab-bet-gains-question")
+        const gainsOptions = radioOptions(gainsGroup)
+        expect(gainsOptions.map((option) => option.textContent?.trim())).toEqual(["Take €500 sure", "Risk the flip"])
+        for (const option of gainsOptions) {
+            expect(option.getAttribute("aria-checked")).toBe("false")
+            expect(option.hasAttribute("data-checked")).toBe(false)
+        }
+        expect(view.querySelector('[role="radiogroup"][aria-labelledby="lab-bet-losses-question"]')).toBeNull()
+        expect(gainsGroup.querySelector("[data-slot='radio-indicator']")).toBeNull()
+
+        await pick(view, "Take €500 sure")
+        const lossesGroup = requiredGroup(view, "lab-bet-losses-question")
+        const lossesOptions = radioOptions(lossesGroup)
+        expect(lossesOptions.map((option) => option.textContent?.trim())).toEqual(["Lose €500 sure", "Risk the flip"])
+        for (const option of lossesOptions) {
+            expect(option.getAttribute("aria-checked")).toBe("false")
+        }
+        expect(lossesGroup.querySelector("[data-slot='radio-indicator']")).toBeNull()
+    })
+
+    it("marks only the chosen option as checked", async () => {
+        const view = await renderBet()
+
+        await pick(view, "Take €500 sure")
+        const [sure, gamble] = requiredPair(radioOptions(requiredGroup(view, "lab-bet-gains-question")))
+        expect(sure.getAttribute("aria-checked")).toBe("true")
+        expect(gamble.getAttribute("aria-checked")).toBe("false")
+
+        const firstGamble = [...view.querySelectorAll("button")].find((button) =>
+            button.textContent?.includes("Risk the flip"),
+        )
+        firstGamble?.click()
+        await settle()
+        expect(sure.getAttribute("aria-checked")).toBe("false")
+        expect(gamble.getAttribute("aria-checked")).toBe("true")
+    })
+
+    it("selects with arrow keys and Space", async () => {
+        const view = await renderBet()
+
+        await pick(view, "Take €500 sure")
+        const [sure, gamble] = requiredPair(radioOptions(requiredGroup(view, "lab-bet-losses-question")))
+        expect(sure.getAttribute("aria-checked")).toBe("false")
+        expect(gamble.getAttribute("aria-checked")).toBe("false")
+        expect(document.activeElement?.textContent).toContain("Lose €500 sure")
+
+        sure.focus()
+        await settle()
+        await userEvent.keyboard(" ")
+        await settle()
+        expect(sure.getAttribute("aria-checked")).toBe("true")
+        expect(gamble.getAttribute("aria-checked")).toBe("false")
+
+        await userEvent.keyboard("{ArrowRight}")
+        await settle()
+        expect(document.activeElement?.textContent).toContain("Risk the flip")
+        expect(sure.getAttribute("aria-checked")).toBe("false")
+        expect(gamble.getAttribute("aria-checked")).toBe("true")
+
+        await userEvent.keyboard("{ArrowLeft}")
+        await settle()
+        expect(document.activeElement?.textContent).toContain("Lose €500 sure")
+        expect(sure.getAttribute("aria-checked")).toBe("true")
+        expect(gamble.getAttribute("aria-checked")).toBe("false")
+        expect(view.textContent).toContain("other way round")
+    })
+
+    it("leaves the choice unchanged with Enter", async () => {
+        const view = await renderBet()
+
+        const [sure] = requiredPair(radioOptions(requiredGroup(view, "lab-bet-gains-question")))
+        sure.focus()
+        await settle()
+        await userEvent.keyboard("{Enter}")
+        await settle()
+        expect(sure.getAttribute("aria-checked")).toBe("false")
+        expect(view.textContent).not.toContain("other way round")
+    })
+
+    it("clears every checked state on Start over", async () => {
+        const view = await renderBet()
+
+        await pick(view, "Take €500 sure")
+        await pick(view, "Risk the flip")
+        expect(view.textContent).toContain("Most people:")
+
+        await pick(view, "Start over")
+        await settle()
+        const gainsOptions = radioOptions(requiredGroup(view, "lab-bet-gains-question"))
+        for (const option of gainsOptions) {
+            expect(option.getAttribute("aria-checked")).toBe("false")
+            expect(option.hasAttribute("data-checked")).toBe(false)
+        }
+        expect(view.querySelector('[role="radiogroup"][aria-labelledby="lab-bet-losses-question"]')).toBeNull()
     })
 })
 

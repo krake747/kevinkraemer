@@ -12,7 +12,7 @@ import {
     DialogTitle,
     DialogTrigger,
 } from "@ui/dialog"
-import { afterEach, describe, expect, it } from "vite-plus/test"
+import { afterEach, describe, expect, it, vi } from "vite-plus/test"
 
 const agent = createAgent()
 
@@ -92,10 +92,8 @@ describe("the dialog frame", () => {
         expect(document.querySelector('[data-slot="dialog-content"]')).not.toBeNull()
 
         document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }))
-        await tick()
-
-        expect(document.querySelector('[data-slot="dialog-content"]')).toBeNull()
-        expect(document.activeElement).toBe(trigger)
+        await vi.waitFor(() => expect(document.querySelector('[data-slot="dialog-content"]')).toBeNull())
+        await vi.waitFor(() => expect(document.activeElement).toBe(trigger))
     })
 
     it("reports the close button value on close", async () => {

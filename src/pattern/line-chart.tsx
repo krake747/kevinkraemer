@@ -1,7 +1,7 @@
 import { createMediaQuery } from "@solid-primitives/media"
 import type { ComponentProps } from "@solidjs/web"
 import { clamp } from "@ui-sdk/core/number"
-import { cva, cx } from "@ui/cva.config"
+import { cva, cx, type VariantProps } from "@ui/cva.config"
 import { For, Show, createMemo, createSignal, omit } from "solid-js"
 
 type LineChartPoint = {
@@ -12,7 +12,7 @@ type LineChartPoint = {
 export type LineChartSeries = {
     id: string
     points: Array<LineChartPoint>
-    tone?: "signal" | "ghost"
+    tone?: NonNullable<VariantProps<typeof seriesStroke>["tone"]>
     stroke?: string
     dash?: string
     width?: number
@@ -69,15 +69,31 @@ const GUIDE_DASH = {
     horizontal: "1 4",
 } as const
 
-const TONE_STROKE = {
-    signal: "stroke-emerald-700 dark:stroke-emerald-400",
-    ghost: "stroke-stone-400 dark:stroke-stone-500",
-} as const
+const seriesStroke = cva({
+    base: "",
+    variants: {
+        tone: {
+            signal: "stroke-emerald-700 dark:stroke-emerald-400",
+            ghost: "stroke-stone-400 dark:stroke-stone-500",
+        },
+    },
+    defaultVariants: {
+        tone: "signal",
+    },
+})
 
-const TONE_DOT = {
-    signal: "fill-emerald-700 dark:fill-emerald-400",
-    ghost: "fill-stone-400 dark:fill-stone-500",
-} as const
+const seriesDot = cva({
+    base: "",
+    variants: {
+        tone: {
+            signal: "fill-emerald-700 dark:fill-emerald-400",
+            ghost: "fill-stone-400 dark:fill-stone-500",
+        },
+    },
+    defaultVariants: {
+        tone: "signal",
+    },
+})
 
 const chartLabel = cva({
     base: "fill-stone-500 font-mono tabular-nums dark:fill-stone-300",
@@ -551,7 +567,7 @@ export function LineChart(props: LineChartProps) {
                             <path
                                 d={smoothPath(entry.points, props.xDomain, props.yDomain, frame())}
                                 fill="none"
-                                class={cx(TONE_STROKE[entry.tone ?? "signal"])}
+                                class={seriesStroke({ tone: entry.tone })}
                                 stroke={entry.stroke}
                                 stroke-width={entry.width ?? 2}
                                 stroke-dasharray={entry.dash}
@@ -572,7 +588,7 @@ export function LineChart(props: LineChartProps) {
                                 x2={geometry().lossX}
                                 y1={geometry().lossBottom}
                                 y2={geometry().levelY}
-                                class={cx("stroke-stone-500 dark:stroke-stone-200")}
+                                class="stroke-stone-500 dark:stroke-stone-200"
                                 stroke-width="1.5"
                                 stroke-dasharray={GUIDE_DASH.vertical}
                             />
@@ -581,7 +597,7 @@ export function LineChart(props: LineChartProps) {
                                 x2={geometry().gainX}
                                 y1={geometry().zeroY}
                                 y2={geometry().levelY}
-                                class={cx("stroke-stone-500 dark:stroke-stone-200")}
+                                class="stroke-stone-500 dark:stroke-stone-200"
                                 stroke-width="1.5"
                                 stroke-dasharray={GUIDE_DASH.vertical}
                             />
@@ -590,12 +606,22 @@ export function LineChart(props: LineChartProps) {
                                 x2={geometry().gainX}
                                 y1={geometry().levelY}
                                 y2={geometry().levelY}
-                                class={cx("stroke-stone-500 dark:stroke-stone-200")}
+                                class="stroke-stone-500 dark:stroke-stone-200"
                                 stroke-width="1.5"
                                 stroke-dasharray={GUIDE_DASH.horizontal}
                             />
-                            <circle cx={geometry().lossX} cy={geometry().lossBottom} r="4" class={TONE_DOT.signal} />
-                            <circle cx={geometry().gainX} cy={geometry().levelY} r="4" class={TONE_DOT.signal} />
+                            <circle
+                                cx={geometry().lossX}
+                                cy={geometry().lossBottom}
+                                r="4"
+                                class={seriesDot({ tone: "signal" })}
+                            />
+                            <circle
+                                cx={geometry().gainX}
+                                cy={geometry().levelY}
+                                r="4"
+                                class={seriesDot({ tone: "signal" })}
+                            />
                             <text
                                 x={geometry().lossLabelX}
                                 y={geometry().lossLabelY}
@@ -633,7 +659,7 @@ export function LineChart(props: LineChartProps) {
                                         cx={scaleX(point().x, props.xDomain, frame())}
                                         cy={scaleY(point().y, props.yDomain, frame())}
                                         r="4"
-                                        class={cx(TONE_DOT[point().tone])}
+                                        class={seriesDot({ tone: point().tone })}
                                     />
                                 )}
                             </Show>

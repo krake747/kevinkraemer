@@ -31,20 +31,21 @@ Does this section need a name?
 
 The command is the honest label, so it follows the page's job:
 
-| Command                                                              | Job                               | Pages                                                        |
-| -------------------------------------------------------------------- | --------------------------------- | ------------------------------------------------------------ |
-| `whoami`                                                             | The landing hero, the person      | `/`                                                          |
-| `cat story.md`                                                       | A document you read top to bottom | `/about`, `/` `#story`                                       |
-| `cat uses.md`, `cat privacy.txt`, `cat developers.md`, `cat {id}.md` | A named file                      | `/uses`, `/privacy`, `/developers`, a log entry, a case page |
-| `cat credits.md`                                                     | A named file                      | `/credits`                                                   |
-| `cd ~/cv`, `cd ~/logs`                                               | A register you browse             | `/cv`, `/logs`                                               |
-| `ls ~/projects`                                                      | A directory of case files         | `/projects`                                                  |
-| `ls ~/ds`, `cat {name}.tsx`                                          | The design system and one part    | `/ds`, `/ds/{name}`                                          |
-| `tail -f ~/logs`                                                     | A stream of recent entries        | `/` logs section                                             |
-| `grep -r`                                                            | A query                           | `/search`                                                    |
-| `say hello`                                                          | A greeting you answer             | `/contact`, `/` `#contact`                                   |
-| `echo "ask anything"`                                                | A question echoed back            | `/ama`                                                       |
-| `cat missing.txt`                                                    | A file that is not there          | `/404`                                                       |
+| Command                                                              | Job                               | Pages                                                               |
+| -------------------------------------------------------------------- | --------------------------------- | ------------------------------------------------------------------- |
+| `whoami`                                                             | The landing hero, the person      | `/`                                                                 |
+| `cat story.md`                                                       | A document you read top to bottom | `/about`, `/` `#story`                                              |
+| `cat uses.md`, `cat privacy.txt`, `cat developers.md`, `cat {id}.md` | A named file                      | `/uses`, `/privacy`, `/developers`, a log entry, a case page, a lab |
+| `cat credits.md`                                                     | A named file                      | `/credits`                                                          |
+| `cd ~/cv`, `cd ~/logs`                                               | A register you browse             | `/cv`, `/logs`                                                      |
+| `ls ~/projects`                                                      | A directory of case files         | `/projects`                                                         |
+| `ls ~/labs`                                                          | A directory of labs               | `/labs`                                                             |
+| `ls ~/ds`, `cat {name}.tsx`                                          | The design system and one part    | `/ds`, `/ds/{name}`                                                 |
+| `tail -f ~/logs`                                                     | A stream of recent entries        | `/` logs section                                                    |
+| `grep -r`                                                            | A query                           | `/search`                                                           |
+| `say hello`                                                          | A greeting you answer             | `/contact`, `/` `#contact`                                          |
+| `echo "ask anything"`                                                | A question echoed back            | `/ama`                                                              |
+| `cat missing.txt`                                                    | A file that is not there          | `/404`                                                              |
 
 A new route picks the row that matches its job. `cd ~/<route>` for a register or dated list,
 `ls ~/<route>` for a directory of case files, `cat <name>` for a document. Everything that is not a

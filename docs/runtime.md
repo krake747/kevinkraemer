@@ -54,8 +54,9 @@ after 20ms, focus, and touchstart. Viewport warming applies only to links marked
 `preload="viewport"`, which preload once after 100ms in view when idle. Intent warms route code and
 data, viewport warms route code only. Both skip Save-Data, and viewport also skips 2g.
 
-Content links carry `preload="viewport"`: register rows, project rows, and the home index. Header
-and footer links stay intent-only because they are always in view and would fetch on every page.
+Content links carry `preload="viewport"`: register rows, project rows, lab rows, and the home index.
+Header and footer links stay intent-only because they are always in view and would fetch on every
+page.
 
 ## In-browser tools
 
