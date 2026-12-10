@@ -76,6 +76,8 @@ describe("the price paths demo", () => {
         await pick(view, "Judge both years together")
         expect(view.textContent).toContain("washes out")
         expect(view.textContent).toContain("73.81")
+        expect(view.textContent).toContain("The second year is shared")
+        expect(view.textContent).toContain("46.97")
     })
 
     it("restarts cleanly on Start over", async () => {

@@ -2,6 +2,7 @@ import {
     PRICE_PATH_CLOSE_PERIOD_1,
     PRICE_PATH_CLOSE_PERIOD_2,
     PRICE_PATH_KINK_DOWN,
+    PRICE_PATH_KINK_PERIOD_2,
     PRICE_PATH_KINK_UP,
     PRICE_PATH_LEGS,
     PRICE_PATH_START,
@@ -29,9 +30,14 @@ const Y_DOMAIN: readonly [number, number] = [39, 82.5]
 
 const UDP_PERIOD_1 = appendLegs(generateLeg(PRICE_PATH_LEGS.udpClimb), generateLeg(PRICE_PATH_LEGS.udpFall))
 const DUP_PERIOD_1 = appendLegs(generateLeg(PRICE_PATH_LEGS.dupDip), generateLeg(PRICE_PATH_LEGS.dupClimb))
+const PERIOD_2 = appendLegs(generateLeg(PRICE_PATH_LEGS.period2Dip), generateLeg(PRICE_PATH_LEGS.period2Climb))
+const UDP_FULL = appendLegs(UDP_PERIOD_1, PERIOD_2)
+const DUP_FULL = appendLegs(DUP_PERIOD_1, PERIOD_2)
 
 const udpChart = downsampleValues(UDP_PERIOD_1, CHART_POINTS).map((y, index) => ({ x: index, y }))
 const dupChart = downsampleValues(DUP_PERIOD_1, CHART_POINTS).map((y, index) => ({ x: index, y }))
+const udpFullChart = downsampleValues(UDP_FULL, CHART_POINTS).map((y, index) => ({ x: index, y }))
+const dupFullChart = downsampleValues(DUP_FULL, CHART_POINTS).map((y, index) => ({ x: index, y }))
 
 const udpSummary: PricePathSummary | undefined = summarizePricePath(UDP_PERIOD_1)
 const dupSummary: PricePathSummary | undefined = summarizePricePath(DUP_PERIOD_1)
@@ -119,11 +125,23 @@ export function LabPricePathsDemo() {
 
     const series = createMemo((): Array<LineChartSeries> => {
         const pick = treatment()
+        const broad = frame() === "broad"
+        const climb = broad ? udpFullChart : udpChart
+        const dip = broad ? dupFullChart : dupChart
+
         return [
-            { id: "climb-first", tone: pick === "dup" ? "ghost" : "signal", points: udpChart, width: 2.5 },
-            { id: "dip-first", tone: pick === "dup" ? "signal" : "ghost", points: dupChart, width: 2.5 },
+            { id: "climb-first", tone: pick === "dup" ? "ghost" : "signal", points: climb, width: 2.5 },
+            { id: "dip-first", tone: pick === "dup" ? "signal" : "ghost", points: dip, width: 2.5 },
         ]
     })
+
+    const chartLabel = () => {
+        if (frame() === "broad") {
+            return `Two price paths across both years, from ${PRICE_PATH_START} to ${PRICE_PATH_CLOSE_PERIOD_2}. The first year kinks at ${PRICE_PATH_KINK_UP} on the climb-first ride and ${PRICE_PATH_KINK_DOWN} on the dip-first ride. Both share the second year, which kinks at ${PRICE_PATH_KINK_PERIOD_2}.`
+        }
+
+        return `Two price paths from ${PRICE_PATH_START} to ${PRICE_PATH_CLOSE_PERIOD_1}. The climb-first ride kinks at ${PRICE_PATH_KINK_UP}, the dip-first ride kinks at ${PRICE_PATH_KINK_DOWN}.`
+    }
 
     const verdict = () => {
         const ride = treatment()
@@ -189,13 +207,19 @@ export function LabPricePathsDemo() {
                                 </span>
                             </PanelLabel>
                             <LineChart
-                                aria-label={`Two price paths from ${PRICE_PATH_START} to ${PRICE_PATH_CLOSE_PERIOD_1}. The climb-first ride kinks at ${PRICE_PATH_KINK_UP}, the dip-first ride kinks at ${PRICE_PATH_KINK_DOWN}.`}
+                                aria-label={chartLabel()}
                                 series={series()}
                                 xDomain={[0, CHART_POINTS - 1]}
                                 yDomain={Y_DOMAIN}
                                 xName="time"
                                 yName="price"
                             />
+                            <Show when={frame() === "broad"}>
+                                <p class="mt-2 font-sans text-xs text-stone-600 dark:text-stone-400">
+                                    Showing both years. The second year is shared: it kinks at{" "}
+                                    {PRICE_PATH_KINK_PERIOD_2} and closes at {PRICE_PATH_CLOSE_PERIOD_2}.
+                                </p>
+                            </Show>
                         </div>
                         <div ref={secondQuestion}>
                             <p
