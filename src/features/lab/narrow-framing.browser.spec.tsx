@@ -34,7 +34,7 @@ async function pick(view: HTMLElement, name: string): Promise<void> {
 }
 
 describe("the framing demo", () => {
-    it("plays gains first, then losses, then reads the pair back", async () => {
+    it("plays narrow first, then asks for the broad bundle", async () => {
         const view = await renderFraming()
 
         await pick(view, "Take €2,400 sure")
@@ -42,22 +42,20 @@ describe("the framing demo", () => {
         expect(document.activeElement?.textContent).toContain("Lose €7,500 sure")
 
         await pick(view, "Risk the 75% loss")
-        expect(view.textContent).toContain("You: Take €2,400 sure")
-        expect(view.textContent).toContain("You: Risk the 75% loss")
-        expect(view.textContent).toContain("Most people: Take €2,400 sure")
-        expect(view.textContent).toContain("Most people: Risk the 75% loss")
-        expect(view.textContent).toContain("what most people pick")
+        expect(view.textContent).toContain("Now choose directly between the combined bundles")
+        expect(document.activeElement?.textContent).toContain("Bundle E")
     })
 
-    it("reveals the dominated bundle with the hundred euro gap", async () => {
+    it("reveals the dominated bundle after the direct pick", async () => {
         const view = await renderFraming()
 
         await pick(view, "Take €2,400 sure")
         await pick(view, "Risk the 75% loss")
+        await pick(view, "Bundle F")
         expect(view.textContent).toContain("Bundle E")
         expect(view.textContent).toContain("Bundle F")
         expect(view.textContent).toContain("€100 more with 25% chance")
-        expect(view.textContent).toContain("Your two answers add up to E")
+        expect(view.textContent).toContain("Your two answers add up to E, but you just picked F")
     })
 
     it("names the rejected pair when it builds bundle F", async () => {
@@ -69,8 +67,8 @@ describe("the framing demo", () => {
         first?.click()
         await settle()
         await pick(view, "Lose €7,500 sure")
-        expect(view.textContent).toContain("the pair most people reject")
-        expect(view.textContent).toContain("Your two answers add up to F")
+        await pick(view, "Bundle F")
+        expect(view.textContent).toContain("Your two answers add up to F and you picked F again")
     })
 
     it("names the safe pair when it builds neither bundle", async () => {
@@ -78,8 +76,9 @@ describe("the framing demo", () => {
 
         await pick(view, "Take €2,400 sure")
         await pick(view, "Lose €7,500 sure")
-        expect(view.textContent).toContain("a sure loss of €5,100")
+        await pick(view, "Bundle F")
         expect(view.textContent).toContain("built neither bundle")
+        expect(view.textContent).toContain("You picked F directly")
     })
 
     it("restarts cleanly on Start over", async () => {
@@ -87,11 +86,12 @@ describe("the framing demo", () => {
 
         await pick(view, "Take €2,400 sure")
         await pick(view, "Risk the 75% loss")
-        expect(view.textContent).toContain("Most people:")
+        await pick(view, "Bundle F")
+        expect(view.textContent).toContain("Everybody prefers F over E")
 
         await pick(view, "Start over")
         await settle()
-        expect(view.textContent).not.toContain("Most people:")
+        expect(view.textContent).not.toContain("Everybody prefers F over E")
         expect(view.textContent).not.toContain("Bundle E")
         expect(document.activeElement?.textContent).toContain("Take €2,400 sure")
     })
@@ -109,8 +109,13 @@ describe("the framing demo", () => {
             expect(option.getAttribute("aria-checked")).toBe("false")
         }
         expect(view.querySelector('[role="radiogroup"][aria-labelledby="lab-framing-second-question"]')).toBeNull()
+        expect(view.querySelector('[role="radiogroup"][aria-labelledby="lab-framing-broad-question"]')).toBeNull()
 
         await pick(view, "Take €2,400 sure")
         expect(view.querySelector('[role="radiogroup"][aria-labelledby="lab-framing-second-question"]')).not.toBeNull()
+        expect(view.querySelector('[role="radiogroup"][aria-labelledby="lab-framing-broad-question"]')).toBeNull()
+
+        await pick(view, "Risk the 75% loss")
+        expect(view.querySelector('[role="radiogroup"][aria-labelledby="lab-framing-broad-question"]')).not.toBeNull()
     })
 })

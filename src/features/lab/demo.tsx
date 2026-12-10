@@ -45,7 +45,7 @@ export const betOption = cx(
     "data-checked:border-0 data-checked:bg-stone-900 data-checked:text-stone-100 data-checked:hover:border-transparent data-checked:hover:bg-stone-700 data-checked:hover:text-stone-100 dark:data-checked:bg-stone-100 dark:data-checked:text-stone-950 dark:data-checked:hover:bg-white dark:data-checked:hover:text-stone-950",
 )
 
-export function LabDemoResult(props: { first: string; firstMost: string; second: string; secondMost: string }) {
+function LabDemoResult(props: { first: string; firstMost: string; second: string; secondMost: string }) {
     return (
         <div>
             <PanelLabel>result</PanelLabel>
