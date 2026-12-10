@@ -6,7 +6,6 @@ import {
     LabArticlePricePathsStudy,
     LabArticlePricePathsSurprise,
     LabArticlePricePathsWhat,
-    LabArticleWhy,
 } from "@features/lab/article"
 import { DetailPage, PageHeaderTitle } from "@pattern/page"
 import { ReturnToRegister } from "@pattern/register"
@@ -29,7 +28,6 @@ export default function LabsPricePathsRoute() {
                     <PageHeaderTitle>Price Paths</PageHeaderTitle>
                 </header>
                 <div class="mt-8 flex flex-col gap-8">
-                    <LabArticleWhy />
                     <LabArticlePricePathsWhat />
                     <LabArticlePricePathsDemo />
                     <LabArticlePricePathsFrame />
