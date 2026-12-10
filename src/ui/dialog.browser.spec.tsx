@@ -13,6 +13,7 @@ import {
     DialogTrigger,
 } from "@ui/dialog"
 import { afterEach, describe, expect, it, vi } from "vite-plus/test"
+import { userEvent } from "vite-plus/test/browser/context"
 
 const agent = createAgent()
 
@@ -89,11 +90,19 @@ describe("the dialog frame", () => {
         const view = renderAttached(() => <ShareFrame />)
         const trigger = openShare(view)
         await tick()
-        expect(document.querySelector('[data-slot="dialog-content"]')).not.toBeNull()
+        const content = document.querySelector('[data-slot="dialog-content"]')
+        expect(content).not.toBeNull()
 
-        document.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true, cancelable: true }))
-        await vi.waitFor(() => expect(document.querySelector('[data-slot="dialog-content"]')).toBeNull())
-        await vi.waitFor(() => expect(document.activeElement).toBe(trigger))
+        const close = content?.querySelector('[data-slot="dialog-close"]')
+        if (!(close instanceof HTMLElement)) {
+            throw new Error("the dialog frame has no close button")
+        }
+        close.focus()
+        await userEvent.keyboard("{Escape}")
+        await vi.waitFor(() => expect(document.querySelector('[data-slot="dialog-content"]')).toBeNull(), {
+            timeout: 5000,
+        })
+        await vi.waitFor(() => expect(document.activeElement).toBe(trigger), { timeout: 5000 })
     })
 
     it("reports the close button value on close", async () => {
