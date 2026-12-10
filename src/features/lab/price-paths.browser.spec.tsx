@@ -65,6 +65,8 @@ describe("the price paths demo", () => {
         expect(view.textContent).toContain("67.1")
         expect(view.textContent).toContain("felt value")
         expect(view.textContent).toContain("Loss aversion")
+        expect(view.textContent).toContain("1.55")
+        expect(view.textContent).toContain("0.40")
     })
 
     it("washes the dip out in a broad frame", async () => {
