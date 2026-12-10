@@ -106,6 +106,23 @@ describe("the dialog frame", () => {
         await vi.waitFor(() => expect(document.querySelector('[data-slot="dialog-content"]')).toBeNull(), {
             timeout: 5000,
         })
+        let heartbeat = false
+        requestAnimationFrame(() => {
+            heartbeat = true
+        })
+        await new Promise<void>((resolve) => setTimeout(resolve, 1500))
+        const probe = document.querySelector('[data-slot="dialog-trigger"]')
+        console.log(
+            JSON.stringify({
+                triggerInert: probe instanceof HTMLElement ? probe.hasAttribute("inert") : null,
+                active: document.activeElement?.tagName,
+                activeSlot: document.activeElement?.getAttribute?.("data-slot"),
+                animations: document.getAnimations().length,
+                hasFocus: document.hasFocus(),
+                heartbeat,
+                reducedMotion: matchMedia("(prefers-reduced-motion: reduce)").matches,
+            }),
+        )
         await vi.waitFor(() => expect(document.activeElement).toBe(trigger), { timeout: 5000 })
     })
 
