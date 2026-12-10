@@ -3,6 +3,7 @@ import {
     LabArticlePricePathsDemo,
     LabArticlePricePathsFrame,
     LabArticlePricePathsSources,
+    LabArticlePricePathsStudy,
     LabArticlePricePathsWhat,
     LabArticleWhy,
 } from "@features/lab/article"
@@ -31,6 +32,7 @@ export default function LabsPricePathsRoute() {
                     <LabArticlePricePathsWhat />
                     <LabArticlePricePathsDemo />
                     <LabArticlePricePathsFrame />
+                    <LabArticlePricePathsStudy />
                     <LabArticlePricePathsSources />
                 </div>
                 <p class="mt-10">

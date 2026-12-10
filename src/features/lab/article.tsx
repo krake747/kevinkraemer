@@ -221,8 +221,10 @@ export function LabArticlePricePathsWhat() {
                 <p>
                     Both rides start at 61 and close the year at 67.1, plus 10.0 percent. The climb-first ride kinks up
                     to 79.31, plus 30.0 percent, after seven months, then fades. The dip-first ride kinks down to 42.7,
-                    minus 30.0 percent, then recovers. A shared second year runs the dip-first shape again, kinking to{" "}
-                    {PRICE_PATH_KINK_PERIOD_2}, and closes the two years at 73.81, plus 21.0 percent overall.
+                    minus 30.0 percent, then recovers. The study designed the climb to peak at 80.97 and the dip to
+                    trough at 41.96, with the shared second year troughing at 44.15. That year runs the dip-first shape
+                    again, kinking to {PRICE_PATH_KINK_PERIOD_2}, and closes the two years at 73.81, plus 21.0 percent
+                    overall.
                 </p>
                 <p>
                     Each leg is a random walk with drift, the workhorse model for price paths. The lab locks the kink
@@ -271,6 +273,30 @@ export function LabArticlePricePathsFrame() {
     )
 }
 
+export function LabArticlePricePathsStudy() {
+    return (
+        <DocumentSection aria-labelledby="lab-price-paths-study-heading">
+            <SectionHeading id="lab-price-paths-study-heading">what 101 students did</SectionHeading>
+            <DocumentSectionBody>
+                <p>
+                    These rides come from a 2018 Innsbruck seminar study with 101 students. After each year,
+                    participants scored satisfaction from minus 4 to plus 4 and estimated the price in 12 months. The
+                    dip-first year scored 1.55, the climb-first year 0.40, on identical plus 10 percent closes.
+                </p>
+                <p>
+                    In the shared second year the prior ride stopped mattering: satisfaction followed the current period
+                    only. Price estimates barely moved with the pattern either, at 71.02 against 71.29 on a 67.1 close,
+                    and tracked what participants remembered of the peak and trough instead.
+                </p>
+                <p>
+                    Read through Tversky and Kahneman 1981, the demo offers both postures: segregate, judging each year
+                    alone from its kink, or integrate, judging the whole stretch as one total.
+                </p>
+            </DocumentSectionBody>
+        </DocumentSection>
+    )
+}
+
 export function LabArticlePricePathsSources() {
     return (
         <DocumentSection aria-labelledby="lab-price-paths-sources-heading">
@@ -285,6 +311,12 @@ export function LabArticlePricePathsSources() {
                     </Anchor>
                     ). Frequent evaluation plus loss aversion is Benartzi and Thaler 1995 (
                     <Anchor href="https://doi.org/10.2307/2117876">Quarterly Journal of Economics 110(1):73-92</Anchor>
+                    ).
+                </p>
+                <p>
+                    The rides and the student results follow Grosshans and Zeisberger 2018 (Journal of Banking and
+                    Finance 87:397-410) and Schwaiger et al. 2018 (
+                    <Anchor href="https://EconPapers.repec.org/RePEc:inn:wpaper:2018-17">working paper 2018-17</Anchor>
                     ).
                 </p>
             </DocumentSectionBody>
