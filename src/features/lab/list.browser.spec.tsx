@@ -9,7 +9,7 @@ describe("the lab list", () => {
         const link = view.querySelector('a[href="/labs/prospect-theory"]')
         expect(link).not.toBeNull()
         expect(link?.textContent).toContain("Prospect Theory")
-        expect(view.textContent).toContain("Place the bets: losses loom 2.25×.")
+        expect(view.textContent).toContain("Place the bets that taught me losses count double.")
     })
 
     it("links the narrow framing entry with its payoff line", () => {
@@ -17,7 +17,7 @@ describe("the lab list", () => {
         const link = view.querySelector('a[href="/labs/narrow-framing"]')
         expect(link).not.toBeNull()
         expect(link?.textContent).toContain("Narrow Framing")
-        expect(view.textContent).toContain("Split the bundle: F pays €100 more in both states.")
+        expect(view.textContent).toContain("Answer twice, then watch bundle E lose to bundle F.")
     })
 
     it("links the price paths entry with its payoff line", () => {
@@ -25,6 +25,6 @@ describe("the lab list", () => {
         const link = view.querySelector('a[href="/labs/price-paths"]')
         expect(link).not.toBeNull()
         expect(link?.textContent).toContain("Price Paths")
-        expect(view.textContent).toContain("Drag the path: same +10% close, different ride.")
+        expect(view.textContent).toContain("Judge two Innsbruck rides that scored 1.55 against 0.40 on the same close.")
     })
 })
