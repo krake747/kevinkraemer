@@ -1,5 +1,6 @@
 import { LabDemoBet, LabDemoReference } from "@features/lab/demo"
 import { renderMath } from "@features/lab/format"
+import { LabNarrowFramingDemo } from "@features/lab/narrow-framing"
 import { DocumentSection, DocumentSectionBody, SectionHeading } from "@pattern/section"
 import { Anchor } from "@ui/anchor"
 
@@ -131,6 +132,75 @@ export function LabArticleWhyItMatters() {
                     Software developers make choices about how those numbers appear. A chart, label, or comparison can
                     shape how someone reads a result. Showing what the numbers are compared with gives people more
                     context to make a decision.
+                </p>
+            </DocumentSectionBody>
+        </DocumentSection>
+    )
+}
+
+export function LabArticleFramingWhat() {
+    return (
+        <DocumentSection aria-labelledby="lab-framing-what-heading">
+            <SectionHeading id="lab-framing-what-heading">what narrow framing is</SectionHeading>
+            <DocumentSectionBody>
+                <p>Why do two sensible answers add up to a bundle nobody wants?</p>
+                <p>
+                    People decide each question in its own small frame and never add the frames together. The first
+                    question lives in one mental account, the second in another. Each answer looks right alone, and
+                    their sum is dominated.
+                </p>
+                <p>
+                    A broad frame decides both questions at once, as one combined lottery. The combined lottery is the
+                    only thing that pays out, so it is the only thing worth choosing.
+                </p>
+            </DocumentSectionBody>
+        </DocumentSection>
+    )
+}
+
+export function LabArticleFramingDemo() {
+    return (
+        <DocumentSection aria-labelledby="lab-framing-demo-heading">
+            <SectionHeading id="lab-framing-demo-heading">two questions, then the bundle</SectionHeading>
+            <DocumentSectionBody>
+                <p>Answer each question on its own. The page adds your answers together after the second one.</p>
+            </DocumentSectionBody>
+            <div class="mt-6">
+                <LabNarrowFramingDemo />
+            </div>
+        </DocumentSection>
+    )
+}
+
+export function LabArticleFramingBroad() {
+    return (
+        <DocumentSection aria-labelledby="lab-framing-broad-heading">
+            <SectionHeading id="lab-framing-broad-heading">take a broad frame</SectionHeading>
+            <DocumentSectionBody>
+                <p>
+                    Bundle E is the sum of the two modal answers, and bundle F is the sum of the two rejects. Yet
+                    everybody prefers F over E, since F pays €100 more in both states.
+                </p>
+                <p>
+                    The same mistake scales up. Investors judge each stock in its own account instead of the portfolio
+                    as one lottery, and they judge this month instead of the next ten years. A broad frame means
+                    deciding on all assets together and on a horizon where short-term losses wash out.
+                </p>
+            </DocumentSectionBody>
+        </DocumentSection>
+    )
+}
+
+export function LabArticleFramingSources() {
+    return (
+        <DocumentSection aria-labelledby="lab-framing-sources-heading">
+            <SectionHeading id="lab-framing-sources-heading">sources</SectionHeading>
+            <DocumentSectionBody>
+                <p>
+                    Paul Samuelson stated the combined-lottery argument in 1963 (
+                    <Anchor href="https://doi.org/10.2307/2550046">Scientia 98:108-122</Anchor>). Tversky and Kahneman
+                    ran the two-question version as part of their framing work (
+                    <Anchor href="https://doi.org/10.1126/science.7455683">Science 211(4481):453-458</Anchor>).
                 </p>
             </DocumentSectionBody>
         </DocumentSection>
