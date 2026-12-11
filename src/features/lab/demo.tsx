@@ -3,7 +3,7 @@ import { PanelLabel } from "@pattern/panel"
 import { StackRow } from "@pattern/stack"
 import { Radio, RadioGroup } from "@ui-sdk/solid/radio"
 import { Button, button } from "@ui/button"
-import { cva, cx } from "@ui/cva.config"
+import { cva } from "@ui/cva.config"
 import { Field, FieldLabel } from "@ui/field"
 import { Slider, SliderControl, SliderIndicator, SliderThumb, SliderTrack, SliderValue } from "@ui/slider"
 import { Show, createEffect, createMemo, createSignal } from "solid-js"
@@ -41,10 +41,9 @@ function betVerdict(gains: BetPick, losses: BetPick): string {
 }
 
 const betOption = cva({
-    base: cx(
-        button({ variant: "secondary" }),
-        "data-checked:border-0 data-checked:bg-stone-900 data-checked:text-stone-100 data-checked:hover:border-transparent data-checked:hover:bg-stone-700 data-checked:hover:text-stone-100 dark:data-checked:bg-stone-100 dark:data-checked:text-stone-950 dark:data-checked:hover:bg-white dark:data-checked:hover:text-stone-950",
-    ),
+    composes: button,
+    base: "data-checked:border-0 data-checked:bg-stone-900 data-checked:text-stone-100 data-checked:hover:border-transparent data-checked:hover:bg-stone-700 data-checked:hover:text-stone-100 dark:data-checked:bg-stone-100 dark:data-checked:text-stone-950 dark:data-checked:hover:bg-white dark:data-checked:hover:text-stone-950",
+    defaultVariants: { variant: "secondary" },
 })
 
 export function LabDemoBet() {
