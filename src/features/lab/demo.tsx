@@ -3,7 +3,7 @@ import { PanelLabel } from "@pattern/panel"
 import { StackRow } from "@pattern/stack"
 import { Radio, RadioGroup } from "@ui-sdk/solid/radio"
 import { Button, button } from "@ui/button"
-import { cx } from "@ui/cva.config"
+import { cva } from "@ui/cva.config"
 import { Field, FieldLabel } from "@ui/field"
 import { Slider, SliderControl, SliderIndicator, SliderThumb, SliderTrack, SliderValue } from "@ui/slider"
 import { Show, createEffect, createMemo, createSignal } from "solid-js"
@@ -40,10 +40,11 @@ function betVerdict(gains: BetPick, losses: BetPick): string {
     return "You picked the opposite of what most people pick: the risky gain and the sure loss."
 }
 
-const betOption = cx(
-    button({ variant: "secondary" }),
-    "data-checked:border-0 data-checked:bg-stone-900 data-checked:text-stone-100 data-checked:hover:border-transparent data-checked:hover:bg-stone-700 data-checked:hover:text-stone-100 dark:data-checked:bg-stone-100 dark:data-checked:text-stone-950 dark:data-checked:hover:bg-white dark:data-checked:hover:text-stone-950",
-)
+const betOption = cva({
+    composes: button,
+    base: "data-checked:border-0 data-checked:bg-stone-900 data-checked:text-stone-100 data-checked:hover:border-transparent data-checked:hover:bg-stone-700 data-checked:hover:text-stone-100 dark:data-checked:bg-stone-100 dark:data-checked:text-stone-950 dark:data-checked:hover:bg-white dark:data-checked:hover:text-stone-950",
+    defaultVariants: { variant: "secondary" },
+})
 
 export function LabDemoBet() {
     const [gains, setGains] = createSignal<BetPick | null>(null)
@@ -117,10 +118,10 @@ export function LabDemoBet() {
                         aria-labelledby="lab-bet-gains-question"
                         class="mt-3 flex flex-wrap gap-2"
                     >
-                        <Radio value="sure" class={betOption}>
+                        <Radio value="sure" class={betOption()}>
                             Take €500 sure
                         </Radio>
-                        <Radio value="gamble" class={betOption}>
+                        <Radio value="gamble" class={betOption()}>
                             Risk the flip
                         </Radio>
                     </RadioGroup>
@@ -144,10 +145,10 @@ export function LabDemoBet() {
                             aria-labelledby="lab-bet-losses-question"
                             class="mt-3 flex flex-wrap gap-2"
                         >
-                            <Radio value="sure" class={betOption}>
+                            <Radio value="sure" class={betOption()}>
                                 Lose €500 sure
                             </Radio>
-                            <Radio value="gamble" class={betOption}>
+                            <Radio value="gamble" class={betOption()}>
                                 Risk the flip
                             </Radio>
                         </RadioGroup>

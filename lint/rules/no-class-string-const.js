@@ -49,6 +49,108 @@ function staticText(init) {
     return null
 }
 
+const MERGE_CALLEES = new Set(["cx", "clsx", "cn"])
+
+function isMergeCall(node) {
+    return node.type === "CallExpression" && node.callee.type === "Identifier" && MERGE_CALLEES.has(node.callee.name)
+}
+
+function isCvaDefinition(node) {
+    return node.type === "CallExpression" && node.callee.type === "Identifier" && node.callee.name === "cva"
+}
+
+function isStaticRecipeElement(element) {
+    if (element === null || element.type === "SpreadElement") {
+        return false
+    }
+    return isStaticRecipeValue(element)
+}
+
+function isStaticRecipeProperty(property) {
+    if (property.type !== "Property" || property.computed) {
+        return false
+    }
+    return isStaticRecipeValue(property.value)
+}
+
+function isStaticRecipeValue(node) {
+    if (staticText(node) !== null) {
+        return true
+    }
+    if (node.type === "Literal") {
+        return true
+    }
+    if (node.type === "ArrayExpression") {
+        return node.elements.every(isStaticRecipeElement)
+    }
+    if (node.type === "ObjectExpression") {
+        return node.properties.every(isStaticRecipeProperty)
+    }
+    return false
+}
+
+function isStaticRecipeCall(node) {
+    if (node.type !== "CallExpression" || node.callee.type !== "Identifier") {
+        return false
+    }
+    if (node.callee.name === "cva" || MERGE_CALLEES.has(node.callee.name)) {
+        return false
+    }
+    return node.arguments.every((argument) => argument.type !== "SpreadElement" && isStaticRecipeValue(argument))
+}
+
+function isStaticMergeCallArg(node, collected) {
+    if (isMergeCall(node)) {
+        return isStaticMergeCall(node, collected)
+    }
+    if (isCvaDefinition(node)) {
+        return false
+    }
+    return isStaticRecipeCall(node)
+}
+
+function isStaticMergeArg(node, collected) {
+    const text = staticText(node)
+    if (text !== null) {
+        collected.push(text)
+        return true
+    }
+    if (node.type === "Literal") {
+        return true
+    }
+    if (node.type !== "CallExpression") {
+        return false
+    }
+    return isStaticMergeCallArg(node, collected)
+}
+
+function isStaticMergeCall(node, collected) {
+    if (!isMergeCall(node)) {
+        return false
+    }
+    for (const argument of node.arguments) {
+        if (argument.type === "SpreadElement") {
+            return false
+        }
+        if (!isStaticMergeArg(argument, collected)) {
+            return false
+        }
+    }
+    return true
+}
+
+function isClassConstInit(init) {
+    const classString = staticText(init)
+    if (classString !== null) {
+        return looksLikeTailwind(classString)
+    }
+    if (!isMergeCall(init)) {
+        return false
+    }
+    const collected = []
+    return isStaticMergeCall(init, collected) && collected.length > 0
+}
+
 export const noClassStringConst = defineRule({
     meta: {
         type: "suggestion",
@@ -60,18 +162,21 @@ export const noClassStringConst = defineRule({
         },
     },
     create(context) {
+        function checkDeclarator(declarator) {
+            if (declarator.id.type !== "Identifier" || declarator.init === null) {
+                return
+            }
+            if (isClassConstInit(declarator.init)) {
+                context.report({ node: declarator.init, messageId: "classConst" })
+            }
+        }
+
         function checkDeclaration(declaration) {
             if (declaration.type !== "VariableDeclaration" || declaration.kind !== "const") {
                 return
             }
             for (const declarator of declaration.declarations) {
-                if (declarator.id.type !== "Identifier" || declarator.init === null) {
-                    continue
-                }
-                const classString = staticText(declarator.init)
-                if (classString !== null && looksLikeTailwind(classString)) {
-                    context.report({ node: declarator.init, messageId: "classConst" })
-                }
+                checkDeclarator(declarator)
             }
         }
         return {

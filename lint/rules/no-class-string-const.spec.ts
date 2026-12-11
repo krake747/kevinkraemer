@@ -24,11 +24,47 @@ tester.run("kk/no-class-string-const", noClassStringConst, {
             name: "function-local class string",
             code: `function classes() { const row = "flex px-4 dark:bg-stone-500"; return row }`,
         },
+        {
+            name: "cx with a conditional argument",
+            code: `const row = cx("flex px-4", cond && "dark:bg-stone-500")`,
+        },
+        {
+            name: "cx with a variable argument",
+            code: `const row = cx(extra, "flex px-4 dark:bg-stone-500")`,
+        },
+        {
+            name: "function-local static cx",
+            code: `function classes() { const row = cx("flex px-4", "dark:bg-stone-500"); return row }`,
+        },
+        {
+            name: "cva recipe definition",
+            code: `const row = cva({ base: "flex px-4 dark:bg-stone-500" })`,
+        },
     ],
     invalid: [
         {
             name: "module-level Tailwind string",
             code: `const row = "flex px-4 dark:bg-stone-500"`,
+            errors: [{ messageId: "classConst" }],
+        },
+        {
+            name: "static cx constant",
+            code: `const row = cx("flex px-4", "dark:bg-stone-500")`,
+            errors: [{ messageId: "classConst" }],
+        },
+        {
+            name: "cx with single utilities per argument",
+            code: `const betOption = cx("rounded", "px-2")`,
+            errors: [{ messageId: "classConst" }],
+        },
+        {
+            name: "cx with template literal single utility",
+            code: 'const betOption = cx(`rounded`, "px-2")',
+            errors: [{ messageId: "classConst" }],
+        },
+        {
+            name: "cx with a recipe call and a static string",
+            code: `const row = cx(button({ variant: "secondary" }), "flex px-4 dark:bg-stone-500")`,
             errors: [{ messageId: "classConst" }],
         },
     ],

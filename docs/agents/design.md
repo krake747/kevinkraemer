@@ -30,6 +30,7 @@ allowed once in a while. The test is whether a sentence could sit unchanged on a
 if it could, it is too generic.
 
 A new route carries no page file; it reads tokens plus structure directly. No module-level constants
-for class strings; put classes inline on the element or in a CVA variant in `src/ui`.
+for class strings or static cx(...) calls; put classes inline on the element or in a CVA variant in
+`src/ui`.
 
 A change is done when the `Specimen Panel` still reads as one system.
