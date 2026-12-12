@@ -109,7 +109,11 @@ describe("page paths", () => {
     it("builds the requested page", () => {
         expect(logPagePath({ page: "logs" })).toBe("/logs")
         expect(logPagePath({ page: "log", id: "kept-small" })).toBe("/logs/kept-small")
-        expect(logPagePath({ page: "cv" })).toBe("/cv")
+        expect(logPagePath({ page: "career" })).toBe("/career")
+    })
+
+    it("keeps the cv alias on the career page", () => {
+        expect(logPagePath({ page: "cv" })).toBe("/career")
     })
 
     it("refuses a log page without a usable id", () => {

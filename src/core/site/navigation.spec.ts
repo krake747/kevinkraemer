@@ -1,11 +1,11 @@
-import { getCurrentPageLabel, isActiveFor, isCvPath, isHomePath, isLogsPath, TOP_NAV } from "@core/site/navigation"
+import { getCurrentPageLabel, isActiveFor, isCareerPath, isHomePath, isLogsPath, TOP_NAV } from "@core/site/navigation"
 import { describe, expect, it } from "vite-plus/test"
 
 describe("the home path", () => {
     it.each([
         ["/", true],
         ["", true],
-        ["/cv", false],
+        ["/career", false],
         ["/logs", false],
         ["/about", false],
     ] as const)("isHomePath(%s) -> %s", (path, expected) => {
@@ -13,17 +13,17 @@ describe("the home path", () => {
     })
 })
 
-describe("the CV path", () => {
+describe("the career path", () => {
     it.each([
-        ["/cv", true],
-        ["/cv/", true],
-        ["/cv#experience", true],
-        ["/cv/foo", true],
+        ["/career", true],
+        ["/career/", true],
+        ["/career#experience", true],
+        ["/career/foo", true],
         ["/", false],
-        ["/cvs", false],
+        ["/careers", false],
         ["/about", false],
-    ] as const)("isCvPath(%s) -> %s", (path, expected) => {
-        expect(isCvPath(path)).toBe(expected)
+    ] as const)("isCareerPath(%s) -> %s", (path, expected) => {
+        expect(isCareerPath(path)).toBe(expected)
     })
 })
 
@@ -44,9 +44,9 @@ describe("navigation", () => {
         expect(getCurrentPageLabel("/")).toBe("~/portfolio")
     })
 
-    it("labels the cv path with or without trailing slash", () => {
-        expect(getCurrentPageLabel("/cv")).toBe("~/cv")
-        expect(getCurrentPageLabel("/cv/")).toBe("~/cv")
+    it("labels the career path with or without trailing slash", () => {
+        expect(getCurrentPageLabel("/career")).toBe("~/career")
+        expect(getCurrentPageLabel("/career/")).toBe("~/career")
     })
 
     it("falls back to the root label for any other path", () => {
@@ -58,7 +58,7 @@ describe("navigation", () => {
     it("marks exactly one route active", () => {
         for (const [pathname, expected] of [
             ["/", "~/portfolio"],
-            ["/cv", "~/cv"],
+            ["/career", "~/career"],
             ["/logs/post", "~/logs"],
         ] as const) {
             const active = TOP_NAV.filter((def) => isActiveFor(def, pathname))

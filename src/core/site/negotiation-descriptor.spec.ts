@@ -43,7 +43,7 @@ describe("the agent view", () => {
         info: { title: "Retrieval API", description: "Docs.", version: "1.0.0" },
         paths: {
             "/": { get: { operationId: "getHomePage", summary: "Home", description: "Landing." } },
-            "/cv": { get: { operationId: "getCvPage", summary: "CV", description: "Career facts." } },
+            "/career": { get: { operationId: "getCvPage", summary: "CV", description: "Career facts." } },
         },
         externalDocs: { url: "https://www.kevinkraemer.com/developers" },
     }
@@ -68,8 +68,8 @@ describe("the agent view", () => {
                 description: "Landing.",
             },
             {
-                path: "/cv",
-                url: "https://www.kevinkraemer.com/cv",
+                path: "/career",
+                url: "https://www.kevinkraemer.com/career",
                 operationId: "getCvPage",
                 summary: "CV",
                 description: "Career facts.",
@@ -159,8 +159,8 @@ describe("file descriptors", () => {
 describe("page descriptors", () => {
     it("returns a typed JSON descriptor with Vary: Accept", async () => {
         const response = pageDescriptorResponse({
-            url: "https://www.kevinkraemer.com/cv",
-            html: `<head><title>CV</title><meta name="description" content="Career facts." /></head>`,
+            url: "https://www.kevinkraemer.com/career",
+            html: `<head><title>Career</title><meta name="description" content="Career facts." /></head>`,
         })
         expect(response.status).toBe(200)
         expect(response.headers.get("Content-Type")).toBe("application/json; charset=utf-8")
@@ -168,8 +168,8 @@ describe("page descriptors", () => {
         expect(response.headers.get("API-Version")).toBe(apiVersion)
         expect(response.headers.get("Vary")).toBe("Accept, Accept-Encoding")
         expect(await response.json()).toEqual({
-            url: "https://www.kevinkraemer.com/cv",
-            title: "CV",
+            url: "https://www.kevinkraemer.com/career",
+            title: "Career",
             description: "Career facts.",
             representations: ["text/html", "text/markdown", "application/json"],
             apiVersion,

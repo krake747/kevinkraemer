@@ -170,7 +170,7 @@ const askSourceFields: Record<keyof Pick<TapePrint, "path" | "title" | "descript
         type: "string",
         format: "uri-reference",
         description: "Site path of the cited page.",
-        example: "/cv",
+        example: "/career",
     },
     title: { type: "string", description: "Title of the cited page." },
     description: { type: "string", description: "Description of the cited page." },

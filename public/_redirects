@@ -1,5 +1,7 @@
 /about.html /about 301
-/cv.html /cv 301
+/cv.html /career 301
+/cv /career 301
+/cv/ /career 301
 /uses.html /uses 301
 /contact.html /contact 301
 /privacy.html /privacy 301

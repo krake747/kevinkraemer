@@ -10,8 +10,8 @@ export function SearchNoScript() {
                         logs
                     </Anchor>
                     ,{" "}
-                    <Anchor href="/cv" variant="prose">
-                        cv
+                    <Anchor href="/career" variant="prose">
+                        career
                     </Anchor>
                     , or{" "}
                     <Anchor href="/sitemap-index.xml" variant="prose">

@@ -1,4 +1,4 @@
-import CvRoute from "@routes/cv"
+import CareerRoute from "@routes/career"
 import HomeRoute from "@routes/index"
 import UsesRoute from "@routes/uses"
 import { renderToContainer } from "@testing/render"
@@ -9,8 +9,8 @@ function missingAnchors(view: HTMLElement, ids: readonly string[]): string[] {
 }
 
 describe("page section anchors", () => {
-    it("lands every cv rail link on a section", () => {
-        const view = renderToContainer(() => <CvRoute />)
+    it("lands every career rail link on a section", () => {
+        const view = renderToContainer(() => <CareerRoute />)
         expect(missingAnchors(view, ["experience", "skills", "projects", "education"])).toEqual([])
     })
 

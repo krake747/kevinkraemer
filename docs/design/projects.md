@@ -24,8 +24,8 @@ with a sticky case-file rail: meta and section index on the side, prose in the m
 
 ## How it differs from sibling pages
 
-- `/cv` `#projects` stays the compact professional list. Its section title links here; it does not
-  retell the case file.
+- `/career` `#projects` stays the compact professional list. Its section title links here; it does
+  not retell the case file.
 - `/logs` entries are dated writing for a Passer-by. Case files are structured project records.
 - `/uses` is a tool inventory. This register is work, not kit.
 - `/` does not embed the register.

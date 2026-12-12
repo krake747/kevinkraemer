@@ -7,8 +7,8 @@ import { Result } from "better-result"
 import { describe, expect, it } from "vite-plus/test"
 
 const page: TapePrint = {
-    path: "/cv",
-    title: "CV",
+    path: "/career",
+    title: "Career",
     description: "Career facts",
     content: "Built a risk engine at Dennemeyer.",
 }

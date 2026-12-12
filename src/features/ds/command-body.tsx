@@ -50,7 +50,7 @@ export function DsCommandBody() {
                                 <CommandGroupLabel>$ ls pages/</CommandGroupLabel>
                                 <ShowcaseRow value="portfolio">~/portfolio</ShowcaseRow>
                                 <ShowcaseRow value="projects">~/projects</ShowcaseRow>
-                                <ShowcaseRow value="cv">~/cv</ShowcaseRow>
+                                <ShowcaseRow value="career">~/career</ShowcaseRow>
                             </CommandGroup>
                             <CommandSeparator />
                             <CommandGroup>

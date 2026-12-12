@@ -46,13 +46,13 @@ describe("the negotiated handler", () => {
 
     it("returns a JSON page descriptor for an existing page", async () => {
         vi.spyOn(globalThis, "fetch").mockResolvedValueOnce(
-            new Response(`<head><title>CV</title><meta name="description" content="Career facts." /></head>`, {
+            new Response(`<head><title>Career</title><meta name="description" content="Career facts." /></head>`, {
                 status: 200,
             }),
         )
         const next = vi.fn<() => Promise<Response>>()
 
-        const response = await runRequest(testRequest("/cv", { headers: { Accept: "application/json" } }), {
+        const response = await runRequest(testRequest("/career", { headers: { Accept: "application/json" } }), {
             next,
             ip: "10.9.9.9",
         })
@@ -61,8 +61,8 @@ describe("the negotiated handler", () => {
         expect(response.headers.get("Content-Type")).toBe("application/json; charset=utf-8")
         expect(response.headers.get("RateLimit-Limit")).toBe(String(RATE_LIMIT_MAX_REQUESTS))
         await expect(response.json()).resolves.toMatchObject({
-            url: "https://www.kevinkraemer.com/cv",
-            title: "CV",
+            url: "https://www.kevinkraemer.com/career",
+            title: "Career",
             apiVersion: "1.0.0",
         })
     })
@@ -120,7 +120,7 @@ describe("the negotiated handler", () => {
 
         let response: Response | undefined
         for (let i = 0; i <= RATE_LIMIT_MAX_REQUESTS; i++) {
-            response = await runRequest(testRequest("/cv"), {
+            response = await runRequest(testRequest("/career"), {
                 next,
                 ip: "10.8.8.8",
                 checkRateLimit: limiter.check,

@@ -139,7 +139,7 @@ describe("ask handler", () => {
                     judge: async () => {
                         return Result.ok({
                             answerability: 0.4,
-                            pageRelevance: [{ page: findPrint("/cv"), probability: 0.95 }],
+                            pageRelevance: [{ page: findPrint("/career"), probability: 0.95 }],
                         })
                     },
                     answer: async () => {
@@ -153,7 +153,7 @@ describe("ask handler", () => {
         const response = await handler(getAskRequest("experience?", "false"))
         expect(response.status).toBe(200)
         const askResponse = readAskResponse(await response.json())
-        expect(askResponse.sources.map((source) => source.path)).toContain("/cv")
+        expect(askResponse.sources.map((source) => source.path)).toContain("/career")
         expect(askResponse.summary).toBeUndefined()
     })
 
@@ -164,7 +164,7 @@ describe("ask handler", () => {
                     judge: async () => {
                         return Result.ok({
                             answerability: 0.95,
-                            pageRelevance: [{ page: findPrint("/cv"), probability: 0.95 }],
+                            pageRelevance: [{ page: findPrint("/career"), probability: 0.95 }],
                         })
                     },
                     answer: async () => {

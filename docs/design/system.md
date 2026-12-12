@@ -97,9 +97,9 @@ the outer edge. The header uses `kk-header-h`, the footer uses `kk-footer-h`, wi
 (`header.tsx`, `footer.tsx`). These two `border-b`/`border-t` are the sanctioned exceptions to the
 no-hairline rule in `tokens.md`.
 
-- Header: `KK` home mark, page routes, in-page section links on `/` and `/cv`, command palette,
+- Header: `KK` home mark, page routes, in-page section links on `/` and `/career`, command palette,
   theme toggle. The palette is also mobile navigation (there is no hamburger).
-- Header routes are exactly three: `/`, `/cv`, `/logs` (`topNav: true` in
+- Header routes are exactly three: `/`, `/career`, `/logs` (`topNav: true` in
   `src/core/site/navigation.ts`). Every other route is palette-only. A new route does not earn a
   header slot by existing.
 - Footer: pixel avatar, “Built with intent”, `~/ds`, `~/developers`, year. Status-line look. It may

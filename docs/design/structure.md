@@ -37,7 +37,7 @@ The command is the honest label, so it follows the page's job:
 | `cat story.md`                                                       | A document you read top to bottom | `/about`, `/` `#story`                                              |
 | `cat uses.md`, `cat privacy.txt`, `cat developers.md`, `cat {id}.md` | A named file                      | `/uses`, `/privacy`, `/developers`, a log entry, a case page, a lab |
 | `cat credits.md`                                                     | A named file                      | `/credits`                                                          |
-| `cd ~/cv`, `cd ~/logs`                                               | A register you browse             | `/cv`, `/logs`                                                      |
+| `cd ~/career`, `cd ~/logs`                                           | A register you browse             | `/career`, `/logs`                                                  |
 | `ls ~/projects`                                                      | A directory of case files         | `/projects`                                                         |
 | `ls ~/labs`                                                          | A directory of labs               | `/labs`                                                             |
 | `ls ~/ds`, `cat {name}.tsx`                                          | The design system and one part    | `/ds`, `/ds/{name}`                                                 |
@@ -72,9 +72,9 @@ intro on a page that then lists rows has no heading to give. Do not invent a hea
 intro is allowed, and do not add a page intro at all.
 
 A page whose entire body is one list needs **no** section heading: the `h1` already names it, and a
-`SectionHeading` would repeat the page title one line lower. A register that is not `/cv` opens as
-an Index route (`TerminalCommandHeader`, `h1`) and then goes straight to its list: a `Register` of
-rows, or the ruled entries of `/projects`.
+`SectionHeading` would repeat the page title one line lower. A register that is not `/career` opens
+as an Index route (`TerminalCommandHeader`, `h1`) and then goes straight to its list: a `Register`
+of rows, or the ruled entries of `/projects`.
 
 The fixed header element is `kk-header-h`: `--header-h` (`2.5rem`, border included) plus the top
 safe-area inset. `scroll-margin-top` and the sticky rails derive from `--header-h`; never hard-code
@@ -142,9 +142,9 @@ the mobile disclosure) as children, and the rail as a child part, not a `rail` p
 sticky offset, and the desktop-only aside stay in the component.
 
 Two ruled exceptions keep their own shape: `/projects` divides entries with a single rule and no
-frame (`docs/design/projects.md`), and `/cv` keeps its compact `$`-marked sections for print. Record
-rows with linked labels stay hand-rolled: a `RecordRow` label is plain text, written as children of
-the label part, not a `label` prop.
+frame (`docs/design/projects.md`), and `/career` keeps its compact `$`-marked sections for print.
+Record rows with linked labels stay hand-rolled: a `RecordRow` label is plain text, written as
+children of the label part, not a `label` prop.
 
 Allowed compounds are parent plus part: `RegisterRowTitle`, `RegisterRowDescription`,
 `RegisterRowMeta`, `RegisterWithRailMain`, `RegisterWithRailRail`, `EmptyRegisterTitle`,

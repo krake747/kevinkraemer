@@ -15,7 +15,7 @@ const CV_CONTACT = {
 export function CvHeader() {
     return (
         <header class="animate-rise">
-            <TerminalCommandHeader command="cd ~/cv" class="mb-4 print:hidden" />
+            <TerminalCommandHeader command="cd ~/career" class="mb-4 print:hidden" />
             <div class="flex flex-col gap-1">
                 <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                     <PageHeaderTitle>{CV_NAME}</PageHeaderTitle>

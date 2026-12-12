@@ -8,10 +8,10 @@ describe("command palette", () => {
         expect(commands.length).toBeGreaterThan(0)
     })
 
-    it("reaches the cv route from the palette", () => {
+    it("reaches the career route from the palette", () => {
         const commands = getCommandPaletteCommands()
-        const matches = matchCommandPaletteCommands("cv", commands)
-        expect(matches[0]).toMatchObject({ kind: "route", href: "/cv" })
+        const matches = matchCommandPaletteCommands("career", commands)
+        expect(matches[0]).toMatchObject({ kind: "route", href: "/career" })
     })
 
     it("matches by keyword when the label does not contain the query", () => {

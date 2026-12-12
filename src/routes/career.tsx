@@ -9,21 +9,21 @@ import { Seo } from "@pattern/seo"
 import { defineFileRoute } from "@solidjs/router/fs"
 
 const SECTION_LINKS = [
-    { label: "#experience", href: "/cv#experience" },
-    { label: "#skills", href: "/cv#skills" },
-    { label: "#projects", href: "/cv#projects" },
-    { label: "#education", href: "/cv#education" },
+    { label: "#experience", href: "/career#experience" },
+    { label: "#skills", href: "/career#skills" },
+    { label: "#projects", href: "/career#projects" },
+    { label: "#education", href: "/career#education" },
 ] as const
 
-export const route = defineFileRoute("/cv", { info: { sections: [...SECTION_LINKS] } })
+export const route = defineFileRoute("/career", { info: { sections: [...SECTION_LINKS] } })
 
-export default function CvRoute() {
+export default function CareerRoute() {
     return (
         <PageColumn class="print:py-8">
             <Seo
-                title="CV"
+                title="Career"
                 description="Full-stack developer. Former financial risk analyst building modern web applications with React, TypeScript, Go, and cloud-native technologies."
-                path="/cv"
+                path="/career"
             />
             <div class="mx-auto flex max-w-4xl flex-col gap-10 kk-cascade">
                 <CvHeader />
