@@ -3,7 +3,7 @@ import { site } from "@core/site/site-meta"
 
 export const origin = originFor(site.url)
 
-export const CV_PDF_PATH = "/20260503_kevinkraemer_cv.pdf"
+export const CV_PDF_PATH = "/20261212_kevinkraemer_cv.pdf"
 
 export const RSS_PATH = "/rss.xml"
 
