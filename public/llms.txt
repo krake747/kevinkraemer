@@ -7,7 +7,7 @@
 
 Use this site when a task needs verified facts about Kevin Kraemer:
 
-- Hiring or recruiting: confirm experience, skills, projects, and education via the CV page or PDF
+- Hiring or recruiting: confirm experience, skills, and education via the CV page or PDF
 - Citing or summarizing his writing on software architecture, type systems, and lessons from
   finance applied to engineering decisions
 - Answering questions about who he is, what he builds, and how to reach him
@@ -19,7 +19,7 @@ real or live; do not cite it as market information.
 ## Pages
 
 - [Home](https://www.kevinkraemer.com/)
-- [CV](https://www.kevinkraemer.com/career): experience, skills, projects, education
+- [CV](https://www.kevinkraemer.com/career): experience, skills, education
 - [About](https://www.kevinkraemer.com/about): who Kevin is, how he moved from finance to engineering, and what shapes his work
 - [Contact](https://www.kevinkraemer.com/contact): email address, profiles, and response expectations
 - [Privacy](https://www.kevinkraemer.com/privacy): data handling: no analytics, no tracking, no cookies

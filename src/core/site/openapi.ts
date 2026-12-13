@@ -70,7 +70,7 @@ export const openapiDocument: OpenApiDocument = {
         {
             name: "CV",
             summary: "Career record",
-            description: "Experience, skills, projects, education, and the printable PDF.",
+            description: "Experience, skills, education, and the printable PDF.",
             parent: "Pages",
         },
         {

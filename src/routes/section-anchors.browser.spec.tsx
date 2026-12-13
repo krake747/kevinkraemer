@@ -11,7 +11,7 @@ function missingAnchors(view: HTMLElement, ids: readonly string[]): string[] {
 describe("page section anchors", () => {
     it("lands every career rail link on a section", () => {
         const view = renderToContainer(() => <CareerRoute />)
-        expect(missingAnchors(view, ["experience", "skills", "projects", "education"])).toEqual([])
+        expect(missingAnchors(view, ["experience", "skills", "education"])).toEqual([])
     })
 
     it("lands every home rail link on a section", () => {
