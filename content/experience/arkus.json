@@ -6,9 +6,9 @@
     "endDate": "March 2024",
     "order": 3,
     "responsibilities": [
-        "Managed client portfolios and produced risk reports, from daily to yearly. Handled reporting requests, feature development, and research on risk and finance processes to implement for clients.",
+        "Managed client portfolios and produced risk reports, from daily to yearly, including data feeds and quality assurance. Handled reporting requests, feature development, and research on risk and finance processes to implement for clients. Supported business testing with clients and defect analysis.",
         "Researched and implemented pricing and valuation services that risk analysts used for quantitative and qualitative assessment.",
-        "Assisted with client onboarding onto the Risk Radar platform. Handled asset mapping, data feeds and quality assurance.",
+        "Facilitated workshops and gathered requirements with clients. Elaborated risk processes and translated needs into functional specifications and user stories with acceptance criteria. Supported UCITS/AIFM reporting, asset mapping and client onboarding onto the Risk Radar platform.",
         "Acted as the link between Risk and IT, the only person on the team working in both finance and software.",
         "Developed and enhanced the Risk Radar risk analysis engine. Implemented investment restriction guidelines, liquidity, leverage and market risk routines, financial performance metrics, SRRI and PRIIPs calculations.",
         "Built ETL pipelines that pulled end-of-day market data from the Refinitiv and Bloomberg APIs.",

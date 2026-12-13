@@ -7,7 +7,7 @@ export const site = {
     image: `${SITE_URL}social-preview.png`,
     socials: {
         github: "https://github.com/krake747",
-        linkedin: "https://www.linkedin.com/in/kevin-kraemer-5b1a0583/",
+        linkedin: "https://www.linkedin.com/in/kkraemer/",
     },
     twitter: {
         handle: "@kevinkraemer",

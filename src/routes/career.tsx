@@ -1,7 +1,6 @@
 import { CvEducation } from "@features/cv/education"
 import { CvExperience } from "@features/cv/experience"
 import { CvHeader } from "@features/cv/header"
-import { CvProjects } from "@features/cv/projects"
 import { CvSkills } from "@features/cv/skills"
 import { CvSummary } from "@features/cv/summary"
 import { PageColumn } from "@pattern/page"
@@ -11,7 +10,6 @@ import { defineFileRoute } from "@solidjs/router/fs"
 const SECTION_LINKS = [
     { label: "#experience", href: "/career#experience" },
     { label: "#skills", href: "/career#skills" },
-    { label: "#projects", href: "/career#projects" },
     { label: "#education", href: "/career#education" },
 ] as const
 
@@ -30,7 +28,6 @@ export default function CareerRoute() {
                 <CvSummary />
                 <CvExperience id="experience" />
                 <CvSkills id="skills" />
-                <CvProjects id="projects" />
                 <CvEducation id="education" />
             </div>
         </PageColumn>

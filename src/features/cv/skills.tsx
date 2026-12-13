@@ -21,6 +21,21 @@ const SKILL_CATEGORIES: SkillCategory[] = [
         name: "Additional Tech",
         skills: ["MongoDB", "SQL", "Python", "Angular"],
     },
+    {
+        name: "Analysis & Delivery",
+        skills: [
+            "Requirements gathering",
+            "Functional specifications",
+            "User stories & acceptance criteria",
+            "Workshop facilitation",
+            "Test planning",
+            "Defect triage",
+        ],
+    },
+    {
+        name: "Domain",
+        skills: ["UCITS", "AIFM", "PRIIPs", "Fund reporting", "Risk management", "Refinitiv / Bloomberg"],
+    },
 ]
 
 export function CvSkills(props: VoidProps<{ id: string }>) {
