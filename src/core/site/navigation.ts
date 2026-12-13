@@ -14,8 +14,8 @@ function isSectionPath(pathname: string, section: string): boolean {
     )
 }
 
-export function isCvPath(pathname: string): boolean {
-    return isSectionPath(pathname, "/cv")
+export function isCareerPath(pathname: string): boolean {
+    return isSectionPath(pathname, "/career")
 }
 
 export function isLogsPath(pathname: string): boolean {
@@ -32,7 +32,7 @@ type NavEntry = {
     keywords: string[]
     topNav?: boolean
     document?: boolean
-    active?: "home" | "cv" | "logs" | "uses" | "exact"
+    active?: "home" | "career" | "logs" | "uses" | "exact"
 }
 
 export const NAV_ENTRIES: NavEntry[] = [
@@ -43,7 +43,13 @@ export const NAV_ENTRIES: NavEntry[] = [
         keywords: ["projects", "work", "case", "cases", "portfolio"],
         active: "exact",
     },
-    { label: "~/cv", href: "/cv", keywords: ["cv", "resume", "experience"], topNav: true, active: "cv" },
+    {
+        label: "~/career",
+        href: "/career",
+        keywords: ["cv", "resume", "experience", "career"],
+        topNav: true,
+        active: "career",
+    },
     { label: "~/logs", href: "/logs", keywords: ["logs", "entries", "writing"], topNav: true, active: "logs" },
     { label: "~/about", href: "/about", keywords: ["bio", "story", "who"], active: "exact" },
     { label: "~/ama", href: "/ama", keywords: ["ama", "ask", "questions", "answers"], active: "exact" },
@@ -81,20 +87,20 @@ export const NAV_ENTRIES: NavEntry[] = [
 
 export const TOP_NAV: NavEntry[] = NAV_ENTRIES.filter((entry) => entry.topNav)
 
-type ActiveKind = "home" | "cv" | "logs" | "uses"
+type ActiveKind = "home" | "career" | "logs" | "uses"
 
 const ACTIVE_MATCH: Record<ActiveKind, (pathname: string) => boolean> = {
     home: isHomePath,
-    cv: isCvPath,
+    career: isCareerPath,
     logs: isLogsPath,
     uses: isUsesPath,
 }
 
-const ACTIVE_LABEL_FALLBACK = { home: "~/portfolio", cv: "~/cv" } as const
+const ACTIVE_LABEL_FALLBACK = { home: "~/portfolio", career: "~/career" } as const
 
 type LabelKind = keyof typeof ACTIVE_LABEL_FALLBACK
 
-const LABEL_KINDS = ["home", "cv"] as const satisfies readonly LabelKind[]
+const LABEL_KINDS = ["home", "career"] as const satisfies readonly LabelKind[]
 
 function labelFor(labelKind: LabelKind): string {
     return NAV_ENTRIES.find((entry) => entry.active === labelKind)?.label ?? ACTIVE_LABEL_FALLBACK[labelKind]
@@ -114,7 +120,7 @@ export function isActiveFor(entry: NavEntry, pathname: string): boolean {
     const target = entry.href.replace(/\/+$/, "") || "/"
     switch (entry.active) {
         case "home":
-        case "cv":
+        case "career":
         case "logs":
         case "uses": {
             return ACTIVE_MATCH[entry.active](pathname)

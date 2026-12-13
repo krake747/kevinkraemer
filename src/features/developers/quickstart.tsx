@@ -26,7 +26,7 @@ const QUICKSTART_STEPS: QuickstartStep[] = [
     },
     {
         title: "JSON",
-        snippet: `curl -H "Accept: application/json" \\\n  ${origin}/cv`,
+        snippet: `curl -H "Accept: application/json" \\\n  ${origin}/career`,
         hint: "Typed descriptor with canonical URL and representations.",
     },
     {

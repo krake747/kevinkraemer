@@ -97,7 +97,7 @@ function loadContentForPath(path: string): string {
             ["intro.md", "current-role.md", "philosophy.md", "elsewhere.md"].map((name) => `content/about/${name}`),
         )
     }
-    if (path === "/cv") {
+    if (path === "/career") {
         return joinData(
             walkFiles("content/experience")
                 .filter((filePath) => filePath.endsWith(".json"))

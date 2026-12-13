@@ -89,7 +89,7 @@ describe("negotiable pages", () => {
     it.each([
         ["/", true],
         ["/logs", true],
-        ["/cv", true],
+        ["/career", true],
         ["/developers", true],
         ["/index.html", true],
         ["/logs/some-post", true],
@@ -124,7 +124,7 @@ describe("reserved API paths", () => {
         ["/v1/openapi.json", true],
         ["/API/pages", true],
         ["/", false],
-        ["/cv", false],
+        ["/career", false],
         ["/openapi.json", false],
         ["/llms.txt", false],
         ["/apples/", false],
@@ -143,7 +143,7 @@ describe("bypass paths", () => {
         ["/mcp/", true],
         ["/MCP", true],
         ["/", false],
-        ["/cv", false],
+        ["/career", false],
         ["/askfoo", false],
         ["/api", false],
         ["/openapi.json", false],
@@ -172,7 +172,7 @@ describe("JSON-wrappable files", () => {
         ["/sitemap-index.xml", true],
         ["/LLMS.TXT", true],
         ["/", false],
-        ["/cv", false],
+        ["/career", false],
         ["/logs/some-post", false],
         ["/openapi.json", false],
         ["/.well-known/api-catalog", false],
@@ -205,7 +205,7 @@ describe("agent mode", () => {
         ["/", "", false],
         ["/", "?mode=html", false],
         ["/", "?mode=Agent", false],
-        ["/cv", "?mode=agent", false],
+        ["/career", "?mode=agent", false],
         ["/openapi.json", "?mode=agent", false],
     ])("%s %s -> %s", (pathname, search, expected) => {
         expect(isAgentMode(pathname, search)).toBe(expected)
@@ -215,11 +215,11 @@ describe("agent mode", () => {
 describe("the HTML path for an origin URL", () => {
     it.each([
         ["/", "/index.html"],
-        ["/cv", "/cv.html"],
+        ["/career", "/career.html"],
         ["/logs", "/logs.html"],
         ["/logs/some-post", "/logs/some-post.html"],
         ["/logs/some-post.md", "/logs/some-post.html"],
-        ["/cv.md", "/cv.html"],
+        ["/career.md", "/career.html"],
         ["/index.html", "/index.html"],
         ["/logs/some-post.MD", "/logs/some-post.html"],
         ["", "/index.html"],

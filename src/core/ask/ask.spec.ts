@@ -14,7 +14,7 @@ function hit(tapePrints: TapePrint[], probability = 0.95) {
 
 describe("source ranking", () => {
     it("keeps prints above the relevance floor, sorted best first", () => {
-        const [cv, logs, about] = [makeTapePrint("/cv"), makeTapePrint("/logs"), makeTapePrint("/about")]
+        const [cv, logs, about] = [makeTapePrint("/career"), makeTapePrint("/logs"), makeTapePrint("/about")]
         const judgment = {
             answerability: 0.95,
             pageRelevance: [
@@ -39,7 +39,7 @@ describe("source ranking", () => {
     it("withholds summary when answerability is at the floor", () => {
         const judgment = {
             answerability: 0.85,
-            pageRelevance: [{ page: makeTapePrint("/cv"), probability: 0.95 }],
+            pageRelevance: [{ page: makeTapePrint("/career"), probability: 0.95 }],
         }
         expect(rankSources(judgment, true)).toEqual({ kind: "unsupported" })
         expect(rankSources(judgment, false).kind).toBe("supported")
@@ -48,7 +48,7 @@ describe("source ranking", () => {
     it("unsupported when nothing clears the floor", () => {
         const judgment = {
             answerability: 0.95,
-            pageRelevance: [{ page: makeTapePrint("/cv"), probability: 0.84 }],
+            pageRelevance: [{ page: makeTapePrint("/career"), probability: 0.84 }],
         }
         expect(rankSources(judgment, false)).toEqual({ kind: "unsupported" })
     })
@@ -56,7 +56,7 @@ describe("source ranking", () => {
 
 describe("asking a question", () => {
     it("returns sources without summary when summarize is false", async () => {
-        const tapePrints = [makeTapePrint("/cv")]
+        const tapePrints = [makeTapePrint("/career")]
         let answerCalled = false
         const dependencies: AskDependencies = {
             judge: async () => Result.ok({ ...hit(tapePrints), answerability: 0.4 }),
@@ -72,7 +72,7 @@ describe("asking a question", () => {
     })
 
     it("returns sources plus summary when supported", async () => {
-        const tapePrints = [makeTapePrint("/cv")]
+        const tapePrints = [makeTapePrint("/career")]
         const dependencies: AskDependencies = {
             judge: async () => Result.ok(hit(tapePrints)),
             answer: async () => Result.ok("Kevin is a full-stack developer."),
@@ -92,7 +92,7 @@ describe("asking a question", () => {
         const result = await runAsk(dependencies)(
             "lottery numbers?",
             true,
-            [makeTapePrint("/cv")],
+            [makeTapePrint("/career")],
             new AbortController().signal,
         )
         expect(result.match({ ok: () => false, err: (error) => error instanceof AskUnsupported })).toBe(true)
@@ -107,14 +107,14 @@ describe("asking a question", () => {
         const result = await runAsk(dependencies)(
             "experience?",
             true,
-            [makeTapePrint("/cv")],
+            [makeTapePrint("/career")],
             new AbortController().signal,
         )
         expect(result.match({ ok: () => null, err: (error) => error })).toBe(cause)
     })
 
     it("returns the answer error without wrapping", async () => {
-        const tapePrints = [makeTapePrint("/cv")]
+        const tapePrints = [makeTapePrint("/career")]
         const cause = new AskUpstream({ message: "Answer synthesis failed", cause: new Error("overloaded") })
         const dependencies: AskDependencies = {
             judge: async () => Result.ok(hit(tapePrints)),

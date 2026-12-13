@@ -36,12 +36,12 @@ describe("search hits", () => {
     })
 
     it("drops the file extension pagefind reports for prerendered routes", () => {
-        expect(toSearchHit({ url: "/cv.html", excerpt: "", meta: { title: "CV" } }).href).toBe("/cv")
+        expect(toSearchHit({ url: "/career.html", excerpt: "", meta: { title: "Career" } }).href).toBe("/career")
         expect(toSearchHit({ url: "/logs/a.html", excerpt: "", meta: { title: "A" } }).href).toBe("/logs/a")
     })
 
     it("drops the trailing slash pagefind reports for directory routes", () => {
-        expect(toSearchHit({ url: "/cv/", excerpt: "", meta: { title: "CV" } }).href).toBe("/cv")
+        expect(toSearchHit({ url: "/career/", excerpt: "", meta: { title: "Career" } }).href).toBe("/career")
         expect(toSearchHit({ url: "/logs/a/", excerpt: "", meta: { title: "A" } }).href).toBe("/logs/a")
     })
 

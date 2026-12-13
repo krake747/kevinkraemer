@@ -40,9 +40,9 @@ function findRow(label: string, hits: SearchHit[] = []) {
 
 describe("palette rows", () => {
     it("navigates and closes for a route", () => {
-        const { row, calls } = findRow("~/cv")
+        const { row, calls } = findRow("~/career")
         row?.run()
-        expect(calls.navigated).toEqual(["/cv"])
+        expect(calls.navigated).toEqual(["/career"])
         expect(calls.closed).toBe(1)
     })
 
@@ -97,7 +97,7 @@ describe("palette rows", () => {
             [{ title: "Log entry", excerpt: "excerpt", href: "/logs/log-entry" }],
             paletteDeps,
         ).flatMap((group) => group.rows)
-        expect(rows.find((row) => row.label === "~/cv")?.href).toBe("/cv")
+        expect(rows.find((row) => row.label === "~/career")?.href).toBe("/career")
         expect(rows.find((row) => row.label === "Log entry")?.href).toBe("/logs/log-entry")
         expect(rows.find((row) => row.label === "~/scalar")?.href).toBeUndefined()
         expect(rows.find((row) => row.label === "copy email")?.href).toBeUndefined()

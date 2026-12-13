@@ -56,10 +56,10 @@ describe("graph directives", () => {
 
 describe("link absolutizing", () => {
     it("expands root-relative links against the origin", () => {
-        const markdown = "Read [the CV](/cv) and [a log](/logs/something-visible#top)."
+        const markdown = "Read [the CV](/career) and [a log](/logs/something-visible#top)."
 
         expect(absolutizeLinks(markdown, "https://www.kevinkraemer.com")).toBe(
-            "Read [the CV](https://www.kevinkraemer.com/cv) and [a log](https://www.kevinkraemer.com/logs/something-visible#top).",
+            "Read [the CV](https://www.kevinkraemer.com/career) and [a log](https://www.kevinkraemer.com/logs/something-visible#top).",
         )
     })
 
@@ -70,18 +70,18 @@ describe("link absolutizing", () => {
     })
 
     it("does not rewrite examples inside fenced code", () => {
-        const markdown = "```md\n[CV](/cv)\n```\n\n[CV](/cv)"
+        const markdown = "```md\n[CV](/career)\n```\n\n[CV](/career)"
 
         expect(absolutizeLinks(markdown, "https://www.kevinkraemer.com")).toBe(
-            "```md\n[CV](/cv)\n```\n\n[CV](https://www.kevinkraemer.com/cv)",
+            "```md\n[CV](/career)\n```\n\n[CV](https://www.kevinkraemer.com/career)",
         )
     })
 
     it("does not rewrite examples inside inline code", () => {
-        const markdown = "Write `[CV](/cv)` to link. [CV](/cv)"
+        const markdown = "Write `[CV](/career)` to link. [CV](/career)"
 
         expect(absolutizeLinks(markdown, "https://www.kevinkraemer.com")).toBe(
-            "Write `[CV](/cv)` to link. [CV](https://www.kevinkraemer.com/cv)",
+            "Write `[CV](/career)` to link. [CV](https://www.kevinkraemer.com/career)",
         )
     })
 })

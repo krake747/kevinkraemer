@@ -301,7 +301,7 @@ export const endpoints: Endpoint[] = [
         }),
     },
     {
-        path: "/cv",
+        path: "/career",
         catalog: {
             type: "text/html",
             rel: "related",
@@ -391,7 +391,8 @@ export const endpoints: Endpoint[] = [
         operation: staticFileGet({
             operationId: "getCvPdf",
             summary: "Printable CV (PDF)",
-            description: "The curriculum vitae as a print-ready PDF. Same facts as the /cv page in a portable format.",
+            description:
+                "The curriculum vitae as a print-ready PDF. Same facts as the /career page in a portable format.",
             tag: "CV",
             contentType: "application/pdf",
             schemaDescription: "PDF binary.",

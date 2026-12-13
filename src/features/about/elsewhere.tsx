@@ -7,7 +7,7 @@ export function AboutElsewhere() {
             <SectionHeading id="about-elsewhere-heading">elsewhere</SectionHeading>
             <DocumentSectionBody render={(renderProps) => <p {...renderProps} />}>
                 The professional version lives on the{" "}
-                <Anchor href="/cv" variant="prose">
+                <Anchor href="/career" variant="prose">
                     CV
                 </Anchor>{" "}
                 page. Work notes go in the{" "}

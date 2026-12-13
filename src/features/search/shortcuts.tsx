@@ -3,7 +3,7 @@ import { For } from "solid-js"
 
 const QUICK_LINKS = [
     { href: "/logs", label: "~/logs" },
-    { href: "/cv", label: "~/cv" },
+    { href: "/career", label: "~/career" },
     { href: "/about", label: "~/about" },
     { href: "/uses", label: "~/uses" },
 ]

@@ -7,7 +7,7 @@ import * as v from "valibot"
 import { describe, expect, it, vi } from "vite-plus/test"
 
 const tapePrints: TapePrint[] = [
-    { path: "/cv", title: "CV", description: "Career facts", content: "Career facts content" },
+    { path: "/career", title: "Career", description: "Career facts", content: "Career facts content" },
     { path: "/logs", title: "Logs", description: "Writing index", content: "Writing index content" },
 ]
 
@@ -59,7 +59,7 @@ describe("the gate prompt", () => {
     it("sends page content so relevance is judged on more than titles", () => {
         const state = buildGateState("Where can I reach Kevin?", tapePrints)
         expect(state.passer_by_question).toBe("Where can I reach Kevin?")
-        expect(state.pages.map((page) => page.url)).toEqual(["/cv", "/logs"])
+        expect(state.pages.map((page) => page.url)).toEqual(["/career", "/logs"])
         expect(state.pages[0]?.content).toBe("Career facts content")
     })
 
@@ -156,7 +156,7 @@ describe("the judge transport", () => {
                 tape: Result.ok({
                     version: TAPE_VERSION,
                     sourceHash: "spec",
-                    prints: [bigPrint, { ...bigPrint, path: "/cv" }],
+                    prints: [bigPrint, { ...bigPrint, path: "/career" }],
                 }),
                 environment: {
                     TYPESAFE_API_KEY: "ts",

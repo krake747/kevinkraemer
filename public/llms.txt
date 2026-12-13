@@ -19,7 +19,7 @@ real or live; do not cite it as market information.
 ## Pages
 
 - [Home](https://www.kevinkraemer.com/)
-- [CV](https://www.kevinkraemer.com/cv): experience, skills, projects, education
+- [CV](https://www.kevinkraemer.com/career): experience, skills, projects, education
 - [About](https://www.kevinkraemer.com/about): who Kevin is, how he moved from finance to engineering, and what shapes his work
 - [Contact](https://www.kevinkraemer.com/contact): email address, profiles, and response expectations
 - [Privacy](https://www.kevinkraemer.com/privacy): data handling: no analytics, no tracking, no cookies
@@ -56,12 +56,12 @@ real or live; do not cite it as market information.
 
 Request any page with `Accept: text/markdown` to receive its content as markdown instead of HTML:
 
-    curl -H "Accept: text/markdown" https://www.kevinkraemer.com/cv
+    curl -H "Accept: text/markdown" https://www.kevinkraemer.com/career
 
 Request any page with `Accept: application/json` to receive a typed descriptor with its canonical
 URL, title, description, and available representations:
 
-    curl -H "Accept: application/json" https://www.kevinkraemer.com/cv
+    curl -H "Accept: application/json" https://www.kevinkraemer.com/career
 
 Text discovery files (llms.txt, RSS, sitemap, robots.txt) serve a typed JSON
 FileDescriptor envelope (`url`, `contentType`, `content`, `apiVersion`) for

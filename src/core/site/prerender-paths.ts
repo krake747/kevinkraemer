@@ -3,7 +3,7 @@ import type { LogEntry, Project } from "@core/content/model"
 const PRERENDER_STATIC_PATHS = [
     "/",
     "/about",
-    "/cv",
+    "/career",
     "/uses",
     "/contact",
     "/privacy",
