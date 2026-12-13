@@ -39,8 +39,8 @@ const EDUCATION_ENTRIES: EducationEntry[] = [
     {
         institution: "Lycée Michel-Rodange",
         degree: "Natural Sciences - Mathematics",
-        startDate: "2007",
-        endDate: "2013",
+        startDate: "2006",
+        endDate: "2012",
         location: "Hollerich, Luxembourg",
         details: [],
     },

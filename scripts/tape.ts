@@ -71,7 +71,7 @@ function joinData(dataFiles: string[]): string {
 }
 
 const staticContent: Record<string, string> = {
-    "/contact": `Email: ${site.email}. GitHub: github.com/krake747. LinkedIn: linkedin.com/in/kevin-kraemer-5b1a0583/.
+    "/contact": `Email: ${site.email}. GitHub: github.com/krake747. LinkedIn: linkedin.com/in/kkraemer/.
 Based in Luxembourg (CET), replies in about two business days, open to roles and collaborations.`,
     "/privacy": `No analytics, no tracking, no cookies. The site is static output served by Cloudflare Workers, which records request logs.
 localStorage stores only the theme preference (light or dark). No personal data is collected or sold.`,

@@ -20,13 +20,6 @@ const SIDE_PROJECTS: SideProject[] = [
         tech: ["Solid", "TypeScript", "Tailwind CSS"],
         url: "https://kevinkraemer.com",
     },
-    {
-        name: "next-bite",
-        description:
-            "A web app where friends share and discover restaurant recommendations. Google Maps puts the recommendations on a map, and photos upload from the phone.",
-        tech: ["SolidJS", "Vite", "Tailwind CSS", "Convex", "Formisch", "Valibot"],
-        url: "https://nextbite.kevinkraemer.com",
-    },
 ]
 
 export function CvProjects(props: VoidProps<{ id: string }>) {

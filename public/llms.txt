@@ -31,7 +31,7 @@ real or live; do not cite it as market information.
 - [Search](https://www.kevinkraemer.com/search): full-text search of log entries and other pages
 - [Credits](https://www.kevinkraemer.com/credits): the stack, services, and models behind the ask box
 - [GitHub](https://github.com/krake747)
-- [LinkedIn](https://www.linkedin.com/in/kevin-kraemer-5b1a0583/)
+- [LinkedIn](https://www.linkedin.com/in/kkraemer/)
 
 ## Writing
 
