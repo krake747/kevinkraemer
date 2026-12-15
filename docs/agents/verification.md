@@ -42,13 +42,13 @@ the server rule in [testing.md](testing.md).
 Why hand-running these in a session duplicates them and hides the one check that is actually
 missing. Solve run only the narrowest check that supplies the signal you lack.
 
-| Stage      | Runs                                                                                                                                                                                              |
-| ---------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| pre-commit | oxlint and oxfmt on staged files (plus staged `scripts` specs), cliché lint on staged log entries, `check:docs`, `check:comments` (CSS), `fallow audit --base main`, `fallow health --complexity` |
-| pre-push   | `pnpm lint:ts`                                                                                                                                                                                    |
-| commit-msg | `commitlint` on the message                                                                                                                                                                       |
-| `pr.yml`   | `fmt:ci`, `generate`, `lint`, `lint:ts`, `fallow audit`, `test:vitest`, `build`, `check:docs`                                                                                                     |
-| `main.yml` | the `pr.yml` set plus `test:coverage` and the SBOM artefact from `build`. E2E is not a gate: `e2e.yml` runs it on PRs (informational), nightly, and manual dispatch                               |     |
+| Stage      | Runs                                                                                                                                                                                                                                    |
+| ---------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| pre-commit | oxlint and oxfmt on staged files (plus staged `scripts` specs), cliché lint on staged log entries, `check:docs`, `check:comments` (CSS), `fallow audit --base main`, `fallow health --complexity`                                       |
+| pre-push   | `pnpm lint:ts`                                                                                                                                                                                                                          |
+| commit-msg | `commitlint` on the message                                                                                                                                                                                                             |
+| `pr.yml`   | `fmt:ci`, `generate`, `lint`, `lint:ts`, `fallow audit`, `test:vitest`, `build`, `check:docs`                                                                                                                                           |
+| `main.yml` | the `pr.yml` set plus `test:coverage` and the SBOM artefact from `build` (builds also write `dist/client/sbom.json`, served at `/sbom.json`). E2E is not a gate: `e2e.yml` runs it on PRs (informational), nightly, and manual dispatch |     |
 
 A docs-only pull request skips every code job: `pr.yml` filters on changed paths, so `check:docs`
 alone carries it.
