@@ -1,6 +1,6 @@
 import type { ComponentProps } from "@solidjs/web"
 import {
-    Dialog as BaseDialog,
+    Dialog,
     DialogBackdrop as BaseDialogBackdrop,
     DialogClose as BaseDialogClose,
     DialogContent as BaseDialogContent,
@@ -8,75 +8,9 @@ import {
     DialogTrigger,
 } from "@ui-sdk/solid/dialog"
 import { cva, cx, type VariantProps } from "@ui/cva.config"
-import { omit, onCleanup } from "solid-js"
+import { omit } from "solid-js"
 
-export { DialogTrigger }
-
-function inertAncestorsOf(trigger: HTMLElement) {
-    const found: HTMLElement[] = []
-    let ancestor = trigger.parentElement
-    while (ancestor !== null && ancestor !== document.body) {
-        if (ancestor.hasAttribute("inert")) {
-            found.push(ancestor)
-        }
-        ancestor = ancestor.parentElement
-    }
-
-    return found
-}
-
-function focusIsLost() {
-    const active = document.activeElement
-
-    return active === null || active === document.body
-}
-
-function repairFocusReturn(scope: HTMLElement | undefined) {
-    if (document.querySelector('[data-slot="dialog-content"]') !== null || !focusIsLost()) {
-        return
-    }
-    const trigger = scope?.querySelector('[data-slot="dialog-trigger"]')
-    if (!(trigger instanceof HTMLElement)) {
-        return
-    }
-    const inertAncestors = inertAncestorsOf(trigger)
-    if (!trigger.hasAttribute("inert") && inertAncestors.length === 0) {
-        return
-    }
-    trigger.removeAttribute("inert")
-    for (const element of inertAncestors) {
-        element.removeAttribute("inert")
-    }
-    trigger.focus({ preventScroll: true })
-}
-
-export function Dialog(props: ComponentProps<typeof BaseDialog>) {
-    const rest = omit(props, "children", "onOpenChangeComplete")
-    let scope: HTMLSpanElement | undefined
-    let repairTimer: ReturnType<typeof setTimeout> | undefined
-
-    onCleanup(() => clearTimeout(repairTimer))
-
-    function handleComplete(open: boolean) {
-        props.onOpenChangeComplete?.(open)
-        if (!open) {
-            repairTimer = setTimeout(() => repairFocusReturn(scope))
-        }
-    }
-
-    return (
-        <span
-            class="contents"
-            ref={(element: HTMLSpanElement) => {
-                scope = element
-            }}
-        >
-            <BaseDialog {...rest} onOpenChangeComplete={handleComplete}>
-                {props.children}
-            </BaseDialog>
-        </span>
-    )
-}
+export { Dialog, DialogTrigger }
 
 const dialogContent = cva({
     base: "fixed z-50 overflow-hidden border border-kk-line bg-kk-ground transition-[opacity,scale] duration-150 ease-out-quart data-closed:opacity-0 data-ending-style:scale-98 data-ending-style:opacity-0 data-ending-style:duration-100 data-starting-style:scale-98 data-starting-style:opacity-0",
