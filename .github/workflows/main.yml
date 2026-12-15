@@ -89,6 +89,17 @@ jobs:
       - name: Build
         run: vpr build
 
+      - name: Generate SBOM
+        run: vpr sbom
+
+      - name: Upload SBOM
+        uses: actions/upload-artifact@v7
+        with:
+          name: sbom
+          path: sbom.json
+          retention-days: 30
+          if-no-files-found: error
+
   docs:
     name: Docs
     runs-on: ubuntu-latest

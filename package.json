@@ -25,6 +25,7 @@
         "prepare": "if [ \"$CI\" = \"true\" ]; then echo \"CI detected: skipping lefthook install\"; else lefthook install; fi",
         "preview": "node --import ./scripts/alias-loader.mjs scripts/preview.ts",
         "prerender": "node scripts/prerender.ts",
+        "sbom": "pnpm sbom --sbom-format cyclonedx --sbom-spec-version 1.6 --prod --lockfile-only --out sbom.json",
         "build:worker": "pnpm generate && vp build && pnpm build && node scripts/worker-assets.mjs",
         "test": "vp test run",
         "test:e2e": "playwright test",

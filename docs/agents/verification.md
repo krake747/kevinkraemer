@@ -48,7 +48,7 @@ missing. Solve run only the narrowest check that supplies the signal you lack.
 | pre-push   | `pnpm lint:ts`                                                                                                                                                                                    |
 | commit-msg | `commitlint` on the message                                                                                                                                                                       |
 | `pr.yml`   | `fmt:ci`, `generate`, `lint`, `lint:ts`, `fallow audit`, `test:vitest`, `build`, `check:docs`                                                                                                     |
-| `main.yml` | the `pr.yml` set plus `test:coverage`. E2E is not a gate: `e2e.yml` runs it on PRs (informational), nightly, and manual dispatch                                                                  |     |
+| `main.yml` | the `pr.yml` set plus `test:coverage` and the SBOM artefact from `build`. E2E is not a gate: `e2e.yml` runs it on PRs (informational), nightly, and manual dispatch                               |     |
 
 A docs-only pull request skips every code job: `pr.yml` filters on changed paths, so `check:docs`
 alone carries it.
