@@ -3,7 +3,7 @@
         "collect": {
             "url": [
                 "http://localhost:4321/",
-                "http://localhost:4321/cv",
+                "http://localhost:4321/career",
                 "http://localhost:4321/logs",
                 "http://localhost:4321/logs/something-visible",
                 "http://localhost:4321/about",
