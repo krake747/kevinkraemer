@@ -91,6 +91,7 @@ function readFetchInit(init: unknown): { headers: Headers; body: unknown } {
 
 describe("the judge transport", () => {
     const bigPrint: TapePrint = {
+        kind: "page",
         path: "/logs",
         title: "Logs",
         description: "Writing",

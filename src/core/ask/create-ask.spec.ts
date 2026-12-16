@@ -6,6 +6,7 @@ import { Result } from "better-result"
 import { describe, expect, it } from "vite-plus/test"
 
 const print: TapePrint = {
+    kind: "page",
     path: "/career",
     title: "Career",
     description: "Career facts",
