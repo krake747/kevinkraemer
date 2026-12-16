@@ -9,7 +9,7 @@
     },
     "type": "module",
     "scripts": {
-        "build": "pnpm generate && VOID_STATIC_BUILD=1 vp build && node --import ./scripts/alias-loader.mjs scripts/prerender.ts && node --import ./scripts/alias-loader.mjs scripts/csp-hashes.ts && pagefind --site dist/client",
+        "build": "pnpm generate && VOID_STATIC_BUILD=1 vp build && node --import ./scripts/alias-loader.mjs scripts/prerender.ts && node --import ./scripts/alias-loader.mjs scripts/csp-hashes.ts && pagefind --site dist/client && pnpm sbom --sbom-format cyclonedx --sbom-spec-version 1.6 --prod --lockfile-only --out dist/client/sbom.json",
         "check:docs": "node scripts/checks/docs.mjs",
         "check:comments": "node scripts/checks/no-prose-comments.mjs",
         "check:agents": "node scripts/checks/agent-reachability.mjs",
@@ -25,6 +25,7 @@
         "prepare": "if [ \"$CI\" = \"true\" ]; then echo \"CI detected: skipping lefthook install\"; else lefthook install; fi",
         "preview": "node --import ./scripts/alias-loader.mjs scripts/preview.ts",
         "prerender": "node scripts/prerender.ts",
+        "sbom": "pnpm sbom --sbom-format cyclonedx --sbom-spec-version 1.6 --prod --lockfile-only --out sbom.json",
         "build:worker": "pnpm generate && vp build && pnpm build && node scripts/worker-assets.mjs",
         "test": "vp test run",
         "test:e2e": "playwright test",

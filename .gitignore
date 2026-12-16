@@ -56,3 +56,6 @@ src/generated/
 
 # local scratch notes
 .scratch/
+
+# SBOM
+sbom.json
