@@ -43,7 +43,13 @@ describe("an ask request", () => {
 describe("a tape file", () => {
     it("accepts the generated tape shape", () => {
         const prints = [
-            { kind: "page", path: "/career", title: "Career", description: "Career facts", content: "Career facts content" },
+            {
+                kind: "page",
+                path: "/career",
+                title: "Career",
+                description: "Career facts",
+                content: "Career facts content",
+            },
         ]
         const tape = { version: TAPE_VERSION, sourceHash: "abc", prints }
         const result = parseTapeFile(tape)
