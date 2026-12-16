@@ -133,10 +133,10 @@ export function LabNarrowFramingDemo() {
                         aria-labelledby="lab-framing-first-question"
                         class="mt-3 flex flex-wrap gap-2"
                     >
-                        <Radio value="sure" class={betOption}>
+                        <Radio value="sure" class={betOption()}>
                             Take €2,400 sure
                         </Radio>
-                        <Radio value="gamble" class={betOption}>
+                        <Radio value="gamble" class={betOption()}>
                             Risk the 25% gain
                         </Radio>
                     </RadioGroup>
@@ -159,10 +159,10 @@ export function LabNarrowFramingDemo() {
                             aria-labelledby="lab-framing-second-question"
                             class="mt-3 flex flex-wrap gap-2"
                         >
-                            <Radio value="sure" class={betOption}>
+                            <Radio value="sure" class={betOption()}>
                                 Lose €7,500 sure
                             </Radio>
-                            <Radio value="gamble" class={betOption}>
+                            <Radio value="gamble" class={betOption()}>
                                 Risk the 75% loss
                             </Radio>
                         </RadioGroup>
@@ -186,10 +186,10 @@ export function LabNarrowFramingDemo() {
                             aria-labelledby="lab-framing-broad-question"
                             class="mt-3 grid gap-2"
                         >
-                            <Radio value="E" class={betOption}>
+                            <Radio value="E" class={betOption()}>
                                 {`Bundle E: ${bundleLine(NARROW_BUNDLE)}`}
                             </Radio>
-                            <Radio value="F" class={betOption}>
+                            <Radio value="F" class={betOption()}>
                                 {`Bundle F: ${bundleLine(BROAD_BUNDLE)}`}
                             </Radio>
                         </RadioGroup>

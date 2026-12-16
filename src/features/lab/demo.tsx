@@ -40,7 +40,7 @@ function betVerdict(gains: BetPick, losses: BetPick): string {
     return "You picked the opposite of what most people pick: the risky gain and the sure loss."
 }
 
-const betOption = cva({
+export const betOption = cva({
     composes: button,
     base: "data-checked:border-0 data-checked:bg-stone-900 data-checked:text-stone-100 data-checked:hover:border-transparent data-checked:hover:bg-stone-700 data-checked:hover:text-stone-100 dark:data-checked:bg-stone-100 dark:data-checked:text-stone-950 dark:data-checked:hover:bg-white dark:data-checked:hover:text-stone-950",
     defaultVariants: { variant: "secondary" },

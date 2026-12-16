@@ -177,10 +177,10 @@ export function LabPricePathsDemo() {
                         aria-labelledby="lab-price-paths-ride-question"
                         class="mt-3 flex flex-wrap gap-2"
                     >
-                        <Radio value="udp" class={betOption}>
+                        <Radio value="udp" class={betOption()}>
                             Ride the climb first
                         </Radio>
-                        <Radio value="dup" class={betOption}>
+                        <Radio value="dup" class={betOption()}>
                             Ride the dip first
                         </Radio>
                     </RadioGroup>
@@ -239,10 +239,10 @@ export function LabPricePathsDemo() {
                                 aria-labelledby="lab-price-paths-frame-question"
                                 class="mt-3 flex flex-wrap gap-2"
                             >
-                                <Radio value="narrow" class={betOption}>
+                                <Radio value="narrow" class={betOption()}>
                                     Judge this year alone
                                 </Radio>
-                                <Radio value="broad" class={betOption}>
+                                <Radio value="broad" class={betOption()}>
                                     Judge both years together
                                 </Radio>
                             </RadioGroup>
