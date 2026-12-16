@@ -103,10 +103,23 @@ export type Project = {
     graphs: GraphFlowSpec[]
 }
 
+export type BackgroundNote = {
+    id: string
+    title: string
+    description: string
+    visibility: "about" | "ama"
+    order: number
+    tags: string[]
+    links: string[]
+    body: string
+    html: string
+}
+
 export type ContentBundle = {
     meta: { cvUpdated: string; usesUpdated: string; buildDate: string; buildYear: number; version: number }
     logs: LogEntry[]
     about: AboutEntry[]
+    background: BackgroundNote[]
     experience: ExperienceEntry[]
     uses: UsesSection[]
     credits: UsesSection[]

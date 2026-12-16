@@ -1,5 +1,5 @@
 import { type AskMalformedResponse, AskUnsupported, type AskUpstream, type AskError } from "@core/ask/errors"
-import type { TapePrint } from "@core/ask/tape"
+import { toAskSource, type AskSource, type TapePrint } from "@core/ask/tape"
 import { isNonEmpty, type NonEmpty } from "@core/non-empty"
 import { Result } from "better-result"
 
@@ -9,7 +9,7 @@ export type AskPageJudgment = {
 }
 
 export type AskAnswer = {
-    sources: TapePrint[]
+    sources: AskSource[]
     summary?: string
 }
 
@@ -22,6 +22,10 @@ type RankedSelection = { kind: "supported"; sources: NonEmpty<TapePrint> } | { k
 const notExcluded =
     (excludedPaths: readonly string[]) =>
     ({ page }: AskPageJudgment["pageRelevance"][number]) => {
+        if (page.kind === "note") {
+            return true
+        }
+
         return !excludedPaths.includes(page.path)
     }
 
@@ -86,9 +90,9 @@ export const runAsk =
             const judgment = yield* Result.await(dependencies.judge(question, tapePrints, abortSignal))
             const sources = yield* selectSources(judgment, shouldSummarize)
             if (!shouldSummarize) {
-                return Result.ok({ sources })
+                return Result.ok({ sources: sources.map(toAskSource) })
             }
             const summary = yield* Result.await(dependencies.answer(question, sources, abortSignal))
 
-            return Result.ok({ sources, summary })
+            return Result.ok({ sources: sources.map(toAskSource), summary })
         })
