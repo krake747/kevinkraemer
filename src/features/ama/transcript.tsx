@@ -13,8 +13,20 @@ export type AmaEntry =
     | { id: number; question: string; status: "ready"; answer: AmaAnswer }
     | { id: number; question: string; status: "failed"; detail: string; hint?: string }
 
+function pageSources(answer: AmaAnswer) {
+    return answer.sources.filter((source) => source.kind === "page")
+}
+
+function hasNoteSource(answer: AmaAnswer): boolean {
+    return answer.sources.some((source) => source.kind === "note")
+}
+
 function copyText(answer: AmaAnswer): string {
-    const lines = answer.sources.map((source) => `- ${source.title} (${source.path})`)
+    const lines = pageSources(answer).map((source) => `- ${source.title} (${source.path})`)
+    if (hasNoteSource(answer)) {
+        lines.push("- from my notes")
+    }
+
     return [answer.summary ?? "", "Sources:", ...lines].filter((part) => part.length > 0).join("\n")
 }
 
@@ -93,7 +105,7 @@ export function AmaTranscript(
                                             </Show>
                                             <Show when={ready().answer.sources.length > 0}>
                                                 <ul class="mt-4 flex flex-col gap-3">
-                                                    <For each={ready().answer.sources}>
+                                                    <For each={pageSources(ready().answer)}>
                                                         {(source) => (
                                                             <li class="min-w-0">
                                                                 <Anchor href={source.path} variant="muted" size="sm">
@@ -102,6 +114,13 @@ export function AmaTranscript(
                                                             </li>
                                                         )}
                                                     </For>
+                                                    <Show when={hasNoteSource(ready().answer)}>
+                                                        <li class="min-w-0">
+                                                            <span class="font-mono text-sm text-stone-600 dark:text-stone-400">
+                                                                from my notes
+                                                            </span>
+                                                        </li>
+                                                    </Show>
                                                 </ul>
                                             </Show>
                                         </>

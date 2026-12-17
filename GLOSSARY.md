@@ -45,8 +45,19 @@ without restating it. _Avoid_: blog roll, news, journal
 `ls ~/labs` and reachable at `/labs/{id}` under `cat {id}.md`. The `/labs` index lists the entries
 in `LABS` (`src/features/lab/registry.ts`), and each lab page is a route in `src/routes/labs` that
 composes its prose sections, demos, and value chart from `src/features/lab`. Unlike a Log Entry, a
-lab has no markdown file in `content/`; its prose and its interactive parts live in code. _Avoid_:
+lab has no markdown file in `content/`; its prose and its interactive parts live in code. The
+prospect theory prose lives in `src/core/lab/article-content.ts`, which the lab page renders and
+`scripts/tape.ts` reads for the `/labs` and `/labs/prospect-theory` tape prints. _Avoid_:
 playground, sandbox, log entry
+
+**Hidden Note**: A row in the D1 table `ama_notes` that `/ask` and the MCP ask tool read at request
+time and add to the tape as a note print. Hidden notes live outside the repo and have no page.
+`src/features/ask/ama-notes.ts` loads them from the `DB` binding; when the binding is missing or the
+query fails, `/ask` and `/mcp` answer from the public tape alone. _Avoid_: background file, draft
+
+**Note Source**: A cited answer source drawn from a hidden note. Responses carry it only as
+`{ kind: "note" }`, without the note title or text, and the AMA UI lists it once as the plain label
+`from my notes`, with no link. _Avoid_: citation, note link
 
 **Passer-by**: The assumed Log reader: anyone arriving at an entry directly from a search result or
 shared link, with zero prior context about Kevin or the site. _Avoid_: audience, visitor, reader

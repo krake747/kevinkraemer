@@ -1,3 +1,4 @@
+import { prospectTheorySections, PROSPECT_THEORY_TITLE } from "@core/lab/article-content"
 import { sectionTrail } from "@core/site/urls"
 import {
     LabArticleLoss,
@@ -7,6 +8,7 @@ import {
     LabArticleWhy,
     LabArticleWhyItMatters,
 } from "@features/lab/article"
+import { LabArticleText } from "@features/lab/article-text"
 import { formatEuro } from "@features/lab/format"
 import {
     LabValueChartCanvas,
@@ -38,25 +40,21 @@ export default function LabsProspectTheoryRoute() {
             <article class="mx-auto max-w-4xl">
                 <header class="animate-rise">
                     <TerminalCommandHeader command="cat prospect-theory.md" class="mb-4" />
-                    <PageHeaderTitle>Prospect Theory</PageHeaderTitle>
+                    <PageHeaderTitle>{PROSPECT_THEORY_TITLE}</PageHeaderTitle>
                 </header>
                 <div class="mt-8 flex flex-col gap-8">
                     <LabArticleWhy />
                     <LabArticleWhat />
                     <LabArticleLoss />
                     <DocumentSection id="lab-curve" aria-labelledby="lab-curve-heading" class="scroll-mt-24">
-                        <SectionHeading id="lab-curve-heading">the curve, your settings</SectionHeading>
+                        <SectionHeading id="lab-curve-heading">{prospectTheorySections.curve.heading}</SectionHeading>
                         <DocumentSectionBody>
                             <p>
-                                Three numbers shape this curve. Alpha bends the gains side, beta bends the losses side,
-                                and loss aversion decides how much steeper the losses side is. That 2.25 above is where
-                                the loss aversion slider starts.
+                                <LabArticleText block={prospectTheorySections.curve.blocks.b0} />
                             </p>
                             <LabValueChartFormula />
                             <p>
-                                The dashed line is the 1992 estimate. Drag the sliders or move your pointer over the
-                                chart. The solid line follows the sliders. The number below shows the gain that feels
-                                the same as a loss of €100.
+                                <LabArticleText block={prospectTheorySections.curve.blocks.b1} />
                             </p>
                         </DocumentSectionBody>
                         <LabValueChartRoot>
