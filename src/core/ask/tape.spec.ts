@@ -8,8 +8,8 @@ describe("the tape", () => {
             { path: "/logs", type: "text/html", rel: "related", title: "Logs", description: "Writing index" },
         ]
         expect(buildTape((path) => `${path} content`)(catalogEntries)).toEqual([
-            { path: "/career", title: "Career", description: "Career facts", content: "/career content" },
-            { path: "/logs", title: "Logs", description: "Writing index", content: "/logs content" },
+            { kind: "page", path: "/career", title: "Career", description: "Career facts", content: "/career content" },
+            { kind: "page", path: "/logs", title: "Logs", description: "Writing index", content: "/logs content" },
         ])
     })
 
@@ -18,7 +18,13 @@ describe("the tape", () => {
             { path: "/contact", type: "text/html", rel: "related", title: "Contact", description: "Contact channels" },
         ]
         expect(buildTape(() => "")(catalogEntries)).toEqual([
-            { path: "/contact", title: "Contact", description: "Contact channels", content: "Contact channels" },
+            {
+                kind: "page",
+                path: "/contact",
+                title: "Contact",
+                description: "Contact channels",
+                content: "Contact channels",
+            },
         ])
     })
 
