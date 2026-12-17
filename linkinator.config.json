@@ -1,0 +1,7 @@
+{
+    "recurse": true,
+    "timeout": 15000,
+    "retry": true,
+    "retryErrors": true,
+    "retryErrorsCount": 3
+}
