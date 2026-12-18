@@ -7,7 +7,7 @@ const ready: AmaEntry = {
     question: "What stack powers this site?",
     status: "ready",
     answer: {
-        sources: [{ path: "/about", title: "About", description: "The story so far." }],
+        sources: [{ kind: "page", path: "/about", title: "About", description: "The story so far." }],
         summary: "Kevin automates the boring parts first.",
     },
 }
@@ -89,5 +89,25 @@ describe("the ama transcript", () => {
         const retry = [...root.querySelectorAll("button")].find((button) => button.textContent === "retry")
         retry?.click()
         expect(seen).toEqual([1])
+    })
+
+    it("lists page links and one from my notes line for note sources", () => {
+        const entry: AmaEntry = {
+            id: 3,
+            question: "What do you ride?",
+            status: "ready",
+            answer: {
+                sources: [
+                    { kind: "page", path: "/about", title: "About", description: "The story so far." },
+                    { kind: "note" },
+                    { kind: "note" },
+                ],
+                summary: "I ride road and gravel.",
+            },
+        }
+        const root = mounted([entry])
+        const items = [...root.querySelectorAll("li")]
+        expect(items.map((item) => item.textContent?.trim())).toEqual(["About", "from my notes"])
+        expect(root.querySelectorAll("a[href='/about']").length).toBe(1)
     })
 })

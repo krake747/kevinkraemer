@@ -1,3 +1,4 @@
+import { LABS_TITLE } from "@core/lab/article-content"
 import { canonicalUrlFor } from "@core/site/urls"
 import { LabList } from "@features/lab/list"
 import { LABS } from "@features/lab/registry"
@@ -10,7 +11,7 @@ export default function LabsRoute() {
         <DocumentPage>
             <header class="animate-rise">
                 <TerminalCommandHeader command="ls ~/labs" class="mb-4" />
-                <PageHeaderTitle>Labs</PageHeaderTitle>
+                <PageHeaderTitle>{LABS_TITLE}</PageHeaderTitle>
             </header>
             <Seo
                 title="Labs"

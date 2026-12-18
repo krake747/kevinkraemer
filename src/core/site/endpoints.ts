@@ -400,6 +400,38 @@ export const endpoints: Endpoint[] = [
         }),
     },
     {
+        path: "/labs",
+        catalog: {
+            type: "text/html",
+            rel: "related",
+            title: "Labs",
+            description: "Small experiments about how people decide. Prospect theory first.",
+        },
+        operation: negotiatedPageGet({
+            tag: "Portfolio",
+            operationId: "getLabsIndex",
+            summary: "Labs index",
+            description:
+                "Small experiments about how people decide, listed under ls ~/labs. Each lab links to its own page at /labs/{id}.",
+        }),
+    },
+    {
+        path: "/labs/prospect-theory",
+        catalog: {
+            type: "text/html",
+            rel: "related",
+            title: "Prospect Theory · Labs",
+            description: "Loss aversion, framing, and reference points.",
+        },
+        operation: negotiatedPageGet({
+            tag: "Portfolio",
+            operationId: "getLabsProspectTheory",
+            summary: "Prospect theory lab",
+            description:
+                "An interactive lab on prospect theory: why it was built, what the theory says, loss aversion, the value curve, reference points and framing, why it matters, and sources.",
+        }),
+    },
+    {
         path: "/uses",
         catalog: {
             type: "text/html",
