@@ -1,6 +1,7 @@
 import { PROSPECT_MEDIANS } from "@core/lab/prospect"
-import { formatEuro, renderMath } from "@features/lab/format"
+import { formatEuro } from "@features/lab/format"
 import { createLabValueModel, type LabValueModel, type LabValueParams } from "@features/lab/value-model"
+import { labMath } from "@generated/lab-math"
 import { LineChart, type LineChartGuides } from "@pattern/line-chart"
 import { PanelLabel } from "@pattern/panel"
 import { StackRow } from "@pattern/stack"
@@ -43,11 +44,11 @@ export function LabValueChartFormula() {
     return (
         <div class="flex flex-col gap-2 text-stone-900 dark:text-stone-100">
             <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <span innerHTML={renderMath("v(x) = x^{\\alpha}")} />
+                <span innerHTML={labMath.valueGain} />
                 <span class="font-sans text-sm/relaxed text-stone-600 dark:text-stone-400">for x ≥ 0</span>
             </div>
             <div class="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-                <span innerHTML={renderMath("v(x) = -\\lambda(-x)^{\\beta}")} />
+                <span innerHTML={labMath.valueLoss} />
                 <span class="font-sans text-sm/relaxed text-stone-600 dark:text-stone-400">for x &lt; 0</span>
             </div>
         </div>

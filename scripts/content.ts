@@ -8,6 +8,7 @@ import { renderHtml } from "@tanstack/markdown/html"
 import { parseMarkdown } from "@tanstack/markdown/parser"
 import { monthNames } from "@ui-sdk/core/date"
 import GithubSlugger from "github-slugger"
+import { renderToString } from "katex"
 import * as v from "valibot"
 import { parse as parseYaml } from "yaml"
 
@@ -17,6 +18,7 @@ import { prerenderPaths } from "../src/core/site/prerender-paths.ts"
 
 const CONTENT_DIR = fileURLToPath(new URL("../content", import.meta.url))
 const GENERATED_CONTENT_PATH = fileURLToPath(new URL("../src/generated/content.ts", import.meta.url))
+const GENERATED_LAB_MATH_PATH = fileURLToPath(new URL("../src/generated/lab-math.ts", import.meta.url))
 
 import {
     AboutSchema,
@@ -412,7 +414,27 @@ const content = {
     projects,
 }
 
+const labMath = {
+    prospectSum: renderToString("V = \\sum_{i=1}^n \\pi(p_i) v(x_i)", {
+        displayMode: true,
+        throwOnError: false,
+    }),
+    valueGain: renderToString("v(x) = x^{\\alpha}", { throwOnError: false }),
+    valueLoss: renderToString("v(x) = -\\lambda(-x)^{\\beta}", { throwOnError: false }),
+}
+
 await mkdir(fileURLToPath(new URL("../src/generated/", import.meta.url)), { recursive: true })
+await writeFile(
+    GENERATED_LAB_MATH_PATH,
+    `type LabMath = {
+    prospectSum: string
+    valueGain: string
+    valueLoss: string
+}
+
+export const labMath = ${JSON.stringify(labMath, null, 4)} satisfies LabMath
+`,
+)
 await writeFile(
     GENERATED_CONTENT_PATH,
     `import type { ContentBundle } from "@core/content/model"\n\nexport const content = ${JSON.stringify(content, null, 4)} satisfies ContentBundle\n`,
