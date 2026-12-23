@@ -222,4 +222,22 @@ export default defineConfig({
     ]),
     resolve: { tsconfigPaths: true },
     optimizeDeps: { exclude: ["@ui-sdk/core"] },
+    environments: {
+        client: {
+            build: {
+                rolldownOptions: {
+                    output: {
+                        codeSplitting: {
+                            groups: [
+                                {
+                                    name: "solid-vendor",
+                                    test: /node_modules[\\/](?:solid-js|@solidjs)[\\/]/,
+                                },
+                            ],
+                        },
+                    },
+                },
+            },
+        },
+    },
 })
