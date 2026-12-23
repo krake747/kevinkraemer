@@ -21,7 +21,7 @@
         "fmt:ci": "vp fmt --check",
         "generate": "node scripts/content.ts && node --import ./scripts/alias-loader.mjs scripts/tape.ts && node --import ./scripts/alias-loader.mjs scripts/site-files.ts",
         "lint": "vp lint --deny-warnings",
-        "lint:ts": "vpr generate && tsc --noEmit && tsc --noEmit --project tsconfig.worker.json",
+        "lint:ts": "vpr generate && tsrs --noEmit && tsrs --noEmit --project tsconfig.worker.json",
         "prepare": "if [ \"$CI\" = \"true\" ]; then echo \"CI detected: skipping lefthook install\"; else lefthook install; fi",
         "preview": "node --import ./scripts/alias-loader.mjs scripts/preview.ts",
         "prerender": "node scripts/prerender.ts",
