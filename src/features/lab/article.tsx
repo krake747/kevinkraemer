@@ -1,5 +1,5 @@
 import { LabDemoBet, LabDemoReference } from "@features/lab/demo"
-import { renderMath } from "@features/lab/format"
+import { labMath } from "@generated/lab-math"
 import { DocumentSection, DocumentSectionBody, SectionHeading } from "@pattern/section"
 import { Anchor } from "@ui/anchor"
 
@@ -39,10 +39,7 @@ export function LabArticleWhat() {
                     A prospect is a choice with several possible outcomes, x<sub>1</sub> to x<sub>n</sub>. Each outcome
                     x<sub>i</sub> has a probability, p<sub>i</sub>. Its value is the weighted sum.
                 </p>
-                <div
-                    class="text-stone-900 dark:text-stone-100"
-                    innerHTML={renderMath("V = \\sum_{i=1}^n \\pi(p_i) v(x_i)", true)}
-                />
+                <div class="text-stone-900 dark:text-stone-100" innerHTML={labMath.prospectSum} />
                 <ul class="list-disc pl-5">
                     <li>V: how much the prospect is worth to the person making it.</li>
                     <li>
