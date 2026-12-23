@@ -11,6 +11,7 @@ export default defineConfig({
     test: {
         exclude: ["node_modules", "dist", "**/*.probe.*"],
         pool: "vmThreads",
+        maxWorkers: 3,
         projects: [
             {
                 test: {
