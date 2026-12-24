@@ -8,7 +8,7 @@ import { StackRow } from "@pattern/stack"
 import { Button } from "@ui/button"
 import { Field, FieldLabel } from "@ui/field"
 import { Slider, SliderControl, SliderIndicator, SliderThumb, SliderTrack, SliderValue } from "@ui/slider"
-import { Show, createContext, createMemo, useContext, type ParentProps } from "solid-js"
+import { Show, createContext, createMemo, useContext, type ParentProps, type VoidProps } from "solid-js"
 
 const LabValueChartContext = createContext<LabValueModel>(undefined, { name: "LabValueChart" })
 
@@ -206,7 +206,7 @@ export function LabValueChartCanvas(props: ParentProps<{ showTextbook?: boolean;
     )
 }
 
-export function LabValueChartReadout(props: { format: (amount: number) => string }) {
+export function LabValueChartReadout(props: VoidProps<{ format: (amount: number) => string }>) {
     const model = useLabValueChart()
 
     return (
