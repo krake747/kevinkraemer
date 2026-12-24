@@ -4,7 +4,6 @@ import {
     LabArticleReference,
     LabArticleSources,
     LabArticleWhat,
-    LabArticleWhy,
     LabArticleWhyItMatters,
 } from "@features/lab/article"
 import { formatEuro } from "@features/lab/format"
@@ -41,7 +40,6 @@ export default function LabsProspectTheoryRoute() {
                     <PageHeaderTitle>Prospect Theory</PageHeaderTitle>
                 </header>
                 <div class="mt-8 flex flex-col gap-8">
-                    <LabArticleWhy />
                     <LabArticleWhat />
                     <LabArticleLoss />
                     <DocumentSection id="lab-curve" aria-labelledby="lab-curve-heading" class="scroll-mt-24">
