@@ -24,7 +24,7 @@ Enforced at diff time by `docs/agents/review.md`. Mechanical parts enforced by `
    at source, import from the defining module, no barrels. Declare once; narrow at the use site with
    `Pick`, `Omit`, `Parameters`, `ReturnType`, `typeof`, or `v.InferOutput`. Parse at the `intake`
    with a valibot schema, then trust the type below it. Annotate top-level functions, signals, and
-   contracts; omit nested return annotations when inference proves identical (same `tsc`, same
+   contracts; omit nested return annotations when inference proves identical (same `tsrs`, same
    emitted `.d.ts`). Locals are arrow consts; hoisted `function` stays at module scope only. Keep
    the annotation when it names a contract (`Result`, `JsonLd`, `OperationObject`), preserves a
    literal or union member, or gives a callback its parameter types. Absence is `?`; `null` only for
