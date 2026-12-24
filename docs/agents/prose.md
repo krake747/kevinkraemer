@@ -38,8 +38,8 @@ Why `prose.css :not(pre) > code` pill signals system (Mono) versus human (Geist)
 `docs/design/tokens.md`. Solve:
 
 - `“ ”` curly quotes for rule text: `“Curly braces on all control statements.”`
-- `` `AGENTS.md` `` for file, `tail -f ~/logs` for command, `oxlint`/`tsc`/`fallow audit`/`Lefthook`
-  as system only when as tool invocation
+- `` `AGENTS.md` `` for file, `tail -f ~/logs` for command,
+  `oxlint`/`tsrs`/`fallow audit`/`Lefthook` as system only when as tool invocation
 - Define once: `AGENTS.md (hereafter the index)` at first use, then `the index` anaphora
 
 ## Dashes and repetition
@@ -69,4 +69,4 @@ Why Logs need fast feedback, not full suite. Solve run only staged checks:
 `vp fmt --check "content/logs/**/*.md"` (see `package.json check:prose`) and
 `node scripts/prose/cliche-lint.mjs` (see `package.json check:prose`); `lefthook` pre-commit runs
 the cliche lint on staged `content/logs/*.md`. Keep `oxlint`/`fallow audit` for `*.ts` via the
-`lefthook` pre-commit hooks and `tsc` via the `lefthook` pre-push hook, not for Logs.
+`lefthook` pre-commit hooks and `tsrs` via the `lefthook` pre-push hook, not for Logs.
