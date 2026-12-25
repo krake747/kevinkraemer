@@ -39,7 +39,7 @@ export function CvHeader() {
                 </div>
                 <p class="font-mono text-sm text-stone-600 dark:text-stone-400">Full-Stack Developer</p>
                 <p class="font-mono text-xs text-stone-600 dark:text-stone-400">Former Risk Analyst</p>
-                <div class="flex flex-col gap-2 pt-2 font-mono text-sm sm:flex-row sm:items-center sm:gap-3 sm:pt-0">
+                <div class="flex flex-col gap-2 pt-2 font-mono text-sm sm:flex-row sm:items-center sm:gap-5 sm:pt-0">
                     <Anchor
                         href={`mailto:${CV_CONTACT.email}`}
                         variant="mono"
@@ -49,7 +49,6 @@ export function CvHeader() {
                     >
                         {CV_CONTACT.email}
                     </Anchor>
-                    <span class="hidden text-stone-300 sm:inline dark:text-stone-600">·</span>
                     <Anchor
                         href={`https://github.com/${CV_CONTACT.github}`}
                         variant="muted"
@@ -59,7 +58,6 @@ export function CvHeader() {
                     >
                         github.com/{CV_CONTACT.github}
                     </Anchor>
-                    <span class="hidden text-stone-300 sm:inline dark:text-stone-600">·</span>
                     <Anchor
                         href={CV_PDF_PATH}
                         variant="muted"

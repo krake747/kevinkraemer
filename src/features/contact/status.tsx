@@ -5,9 +5,9 @@ import { Stack } from "@pattern/stack"
 import { For } from "solid-js"
 
 const STATUS_ROWS = [
-    { label: "base", value: "Luxembourg · CET" },
+    { label: "base", value: "Luxembourg (CET)" },
     { label: "replies", value: "~2 business days" },
-    { label: "open to", value: "roles · projects" },
+    { label: "open to", value: "roles, projects" },
 ]
 
 function ContactStatusRows() {

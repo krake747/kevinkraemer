@@ -61,7 +61,6 @@ export function CvEducation(props: VoidProps<{ id: string }>) {
                             <CvRole>{educationEntry.degree}</CvRole>
                             <CvDates
                                 period={{ kind: "past", start: educationEntry.startDate, end: educationEntry.endDate }}
-                                separator="to"
                             />
                             <Show
                                 when={

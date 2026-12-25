@@ -578,7 +578,14 @@ export function LineChart(props: LineChartProps) {
                     )}
                 </For>
                 <Show when={showsOrigin()}>
-                    <circle cx={zeroX()} cy={zeroY()} r="3.5" class="fill-emerald-600 dark:fill-emerald-400" />
+                    <rect
+                        x={zeroX() - 3.5}
+                        y={zeroY() - 3.5}
+                        width="7"
+                        height="7"
+                        data-mark="point"
+                        class="fill-emerald-600 dark:fill-emerald-400"
+                    />
                 </Show>
                 <Show when={guideGeometry()}>
                     {(geometry) => (
@@ -610,16 +617,20 @@ export function LineChart(props: LineChartProps) {
                                 stroke-width="1.5"
                                 stroke-dasharray={GUIDE_DASH.horizontal}
                             />
-                            <circle
-                                cx={geometry().lossX}
-                                cy={geometry().lossBottom}
-                                r="4"
+                            <rect
+                                x={geometry().lossX - 4}
+                                y={geometry().lossBottom - 4}
+                                width="8"
+                                height="8"
+                                data-mark="point"
                                 class={seriesDot({ tone: "signal" })}
                             />
-                            <circle
-                                cx={geometry().gainX}
-                                cy={geometry().levelY}
-                                r="4"
+                            <rect
+                                x={geometry().gainX - 4}
+                                y={geometry().levelY - 4}
+                                width="8"
+                                height="8"
+                                data-mark="point"
                                 class={seriesDot({ tone: "signal" })}
                             />
                             <text
@@ -655,10 +666,12 @@ export function LineChart(props: LineChartProps) {
                         {(mark) => (
                             <Show when={mark}>
                                 {(point) => (
-                                    <circle
-                                        cx={scaleX(point().x, props.xDomain, frame())}
-                                        cy={scaleY(point().y, props.yDomain, frame())}
-                                        r="4"
+                                    <rect
+                                        x={scaleX(point().x, props.xDomain, frame()) - 4}
+                                        y={scaleY(point().y, props.yDomain, frame()) - 4}
+                                        width="8"
+                                        height="8"
+                                        data-mark="point"
                                         class={seriesDot({ tone: point().tone })}
                                     />
                                 )}
