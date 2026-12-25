@@ -1,5 +1,5 @@
 import type { EmploymentPeriod } from "@core/content/model"
-import { merge, type VoidProps } from "solid-js"
+import type { VoidProps } from "solid-js"
 
 function endLabel(period: EmploymentPeriod): string {
     switch (period.kind) {
@@ -16,12 +16,11 @@ function endLabel(period: EmploymentPeriod): string {
     }
 }
 
-export function CvDates(cvDatesProps: VoidProps<{ period: EmploymentPeriod; separator?: "-" | "to" }>) {
-    const props = merge({ separator: "-" } as const, cvDatesProps)
+export function CvDates(props: VoidProps<{ period: EmploymentPeriod }>) {
     return (
         <div class="mb-3 font-mono text-xs text-stone-600 tabular-nums dark:text-stone-300">
             <span>{props.period.start}</span>
-            <span class="mx-1">{props.separator}</span>
+            <span class="mx-1">-</span>
             <span>{endLabel(props.period)}</span>
         </div>
     )

@@ -177,10 +177,3 @@ export function filterNewestFirst<T extends FilterableLogEntry & { date: string 
 export function sortByOrder<T extends { order: number }>(entries: readonly T[]): T[] {
     return entries.toSorted((entryA, entryB) => entryA.order - entryB.order)
 }
-
-export function projectStatusLine(project: Pick<Project, "category" | "status" | "year">): string {
-    const parts = [project.category, project.status, project.year].filter(
-        (part): part is string | number => part !== undefined,
-    )
-    return parts.join(" · ")
-}

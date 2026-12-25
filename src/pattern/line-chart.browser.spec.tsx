@@ -2,6 +2,9 @@ import { LineChart } from "@pattern/line-chart"
 import { renderToContainer } from "@testing/render"
 import { describe, expect, it, vi } from "vite-plus/test"
 
+const dotCenter = (dot: Element | undefined, axis: "x" | "y") =>
+    Number(dot?.getAttribute(axis)) + Number(dot?.getAttribute("width")) / 2
+
 describe("the line chart", () => {
     it("draws one smooth path per series with tick labels on both axes", () => {
         const view = renderToContainer(() => (
@@ -59,7 +62,7 @@ describe("the line chart", () => {
                 yName="value"
             />
         ))
-        expect(view.querySelectorAll("circle").length).toBeGreaterThan(0)
+        expect(view.querySelectorAll('rect[data-mark="point"]').length).toBeGreaterThan(0)
     })
 
     it("draws loss aversion guides with labels beside their dots", () => {
@@ -90,25 +93,17 @@ describe("the line chart", () => {
         ))
         expect(view.textContent).toContain("−€100")
         expect(view.textContent).toContain("+€251")
-        const dots = [...view.querySelectorAll("circle")]
+        const dots = [...view.querySelectorAll('rect[data-mark="point"]')]
         expect(dots.length).toBeGreaterThanOrEqual(3)
         const labels = [...view.querySelectorAll("text")]
         const lossLabel = labels.find((label) => label.textContent === "−€100")
         const gainLabel = labels.find((label) => label.textContent === "+€251")
         const lossDot = dots[1]
         const gainDot = dots[2]
-        expect(
-            Math.abs(Number(lossLabel?.getAttribute("x")) - Number(lossDot?.getAttribute("cx"))),
-        ).toBeLessThanOrEqual(1)
-        expect(
-            Math.abs(Number(lossLabel?.getAttribute("y")) - (Number(lossDot?.getAttribute("cy")) + 16)),
-        ).toBeLessThanOrEqual(1)
-        expect(
-            Math.abs(Number(gainLabel?.getAttribute("x")) - Number(gainDot?.getAttribute("cx"))),
-        ).toBeLessThanOrEqual(1)
-        expect(
-            Math.abs(Number(gainLabel?.getAttribute("y")) - (Number(gainDot?.getAttribute("cy")) - 12)),
-        ).toBeLessThanOrEqual(1)
+        expect(Math.abs(Number(lossLabel?.getAttribute("x")) - dotCenter(lossDot, "x"))).toBeLessThanOrEqual(1)
+        expect(Math.abs(Number(lossLabel?.getAttribute("y")) - (dotCenter(lossDot, "y") + 16))).toBeLessThanOrEqual(1)
+        expect(Math.abs(Number(gainLabel?.getAttribute("x")) - dotCenter(gainDot, "x"))).toBeLessThanOrEqual(1)
+        expect(Math.abs(Number(gainLabel?.getAttribute("y")) - (dotCenter(gainDot, "y") - 12))).toBeLessThanOrEqual(1)
     })
 
     it("anchors the edge x tick labels inward so the last label stays inside the frame", () => {

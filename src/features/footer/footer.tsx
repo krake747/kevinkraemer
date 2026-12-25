@@ -57,13 +57,10 @@ export function Footer() {
                     </div>
                     <DecorMark position="top-right" arm="short" class="rotate-180" />
                 </div>
-                <div class="flex items-center gap-2 px-2 sm:gap-3 sm:px-4">
-                    <span class="hidden font-mono text-stone-600 dark:text-stone-300">Solid</span>
-                    <span class="hidden text-stone-300 dark:text-stone-700">|</span>
+                <div class="flex items-center gap-3 px-2 sm:gap-4 sm:px-4">
                     <Anchor href="/ds" variant="muted" size="xs" underline={false} class="hit-area-x-2 hit-area-y-3">
                         ~/ds
                     </Anchor>
-                    <span class="text-stone-300 dark:text-stone-700">|</span>
                     <Anchor
                         href="/developers"
                         variant="muted"
@@ -73,7 +70,6 @@ export function Footer() {
                     >
                         ~/developers
                     </Anchor>
-                    <span class="text-stone-300 dark:text-stone-700">|</span>
                     <span class="font-mono text-xs text-stone-600 tabular-nums dark:text-stone-300">
                         (c) {siteContent.meta.buildYear}
                     </span>

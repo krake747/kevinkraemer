@@ -14,21 +14,14 @@ export function ProjectMetadata(props: VoidProps<{ project: Project }>) {
             <RecordRow width="xs">
                 <RecordRowLabel>stack</RecordRowLabel>
                 <dd class="font-mono text-sm text-stone-600 tabular-nums dark:text-stone-400">
-                    {props.project.stack.join(" · ")}
+                    {props.project.stack.join(", ")}
                 </dd>
             </RecordRow>
             <RecordRow width="xs">
                 <RecordRowLabel>status</RecordRowLabel>
-                <dd class="font-mono text-sm text-stone-600 tabular-nums dark:text-stone-400">
+                <dd class="flex gap-x-2 font-mono text-sm text-stone-600 tabular-nums dark:text-stone-400">
                     <span>{props.project.status}</span>
-                    <Show when={props.project.year}>
-                        {(year) => (
-                            <>
-                                {" · "}
-                                {year()}
-                            </>
-                        )}
-                    </Show>
+                    <Show when={props.project.year}>{(year) => <span>{year()}</span>}</Show>
                 </dd>
             </RecordRow>
             <Show when={props.project.liveUrl}>

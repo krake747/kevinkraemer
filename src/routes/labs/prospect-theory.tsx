@@ -72,9 +72,9 @@ export default function LabsProspectTheoryRoute() {
                                         Loss aversion
                                     </LabValueChartParam>
                                 </LabValueChartControls>
+                                <LabValueChartReset>Reset to the 1992 estimate</LabValueChartReset>
                                 <LabValueChartCanvas xName="outcome in euros" yName="value" />
                                 <LabValueChartReadout format={formatEuro} />
-                                <LabValueChartReset>Reset to the 1992 estimate</LabValueChartReset>
                             </div>
                         </LabValueChartRoot>
                     </DocumentSection>

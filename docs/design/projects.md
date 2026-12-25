@@ -44,8 +44,8 @@ with a sticky case-file rail: meta and section index on the side, prose in the m
   no frame, no `StackRow`, no `Stack` (deliberate exception to the framed-panel rule).
 - The compact directory follows: one `li` per remaining project with a single `border-t`, a block
   link (`group`, `py-5`, no inset) wrapping `RegisterRowTitle`, `RegisterRowDescription`
-  (`lines={1}`), and `RegisterRowMeta` (category · status · year). No arrow, no frame: density is
-  the signal. A featured entry never repeats in the compact list, and the compact section is omitted
+  (`lines={1}`), and `RegisterRowMeta` (category, status, year). No arrow, no frame: density is the
+  signal. A featured entry never repeats in the compact list, and the compact section is omitted
   entirely when nothing is left: no heading, no empty state.
 - No group headings anywhere on the page. A “Featured” eyebrow is scaffolding; the density change
   between the two lists is the label. The register ends on its last entry; no footer copy.
@@ -57,9 +57,9 @@ with a sticky case-file rail: meta and section index on the side, prose in the m
 - One `TerminalCommandHeader` `cat {id}.md`, `PageHeaderTitle` at `text-2xl`, mono tagline, then the
   case file in a `RegisterWithRail` with `width="wide"` (an `18rem` rail): the main column holds the
   sections, the sticky rail holds `ProjectMetadata` (the record-row `Stack` with role, stack joined
-  by `·`, status and year, live site, repo) plus an on-this-page index. The tagline is not repeated
-  as a What row. Below `lg` the rail hides and the same `ProjectMetadata` renders inline above the
-  sections.
+  by commas, status and year, live site, repo) plus an on-this-page index. The tagline is not
+  repeated as a What row. Below `lg` the rail hides and the same `ProjectMetadata` renders inline
+  above the sections.
 - Then sections, each a `DocumentSection` opened by a `SectionHeading` (`h2`): problem and point of
   view (a `DocumentSectionBody` paragraph); key decisions (each title plus reason in a record
   `StackRow`); technical implementation (one prose paragraph per entry in a `DocumentSectionBody`);
