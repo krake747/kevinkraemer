@@ -24,6 +24,10 @@ Conversion in `src/core/site/negotiation-markdown.ts`. See
 negotiation handlers as production with file-backed origin reads; e2e runs against it. Production
 serves the same handlers from a Cloudflare Worker (`middleware/`, `routes/`).
 
+Background notes under `content/background/` feed `/ask` without adding pages. Visibility `about`
+renders on `/about`; visibility `ama` becomes a tape print with no page. Answer sources are either a
+page or a note, and `content/background/` ships empty until reviewed.
+
 ## AI Gateway for upstream calls
 
 `/ask` and the MCP ask tool share `src/core/ask/create-ask.ts`, so one pair of secrets covers both.

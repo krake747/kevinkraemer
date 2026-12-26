@@ -7,7 +7,7 @@ const ready: AmaEntry = {
     question: "What stack powers this site?",
     status: "ready",
     answer: {
-        sources: [{ path: "/about", title: "About", description: "The story so far." }],
+        sources: [{ kind: "page" as const, path: "/about", title: "About", description: "The story so far." }],
         summary: "Kevin automates the boring parts first.",
     },
 }
@@ -89,5 +89,60 @@ describe("the ama transcript", () => {
         const retry = [...root.querySelectorAll("button")].find((button) => button.textContent === "retry")
         retry?.click()
         expect(seen).toEqual([1])
+    })
+})
+
+describe("the note source label", () => {
+    it("renders a page source as a link", () => {
+        const root = mounted([
+            {
+                id: 1,
+                question: "What shapes your taste?",
+                status: "ready",
+                answer: {
+                    sources: [{ kind: "page", path: "/about", title: "About", description: "The story so far." }],
+                    summary: "Taste notes.",
+                },
+            },
+        ])
+        const link = root.querySelector('a[href="/about"]')
+        expect(link?.textContent).toContain("About")
+        expect(root.textContent).not.toContain("from my notes")
+    })
+
+    it("renders a note source as plain text with no link", () => {
+        const root = mounted([
+            {
+                id: 1,
+                question: "What shapes your taste?",
+                status: "ready",
+                answer: { sources: [{ kind: "note", title: "Risk habits" }], summary: "Taste notes." },
+            },
+        ])
+        expect(root.textContent).toContain("from my notes")
+        expect(root.querySelector("a")).toBeNull()
+    })
+
+    it("renders both a link and the note label together", () => {
+        const root = mounted([
+            {
+                id: 1,
+                question: "What shapes your taste?",
+                status: "ready",
+                answer: {
+                    sources: [
+                        { kind: "page", path: "/about", title: "About", description: "The story so far." },
+                        { kind: "note", title: "Risk habits" },
+                    ],
+                    summary: "Taste notes.",
+                },
+            },
+        ])
+        expect(root.querySelector('a[href="/about"]')?.textContent).toContain("About")
+        expect(root.textContent).toContain("from my notes")
+    })
+
+    it("renders no label when no note source exists", () => {
+        expect(mounted([ready]).textContent).not.toContain("from my notes")
     })
 })
