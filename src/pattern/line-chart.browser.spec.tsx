@@ -2,8 +2,9 @@ import { LineChart } from "@pattern/line-chart"
 import { renderToContainer } from "@testing/render"
 import { describe, expect, it, vi } from "vite-plus/test"
 
-const dotCenter = (dot: Element | undefined, axis: "x" | "y") =>
-    Number(dot?.getAttribute(axis)) + Number(dot?.getAttribute("width")) / 2
+function dotCenter(dot: Element | undefined, axis: "x" | "y"): number {
+    return Number(dot?.getAttribute(axis)) + Number(dot?.getAttribute("width")) / 2
+}
 
 describe("the line chart", () => {
     it("draws one smooth path per series with tick labels on both axes", () => {
