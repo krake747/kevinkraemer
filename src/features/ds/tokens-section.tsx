@@ -1,7 +1,7 @@
 import { DocumentSection } from "@pattern/section"
 import { StackRow } from "@pattern/stack"
 import { cx } from "@ui/cva.config"
-import { For, Show } from "solid-js"
+import { For, Show, type VoidProps } from "solid-js"
 
 const GROUNDS = [
     { name: "kk-ground", note: "Page", swatch: "bg-kk-ground" },
@@ -53,10 +53,12 @@ const RAMPS = [
     { name: "emerald", steps: EMERALD_STEPS },
 ] as const
 
-function TokenSwatches(props: {
-    tokens: readonly { name: string; note: string; swatch: string }[]
-    columns?: "three" | "four"
-}) {
+function TokenSwatches(
+    props: VoidProps<{
+        tokens: readonly { name: string; note: string; swatch: string }[]
+        columns?: "three" | "four"
+    }>,
+) {
     return (
         <div class={["grid grid-cols-2 gap-4", props.columns === "four" ? "sm:grid-cols-4" : "sm:grid-cols-3"]}>
             <For each={props.tokens}>
@@ -150,7 +152,7 @@ function DsSurfacesSection() {
     )
 }
 
-export function DsTokensSection(props: { section: "color" | "typography" | "surfaces" }) {
+export function DsTokensSection(props: VoidProps<{ section: "color" | "typography" | "surfaces" }>) {
     return (
         <>
             <Show when={props.section === "color"}>

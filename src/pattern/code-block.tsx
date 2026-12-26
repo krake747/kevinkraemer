@@ -14,6 +14,7 @@ import {
     useContext,
     type Accessor,
     type Setter,
+    type VoidProps,
 } from "solid-js"
 
 type CodeBlockContextValue = ReturnType<typeof createCopyFeedback> & {
@@ -85,7 +86,7 @@ const codeBlockAction = cva({
     },
 })
 
-function CodeBlockActions(props: { floating: boolean }) {
+function CodeBlockActions(props: VoidProps<{ floating: boolean }>) {
     const codeBlock = useCodeBlock()
     const copyCodeToClipboard = () => {
         void codeBlock.copy(codeBlock.code())

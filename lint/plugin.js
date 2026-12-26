@@ -6,6 +6,7 @@ import { blankBeforeReturn } from "./rules/blank-before-return.js"
 import { cleanupOwnedResources } from "./rules/cleanup-owned-resources.js"
 import { componentPropsOmit } from "./rules/component-props-omit.js"
 import { cvaClassProp } from "./rules/cva-class-prop.js"
+import { dataOnlyVoidProps } from "./rules/data-only-void-props.js"
 import { featureNames } from "./rules/feature-names.js"
 import { noClassStringConst } from "./rules/no-class-string-const.js"
 import { noContentElementProps } from "./rules/no-content-element-props.js"
@@ -35,6 +36,7 @@ export default definePlugin({
         "no-content-element-props": noContentElementProps,
         "no-host-props-omit": noHostPropsOmit,
         "cva-class-prop": cvaClassProp,
+        "data-only-void-props": dataOnlyVoidProps,
         "feature-names": featureNames,
         "no-class-string-const": noClassStringConst,
         "no-describe-function-title": noDescribeFunctionTitle,

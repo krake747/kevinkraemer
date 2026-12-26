@@ -3,9 +3,9 @@ import { RecordRow, RecordRowLabel } from "@pattern/record"
 import { DocumentSection, DocumentSectionBody, SectionHeading } from "@pattern/section"
 import { Stack } from "@pattern/stack"
 import { Badge } from "@ui/badge"
-import { For, Show } from "solid-js"
+import { For, Show, type VoidProps } from "solid-js"
 
-function DsUsageSection(props: { docs: DsAtomDocs }) {
+function DsUsageSection(props: VoidProps<{ docs: DsAtomDocs }>) {
     return (
         <DocumentSection>
             <SectionHeading>What it does</SectionHeading>
@@ -16,7 +16,7 @@ function DsUsageSection(props: { docs: DsAtomDocs }) {
     )
 }
 
-function DsPropsSection(props: { docs: DsAtomDocs }) {
+function DsPropsSection(props: VoidProps<{ docs: DsAtomDocs }>) {
     return (
         <DocumentSection>
             <SectionHeading>The parts</SectionHeading>
@@ -50,7 +50,7 @@ function DsPropsSection(props: { docs: DsAtomDocs }) {
     )
 }
 
-function DsPracticesSection(props: { docs: DsAtomDocs }) {
+function DsPracticesSection(props: VoidProps<{ docs: DsAtomDocs }>) {
     return (
         <DocumentSection>
             <SectionHeading>House rules</SectionHeading>
@@ -72,7 +72,7 @@ function DsPracticesSection(props: { docs: DsAtomDocs }) {
     )
 }
 
-export function DsDocsSections(props: { docs: DsAtomDocs }) {
+export function DsDocsSections(props: VoidProps<{ docs: DsAtomDocs }>) {
     return (
         <>
             <DsUsageSection docs={props.docs} />
