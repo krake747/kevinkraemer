@@ -124,6 +124,18 @@
           "title": "Curriculum vitae (PDF)"
         },
         {
+          "href": "https://www.kevinkraemer.com/labs",
+          "rel": "related",
+          "type": "text/html",
+          "title": "Labs"
+        },
+        {
+          "href": "https://www.kevinkraemer.com/labs/prospect-theory",
+          "rel": "related",
+          "type": "text/html",
+          "title": "Prospect Theory · Labs"
+        },
+        {
           "href": "https://www.kevinkraemer.com/uses",
           "rel": "related",
           "type": "text/html",
