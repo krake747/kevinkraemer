@@ -1,5 +1,4 @@
-import type { JSX } from "@solidjs/web"
-import { renderToContainer } from "@testing/render"
+import { renderAttached, tick } from "@testing/render"
 import { createAgent } from "@ui-sdk/solid/agent"
 import type { DialogOpenChangeDetails } from "@ui-sdk/solid/dialog"
 import {
@@ -12,27 +11,9 @@ import {
     DialogTitle,
     DialogTrigger,
 } from "@ui/dialog"
-import { afterEach, describe, expect, it, vi } from "vite-plus/test"
+import { describe, expect, it, vi } from "vite-plus/test"
 
 const agent = createAgent()
-
-const tick = () => new Promise<void>((resolve) => setTimeout(resolve, 0))
-
-const attached: HTMLElement[] = []
-
-afterEach(() => {
-    for (const node of attached.splice(0)) {
-        node.remove()
-    }
-})
-
-function renderAttached(renderView: () => JSX.Element) {
-    const view = renderToContainer(renderView)
-    document.body.appendChild(view)
-    attached.push(view)
-
-    return view
-}
 
 function ShareFrame(props: { onOpenChange?: (open: boolean, details: DialogOpenChangeDetails) => void }) {
     return (

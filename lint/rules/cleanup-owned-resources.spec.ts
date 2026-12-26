@@ -73,6 +73,11 @@ tester.run("kk/cleanup-owned-resources", cleanupOwnedResources, {
             code: `function run() {\n    setTimeout(go, 10)\n}`,
         },
         {
+            name: "shared test helpers ignored",
+            filename: "src/testing/render.tsx",
+            code: `export const tick = () => new Promise((resolve) => setTimeout(resolve, 0))`,
+        },
+        {
             name: "outside src ignored",
             filename: "scripts/probe.mts",
             code: `function run() {\n    setTimeout(go, 10)\n}`,

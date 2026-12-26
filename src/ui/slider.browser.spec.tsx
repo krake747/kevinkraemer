@@ -1,37 +1,12 @@
-import type { JSX } from "@solidjs/web"
-import { renderToContainer } from "@testing/render"
+import { renderAttached, settle } from "@testing/render"
 import { createAgent } from "@ui-sdk/solid/agent"
 import { Field, FieldLabel } from "@ui/field"
 import { Slider, SliderControl, SliderIndicator, SliderThumb, SliderTrack, SliderValue } from "@ui/slider"
 import { createSignal } from "solid-js"
-import { afterEach, describe, expect, it } from "vite-plus/test"
+import { describe, expect, it } from "vite-plus/test"
 import { userEvent } from "vite-plus/test/browser/context"
 
 const agent = createAgent()
-
-const tick = () => new Promise<void>((resolve) => setTimeout(resolve, 0))
-
-const settle = async () => {
-    for (let round = 0; round < 5; round++) {
-        await tick()
-    }
-}
-
-const attached: HTMLElement[] = []
-
-afterEach(() => {
-    for (const node of attached.splice(0)) {
-        node.remove()
-    }
-})
-
-function renderAttached(renderView: () => JSX.Element) {
-    const view = renderToContainer(renderView)
-    document.body.appendChild(view)
-    attached.push(view)
-
-    return view
-}
 
 const formatLevel = (value: number) => value.toFixed(2)
 

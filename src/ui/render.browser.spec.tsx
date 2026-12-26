@@ -1,23 +1,6 @@
-import type { JSX } from "@solidjs/web"
-import { renderToContainer } from "@testing/render"
+import { renderAttached } from "@testing/render"
 import { renderElement } from "@ui/render"
-import { afterEach, describe, expect, it } from "vite-plus/test"
-
-const attached: HTMLElement[] = []
-
-afterEach(() => {
-    for (const node of attached.splice(0)) {
-        node.remove()
-    }
-})
-
-function renderAttached(renderView: () => JSX.Element) {
-    const view = renderToContainer(renderView)
-    document.body.appendChild(view)
-    attached.push(view)
-
-    return view
-}
+import { describe, expect, it } from "vite-plus/test"
 
 describe("the render helper", () => {
     it("renders the default tag when no render override is given", () => {
