@@ -82,6 +82,7 @@ export default defineConfig({
             "kk/feature-names": "error",
             "kk/no-class-string-const": "error",
             "kk/component-props-omit": "error",
+            "kk/data-only-void-props": "error",
             "kk/no-content-element-props": "error",
             "kk/no-host-props-omit": "error",
             "kk/no-styles-import": "error",
