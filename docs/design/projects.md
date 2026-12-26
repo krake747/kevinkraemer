@@ -36,12 +36,14 @@ with a sticky case-file rail: meta and section index on the side, prose in the m
   `PageHeaderTitle` “Projects”, no intro line. An empty collection renders `EmptyRegister spacious`
   instead of the list.
 - Featured case files come first, in the established two-column rows: `li` with a single `border-t`
-  in stone and no content inset, identity rail (`Anchor` `title` name, status line ending in a small
-  static emerald cursor block, optional Headline Figure), and body (tagline, role sentence, stack as
-  static neutral `Badge`s in a wrapping row: same `flex flex-wrap gap-1.5` shape as log tags, but
-  not links). The row is a `group`: hovering anywhere highlights the name and shifts it 2px right,
-  gated behind `pointer-fine` so a touch tap on row whitespace leaves no stuck highlight. No wash,
-  no frame, no `StackRow`, no `Stack` (deliberate exception to the framed-panel rule).
+  in stone and no content inset, identity rail (`Anchor` `muted` at size `2xl` stretched over the
+  row with `after:inset-0`, status line ending in a small static emerald cursor block, optional
+  Headline Figure), body (tagline, role sentence, stack as static neutral `Badge`s in a wrapping
+  row: same `flex flex-wrap gap-1.5` shape as log tags, but not links), and a trailing
+  `ChevronRightIcon`. The row is a `group`: hovering anywhere highlights the name and chevron and
+  shifts the name 2px right, gated behind `pointer-fine` so a touch tap on row whitespace leaves no
+  stuck highlight. No wash, no frame, no `StackRow`, no `Stack` (deliberate exception to the
+  framed-panel rule).
 - The compact directory follows: one `li` per remaining project with a single `border-t`, a block
   link (`group`, `py-5`, no inset) wrapping `RegisterRowTitle`, `RegisterRowDescription`
   (`lines={1}`), and `RegisterRowMeta` (category, status, year). No arrow, no frame: density is the
@@ -75,9 +77,9 @@ with a sticky case-file rail: meta and section index on the side, prose in the m
 - Body and notes: muted stone, `text-base/[1.8]` in prose blocks, mono on metadata and captions. The
   index tagline is UI copy at `text-base/relaxed`, capped at the measure.
 - Emerald is the single signal: only the primary live-site link uses `Anchor` `mono` at size `sm`,
-  and a name turns emerald on row hover. Case-page repo and the back link use `muted`. No extra
-  palette, no shadows, no gradients, no icon grids, and one Headline Figure per project at most,
-  never a grid of numbers.
+  and a featured row's name and chevron turn emerald on row hover. Case-page repo and the back link
+  use `muted`. No extra palette, no shadows, no gradients, no icon grids, and one Headline Figure
+  per project at most, never a grid of numbers.
 
 ## Signature component
 
