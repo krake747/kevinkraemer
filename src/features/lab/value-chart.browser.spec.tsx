@@ -6,36 +6,11 @@ import {
     LabValueChartReadout,
     LabValueChartRoot,
 } from "@features/lab/value-chart"
-import type { JSX } from "@solidjs/web"
-import { renderToContainer } from "@testing/render"
-import { afterEach, describe, expect, it } from "vite-plus/test"
+import { renderAttached, renderToContainer, settle } from "@testing/render"
+import { describe, expect, it } from "vite-plus/test"
 import { userEvent } from "vite-plus/test/browser/context"
 
 const formatEuro = (amount: number) => `€${Math.round(amount).toString()}`
-
-const tick = () => new Promise<void>((resolve) => setTimeout(resolve, 0))
-
-const settle = async () => {
-    for (let round = 0; round < 5; round++) {
-        await tick()
-    }
-}
-
-const attached: Array<HTMLElement> = []
-
-afterEach(() => {
-    for (const node of attached.splice(0)) {
-        node.remove()
-    }
-})
-
-function renderAttached(renderView: () => JSX.Element): HTMLElement {
-    const view = renderToContainer(renderView)
-    document.body.appendChild(view)
-    attached.push(view)
-
-    return view
-}
 
 function sliderByLabel(view: HTMLElement, name: string): HTMLInputElement {
     const inputs = [...view.querySelectorAll('input[type="range"]')]

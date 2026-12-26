@@ -1,18 +1,10 @@
 import { CodeBlock, CodeBlockContent, CodeBlockTitle } from "@pattern/code-block"
-import type { JSX } from "@solidjs/web"
-import { renderToContainer } from "@testing/render"
+import { renderAttached, tick } from "@testing/render"
 import { afterEach, beforeEach, describe, expect, it, vi } from "vite-plus/test"
 
 const writeText = vi.fn<(text: string) => Promise<void>>()
 
-const tick = () => new Promise<void>((resolve) => setTimeout(resolve, 0))
-
-const attached: HTMLElement[] = []
-
 afterEach(() => {
-    for (const node of attached.splice(0)) {
-        node.remove()
-    }
     vi.useRealTimers()
     Reflect.deleteProperty(navigator, "clipboard")
     document.body.replaceChildren()
@@ -23,14 +15,6 @@ beforeEach(() => {
     writeText.mockResolvedValue(undefined)
     Object.defineProperty(navigator, "clipboard", { configurable: true, value: { writeText } })
 })
-
-function renderAttached(renderView: () => JSX.Element) {
-    const view = renderToContainer(renderView)
-    document.body.appendChild(view)
-    attached.push(view)
-
-    return view
-}
 
 describe("the code block", () => {
     it("renders the snippet without chrome beyond the copy action", async () => {

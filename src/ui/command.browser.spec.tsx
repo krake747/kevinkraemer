@@ -1,5 +1,4 @@
-import type { JSX } from "@solidjs/web"
-import { renderToContainer } from "@testing/render"
+import { renderAttached, settle, tick } from "@testing/render"
 import { createAgent } from "@ui-sdk/solid/agent"
 import {
     Command,
@@ -18,27 +17,9 @@ import {
     CommandShortcut,
 } from "@ui/command"
 import { SearchIcon } from "@ui/icon"
-import { afterEach, describe, expect, it } from "vite-plus/test"
+import { describe, expect, it } from "vite-plus/test"
 
 const agent = createAgent()
-
-const tick = () => new Promise<void>((resolve) => setTimeout(resolve, 0))
-
-const attached: HTMLElement[] = []
-
-afterEach(() => {
-    for (const node of attached.splice(0)) {
-        node.remove()
-    }
-})
-
-function renderAttached(renderView: () => JSX.Element) {
-    const view = renderToContainer(renderView)
-    document.body.appendChild(view)
-    attached.push(view)
-
-    return view
-}
 
 function SearchFrame(props: { onAction?: (commandValue: string) => void }) {
     return (
@@ -156,9 +137,7 @@ function GroupedFrame(props: { onAction?: (commandValue: string) => void }) {
 describe("the command groups", () => {
     it("hides the separator when filtering empties one side", async () => {
         const view = renderAttached(() => <GroupedFrame />)
-        for (let settle = 0; settle < 5; settle++) {
-            await tick()
-        }
+        await settle()
 
         const separator = () => view.querySelector('[data-slot="command-separator"]')
         const isHidden = () => {

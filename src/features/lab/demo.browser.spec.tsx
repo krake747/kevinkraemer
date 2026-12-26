@@ -1,28 +1,10 @@
 import { LabDemoBet, LabDemoReference } from "@features/lab/demo"
-import { renderToContainer } from "@testing/render"
-import { afterEach, describe, expect, it } from "vite-plus/test"
+import { renderAttached, settle } from "@testing/render"
+import { describe, expect, it } from "vite-plus/test"
 import { userEvent } from "vite-plus/test/browser/context"
 
-const tick = () => new Promise<void>((resolve) => setTimeout(resolve, 0))
-
-const settle = async () => {
-    for (let round = 0; round < 5; round++) {
-        await tick()
-    }
-}
-
-const attached: Array<HTMLElement> = []
-
-afterEach(() => {
-    for (const node of attached.splice(0)) {
-        node.remove()
-    }
-})
-
 async function renderBet(): Promise<HTMLElement> {
-    const view = renderToContainer(() => <LabDemoBet />)
-    document.body.appendChild(view)
-    attached.push(view)
+    const view = renderAttached(() => <LabDemoBet />)
     await settle()
 
     return view
@@ -234,9 +216,7 @@ describe("the bet demo", () => {
 
 describe("the reference demo", () => {
     it("opens on a felt loss and states the bonus against expectation in plain words", async () => {
-        const view = renderToContainer(() => <LabDemoReference />)
-        document.body.appendChild(view)
-        attached.push(view)
+        const view = renderAttached(() => <LabDemoReference />)
         await settle()
 
         const line = () => view.querySelector('[aria-live="polite"]')?.textContent

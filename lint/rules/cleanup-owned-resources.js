@@ -42,7 +42,11 @@ export const cleanupOwnedResources = defineRule({
         },
     },
     create(context) {
-        if (!isUnderSrc(context.filename) || /\.spec\.tsx?$/.test(context.filename)) {
+        if (
+            !isUnderSrc(context.filename) ||
+            /\.spec\.tsx?$/.test(context.filename) ||
+            /(^|\/)src\/testing\//.test(context.filename)
+        ) {
             return {}
         }
         const functionStack = []
