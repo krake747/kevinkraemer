@@ -44,12 +44,14 @@ paste the passing run. The PR Evidence section carries both.
 - **Components `src/features/**`, `src/ui/**`** Why component behavior needs a real browser, not a
   DOM simulation. Solve mount with `renderToContainer` from `@testing/render`
   (`outcome-view.browser.spec.tsx`), which renders into a detached container and disposes it after
-  each test, then assert on text and structure (`querySelector`, `querySelectorAll`); every
-  `*.browser.spec.*` file lives in the `browser` project. Name a spec `*.browser.spec.*` when it
-  needs a real DOM; everything else runs on `node` in the `unit` project. Probe framework reactivity
-  only in the `browser` project: `node` runs the server build, where effects never run, so a node
-  probe of timers or effects proves nothing. Throwaway probe specs use the `*.probe.*` name and
-  never run; the `test.exclude` in `vitest.config.ts` keeps them out of both projects.
+  each test; take `renderAttached`, `tick` and `settle` from the same module, never a local copy
+  (`kk/shared-test-helpers`), then assert on text and structure (`querySelector`,
+  `querySelectorAll`); every `*.browser.spec.*` file lives in the `browser` project. Name a spec
+  `*.browser.spec.*` when it needs a real DOM; everything else runs on `node` in the `unit` project.
+  Probe framework reactivity only in the `browser` project: `node` runs the server build, where
+  effects never run, so a node probe of timers or effects proves nothing. Throwaway probe specs use
+  the `*.probe.*` name and never run; the `test.exclude` in `vitest.config.ts` keeps them out of
+  both projects.
 - **E2E `e2e/**`** Why smoke proves wiring across pages, hydration, and the edge layer. Solve
   `playwright.config.ts` `webServer: pnpm preview` (`scripts/preview.ts` serves the production stack
   with the same negotiation program), wait on `html[data-hydrated]` (set by `onHydrationEnd` in

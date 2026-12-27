@@ -38,7 +38,7 @@ owns it. Host props in `src/ui` and `src/pattern` are the exception: take `Compo
 plain, never `Omit` on it, and drop keys at runtime with `omit` (`kk/no-host-props-omit`). Check via
 `git diff main -- src | grep "^+type .* = {"`: a new literal whose fields already sit on a type the
 file imports is the smell. Renders children take `ParentProps` (or `ComponentProps`, which carries
-them); data-only components take `VoidProps` (`kk/component-props-omit`,
+them); data-only components take `VoidProps` (`kk/data-only-void-props`,
 `kk/no-content-element-props`). A new component whose body never reads `props.children` but whose
 props lack `VoidProps` is the smell.
 
