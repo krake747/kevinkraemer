@@ -1,11 +1,13 @@
 import { createAsk } from "@core/ask/create-ask"
 import { AskUpstream } from "@core/ask/errors"
 import type { AskKeys } from "@core/ask/keys"
+import { emptyNoteStore } from "@core/ask/note-store"
 import { TAPE_VERSION, type TapePrint } from "@core/ask/tape"
 import { Result } from "better-result"
 import { describe, expect, it } from "vite-plus/test"
 
 const print: TapePrint = {
+    kind: "page",
     path: "/career",
     title: "Career",
     description: "Career facts",
@@ -17,6 +19,7 @@ describe("ask gateway wiring", () => {
         let seen: AskKeys | undefined
         const ask = createAsk({
             tape: Result.ok({ version: TAPE_VERSION, sourceHash: "spec", prints: [print] }),
+            notes: emptyNoteStore,
             environment: {
                 TYPESAFE_API_KEY: "ts",
                 OPENAI_API_KEY: "oa",

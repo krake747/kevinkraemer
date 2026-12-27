@@ -1,11 +1,11 @@
 import { askSourceExclusions, rankSources, runAsk, type AskDependencies } from "@core/ask/ask"
 import { AskUnsupported, AskUpstream } from "@core/ask/errors"
-import type { TapePrint } from "@core/ask/tape"
+import { toAskSources, type TapePrint } from "@core/ask/tape"
 import { Result } from "better-result"
 import { describe, expect, it } from "vite-plus/test"
 
 function makeTapePrint(path: string): TapePrint {
-    return { path, title: path, description: `${path} description`, content: `${path} content` }
+    return { kind: "page", path, title: path, description: `${path} description`, content: `${path} content` }
 }
 
 function hit(tapePrints: TapePrint[], probability = 0.95) {
@@ -67,7 +67,7 @@ describe("asking a question", () => {
             },
         }
         const result = await runAsk(dependencies)("experience?", false, tapePrints, new AbortController().signal)
-        expect(result.match({ ok: (answer) => answer, err: () => null })).toEqual({ sources: tapePrints })
+        expect(result.match({ ok: (answer) => answer, err: () => null })).toEqual({ sources: toAskSources(tapePrints) })
         expect(answerCalled).toBe(false)
     })
 
@@ -79,7 +79,7 @@ describe("asking a question", () => {
         }
         const result = await runAsk(dependencies)("experience?", true, tapePrints, new AbortController().signal)
         expect(result.match({ ok: (answer) => answer, err: () => null })).toEqual({
-            sources: tapePrints,
+            sources: toAskSources(tapePrints),
             summary: "Kevin is a full-stack developer.",
         })
     })

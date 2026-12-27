@@ -1,6 +1,7 @@
 # Runtime: edge negotiation, on-demand routes, preview
 
-Source of truth: `src/core/site/negotiation.ts`, `src/core/site/negotiation-handler.ts`,
+Source of truth: `src/core/ask/note-store.ts`, `src/features/ask/ama-notes.ts`,
+`src/core/site/negotiation.ts`, `src/core/site/negotiation-handler.ts`,
 `src/core/site/negotiation-markdown.ts`, `src/core/site/negotiation-rate-limit.ts`, `middleware/`,
 `routes/`, `env.ts`, `src/core/ask/keys.ts`, `src/core/ask/create-ask.ts`, `void.config.ts`, and
 `scripts/preview.ts` for the local stack e2e runs against.
@@ -23,6 +24,21 @@ Conversion in `src/core/site/negotiation-markdown.ts`. See
 `pnpm preview` serves `dist/client/` through `scripts/preview.ts`, a Node server running the same
 negotiation handlers as production with file-backed origin reads; e2e runs against it. Production
 serves the same handlers from a Cloudflare Worker (`middleware/`, `routes/`).
+
+## Hidden AMA notes in D1
+
+The generated tape holds public page prints, including `/labs` and `/labs/prospect-theory`. Hidden
+notes live in the D1 table `ama_notes`, created by `db/migrations/0001_ama_notes.sql`, outside the
+repo. On each `/ask` or MCP ask call, `createAsk` in `src/core/ask/create-ask.ts` loads notes
+through a `NoteStore` (`src/core/ask/note-store.ts`) and appends them as note prints before judging.
+The Worker routes `routes/ask.ts` and `routes/mcp.ts` pass the D1 store from
+`src/features/ask/ama-notes.ts`, which reads `c.env.DB`. The Node preview routes `src/routes/ask.ts`
+and `src/routes/mcp.ts` pass `emptyNoteStore`. A missing `DB` binding, a failed query, or a failing
+store yields no notes, so answers still come from the public tape.
+
+Answer sources are either a page or a note. A note source is only `{ kind: "note" }`: its title and
+text never leave the Worker, and the AMA UI shows all note sources as one `from my notes` line. MCP
+resources list page prints only.
 
 ## AI Gateway for upstream calls
 

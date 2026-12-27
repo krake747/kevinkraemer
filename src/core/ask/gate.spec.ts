@@ -1,14 +1,15 @@
 import { createAsk } from "@core/ask/create-ask"
 import { AskMalformedResponse } from "@core/ask/errors"
 import { buildGateState, createJudge, parseJudgment } from "@core/ask/gate"
+import { emptyNoteStore } from "@core/ask/note-store"
 import { TAPE_VERSION, type TapePrint } from "@core/ask/tape"
 import { Result } from "better-result"
 import * as v from "valibot"
 import { describe, expect, it, vi } from "vite-plus/test"
 
 const tapePrints: TapePrint[] = [
-    { path: "/career", title: "Career", description: "Career facts", content: "Career facts content" },
-    { path: "/logs", title: "Logs", description: "Writing index", content: "Writing index content" },
+    { kind: "page", path: "/career", title: "Career", description: "Career facts", content: "Career facts content" },
+    { kind: "page", path: "/logs", title: "Logs", description: "Writing index", content: "Writing index content" },
 ]
 
 function answers(answerability: number, ...probabilities: number[]) {
@@ -64,7 +65,9 @@ describe("the gate prompt", () => {
     })
 
     it("caps content so one long page cannot crowd out the rest", () => {
-        const longPrints = [{ path: "/logs", title: "Logs", description: "Writing", content: "x".repeat(9000) }]
+        const longPrints = [
+            { kind: "page" as const, path: "/logs", title: "Logs", description: "Writing", content: "x".repeat(9000) },
+        ]
         const [page] = buildGateState("anything", longPrints).pages
         expect(page?.content.length).toBe(6000)
     })
@@ -89,6 +92,7 @@ function readFetchInit(init: unknown): { headers: Headers; body: unknown } {
 
 describe("the judge transport", () => {
     const bigPrint: TapePrint = {
+        kind: "page",
         path: "/logs",
         title: "Logs",
         description: "Writing",
@@ -158,6 +162,7 @@ describe("the judge transport", () => {
                     sourceHash: "spec",
                     prints: [bigPrint, { ...bigPrint, path: "/career" }],
                 }),
+                notes: emptyNoteStore,
                 environment: {
                     TYPESAFE_API_KEY: "ts",
                     OPENAI_API_KEY: "oa",

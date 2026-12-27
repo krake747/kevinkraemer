@@ -1,4 +1,5 @@
 import { createAsk } from "@core/ask/create-ask"
+import type { NoteStore } from "@core/ask/note-store"
 import type { AskRequestInput } from "@core/ask/request"
 import { tapeFileResult } from "@core/ask/tape-data"
 import { apiVersion } from "@core/site/api-version"
@@ -40,14 +41,14 @@ function methodNotAllowed(): Response {
     )
 }
 
-export function createMcpHandler(environment: unknown): (request: Request) => Promise<Response> {
+export function createMcpHandler(environment: unknown, notes: NoteStore): (request: Request) => Promise<Response> {
     const tapePrints = tapeFileResult.match({
         ok: (tape) => tape.prints,
         err: (error) => {
             throw error
         },
     })
-    const askTool = createMcpAskTool(createAsk({ tape: tapeFileResult, environment }))
+    const askTool = createMcpAskTool(createAsk({ tape: tapeFileResult, environment, notes }))
 
     const createServer: McpServerFactory = async () => {
         const server = new McpServer({ name: serverName, version: apiVersion } satisfies Implementation, {

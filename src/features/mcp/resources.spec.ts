@@ -5,6 +5,7 @@ import { describe, expect, it } from "vite-plus/test"
 
 const tapePrints: TapePrint[] = [
     {
+        kind: "page",
         path: "/career",
         title: "Career",
         description: "Career facts",

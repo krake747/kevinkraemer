@@ -6,18 +6,22 @@ import { fileURLToPath } from "node:url"
 
 import { buildTape, TAPE_VERSION, type TapePrint } from "@core/ask/tape"
 import { siteContent } from "@core/content/site-content"
+import { labsText, prospectTheoryText } from "@core/lab/article-content"
 import { catalogEntries } from "@core/site/catalog"
 import { site } from "@core/site/site-meta"
+import { LABS } from "@features/lab/registry"
 
 const root = fileURLToPath(new URL("../", import.meta.url))
 const outputPath = join(root, "src/generated/tape.ts")
 
 const sourceRoots = [
     "content",
+    "src/core/lab/article-content.ts",
     "src/core/site/catalog.ts",
     "src/core/site/endpoints.ts",
     "src/core/site/site-meta.ts",
     "src/features/command-palette/palette-commands.ts",
+    "src/features/lab/registry.ts",
 ]
 
 function walkFiles(target: string): string[] {
@@ -104,6 +108,12 @@ function loadContentForPath(path: string): string {
                 .toSorted(),
         )
     }
+    if (path === "/labs") {
+        return labsText(LABS)
+    }
+    if (path === "/labs/prospect-theory") {
+        return prospectTheoryText()
+    }
     const staticPageContent = staticContent[path]
     if (staticPageContent !== undefined) {
         return staticPageContent
@@ -121,6 +131,7 @@ function loadContentForPath(path: string): string {
 const tapePrints: TapePrint[] = [
     ...buildTape(loadContentForPath)(catalogEntries),
     ...siteContent.logs.map((logEntry) => ({
+        kind: "page" as const,
         path: `/logs/${logEntry.id}`,
         title: logEntry.title,
         description: logEntry.description,

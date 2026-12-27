@@ -1,17 +1,21 @@
 import type { AskPageJudgment } from "@core/ask/ask"
 import { createAsk } from "@core/ask/create-ask"
 import { AskTapeBroken, AskUpstream } from "@core/ask/errors"
-import { TAPE_VERSION, type TapeFile, type TapePrint } from "@core/ask/tape"
+import { emptyNoteStore } from "@core/ask/note-store"
+import { TAPE_VERSION, type PagePrint, type TapeFile } from "@core/ask/tape"
 import { createMcpAskTool } from "@features/mcp/ask-tool"
 import { Result } from "better-result"
 import { describe, expect, it } from "vite-plus/test"
 
-const page: TapePrint = {
+const page: PagePrint = {
+    kind: "page",
     path: "/career",
     title: "Career",
     description: "Career facts",
     content: "Built a risk engine at Dennemeyer.",
 }
+
+const pageSource = { kind: "page", path: page.path, title: page.title, description: page.description }
 
 const keys = { TYPESAFE_API_KEY: "typesafe", OPENAI_API_KEY: "openai" }
 
@@ -29,6 +33,7 @@ function makeTool(options: ToolOptions = {}) {
         createAsk({
             tape: options.tape ?? Result.ok({ version: TAPE_VERSION, sourceHash: "test", prints: [page] }),
             environment: options.environment ?? keys,
+            notes: emptyNoteStore,
             makeDependencies: () => {
                 return {
                     judge: () => {
@@ -62,7 +67,7 @@ describe("the ask tool", () => {
         const result = await tool({ question: "What did Kevin build at Dennemeyer?" }, AbortSignal.timeout(1000))
         expect(result.isError).toBeUndefined()
         expect(JSON.parse(result.content[0]?.text ?? "")).toEqual({
-            sources: [page],
+            sources: [pageSource],
             summary: "Kevin built a risk engine.",
         })
     })
@@ -73,7 +78,7 @@ describe("the ask tool", () => {
             { question: "What did Kevin build at Dennemeyer?", summarize: false },
             AbortSignal.timeout(1000),
         )
-        expect(JSON.parse(result.content[0]?.text ?? "")).toEqual({ sources: [page] })
+        expect(JSON.parse(result.content[0]?.text ?? "")).toEqual({ sources: [pageSource] })
         expect(calls.answer).toBe(0)
     })
 

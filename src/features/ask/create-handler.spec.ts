@@ -2,6 +2,7 @@ import type { AskDependencies } from "@core/ask/ask"
 import { createAsk } from "@core/ask/create-ask"
 import { AskTapeBroken, AskUpstream } from "@core/ask/errors"
 import type { AskKeys } from "@core/ask/keys"
+import { emptyNoteStore } from "@core/ask/note-store"
 import { TAPE_VERSION, type TapeFile, type TapePrint } from "@core/ask/tape"
 import { tapeFileResult } from "@core/ask/tape-data"
 import { createAskHandler } from "@features/ask/create-handler"
@@ -78,6 +79,7 @@ function makeHandler(options: HandlerOptions = {}) {
         createAsk({
             tape: options.tape ?? Result.ok({ version: TAPE_VERSION, sourceHash: "spec", prints: tapePrints }),
             environment: options.environment ?? keys,
+            notes: emptyNoteStore,
             makeDependencies: options.dependencies ?? failingDeps,
         }),
     )
