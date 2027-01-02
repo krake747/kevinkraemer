@@ -20,6 +20,7 @@ import { noTransitionAll } from "./rules/no-transition-all.js"
 import { preferSolidControlFlow } from "./rules/prefer-solid-control-flow.js"
 import { routeSeoPath } from "./rules/route-seo-path.js"
 import { routeShape } from "./rules/route-shape.js"
+import { sharedFeaturedRow } from "./rules/shared-featured-row.js"
 import { sharedTestHelpers } from "./rules/shared-test-helpers.js"
 import { singleSourceLiteral } from "./rules/single-source-literal.js"
 import { strictTypes } from "./rules/strict-types.js"
@@ -48,6 +49,7 @@ export default definePlugin({
         "no-transition-all": noTransitionAll,
         "route-seo-path": routeSeoPath,
         "route-shape": routeShape,
+        "shared-featured-row": sharedFeaturedRow,
         "shared-test-helpers": sharedTestHelpers,
         "single-source-literal": singleSourceLiteral,
         "strict-types": strictTypes,

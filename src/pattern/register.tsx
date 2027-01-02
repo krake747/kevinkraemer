@@ -3,9 +3,9 @@ import type { ComponentProps } from "@solidjs/web"
 import { Anchor } from "@ui/anchor"
 import { Button } from "@ui/button"
 import { cva, cx, type VariantProps } from "@ui/cva.config"
-import { ArrowRightIcon, ChevronLeftIcon } from "@ui/icon"
+import { ArrowRightIcon, ChevronLeftIcon, ChevronRightIcon } from "@ui/icon"
 import { renderElement, type WithRender } from "@ui/render"
-import { merge, omit, type ParentProps } from "solid-js"
+import { For, merge, omit, Show, type ParentProps } from "solid-js"
 
 export function RegisterRow(props: ParentProps<{ href: string; class?: string } & WithRender>) {
     return (
@@ -203,5 +203,54 @@ export function ReturnToRegister(props: ParentProps<{ href: string; class?: stri
             <ChevronLeftIcon class="size-3.5 shrink-0" />
             {props.children}
         </Anchor>
+    )
+}
+
+type FeaturedRowProps = ParentProps<{
+    href: string
+    title: string
+    meta: ReadonlyArray<string>
+    figure?: { value: string; label: string }
+    tagline: string
+}>
+
+export function FeaturedRow(props: FeaturedRowProps) {
+    return (
+        <li class="group relative flex flex-col gap-6 border-t border-kk-line/80 py-10 md:flex-row md:gap-12">
+            <div class="flex flex-col gap-4 md:w-60 md:shrink-0">
+                <div class="flex flex-col gap-2">
+                    <Anchor
+                        href={props.href}
+                        preload="viewport"
+                        variant="muted"
+                        size="2xl"
+                        class="w-fit after:absolute after:inset-0 after:content-[''] group-hover:pointer-fine:text-emerald-800 dark:group-hover:pointer-fine:text-emerald-400"
+                    >
+                        <span class="inline-block transition-transform duration-150 ease-out-quart group-hover:pointer-fine:translate-x-0.5">
+                            {props.title}
+                        </span>
+                    </Anchor>
+                    <p class="flex flex-wrap items-center gap-x-3 font-mono text-xs text-stone-600 tabular-nums dark:text-stone-400">
+                        <For each={props.meta}>{(part) => <span>{part}</span>}</For>
+                        <span aria-hidden="true" class="inline-block size-2 bg-emerald-500/70" />
+                    </p>
+                </div>
+                <Show when={props.figure}>
+                    {(figure) => (
+                        <p class="flex flex-col gap-1 font-mono tabular-nums">
+                            <span class="text-3xl text-stone-900 dark:text-stone-100">{figure().value}</span>
+                            <span class="text-xs text-stone-600 dark:text-stone-400">{figure().label}</span>
+                        </p>
+                    )}
+                </Show>
+            </div>
+            <div class="flex flex-col gap-4 md:min-w-0 md:flex-1">
+                <p class="max-w-prose font-sans text-base/relaxed text-stone-700 dark:text-stone-300">
+                    {props.tagline}
+                </p>
+                {props.children}
+            </div>
+            <ChevronRightIcon class="pointer-events-none absolute top-11 right-0 size-4 shrink-0 text-stone-500 transition-colors duration-150 ease-out-quart md:static md:self-center dark:text-stone-400 group-hover:pointer-fine:text-emerald-800 dark:group-hover:pointer-fine:text-emerald-400" />
+        </li>
     )
 }

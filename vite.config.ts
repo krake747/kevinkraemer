@@ -96,6 +96,7 @@ export default defineConfig({
             "kk/prefer-solid-control-flow": "error",
             "kk/route-seo-path": "error",
             "kk/route-shape": "error",
+            "kk/shared-featured-row": "error",
             "kk/shared-test-helpers": "error",
             "vitest/consistent-test-it": ["error", { fn: "it", withinDescribe: "it" }],
             "solid/jsx-no-duplicate-props": "error",
