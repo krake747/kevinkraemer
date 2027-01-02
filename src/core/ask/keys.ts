@@ -24,6 +24,18 @@ const AskKeysSchema = v.object({
     ),
 })
 
+type AskEnvironment = { [K in keyof typeof AskKeysSchema.entries]?: string }
+
+export function readAskEnvironment(environment: AskEnvironment): AskEnvironment {
+    return {
+        TYPESAFE_API_KEY: environment.TYPESAFE_API_KEY,
+        OPENAI_API_KEY: environment.OPENAI_API_KEY,
+        TYPESAFE_BASE_URL: environment.TYPESAFE_BASE_URL,
+        OPENAI_BASE_URL: environment.OPENAI_BASE_URL,
+        CLOUDFLARE_AI_GATEWAY_TOKEN: environment.CLOUDFLARE_AI_GATEWAY_TOKEN,
+    }
+}
+
 export function getAskKeys(environment: unknown): Result<AskKeys, AskKeysMissing> {
     const parsed = v.safeParse(AskKeysSchema, environment)
     if (!parsed.success) {

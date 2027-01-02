@@ -1,12 +1,7 @@
+import { readAskEnvironment } from "@core/ask/keys"
 import { createMcpHandler } from "@features/mcp/create-handler"
 
-const mcpHandler = createMcpHandler({
-    TYPESAFE_API_KEY: process.env.TYPESAFE_API_KEY,
-    OPENAI_API_KEY: process.env.OPENAI_API_KEY,
-    TYPESAFE_BASE_URL: process.env.TYPESAFE_BASE_URL,
-    OPENAI_BASE_URL: process.env.OPENAI_BASE_URL,
-    CLOUDFLARE_AI_GATEWAY_TOKEN: process.env.CLOUDFLARE_AI_GATEWAY_TOKEN,
-})
+const mcpHandler = createMcpHandler(readAskEnvironment(process.env))
 
 function respond(event: { request: Request }): Promise<Response> {
     return mcpHandler(event.request)

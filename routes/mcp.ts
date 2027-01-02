@@ -1,15 +1,10 @@
 import { defineHandler } from "void"
 import { env } from "void/env"
 
+import { readAskEnvironment } from "../src/core/ask/keys"
 import { createMcpHandler } from "../src/features/mcp/create-handler"
 
-const mcpHandler = createMcpHandler({
-    TYPESAFE_API_KEY: env.TYPESAFE_API_KEY,
-    OPENAI_API_KEY: env.OPENAI_API_KEY,
-    TYPESAFE_BASE_URL: env.TYPESAFE_BASE_URL,
-    OPENAI_BASE_URL: env.OPENAI_BASE_URL,
-    CLOUDFLARE_AI_GATEWAY_TOKEN: env.CLOUDFLARE_AI_GATEWAY_TOKEN,
-})
+const mcpHandler = createMcpHandler(readAskEnvironment(env))
 
 export const GET = defineHandler((c) => mcpHandler(c.req.raw))
 
