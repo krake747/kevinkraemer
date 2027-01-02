@@ -14,7 +14,8 @@ import {
 } from "@ui-sdk/solid/command"
 import { cx } from "@ui/cva.config"
 import { Dialog, DialogBackdrop, DialogContent, DialogTitle } from "@ui/dialog"
-import { omit } from "solid-js"
+import { searchInputHints } from "@ui/input"
+import { merge, omit } from "solid-js"
 
 export function Command(props: ComponentProps<typeof BaseCommand>) {
     const rest = omit(props, "class", "children")
@@ -38,10 +39,11 @@ export function CommandGroup(props: ComponentProps<typeof BaseCommandGroup>) {
 
 export function CommandInput(props: ComponentProps<typeof BaseCommandInput>) {
     const rest = omit(props, "class", "children")
+    const inputProps = merge(searchInputHints(), rest)
 
     return (
         <BaseCommandInput
-            {...rest}
+            {...inputProps}
             class={cx(
                 "h-12 w-full bg-transparent font-mono text-base outline-none placeholder:text-stone-600 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-emerald-500 dark:placeholder:text-stone-400",
                 props.class,

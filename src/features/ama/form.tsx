@@ -44,6 +44,7 @@ export function AmaForm(
                     spellcheck={messageHints.spellCheck !== "false"}
                     required
                     enterkeyhint={messageHints.enterKeyHint}
+                    inputmode={messageHints.inputMode}
                     maxlength={ASK_QUESTION_MAX_CHARS}
                 >
                     <InputPrompt />

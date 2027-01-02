@@ -41,6 +41,18 @@ describe("the ama interface", () => {
         expect(mounted().textContent).toContain("Answers come only from published pages and list sources")
     })
 
+    it("keeps the message hints on the question input", () => {
+        const input = mounted().querySelector("input")
+
+        expect(input?.getAttribute("autocomplete")).toBe("off")
+        expect(input?.getAttribute("autocapitalize")).toBe("sentences")
+        expect(input?.getAttribute("autocorrect")).toBe("on")
+        expect(input?.getAttribute("spellcheck")).toBe("")
+        expect(input instanceof HTMLInputElement ? input.spellcheck : null).toBe(true)
+        expect(input?.getAttribute("enterkeyhint")).toBe("send")
+        expect(input?.getAttribute("inputmode")).toBeNull()
+    })
+
     it("holds a second question while one is in flight", async () => {
         let resolveFetch!: (response: Response) => void
         vi.stubGlobal(

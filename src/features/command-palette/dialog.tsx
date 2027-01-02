@@ -7,7 +7,6 @@ import { EmptyRegisterNote, EmptyRegisterTitle, RegisterFailed, RegisterFailedRe
 import { createEventListener } from "@solid-primitives/event-listener"
 import { usePreloadRoute } from "@solidjs/router"
 import { isServer } from "@solidjs/web"
-import { inputHints } from "@ui-sdk/core"
 import {
     Command,
     CommandDialog,
@@ -32,7 +31,6 @@ export function CommandPaletteDialog(props: VoidProps<{ open: boolean; onOpenCha
 function CommandPaletteDialogBody(props: VoidProps<{ open: boolean; onOpenChange: (next: boolean) => void }>) {
     const { state, actions } = useCommandPalette()
     const isCoarsePointer = useIsCoarsePointer()
-    const searchHints = inputHints("search")
     const preload = usePreloadRoute()
 
     const preloadHighlighted = (rowId: string | null) => {
@@ -92,11 +90,6 @@ function CommandPaletteDialogBody(props: VoidProps<{ open: boolean; onOpenChange
                         id="command-palette-input"
                         aria-label="Search commands and pages"
                         placeholder={SEARCH_PLACEHOLDER}
-                        autocomplete={searchHints.autoComplete}
-                        autocapitalize={searchHints.autoCapitalize}
-                        spellcheck={searchHints.spellCheck !== "false"}
-                        enterkeyhint={searchHints.enterKeyHint}
-                        inputmode={searchHints.inputMode}
                     />
                 </CommandInputRow>
                 <Errored
