@@ -14,6 +14,7 @@ import { noDescribeFunctionTitle } from "./rules/no-describe-function-title.js"
 import { noHostPropsOmit } from "./rules/no-host-props-omit.js"
 import { noProseComments } from "./rules/no-prose-comments.js"
 import { noRawColor } from "./rules/no-raw-color.js"
+import { noRepeatedSearchHints } from "./rules/no-repeated-search-hints.js"
 import { noSeparateLeading } from "./rules/no-separate-leading.js"
 import { noStylesImport } from "./rules/no-styles-import.js"
 import { noTransitionAll } from "./rules/no-transition-all.js"
@@ -42,6 +43,7 @@ export default definePlugin({
         "no-describe-function-title": noDescribeFunctionTitle,
         "no-prose-comments": noProseComments,
         "no-raw-color": noRawColor,
+        "no-repeated-search-hints": noRepeatedSearchHints,
         "no-separate-leading": noSeparateLeading,
         "no-styles-import": noStylesImport,
         "prefer-solid-control-flow": preferSolidControlFlow,

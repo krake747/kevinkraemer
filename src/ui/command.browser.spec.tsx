@@ -198,6 +198,40 @@ describe("the command input row", () => {
         expect(prompt?.textContent).toBe("$")
         expect(view.querySelector("input")?.getAttribute("aria-label")).toBe("Search actions")
     })
+
+    it("applies the search hints and lets caller attributes override them", async () => {
+        const defaults = renderAttached(() => (
+            <Command>
+                <CommandInput aria-label="Search actions" />
+                <CommandList>
+                    <CommandItem value="billing">Billing</CommandItem>
+                </CommandList>
+            </Command>
+        ))
+        const overridden = renderAttached(() => (
+            <Command>
+                <CommandInput aria-label="Search actions" autocomplete="on" spellcheck={true} enterkeyhint="go" />
+                <CommandList>
+                    <CommandItem value="billing">Billing</CommandItem>
+                </CommandList>
+            </Command>
+        ))
+        await tick()
+
+        const defaultInput = defaults.querySelector("input")
+        expect(defaultInput?.getAttribute("autocomplete")).toBe("off")
+        expect(defaultInput?.getAttribute("autocapitalize")).toBe("none")
+        expect(defaultInput?.getAttribute("spellcheck")).toBeNull()
+        expect(defaultInput?.getAttribute("enterkeyhint")).toBe("search")
+        expect(defaultInput?.getAttribute("inputmode")).toBe("search")
+        const overriddenInput = overridden.querySelector("input")
+        expect(overriddenInput?.getAttribute("autocomplete")).toBe("on")
+        expect(overriddenInput?.getAttribute("autocapitalize")).toBe("none")
+        expect(overriddenInput?.getAttribute("spellcheck")).toBe("")
+        expect(overriddenInput instanceof HTMLInputElement ? overriddenInput.spellcheck : null).toBe(true)
+        expect(overriddenInput?.getAttribute("enterkeyhint")).toBe("go")
+        expect(overriddenInput?.getAttribute("inputmode")).toBe("search")
+    })
 })
 
 describe("the command dialog", () => {

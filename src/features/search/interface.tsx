@@ -6,7 +6,7 @@ import { createPagefindSearch } from "@pattern/create-pagefind-search"
 import { createUrlQuery } from "@pattern/create-url-query"
 import { useIsCoarsePointer } from "@pattern/pointer-kind"
 import { EmptyRegisterNote, EmptyRegisterTitle, RegisterFailed, RegisterFailedRetry } from "@pattern/register"
-import { inputHints, isComposing } from "@ui-sdk/core"
+import { isComposing } from "@ui-sdk/core"
 import { Button } from "@ui/button"
 import { cx } from "@ui/cva.config"
 import { Input, InputPrompt } from "@ui/input"
@@ -17,7 +17,6 @@ export function SearchInterface() {
     const committedQuery = createMemo(() => urlQuery.query()?.trim() ?? "")
     const { outcome, total, isLoading: isStale } = createPagefindSearch(committedQuery, 10)
     const isCoarsePointer = useIsCoarsePointer()
-    const searchHints = inputHints("search")
     let input!: HTMLInputElement
 
     const resetQuery = () => {
@@ -49,11 +48,6 @@ export function SearchInterface() {
                         }}
                         placeholder={SEARCH_PLACEHOLDER}
                         aria-label="Search site"
-                        autocomplete={searchHints.autoComplete}
-                        autocapitalize={searchHints.autoCapitalize}
-                        spellcheck={searchHints.spellCheck !== "false"}
-                        enterkeyhint={searchHints.enterKeyHint}
-                        inputmode={searchHints.inputMode}
                         autofocus={!isCoarsePointer()}
                     >
                         <InputPrompt />

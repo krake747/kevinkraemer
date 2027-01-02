@@ -79,6 +79,7 @@ export default defineConfig({
             "kk/no-describe-function-title": "error",
             "kk/strict-types": "error",
             "kk/no-prose-comments": "error",
+            "kk/no-repeated-search-hints": "error",
             "kk/feature-names": "error",
             "kk/no-class-string-const": "error",
             "kk/component-props-omit": "error",

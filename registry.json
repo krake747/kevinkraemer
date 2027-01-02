@@ -84,7 +84,11 @@
             "description": "Command palette primitives for the kk terminal look, with dialog, title, and input row parts.",
             "categories": ["design-system"],
             "dependencies": ["@ui-sdk/solid@0.1.0-beta.24"],
-            "registryDependencies": ["krake747/kevinkraemer/kk-cva-config", "krake747/kevinkraemer/dialog"],
+            "registryDependencies": [
+                "krake747/kevinkraemer/kk-cva-config",
+                "krake747/kevinkraemer/dialog",
+                "krake747/kevinkraemer/input"
+            ],
             "files": [
                 {
                     "path": "src/ui/command.tsx",
@@ -159,6 +163,7 @@
             "title": "Input",
             "description": "Terminal text field with prompt slot.",
             "categories": ["design-system"],
+            "dependencies": ["@ui-sdk/core@0.1.0-beta.24"],
             "registryDependencies": ["krake747/kevinkraemer/kk-cva-config"],
             "files": [
                 {
